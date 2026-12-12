@@ -5,10 +5,10 @@ import { useRouter } from "next/navigation";
 import { kirim } from "@/lib/useData";
 
 const MENU: Record<string, [string, string][]> = {
-  R1: [["/admin", "Admin"], ["/bpbd", "Peta Diam"], ["/desa", "Desa"]],
-  R2: [["/bpbd", "Peta Diam"], ["/bpbd/ruas", "Ruas jalan"], ["/bpbd/opsi", "Opsi titik"]],
-  R3: [["/desa", "Desa"]],
-  R6: [["/relawan/dropping", "Catat bantuan"]],
+  R1: [["/admin", "Admin"], ["/admin/pengiriman", "Pengiriman"], ["/bpbd", "Peta Diam"], ["/desa", "Desa"], ["/notifikasi", "Notifikasi"]],
+  R2: [["/bpbd", "Peta Diam"], ["/bpbd/ruas", "Ruas jalan"], ["/bpbd/opsi", "Opsi titik"], ["/notifikasi", "Notifikasi"]],
+  R3: [["/desa", "Desa"], ["/notifikasi", "Notifikasi"]],
+  R6: [["/relawan/dropping", "Catat bantuan"], ["/notifikasi", "Notifikasi"]],
 };
 
 export function Navigasi({ peran }: { peran: string }) {

@@ -3,7 +3,7 @@
 // - /api/warga/* dan /api/kades/* (GET): stale-while-revalidate (kabar terakhir tetap terbuka)
 // - halaman /w/* dan /k/*: network-first, cadangan dari cache
 // POST tidak pernah di-cache.
-const VERSI = "caldera-v1";
+const VERSI = "caldera-v2";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
@@ -22,6 +22,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.endsWith("/notifikasi") || url.pathname.endsWith("/preferensi") || url.pathname.startsWith("/api/push/")) return;
 
   if (url.pathname.startsWith("/_next/static/") || url.pathname === "/manifest.webmanifest") {
     e.respondWith(caches.match(req).then((c) => c || fetch(req).then((r) => simpan(req, r))));
@@ -39,4 +40,19 @@ self.addEventListener("fetch", (e) => {
   if (req.mode === "navigate" && (url.pathname.startsWith("/w/") || url.pathname.startsWith("/k/"))) {
     e.respondWith(fetch(req).then((r) => simpan(req, r)).catch(() => caches.match(req)));
   }
+});
+
+self.addEventListener("push", (e) => {
+  let payload = {};
+  try { payload = e.data ? e.data.json() : {}; } catch { payload = {}; }
+  const title = String(payload.title || "Kabar CALDERA");
+  const body = String(payload.body || "Ada kabar baru. Buka aplikasi untuk membaca.");
+  const url = String(payload.url || "/");
+  e.waitUntil(self.registration.showNotification(title, { body, icon: "/icon-192.png", badge: "/icon-192.png", tag: "caldera-kabar", renotify: true, requireInteraction: true, vibrate: [300, 100, 300, 100, 500], data: { url } }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL(e.notification.data?.url || "/", self.location.origin);
+  if (url.origin !== self.location.origin) return;
+  e.waitUntil(self.clients.openWindow(url.toString()));
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Atribusi } from "@/components/Atribusi";
 import { BannerSimulasi } from "@/components/BannerSimulasi";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
@@ -71,6 +72,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
         </header>
         <PenandaLuring waktu={disimpan} />
         <PanduanTigaLangkah peran="warga" />
+        <Link className="tombol kedua" href={`/w/${kodeDusun}/notifikasi`}>Kabar & notifikasi HP</Link>
 
         {!kabar ? (
           <p className="kartu">Belum ada kabar baru.</p>

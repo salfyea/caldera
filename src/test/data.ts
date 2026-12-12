@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 
 export async function resetData() {
-  for (const m of ["lini", "tandaTerima", "eskalasi", "bacaWarga", "isianManual", "isiDropping", "dropping", "undangan", "kontak", "kejadian", "dusun", "logAudit", "kuotaHarian", "tokenMagma", "cacheApi", "ruasJalan", "akun"] as const) {
+  for (const m of ["pengirimanNotifikasi", "notifikasi", "langgananPush", "lini", "tandaTerima", "eskalasi", "bacaWarga", "isianManual", "isiDropping", "dropping", "undangan", "kontak", "kejadian", "dusun", "logAudit", "kuotaHarian", "tokenMagma", "cacheApi", "ruasJalan", "akun"] as const) {
     await (db[m] as unknown as { deleteMany: () => Promise<unknown> }).deleteMany();
   }
   await db.dusun.create({ data: { kode: "DSN01", nama: "Dusun Satu", lat: -8.1, lng: 112.9, jumlahRumah: 10, urutanKirim: 1, desaId: "D1", diAreaCap: true } });

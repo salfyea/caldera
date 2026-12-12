@@ -7,6 +7,7 @@ const ATURAN: [string, string[]][] = [
   ["/bpbd", ["R1", "R2"]],
   ["/desa", ["R1", "R3"]],
   ["/relawan", ["R1", "R2", "R6"]],
+  ["/notifikasi", ["R1", "R2", "R3", "R6"]],
 ];
 
 export async function middleware(req: NextRequest) {
@@ -19,4 +20,4 @@ export async function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/admin/:path*", "/bpbd/:path*", "/desa/:path*", "/relawan/:path*"] };
+export const config = { matcher: ["/admin/:path*", "/bpbd/:path*", "/desa/:path*", "/relawan/:path*", "/notifikasi/:path*"] };

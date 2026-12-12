@@ -2,6 +2,7 @@ import "server-only";
 import { createHash, randomInt } from "node:crypto";
 import { db } from "../db";
 import { catatAudit } from "../audit";
+import { jadwalkanAkun, jadwalkanDusun } from "../notifikasi/jadwal";
 
 const ALFABET = "ACDEFGHJKMNPQRTUVWXY"; // tanpa huruf mirip O/0, I/1
 
@@ -22,20 +23,32 @@ export async function buatKejadian(o: {
 }) {
   const kunciAntiGanda = sha256Teks(`${o.status}|${o.sumber}|${o.idSumber}`);
   const ada = await db.kejadian.findUnique({ where: { kunciAntiGanda } });
-  if (ada) return { kejadian: ada, baru: false };
+  if (ada) {
+    await jadwalkanAkun(ada.id);
+    await jadwalkanDusun(ada.id);
+    return { kejadian: ada, baru: false };
+  }
   for (let i = 0; i < 20; i++) {
+    let kejadian;
     try {
-      const kejadian = await db.kejadian.create({
+      kejadian = await db.kejadian.create({
         data: { kode: kodePendek(), sumber: o.sumber, teksResmi: o.teksResmi, teksResmiUtuh: o.teksResmiUtuh ?? o.status !== "ACTUAL", sha256: sha256Teks(o.teksResmi), status: o.status, tanggalAsliData: o.tanggalAsliData, kunciAntiGanda },
       });
-      await db.lini.create({ data: { kejadianId: kejadian.id, jenis: "KEJADIAN_DIBENTUK", keterangan: o.sumber } });
-      await catatAudit({ siapa: "sistem", tindakan: "KEJADIAN_DIBENTUK", objek: `${kejadian.id}/${o.status}/${o.sumber}` });
-      return { kejadian, baru: true };
     } catch (e) {
       const sudah = await db.kejadian.findUnique({ where: { kunciAntiGanda } });
-      if (sudah) return { kejadian: sudah, baru: false }; // balapan: sudah dibuat proses lain
+      if (sudah) {
+        await jadwalkanAkun(sudah.id);
+        await jadwalkanDusun(sudah.id);
+        return { kejadian: sudah, baru: false };
+      } // balapan: sudah dibuat proses lain
       if (i === 19) throw e; // tabrakan kode berulang
+      continue;
     }
+    await db.lini.create({ data: { kejadianId: kejadian.id, jenis: "KEJADIAN_DIBENTUK", keterangan: o.sumber } });
+    await catatAudit({ siapa: "sistem", tindakan: "KEJADIAN_DIBENTUK", objek: `${kejadian.id}/${o.status}/${o.sumber}` });
+    await jadwalkanAkun(kejadian.id);
+    await jadwalkanDusun(kejadian.id);
+    return { kejadian, baru: true };
   }
   throw new Error("gagal membuat kejadian");
 }

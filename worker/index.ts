@@ -10,6 +10,7 @@ import { JADWAL_DETIK, JALUR } from "./jadwal";
 import { kirimKejadian } from "../src/lib/sms/proses";
 import { db } from "../src/lib/db";
 import { ambilCap, bacaFeedCap, bacaPesanCap } from "../src/lib/magma/cap";
+import { prosesPengiriman } from "../src/lib/notifikasi/kirim";
 
 const TICK_MS = 15_000;
 const tunggu: Record<string, number> = {}; // epoch ms: jangan panggil sebelum ini (Retry-After)
@@ -94,6 +95,7 @@ async function tick() {
     await kirimKejadian(k.id).catch((e) => console.error("[worker] sms:", e instanceof Error ? e.message : "galat"));
   }
   await prosesEskalasi().catch((e) => console.error("[worker] eskalasi:", e instanceof Error ? e.message : "galat"));
+  await prosesPengiriman().catch((e) => console.error("[worker] notifikasi:", e instanceof Error ? e.message : "galat"));
 }
 
 const timer = setInterval(() => void tick(), TICK_MS);

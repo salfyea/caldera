@@ -48,6 +48,22 @@ enum KategoriBantuan {
   LAINNYA
 }
 
+enum KanalNotifikasi {
+  PUSH
+  EMAIL
+  WHATSAPP
+  SMS
+}
+
+enum StatusPengiriman {
+  PENDING
+  SENDING
+  SENT
+  SIMULATED
+  WAITING
+  FAILED
+}
+
 model CacheApi {
   id          String   @id @default(cuid())
   endpoint    String   @unique
@@ -106,6 +122,8 @@ model Kontak {
   nomor    String
   urutan   Int
   lulusUji Boolean @default(false)
+  email    String?
+  waOptIn  Boolean @default(false)
 }
 
 model Akun {
@@ -220,4 +238,46 @@ model Lini {
   dusunKode  String?
   kontakId   String?
   keterangan String?
+}
+
+model Notifikasi {
+  id           String   @id @default(cuid())
+  kejadianId   String
+  penerimaJenis String
+  penerimaId   String
+  tahap        String
+  judul        String
+  teks         String
+  dibuatPada   DateTime @default(now())
+  dibacaPada   DateTime?
+
+  @@unique([kejadianId, penerimaJenis, penerimaId, tahap])
+  @@index([penerimaJenis, penerimaId, dibuatPada])
+}
+
+model PengirimanNotifikasi {
+  id            String            @id @default(cuid())
+  notifikasiId  String
+  kanal         KanalNotifikasi
+  status        StatusPengiriman   @default(PENDING)
+  percobaan     Int               @default(0)
+  cobaPada      DateTime          @default(now())
+  dikirimPada   DateTime?
+  kodeGalat     String?
+
+  @@unique([notifikasiId, kanal])
+  @@index([status, cobaPada])
+}
+
+model LanggananPush {
+  id            String   @id @default(cuid())
+  penerimaJenis String
+  penerimaId    String
+  endpoint      String   @unique
+  p256dh        String
+  auth          String
+  dibuatPada    DateTime @default(now())
+  terakhirAktif DateTime @default(now())
+
+  @@index([penerimaJenis, penerimaId])
 }
