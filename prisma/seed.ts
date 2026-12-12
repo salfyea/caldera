@@ -13,7 +13,7 @@ async function main() {
   for (const r of dusun) {
     await db.dusun.upsert({
       where: { kode: r.kode },
-      create: { kode: r.kode, nama: r.nama, lat: +r.lat, lng: +r.lng, jumlahRumah: +r.jumlah_rumah, labelKrb: r.label_krb, diAreaCap: r.di_area_cap === "true", urutanKirim: +r.urutan_kirim, desaId: r.desa_id },
+      create: { kode: r.kode, nama: r.nama, lat: +r.lat, lng: +r.lng, jumlahRumah: +r.jumlah_rumah, labelKrb: r.label_krb.startsWith("<") ? null : r.label_krb, diAreaCap: r.di_area_cap === "true", urutanKirim: +r.urutan_kirim, desaId: r.desa_id },
       update: { nama: r.nama, desaId: r.desa_id },
     });
   }

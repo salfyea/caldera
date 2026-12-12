@@ -2536,7 +2536,7 @@ Salf berpendapat dokumentasi API boleh dibaca (termasuk oleh coding agent) dan y
 | 2 | Teks panduan 3 langkah (`src/content/panduan.ts`) | Ridho | Teks sementara; gambar memakai maskot Kenti |
 | 2 | Tinjau PR #6 dan #9 | Acan | Di-merge tanpa peninjau; `docs/AI.md` menyatakan keluaran AI ditinjau tim |
 | 3 | `gitleaks` ulang atas riwayat penuh; `npm audit` (5 high, 1 moderate) | Acan | Laporan di `docs/audit/` dibuat sebelum commit terbaru |
-| 3 | `my-location` per dusun (label KRB, area CAP) | Acan | Kolomnya masih placeholder |
+| 3 | Layer KRB di Peta Diam (WMS, T-40) | Gian | WMS publik `/api/public/geohazard/map-layer/wms`, **tanpa token**, tetapi nama layer hanya diberikan panitia lewat jalur resmi (`/layers` selalu kosong). Tetap lewat server kita |
 
 Belum diputuskan: berkas `LICENSE` (R2 menunda); apakah menu Pengiriman serta email/WhatsApp disembunyikan karena tumpang tindih dengan SMS dan tombol Bagikan.
 
@@ -2570,6 +2570,10 @@ Isi `.env` yang sering terlewat:
 Berkas arsip VAR dan kredensial **tidak ada di git**. Minta ke anggota tim lewat jalur pribadi (`docs/MAGMA_ARSIP.md`).
 
 **Urutan demo:** masuk sebagai Petugas BPBD → Putar simulasi → **Kirim SMS ke dusun** → masuk sebagai Kepala dusun → Saya sudah terima → Sudah saya umumkan → lihat warna di Peta Diam.
+
+## V4a. Label zona KRB per dusun
+
+Teks dari `my-location` (tanpa token), ditampilkan apa adanya di penanda Peta Diam dan daftar "perlu didatangi". Isi ulang: `npm run krb` (di Vercel otomatis saat build). Mengikuti koordinat dusun, yang sekarang masih contoh. Tanpa data **bukan** berarti aman.
 
 ## V4b. Deployment Vercel
 

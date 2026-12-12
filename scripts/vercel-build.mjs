@@ -16,5 +16,6 @@ if (process.env.VERCEL_ENV === "production") {
   const langsung = { DATABASE_URL: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL };
   jalankan(`npx prisma db push --skip-generate --schema ${skema}`, langsung);
   jalankan("npx tsx --conditions react-server prisma/seed.ts", langsung);
+  jalankan("npx tsx --conditions react-server scripts/isi-krb.ts", langsung);
 }
 jalankan("npx next build");
