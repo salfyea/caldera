@@ -1,10 +1,10 @@
 import type { StatusTandaT } from "@/lib/schema";
 
-export const TAMPIL_STATUS: Record<StatusTandaT, { ikon: string; label: string; latar: string; warna: string; kelas: string }> = {
-  BELUM_DIKIRIM: { ikon: "○", label: "Belum menjawab", latar: "#9CA3AF", warna: "#2A211C", kelas: "st-belum" },
-  DITERIMA: { ikon: "✓", label: "Diterima", latar: "#60A5FA", warna: "#0B1F44", kelas: "st-terima" },
-  DIUMUMKAN: { ikon: "✓✓", label: "Diumumkan", latar: "#1E3A8A", warna: "#FFFFFF", kelas: "st-umum" },
-  DIAM: { ikon: "!", label: "Diam", latar: "#7C3AED", warna: "#FFFFFF", kelas: "st-diam" },
+export const TAMPIL_STATUS: Record<StatusTandaT, { ikon: string; label: string; latar: string; gradasi: string; warna: string; kelas: string }> = {
+  BELUM_DIKIRIM: { ikon: "○", label: "Belum menjawab", latar: "#9CA3AF", gradasi: "var(--g-belum)", warna: "#2A211C", kelas: "st-belum" },
+  DITERIMA: { ikon: "✓", label: "Diterima", latar: "#60A5FA", gradasi: "var(--g-terima)", warna: "#0B1F44", kelas: "st-terima" },
+  DIUMUMKAN: { ikon: "✓✓", label: "Diumumkan", latar: "#1E3A8A", gradasi: "var(--g-umum)", warna: "#FFFFFF", kelas: "st-umum" },
+  DIAM: { ikon: "!", label: "Diam", latar: "#7C3AED", gradasi: "var(--g-diam)", warna: "#FFFFFF", kelas: "st-diam" },
 };
 
 /** Warna + ikon + label (tidak mengandalkan warna saja). */

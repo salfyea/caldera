@@ -22,18 +22,35 @@ Contoh hidup: `/desain`. Token: `src/app/globals.css`. Menggantikan "Kertas Kawu
 Status tanda terima: belum `#9ca3af` ○, diterima `#60a5fa` ✓, diumumkan `#1e3a8a` ✓✓, diam `#7c3aed` !.
 Selalu warna + ikon + label. **Dilarang** hijau, kuning, oranye, merah, dan logo PVMBG/Badan Geologi/ESDM.
 
+## Gradasi
+
+Semua bidang berwarna memakai gradasi, tidak ada warna datar untuk tombol, kartu, chip, atau status:
+`--g-kopi`, `--g-tanah`, `--g-pasir`, `--g-permukaan`, `--g-halaman`, dan `--g-belum/terima/umum/diam`.
+Warna padat hanya untuk teks, garis tepi, dan bayangan. Status memakai gradasi dari rona yang sama.
+
+## Mengapa coklat
+
+Hijau, kuning, oranye, dan merah sudah dipakai untuk tingkat aktivitas gunung (Normal, Waspada, Siaga, Awas).
+Aplikasi berwarna hijau bisa terbaca sebagai "aman". Biru dan ungu dipakai untuk status tanda terima.
+Coklat (tanah, desa, gunung) tidak bersaing dengan keduanya.
+
+## Logo
+
+`public/logo.svg`: gunung dengan centang tanda terima. Ikon aplikasi (`icon-192/512.png`) versi latar penuh.
+
 ## Huruf
 
-Plus Jakarta Sans (judul 800 dengan jarak huruf -0,02em; isi 400–700). JetBrains Mono untuk jam, kode, angka.
+Plus Jakarta Sans (judul 800 dengan jarak huruf -0,02em; isi 16 px, 400–700). JetBrains Mono untuk jam, kode, angka.
 
 ## Bentuk
 
-Kartu radius 16 px, panel besar 26 px, tombol pil. Tinggi tombol 52 px, target sentuh minimal 40 px.
+Kartu radius 16 px, panel besar 26 px, tombol pil. Huruf isi minimal 16 px, tombol utama 56 px (AGENTS.md B9), target sentuh minimal 40 px.
 
 ## Ciri merek
 
 - **12 titik** = 12 dusun. Dipakai di kepala halaman.
-- **Cincin kabar**: lingkaran menyebar, hanya di halaman perkenalan.
+- **Dunia 3D** (halaman perkenalan, Three.js): Semeru, 12 dusun, posko, dan sinyal kabar. Ilustrasi, bukan peta;
+  gunung tidak pernah berubah warna, berasap, atau mengeluarkan lava.
 
 ## Komponen
 
