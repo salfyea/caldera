@@ -1,9 +1,11 @@
 # Status pengerjaan vs PRD
 
+Status per tugas, cara menjalankan lokal, dan daftar kerja per orang: PRD **Bagian V** (`CALDERA_PRD_Lengkap_Tugas_Agents (3).md`).
+
 Sudah ada dan lolos uji otomatis (vitest) serta uji manual lokal via curl: login + peran, token undangan, kejadian + anti-ganda + SHA-256, simulasi, SMS (mode simulasi), balasan YA/SUDAH, eskalasi menit 3/6, Peta Diam, Kabar Warga (sekali per perangkat), isian manual, ruas jalan, dropping 8 kategori, konfirmasi bantuan tiba (titik ambil tersembunyi sebelum konfirmasi), log audit, batas laju, rem kuota.
 
 **Belum / butuh manusia** (jangan dianggap selesai):
-1. Klien MAGMA + polling: login (query param), jalur endpoint v2, dan pemetaan status-date + ven/latest sudah mengikuti dokumentasi Postman publik, diuji dengan data fiktif berbentuk sama. BELUM diuji ke server asli: di `.env` baru `APP_ID` yang terisi; `MAGMA_BASE_URL` dan secret key belum ada. Teks kejadian ACTUAL disusun dari field resmi (nama, level, status, tanggal), belum teks VAR/rekomendasi kata per kata. (Acan)
+1. Klien MAGMA + polling: login (query param), jalur endpoint v2, dan pemetaan status-date + ven/latest sudah mengikuti dokumentasi Postman publik, dan SUDAH terbukti jalan ke server asli (12 Des: login 1x, token tersimpan terenkripsi, tiga endpoint masuk cache, kuota 7 panggilan). Belum diuji: polling 24 jam. Teks kejadian ACTUAL disusun dari field resmi (nama, level, status, tanggal), belum teks VAR/rekomendasi kata per kata. (Acan)
 2. SMS ke HP nyata, webhook HTTPS, WireGuard: belum diuji. (Alifian)
 3. Deploy VPS + HTTPS + systemd: belum. (Alifian)
 4. Teks resmi simulasi Semeru 19 Nov 2025 (`data/simulasi/semeru-2025-11-19.json`): masih placeholder; salin apa adanya dari sumber publik. (Gian)

@@ -2004,7 +2004,7 @@ Kolom **Narasi** siap dibaca apa adanya (± 130 kata per menit). Kolom **Layar**
 
 | Waktu | Layar | Narasi | Wajib terlihat |
 |---|---|---|---|
-| 1:12-1:20 | Dasbor admin: tombol **Putar simulasi** → pita ungu tua di atas semua layar "SIMULASI, BUKAN STATUS RESMI · data asli 1 Des 2021" | "Untuk demo, kami memutar ulang kejadian historis bertanggal asli. Semua layar dan pesan diberi label simulasi." | Pita SIMULASI |
+| 1:12-1:20 | Dasbor admin: tombol **Putar simulasi** → pita ungu tua di atas semua layar "SIMULASI, BUKAN STATUS RESMI · data asli 19 Nov 2025" | "Untuk demo, kami memutar ulang kejadian historis bertanggal asli. Semua layar dan pesan diberi label simulasi." | Pita SIMULASI |
 | 1:20-1:30 | Peta Diam: 12 titik abu-abu → mulai berubah; HP Pak Darmo bergetar, SMS masuk berisi teks resmi utuh + "Balas YA KQ7M" | "Dalam satu menit, SMS berisi teks resmi utuh sampai ke HP kepala dusun. SMS biasa, jalan di HP murah tanpa paket data." | Awalan SIMULASI di SMS, atribusi di SMS |
 | 1:30-1:38 | Pak Darmo mengetik **YA KQ7M** → kirim → peta: titiknya jadi **biru muda satu centang** | "Pak Darmo membalas YA. Di peta BPBD, dusunnya langsung berubah: sudah diterima." | Legenda "Warna ini status tanda terima, bukan status gunung" |
 | 1:38-1:50 | HP: buka **Naskah Toa** (huruf besar) → potongan video tangan memegang mikrofon toa (tanpa wajah) | "Lalu ia membuka Naskah Toa: teks resmi dalam huruf besar, siap dibacakan dari masjid untuk warga yang tidak punya HP." | Huruf besar, teks utuh |
@@ -2508,8 +2508,8 @@ Legenda: **Selesai** = kode ada dan lolos uji otomatis atau uji manual lokal; **
 | T-22 | Status ruas | Selesai | `/bpbd/ruas`, ruas contoh `data/gis/ruas.geojson` (geometri contoh, bukan OSM) |
 | T-23 | Layar 3 opsi | Sebagian | `/bpbd/opsi` jalan, tapi membaca `data/gis/opsi_titik_S1/S2.json` yang **angkanya placeholder**, bukan hasil Colab |
 | T-24..T-26 | Dropping, bantuan tiba, titik ambil | Selesai | Titik ambil tersembunyi sampai dikonfirmasi (diuji) |
-| T-27 | Log audit | Sebagian | `catatAudit()` dipanggil di semua route yang mengubah data. **Halaman `/admin/log` belum dibuat** |
-| T-28 | Validasi + batas laju | Sebagian | Zod + `rateLimit` di semua route; tabel di `docs/KEAMANAN.md`. Perlu audit manual oleh orang lain |
+| T-27 | Log audit | Sebagian | `catatAudit()` dipanggil di route yang mengubah data, kecuali logout, baca warga, dan webhook SMS. **Halaman `/admin/log` belum dibuat** |
+| T-28 | Validasi + batas laju | Sebagian | Zod di route yang menerima body. `rateLimit` **baru** di login, webhook SMS, `/api/kades/*`, `/api/warga/*`, dan pengiriman SMS per nomor; route dasbor (butuh login) belum dibatasi. Tabel di `docs/KEAMANAN.md`. Perlu audit manual oleh orang lain |
 | T-29 | Deploy VPS HTTPS | **Belum** | Alifian |
 | T-30 | Uji E2E | Sebagian | Alur utama diuji lewat curl/vitest lokal; belum diuji oleh orang lain dan di HP |
 | T-31..T-35 | Panitia, riset, naskah video, video, README | **Belum** | Ridho (README ada versi singkat) |

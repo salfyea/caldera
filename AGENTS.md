@@ -1,5 +1,7 @@
 # AGENTS.md: CALDERA
 
+> **Status terkini dan daftar kerja berikutnya:** baca Bagian V di `CALDERA_PRD_Lengkap_Tugas_Agents (3).md` sebelum mulai. Untuk keadaan kode, Bagian V yang menang.
+
 ## B1. Ringkasan proyek untuk agen
 
 CALDERA adalah PWA Next.js untuk satu kabupaten demo (lereng Semeru) dengan tiga fase: **pra** (latihan cara pakai, SMS uji), **saat** (kejadian dari data resmi MAGMA → SMS ke kepala dusun → balasan YA/SUDAH → eskalasi → Peta Diam → Kabar Warga), **pasca** (status ruas jalan dari BPBD, 3 opsi titik distribusi hasil Colab, geotag dropping, konfirmasi tiba, titik ambil untuk warga). Detail fitur dan kriteria penerimaan: Bagian A7. Aturan produk: Bagian A8.
@@ -10,7 +12,7 @@ CALDERA adalah PWA Next.js untuk satu kabupaten demo (lereng Semeru) dengan tiga
 |---|---|---|---|
 | Web + BFF | Next.js (App Router) + TypeScript, PWA | MIT | Route handler di `src/app/api/**` |
 | Worker | Proses Node terpisah (`worker/index.ts`, dijalankan `tsx` atau hasil build) dikelola systemd/pm2 | MIT | Polling MAGMA + tick eskalasi tiap 15 detik. **Bukan** fungsi serverless |
-| DB | PostgreSQL + PostGIS (cadangan: SQLite kalau waktu mepet) | PostgreSQL License | Akses lewat Prisma (Apache-2.0) |
+| DB | PostgreSQL + PostGIS. **Status 12 Des malam: repo memakai SQLite** (cadangan yang diizinkan; lihat PRD Bagian V3) | PostgreSQL License | Akses lewat Prisma (Apache-2.0) |
 | Validasi | Zod | MIT | Skema dipakai bersama server dan klien (`src/lib/schema/`) |
 | Hash sandi | `@node-rs/argon2` atau `bcryptjs` | MIT | Argon2id lebih disukai |
 | Peta | **Leaflet langsung** + ubin OSM + GeoJSON | BSD-2-Clause | **Jangan pakai `react-leaflet`**: lisensinya Hippocratic-2.1 (dicek di npm 12 Des), bukan lisensi OSI. Bungkus Leaflet sendiri di komponen client |
@@ -154,7 +156,7 @@ Kode galat: `VALIDASI` 400, `TIDAK_LOGIN` 401, `DILARANG` 403, `TIDAK_ADA` 404, 
   "id": "kj_01", "kode": "KQ7M", "status": "SIMULASI",
   "sumber": "status-date", "teksResmi": "<TEKS RESMI CONTOH, FIKTIF>",
   "sha256": "9f2c...e1", "dibuatPada": "2026-12-12T10:01:00+07:00",
-  "tanggalAsliData": "2021-12-01",
+  "tanggalAsliData": "2025-11-19",
   "lini": [
     { "waktu": "2026-12-12T10:01:05+07:00", "jenis": "SMS_TERKIRIM", "dusun": "DSN01", "ke": "KADUS" },
     { "waktu": "2026-12-12T10:02:10+07:00", "jenis": "DITERIMA", "dusun": "DSN01", "jalur": "SMS" },
@@ -164,7 +166,7 @@ Kode galat: `VALIDASI` 400, `TIDAK_LOGIN` 401, `DILARANG` 403, `TIDAK_ADA` 404, 
 }
 ```
 
-**POST /api/simulasi/putar** `{ "skenarioId": "semeru-2021-12-01" }` → `{ "kejadianId": "kj_01" }`
+**POST /api/simulasi/putar** `{ "skenarioId": "semeru-2025-11-19" }` → `{ "kejadianId": "kj_01" }`
 
 **POST /api/kejadian/:id/kirim** `{ "dusun": ["DSN01","DSN02"] }` (kosong = semua sesuai urutan kirim) → `{ "terjadwal": 12 }`
 

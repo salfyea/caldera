@@ -22,6 +22,8 @@ Semua route memakai `api()` (format galat B5) dan memeriksa peran di server. Cek
 | GET/POST /api/dropping, POST /api/dropping/:id/konfirmasi | GET R1,R2,R3,R6; POST R2,R6; konfirmasi R1,R3 | Zod: kategori unik, 1..10.000, LAINNYA wajib keterangan ≤ 50 | - |
 | GET /api/desa/dusun | R1,R2,R3 | - | - |
 | GET /api/admin/kuota | R1 | - | - |
+| GET /api/sms/simulasi | R1,R2,R3 | - | - |
+| POST /api/simulasi/balas | R1,R2 | Zod | - |
 
 Halaman `/admin`, `/bpbd`, `/desa`, `/relawan` dijaga `src/middleware.ts` (tanpa login dialihkan ke `/login`).
 
