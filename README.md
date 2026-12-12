@@ -19,8 +19,7 @@ Status gunung dan rekomendasi resmi sudah diterbitkan. Yang belum terlihat di la
 | Petugas BPBD | Peta Diam: status tanda terima tiap dusun, urutan kirim, eskalasi menit 3 dan 6, tombol "Petugas dikirim", label zona KRB; status ruas jalan, opsi titik distribusi, dan peta usulan titik bantuan (simulasi) |
 | Kepala dusun | Buka tautan, baca teks resmi, tekan "Saya sudah terima" dan "Sudah saya umumkan", bagikan ke WhatsApp, isian warga tanpa HP |
 | Warga | Pilih dusun, pasang di layar utama, nyalakan notifikasi, layar peringatan penuh berisi teks resmi, lihat titik kumpul dan titik ambil |
-| Relawan | Catat bantuan yang diturunkan (lokasi dan jumlah paket per kategori) |
-| Admin desa / sistem | Lihat dusun dan kontak, uji SMS (simulasi); kuota API dan log audit |
+| Petugas desa | Lihat dusun dan kontak, uji SMS (simulasi), catat dan konfirmasi bantuan |
 
 Teks resmi ditampilkan **apa adanya**, dengan sumber dan waktu. Warna di Peta Diam menunjukkan **status tanda terima**, bukan tingkat bahaya. Halaman kepala dusun dan warga tetap bisa dibuka tanpa sinyal setelah pernah dibuka.
 

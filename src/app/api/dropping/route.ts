@@ -6,7 +6,7 @@ import { DroppingReq } from "@/lib/schema";
 
 /** PASCA-04. Kategori hanya label (bukan inventaris). Bentuk lama dengan jumlahPaket tunggal ditolak oleh skema. */
 export const POST = api(async (req) => {
-  const s = await cekPeran(req, ["R2", "R6"]);
+  const s = await cekPeran(req, ["R2", "R3", "R6"]);
   const b = DroppingReq.parse(await bacaJson(req));
   if (!(await db.dusun.findUnique({ where: { kode: b.dusunTujuan } }))) throw new GalatServer("VALIDASI", "dusun tidak ada", "dusunTujuan");
   const total = b.isi.reduce((a, i) => a + i.jumlahPaket, 0);

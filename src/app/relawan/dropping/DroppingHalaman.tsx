@@ -1,5 +1,7 @@
 "use client";
 
+import { useData } from "@/lib/useData";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Ikon } from "@/components/Ikon";
 import { Kenti, Kepala } from "@/components/Merek";
@@ -13,10 +15,11 @@ type Lokasi = { lat: number; lng: number; sumber: "GPS" | "PETA"; akurasi?: numb
 const PUSAT = { lat: -8.16, lng: 112.92 };
 
 /**
- * PASCA-04. Rute dilindungi login R2/R6 oleh middleware (T-17, Alifian).
+ * PASCA-04. Rute dilindungi login R2/R3/R6 oleh middleware.
  * Daftar dusun: sementara dari mock/peta-diam. Butuh endpoint daftar dusun untuk mode nyata (UBAH KONTRAK).
  */
 export function DroppingHalaman() {
+  const { data: saya } = useData<{ peran: string }>("/api/auth/saya");
   const [lokasi, setLokasi] = useState<Lokasi | null>(null);
   const [isi, setIsi] = useState<IsiBantuan>({});
   const [dusun, setDusun] = useState("");
@@ -91,14 +94,19 @@ export function DroppingHalaman() {
     }
   }
 
+  // Relawan hanya punya halaman ini; peran lain perlu jalan pulang ke dasbornya.
+  const kembali = saya?.peran === "R3" ? <Link className="tautan-kecil" href="/desa">← Dasbor desa</Link>
+    : saya?.peran === "R2" ? <Link className="tautan-kecil" href="/bpbd">← Peta Diam</Link> : null;
+
   if (hasil) {
     return (
       <>
-        <Kepala atas="Relawan" judul="Tersimpan" />
+        <Kepala atas="Bantuan" judul="Tersimpan" />
         <main className="halaman tengah">
           <Kenti pose="bantuan" ukuran={180} className="naik-anim" />
-          <p className="kartu" role="status">Bantuan {hasil.total} paket sudah dicatat. Kepala dusun akan mengonfirmasi saat bantuan tiba.</p>
+          <p className="kartu" role="status">Bantuan {hasil.total} paket sudah dicatat. Petugas desa akan mengonfirmasi saat bantuan tiba.</p>
           <TombolBesar onClick={() => { setHasil(null); setIsi({}); setLokasi(null); }}>Catat bantuan lain</TombolBesar>
+          {kembali}
         </main>
       </>
     );
@@ -106,8 +114,9 @@ export function DroppingHalaman() {
 
   return (
     <>
-      <Kepala atas="Relawan" judul="Catat bantuan" kanan={<Kenti pose="bantuan" ukuran={72} />} />
+      <Kepala atas="Bantuan" judul="Catat bantuan" kanan={<Kenti pose="bantuan" ukuran={72} />} />
       <main className="halaman">
+        {kembali}
         <p className="kecil" style={{ margin: 0 }}>Tidak perlu nama warga. Hanya lokasi, jenis, dan jumlah paket.</p>
 
         <section className="kartu tumpuk">
