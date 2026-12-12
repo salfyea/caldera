@@ -1,5 +1,6 @@
 "use client";
 
+import { Sapa } from "@/components/Sapa";
 import { useEffect, useState } from "react";
 import type { z } from "zod";
 import { Atribusi } from "@/components/Atribusi";
@@ -134,7 +135,7 @@ export default function Page() {
         <div className="tumpuk" style={{ flex: "1 1 320px", minWidth: 0 }}>
           <section className="kartu tumpuk" aria-labelledby="perlu" style={diam.length ? { border: "2px solid var(--st-diam)" } : undefined}>
             <h2 id="perlu">Perlu ditelepon atau didatangi{diam.length ? ` (${diam.length})` : ""}</h2>
-            {diam.length === 0 && <p className="kecil" style={{ margin: 0 }}>Tidak ada.</p>}
+            {diam.length === 0 && <Sapa pose="senang" ukuran={56}>Belum ada dusun yang perlu didatangi.</Sapa>}
             {diam.map((x) => (
               <div key={x.kode} style={{ display: "grid", gap: 6, paddingTop: 10, borderTop: "1px solid var(--garis)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>

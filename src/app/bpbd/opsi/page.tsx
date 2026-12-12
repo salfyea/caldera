@@ -20,7 +20,7 @@ export default function Page() {
   const galat = s1.galat ?? s2.galat;
 
   return (
-    <Dasbor judul="Titik bantuan">
+    <Dasbor judul="Titik bantuan" pose="bantuan" sapa="Ini perbandingan untuk ditimbang. Yang memutuskan tetap BPBD.">
       <p className="catatan">SIMULASI: jarak lewat jalan, 12 permukiman sintetis, total paket sama untuk semua opsi. Pilihan akhir ada pada BPBD.</p>
       {!d1 || !d2 ? <p className="kartu">{galat?.pesan ?? "Memuat…"}</p> : (
         <>

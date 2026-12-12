@@ -6,7 +6,7 @@ Aplikasi web (PWA) yang membantu petugas tahu **dusun mana yang belum menjawab**
 
 > Repo privat, terikat NDA. Semua nama dusun, orang, dan nomor adalah **data sintetis**. CALDERA **bukan** kanal peringatan resmi PVMBG.
 
-Demo: https://caldera-tau.vercel.app · Warga mulai di [/mulai](https://caldera-tau.vercel.app/mulai) · Repo: https://github.com/salfyea/caldera
+Demo: https://caldera-tau.vercel.app (halaman perkenalan interaktif) · [Desain system](docs/DESAIN.md) · Warga mulai di [/mulai](https://caldera-tau.vercel.app/mulai) · Repo: https://github.com/salfyea/caldera
 
 ## Masalah
 

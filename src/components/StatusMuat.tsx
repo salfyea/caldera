@@ -1,4 +1,5 @@
 import { jamWib } from "@/lib/waktu";
+import { Sapa } from "@/components/Sapa";
 import type { StatusMuat as S } from "@/lib/useKades";
 import { Ikon } from "./Ikon";
 import { Kenti } from "./Merek";
@@ -13,7 +14,7 @@ export function LayarStatus({ status }: { status: Exclude<S, "siap" | "luring"> 
           <div className="kerangka" />
           <div className="kerangka" style={{ height: 56, borderRadius: 14 }} />
         </div>
-        <p role="status" style={{ margin: 0, fontWeight: 600 }}>Memuat kabar…</p>
+        <div role="status"><Sapa pose="menunggu">Memuat kabar…</Sapa></div>
       </main>
     );
   }

@@ -26,6 +26,7 @@ export function Kepala({ atas, judul, kanan }: { atas?: string; judul: string; k
       <div>
         <div style={{ display: "grid", gap: 4, minWidth: 0 }}>
           <Merek />
+          <span className="titik12" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} />)}</span>
           {atas && <span className="label">{atas}</span>}
           <h1>{judul}</h1>
         </div>

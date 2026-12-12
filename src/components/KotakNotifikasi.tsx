@@ -1,5 +1,6 @@
 "use client";
 
+import { Sapa } from "@/components/Sapa";
 import { useCallback, useEffect, useState } from "react";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { TombolBesar } from "@/components/TombolBesar";
@@ -93,8 +94,8 @@ export function KotakNotifikasi({ endpoint, pushEndpoint, bacaSaja = false }: Pr
       </div>
 
       {galat && <p className="galat" role="alert">{galat}</p>}
-      {memuat && <p className="kartu" role="status">Memuat kabar…</p>}
-      {!memuat && !galat && items.length === 0 && <p className="kartu">Belum ada kabar baru.</p>}
+      {memuat && <div role="status"><Sapa pose="menunggu">Memuat kabar…</Sapa></div>}
+      {!memuat && !galat && items.length === 0 && <Sapa pose="tidur">Belum ada kabar baru.</Sapa>}
 
       {items.slice(0, 1).map((n) => kartu(n))}
       {items.length > 1 && (

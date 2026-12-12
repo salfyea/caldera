@@ -1,7 +1,7 @@
 {
   "name": "CALDERA Kabar Dusun",
   "short_name": "CALDERA",
-  "start_url": "/",
+  "start_url": "/mulai",
   "display": "standalone",
   "background_color": "#f5ede0",
   "theme_color": "#3d2b1f",
