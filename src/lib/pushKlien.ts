@@ -14,7 +14,7 @@ export async function aktifkanPush(pushEndpoint: string): Promise<void> {
   if ((await Notification.requestPermission()) !== "granted") throw new Error("Izin notifikasi belum diberikan.");
   const { key } = await (await fetch("/api/push/key")).json();
   if (!key) throw new Error("Notifikasi belum diatur di server.");
-  await navigator.serviceWorker.register("/sw.js?v=5");
+  await navigator.serviceWorker.register("/sw.js?v=6");
   const reg = await navigator.serviceWorker.ready;
   const opsi = { userVisibleOnly: true, applicationServerKey: kunciByte(key) };
   const simpan = (s: PushSubscription) => fetch(pushEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s.toJSON()) });

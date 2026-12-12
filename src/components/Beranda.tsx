@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Dunia3D } from "@/components/Dunia3D";
 import { Ikon } from "@/components/Ikon";
 import { Kenti, Merek, type Pose } from "@/components/Merek";
 import { TAMPIL_STATUS } from "@/components/PenandaStatusTandaTerima";
@@ -18,7 +19,7 @@ function Papan({ status, sorot = [], kamu }: { status: StatusTandaT[]; sorot?: n
       {DUSUN.map((n, i) => {
         const t = TAMPIL_STATUS[status[i]];
         return (
-          <li key={n} style={{ background: t.latar, color: t.warna }} className={sorot.includes(i) || kamu === i ? "b-sorot" : undefined}>
+          <li key={n} style={{ background: t.gradasi, color: t.warna }} className={sorot.includes(i) || kamu === i ? "b-sorot" : undefined}>
             <b aria-hidden="true">{t.ikon}</b>
             <span>{n}{kamu === i ? " (kamu)" : ""}</span>
             <span className="b-sr">: {t.label}</span>
@@ -29,52 +30,89 @@ function Papan({ status, sorot = [], kamu }: { status: StatusTandaT[]; sorot?: n
   );
 }
 
-const BABAK: { menit: string; judul: string; teks: string; pose: Pose; status: string; sorot?: number[] }[] = [
-  { menit: "0", judul: "Kabar resmi masuk", teks: "Teks dari PVMBG diteruskan utuh ke kepala dusun dan warga. Tidak diringkas, tidak ditambah, tidak diterjemahkan.", pose: "toa", status: "bbbbbbbbbbbb" },
-  { menit: "1", judul: "Kepala dusun menekan “Saya sudah terima”", teks: "Satu tombol besar di HP. Di layar BPBD, dusunnya langsung berubah jadi biru muda.", pose: "tanda-terima", status: "tttbtbttbbbb" },
-  { menit: "2", judul: "Diumumkan, lalu warga membaca", teks: "Selesai mengumumkan, kepala dusun menekan tombol kedua. Warga yang menyalakan notifikasi bisa membuka layar penuh berisi teks resmi.", pose: "melambai", status: "uuutubuuttbb" },
-  { menit: "3", judul: "Belum menjawab? Cadangan dihubungi", teks: "Tidak perlu ada yang mengingat-ingat. Dusun yang belum menjawab otomatis dialihkan ke kontak cadangan.", pose: "menunggu", status: "uuuuuuuuutbb", sorot: [10, 11] },
-  { menit: "6", judul: "Masih diam? Petugas yang datang", teks: "Dusunnya berubah ungu di Peta Diam. BPBD menelepon atau mendatangi. Menit 3 dan 6 adalah angka untuk demo.", pose: "waspada", status: "uuuuuuuuuuud", sorot: [11] },
-  { menit: "∞", judul: "Sesudahnya, bantuan ikut dilacak", teks: "Petugas mencatat bantuan yang diturunkan. Warga melihat titik ambil dan jadwalnya di halaman dusun.", pose: "bantuan", status: "uuuuuuuuuuuu" },
+type Babak = { menit: string; judul: string; teks: string; pose: Pose; status: string; kamera: number; kirim?: boolean; sorot?: number[] };
+
+const BABAK: Babak[] = [
+  { menit: "0", judul: "Kabar resmi masuk", teks: "Teks dari PVMBG diteruskan utuh ke kepala dusun dan warga. Tidak diringkas, tidak ditambah, tidak diterjemahkan.", pose: "toa", status: "bbbbbbbbbbbb", kamera: 2, kirim: true },
+  { menit: "1", judul: "Kepala dusun menekan “Saya sudah terima”", teks: "Satu tombol besar di HP. Di layar BPBD, dusunnya langsung berubah jadi biru muda.", pose: "tanda-terima", status: "tttbtbttbbbb", kamera: 3, kirim: true },
+  { menit: "2", judul: "Diumumkan, lalu warga membaca", teks: "Selesai mengumumkan, kepala dusun menekan tombol kedua. Warga yang menyalakan notifikasi bisa membuka layar penuh berisi teks resmi.", pose: "melambai", status: "uuutubuuttbb", kamera: 4 },
+  { menit: "3", judul: "Belum menjawab? Cadangan dihubungi", teks: "Tidak perlu ada yang mengingat-ingat. Dusun yang belum menjawab otomatis dialihkan ke kontak cadangan.", pose: "menunggu", status: "uuuuuuuuutbb", kamera: 5, sorot: [10, 11] },
+  { menit: "6", judul: "Masih diam? Petugas yang datang", teks: "Dusunnya berubah ungu. BPBD menelepon atau mendatangi. Menit 3 dan 6 adalah angka untuk demo.", pose: "waspada", status: "uuuuuuuuuuud", kamera: 6, sorot: [11] },
+  { menit: "∞", judul: "Sesudahnya, bantuan ikut dilacak", teks: "Petugas mencatat bantuan yang diturunkan. Warga melihat titik ambil dan jadwalnya di halaman dusun.", pose: "bantuan", status: "uuuuuuuuuuuu", kamera: 7 },
+];
+
+// Panel 0 = pembuka, 1 = masalah, 2 dan seterusnya = BABAK.
+const PEMBUKA: Babak[] = [
+  { menit: "0", judul: "", teks: "", pose: "toa", status: "bbbbbbbbbbbb", kamera: 0, kirim: true },
+  { menit: "0", judul: "", teks: "", pose: "menunggu", status: "bbbbbbbbbbbb", kamera: 1 },
 ];
 
 function Cerita() {
-  const [aktif, setAktif] = useState(0);
-  const kotak = useRef<HTMLDivElement>(null);
+  const [panel, setPanel] = useState(0);
+  const kotak = useRef<HTMLElement>(null);
   useEffect(() => {
     const amati = new IntersectionObserver(
-      (masuk) => masuk.forEach((e) => e.isIntersecting && setAktif(Number((e.target as HTMLElement).dataset.i))),
-      { rootMargin: "-55% 0px -40% 0px" },
+      (masuk) => masuk.forEach((e) => e.isIntersecting && setPanel(Number((e.target as HTMLElement).dataset.i))),
+      { rootMargin: "-50% 0px -49% 0px" },
     );
     kotak.current?.querySelectorAll("[data-i]").forEach((el) => amati.observe(el));
     return () => amati.disconnect();
   }, []);
-  const b = BABAK[aktif];
+  const b = panel < 2 ? PEMBUKA[panel] : BABAK[panel - 2];
   const status = [...b.status].map((c) => KODE[c]);
+  const menjawab = status.filter((s) => s === "DITERIMA" || s === "DIUMUMKAN").length;
 
   return (
-    <section id="cara-kerja" className="b-seksi">
-      <p className="label">Cara kerjanya, menit per menit</p>
-      <h2 className="b-h2">Gulir, lalu lihat 12 dusun berubah</h2>
-      <div className="b-cerita">
-        <div ref={kotak} className="b-babak">
-          {BABAK.map((x, i) => (
-            <article key={x.judul} data-i={i} className={i === aktif ? "aktif" : undefined}>
-              <span className="b-menit">{x.menit === "∞" ? "Sesudahnya" : `Menit ${x.menit}`}</span>
-              <h3>{x.judul}</h3>
-              <p>{x.teks}</p>
-            </article>
-          ))}
-        </div>
-        <div className="b-panggung" aria-hidden="true">
-          <div className="b-jam">
-            <span><small>menit ke</small><strong>{b.menit}</strong></span>
-            <Kenti key={b.pose} pose={b.pose} ukuran={96} className="naik-anim" />
+    <section ref={kotak} className="b-dunia" data-panel={panel}>
+      <div className="b-layar">
+        <Dunia3D adegan={{ status, kamera: b.kamera, pose: b.pose, kirim: !!b.kirim, sorot: b.sorot ?? [] }} nama={DUSUN} cadangan={<Papan status={status} sorot={b.sorot} />} />
+        <div className="b-hud" aria-hidden="true">
+          <div className="b-hud-jam"><small>menit</small><strong>{b.menit}</strong></div>
+          <div className="b-hud-isi">
+            <b>{menjawab} / 12 dusun menjawab</b>
+            <div className="b-garis"><span style={{ width: `${(menjawab / 12) * 100}%` }} /></div>
+            <span>○ belum · ✓ diterima · ✓✓ diumumkan · ! diam</span>
           </div>
-          <Papan status={status} sorot={b.sorot} />
-          <div className="b-garis"><span style={{ width: `${((aktif + 1) / BABAK.length) * 100}%` }} /></div>
-          <p className="kecil" style={{ margin: 0 }}>Ilustrasi alur, bukan data lapangan. Nama dusun fiktif.</p>
         </div>
+        <p className="b-catatan">Ilustrasi, bukan peta. Nama dusun fiktif.</p>
+      </div>
+
+      <div className="b-lapis">
+        <header className="b-panel" data-i="0">
+          <div className="b-kartu-3d b-hero">
+            <p className="label">Kabar gunung api, sampai ke dusun</p>
+            <h1>Kabar resmi sudah keluar. <em>Sudah sampai?</em></h1>
+            <p className="b-lead">CALDERA memberi <b>tanda terima</b> pada kabar gunung api. Tiap dusun menjawab, dan BPBD langsung melihat siapa yang masih diam.</p>
+            <div className="b-aksi">
+              <a className="tombol utama" href="#coba"><Ikon nama="putar" />Coba 15 detik</a>
+              <a className="tombol kedua" href="#masalah">Gulir ceritanya</a>
+            </div>
+          </div>
+        </header>
+
+        <section id="masalah" className="b-panel" data-i="1">
+          <div className="b-kartu-3d">
+            <span className="b-menit">Masalahnya</span>
+            <h2 className="b-h2">Terkirim belum tentu sampai</h2>
+            <p><b>Semeru, Desember 2021.</b> PVMBG menyatakan peringatan sudah dikeluarkan sebelum awan panas 4 Desember. Sebagian warga mengaku tidak menerimanya.</p>
+            <ul className="b-tanya3">
+              <li><Kenti pose="menunggu" ukuran={40} />Siapa yang sudah menerima?</li>
+              <li><Kenti pose="toa" ukuran={40} />Siapa yang sudah mengumumkan?</li>
+              <li><Kenti pose="waspada" ukuran={40} />Dusun mana yang harus didatangi?</li>
+            </ul>
+            <p className="b-sumber">Sumber: <a href="https://en.tempo.co/amp/1536292/mount-semeru-eruption-warning-issued-on-dec-1-pvmbg-claims" target="_blank" rel="noopener noreferrer">Tempo</a> · <a href="https://kabar24.bisnis.com/read/20211207/15/1474722/warga-sebut-tak-ada-peringatan-dini-erupsi-semeru-pada-1-desember-2021" target="_blank" rel="noopener noreferrer">Bisnis</a></p>
+          </div>
+        </section>
+
+        {BABAK.map((x, i) => (
+          <article key={x.judul} id={i === 0 ? "cara-kerja" : undefined} className="b-panel" data-i={i + 2}>
+            <div className="b-kartu-3d">
+              <span className="b-menit">{x.menit === "∞" ? "Sesudahnya" : `Menit ${x.menit}`}</span>
+              <h2 className="b-h2">{x.judul}</h2>
+              <p>{x.teks}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -212,38 +250,6 @@ export function Beranda() {
         <Link className="tombol utama kecil-t" href="/login">Coba demo</Link>
         <span className="b-maju" ref={garis} />
       </nav>
-
-      <header className="b-hero">
-        <div>
-          <p className="label">Kabar gunung api, sampai ke dusun</p>
-          <h1>Kabar resmi sudah keluar. <em>Sudah sampai?</em></h1>
-          <p className="b-lead">CALDERA memberi <b>tanda terima</b> pada kabar gunung api. Tiap dusun menjawab, dan BPBD langsung melihat siapa yang masih diam.</p>
-          <div className="b-aksi">
-            <a className="tombol utama" href="#coba"><Ikon nama="putar" />Coba 15 detik</a>
-            <a className="tombol kedua" href="#cara-kerja">Lihat cara kerjanya</a>
-          </div>
-        </div>
-        <div className="b-hero-gambar">
-          <span className="b-cincin" /><span className="b-cincin" /><span className="b-cincin" />
-          <Kenti pose="toa" ukuran={260} className="ayun" alt="Kenti, maskot CALDERA, membawa pengeras suara" />
-        </div>
-      </header>
-
-      <section id="masalah" className="b-seksi">
-        <p className="label">Masalahnya</p>
-        <h2 className="b-h2">Terkirim belum tentu sampai</h2>
-        <div className="b-masalah">
-          <article className="b-gelap">
-            <strong>Semeru, Desember 2021</strong>
-            <p>PVMBG menyatakan peringatan sudah dikeluarkan sebelum awan panas 4 Desember. Sebagian warga mengaku tidak menerimanya.</p>
-            <p className="b-sumber">Sumber: <a href="https://en.tempo.co/amp/1536292/mount-semeru-eruption-warning-issued-on-dec-1-pvmbg-claims" target="_blank" rel="noopener noreferrer">Tempo</a> · <a href="https://kabar24.bisnis.com/read/20211207/15/1474722/warga-sebut-tak-ada-peringatan-dini-erupsi-semeru-pada-1-desember-2021" target="_blank" rel="noopener noreferrer">Bisnis</a></p>
-          </article>
-          {([["menunggu", "Siapa yang sudah menerima?"], ["toa", "Siapa yang sudah mengumumkan?"], ["waspada", "Dusun mana yang harus didatangi?"]] as const).map(([p, t]) => (
-            <article key={t} className="kartu"><Kenti pose={p} ukuran={84} /><h3>{t}</h3></article>
-          ))}
-        </div>
-        <p className="b-kunci">Tiga pertanyaan itu yang dijawab CALDERA.</p>
-      </section>
 
       <Cerita />
       <Coba />

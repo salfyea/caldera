@@ -76,7 +76,7 @@ export default function Page() {
   const sel = (urutan: string[]) => (
     <div className="sel" aria-hidden="true">
       {f.map((x) => x.status).sort((a, b) => urutan.indexOf(a) - urutan.indexOf(b)).map((s, i) => (
-        <span key={i} style={urutan.includes(s) ? { background: TAMPIL_STATUS[s].latar } : undefined} />
+        <span key={i} style={urutan.includes(s) ? { background: TAMPIL_STATUS[s].gradasi } : undefined} />
       ))}
     </div>
   );

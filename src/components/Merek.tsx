@@ -3,10 +3,7 @@
 export function Merek({ ukuran = 20 }: { ukuran?: number }) {
   return (
     <span className="merek" style={{ color: "inherit" }}>
-      <svg aria-hidden="true" width={ukuran} height={ukuran} viewBox="0 0 26 26" fill="currentColor">
-        <ellipse cx="13" cy="5.6" rx="3.3" ry="5" /><ellipse cx="13" cy="20.4" rx="3.3" ry="5" />
-        <ellipse cx="5.6" cy="13" rx="5" ry="3.3" /><ellipse cx="20.4" cy="13" rx="5" ry="3.3" />
-      </svg>
+      <img src="/logo.svg" alt="" width={ukuran + 6} height={ukuran + 6} style={{ flex: "none" }} />
       CALDERA
     </span>
   );

@@ -24,7 +24,8 @@ Aset yang ikut dalam repo (ditambahkan 12 Des 2026):
 | Nama | Lokasi | Sumber | Lisensi |
 |---|---|---|---|
 | Plus Jakarta Sans, JetBrains Mono | `public/fonts/` | Google Fonts | SIL OFL 1.1 (`public/fonts/LISENSI.txt`) |
-| Maskot Kenti dan ikon garis | `public/kenti/`, `src/components/Ikon.tsx` | Buatan untuk CALDERA (kanvas desain tim, dibantu AI; lihat `docs/AI.md`) | Milik tim CALDERA |
+| Three.js 0.187 (`@types/three` untuk pengembangan) | `src/components/Dunia3D.tsx` | npm `three` | MIT |
+| Maskot Kenti, logo, dan ikon garis | `public/kenti/`, `src/components/Ikon.tsx` | Buatan untuk CALDERA (kanvas desain tim, dibantu AI; lihat `docs/AI.md`) | Milik tim CALDERA |
 
 Sumber data dan alat eksternal:
 
