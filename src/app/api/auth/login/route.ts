@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { cocokSandi } from "@/lib/auth/sandi";
-import { buatSesi, NAMA_COOKIE, UMUR_SESI_DETIK } from "@/lib/auth/sesi";
+import { buatSesi, NAMA_COOKIE, opsiCookieSesi } from "@/lib/auth/sesi";
 import { catatAudit } from "@/lib/audit";
 import { db } from "@/lib/db";
 import { api, bacaJson, GalatServer, ipDari, ok } from "@/lib/http";
@@ -17,13 +17,7 @@ export const POST = api(async (req) => {
     throw new GalatServer("TIDAK_LOGIN", "Email atau sandi salah");
   }
   const res = ok({ akun: { id: akun.id, peran: akun.peran, nama: akun.nama } });
-  res.cookies.set(NAMA_COOKIE, await buatSesi({ id: akun.id, peran: akun.peran, nama: akun.nama }), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: UMUR_SESI_DETIK,
-  });
+  res.cookies.set(NAMA_COOKIE, await buatSesi({ id: akun.id, peran: akun.peran, nama: akun.nama }), opsiCookieSesi());
   await catatAudit({ siapa: akun.id, tindakan: "LOGIN", objek: akun.peran });
   return res;
 });
