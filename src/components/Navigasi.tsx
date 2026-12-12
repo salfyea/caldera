@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { kirim } from "@/lib/useData";
 import { Ikon, type NamaIkon } from "./Ikon";
-import { Merek } from "./Merek";
+import { Kenti, Merek } from "./Merek";
 
 type Menu = [href: string, label: string, ikon: NamaIkon];
 const BANTUAN: Menu = ["/relawan/dropping", "Catat bantuan", "kotak"];
 const PETA: Menu = ["/bpbd", "Peta Diam", "peta"];
 const DESA: Menu = ["/desa", "Dasbor desa", "rumah"];
 const KABAR: Menu = ["/notifikasi", "Notifikasi", "lonceng"];
-const PASCA: Menu[] = [["/bpbd/ruas", "Ruas jalan", "jalan"], ["/bpbd/opsi", "Opsi titik distribusi", "pin"]];
+const PASCA: Menu[] = [["/bpbd/ruas", "Ruas jalan", "jalan"], ["/bpbd/opsi", "Titik bantuan", "pin"]];
 const MENU: Record<string, [grup: string, isi: Menu[]][]> = {
   R1: [["Sistem", [["/admin", "Admin", "roda"], ["/admin/pengiriman", "Pengiriman", "kirim"]]], ["Saat kejadian", [PETA]], ["Persiapan", [DESA, KABAR]]],
   R2: [["Saat kejadian", [PETA]], ["Pasca-bencana", PASCA], ["Lainnya", [KABAR]]],
@@ -22,23 +23,33 @@ const MENU: Record<string, [grup: string, isi: Menu[]][]> = {
 export function Navigasi({ peran, nama }: { peran: string; nama?: string }) {
   const r = useRouter();
   const jalur = usePathname();
+  const [ciut, setCiut] = useState(false);
+  useEffect(() => { setCiut(localStorage.getItem("caldera:menu-ciut") === "1"); }, []);
+  const ubah = () => setCiut((c) => { localStorage.setItem("caldera:menu-ciut", c ? "0" : "1"); return !c; });
+  const kini = (MENU[peran] ?? []).flatMap(([, isi]) => isi).find(([h]) => h === jalur)?.[1];
+
   return (
-    <aside className="rel">
-      <div style={{ padding: "0 6px" }}><Merek ukuran={26} /></div>
+    <aside className="rel" data-ciut={ciut ? "1" : "0"}>
+      <div className="rel-atas">
+        <Merek ukuran={24} />
+        <button type="button" className="rel-ciut" onClick={ubah} aria-expanded={!ciut} aria-label={ciut ? "Lebarkan menu" : "Ciutkan menu"}><Ikon nama="lanjut" ukuran={16} /></button>
+      </div>
       <nav aria-label="Menu dasbor">
         {(MENU[peran] ?? []).map(([grup, isi]) => (
           <div key={grup} style={{ display: "contents" }}>
             <span className="grup">{grup}</span>
             {isi.map(([h, l, i]) => (
-              <Link key={h} href={h} aria-current={jalur === h ? "page" : undefined}><Ikon nama={i} />{l}</Link>
+              <Link key={h} href={h} title={l} aria-current={jalur === h ? "page" : undefined}><Ikon nama={i} /><span className="tk">{l}</span></Link>
             ))}
           </div>
         ))}
       </nav>
       <div className="saya">
-        {nama && <strong style={{ display: "flex", alignItems: "center", gap: 8 }}><Ikon nama="orang" ukuran={16} />{nama}</strong>}
-        <button type="button" onClick={async () => { await kirim("/api/auth/logout").catch(() => {}); r.push("/login"); }}><Ikon nama="keluar" ukuran={16} />Keluar</button>
+        <Kenti pose="santai" ukuran={40} />
+        <strong>{nama}</strong>
+        <button type="button" title="Keluar" onClick={async () => { await kirim("/api/auth/logout").catch(() => {}); r.push("/login"); }}><Ikon nama="keluar" ukuran={16} /><span className="tk">Keluar</span></button>
       </div>
+      {kini && <span className="rel-tab" aria-hidden="true">{kini}</span>}
     </aside>
   );
 }

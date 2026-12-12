@@ -1,5 +1,6 @@
 "use client";
 
+import { Sapa } from "@/components/Sapa";
 import { useState } from "react";
 import { Dasbor } from "@/components/Dasbor";
 import { KartuBantuanTiba, type DroppingKartu } from "@/components/KartuBantuanTiba";
@@ -29,7 +30,7 @@ export default function Page() {
   }
 
   return (
-    <Dasbor judul="Dasbor desa">
+    <Dasbor judul="Dasbor desa" pose="melambai" sapa="Pastikan tiap dusun punya kepala dusun dan cadangan yang bisa dihubungi.">
       {pesan && <p className="kartu" role="status">{pesan}</p>}
       {tautan && <p className="kartu" style={{ overflowWrap: "anywhere" }}><strong>Tautan undangan (berlaku 7 hari, hanya tampil sekali):</strong><br />{tautan}</p>}
       <section className="tumpuk" aria-labelledby="dusun">
@@ -61,7 +62,7 @@ export default function Page() {
       </section>
       <section className="tumpuk" aria-labelledby="bantuan">
         <h2 id="bantuan">Bantuan menunggu konfirmasi</h2>
-        {b.data?.dropping.filter((x) => !x.tiba).length === 0 && <p className="kartu">Tidak ada.</p>}
+        {b.data?.dropping.filter((x) => !x.tiba).length === 0 && <Sapa pose="santai">Belum ada bantuan yang menunggu konfirmasi.</Sapa>}
         {b.data?.dropping.filter((x) => !x.tiba).map((x) => (
           <div key={x.id} className="tumpuk"><strong>{x.dusunNama}</strong><KartuBantuanTiba dropping={x} endpoint={`/api/dropping/${x.id}/konfirmasi`} /></div>
         ))}

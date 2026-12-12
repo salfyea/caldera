@@ -1,4 +1,5 @@
 import type { Warga } from "@/lib/useWarga";
+import { Sapa } from "@/components/Sapa";
 import { jamWib } from "@/lib/waktu";
 import { ChipKategori } from "./ChipKategori";
 
@@ -15,7 +16,7 @@ export function TitikAmbil({ titik }: { titik: Warga["titikAmbil"] }) {
     <section className="tumpuk" aria-labelledby="judul-ambil">
       <h2 id="judul-ambil">Titik Ambil dan Jadwal</h2>
       {titik.length === 0 ? (
-        <p className="kartu">Belum ada titik ambil yang dikonfirmasi petugas desa.</p>
+        <Sapa pose="bantuan">Belum ada titik ambil yang dikonfirmasi petugas desa.</Sapa>
       ) : (
         titik.map((t) => (
           <article key={t.id} className="tiket">

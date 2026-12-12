@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Ikon } from "@/components/Ikon";
+import { LanjutDusun } from "@/components/LanjutDusun";
 import { Kenti, Kepala } from "@/components/Merek";
 import { db } from "@/lib/db";
 
@@ -14,6 +15,7 @@ export default async function Page() {
     <>
       <Kepala atas="Untuk warga" judul="Pilih dusun Anda" kanan={<Kenti pose="melambai" ukuran={84} />} />
       <main className="halaman tumpuk">
+        <LanjutDusun />
         {dusun.length === 0 && <p className="kartu">Belum ada daftar dusun.</p>}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
           {dusun.map((d) => (

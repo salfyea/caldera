@@ -60,7 +60,7 @@ export default function Page() {
     }
   }
     return (
-    <Dasbor judul="Status ruas jalan">
+    <Dasbor judul="Status ruas jalan" pose="waspada" sapa="Pilih ruas, isi statusnya, dan tulis dari siapa kabarnya.">
       <p className="kecil" style={{ margin: 0 }}>Status jalan selalu diisi petugas dengan sumbernya. CALDERA tidak menutup ruas dari data gunung.</p>
       <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(340px,1fr))" }}>
         <div ref={el} className="peta" style={{ height: 460 }} role="application" aria-label="Peta ruas jalan, klik ruas untuk mengubah statusnya" />

@@ -1,14 +1,26 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useData } from "@/lib/useData";
+import type { Pose } from "./Merek";
 import { Navigasi } from "./Navigasi";
+import { Sapa } from "./Sapa";
 
-export function Dasbor({ judul, atas, aksi, children }: { judul: string; atas?: ReactNode; aksi?: ReactNode; children: ReactNode }) {
-  const { data } = useData<{ peran: string; nama: string }>("/api/auth/saya");
+type Saya = { peran: string; nama: string };
+// Diingat antarhalaman supaya menu tidak berkedip kosong setiap pindah halaman.
+let terakhir: Saya | null = null;
+
+export function Dasbor({ judul, atas, aksi, pose, sapa, children }: { judul: string; atas?: ReactNode; aksi?: ReactNode; pose?: Pose; sapa?: ReactNode; children: ReactNode }) {
+  const { data } = useData<Saya>("/api/auth/saya");
+  const [ingat, setIngat] = useState<Saya | null>(null);
+  useEffect(() => {
+    if (data) terakhir = data;
+    setIngat(terakhir);
+  }, [data]);
+  const saya = data ?? ingat;
   return (
     <div className="dasbor">
-      <Navigasi peran={data?.peran ?? ""} nama={data?.nama} />
+      <Navigasi peran={saya?.peran ?? ""} nama={saya?.nama} />
       <main className="isi-dasbor">
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 12 }}>
           <div style={{ display: "grid", gap: 4 }}>
@@ -17,6 +29,7 @@ export function Dasbor({ judul, atas, aksi, children }: { judul: string; atas?: 
           </div>
           {aksi && <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>{aksi}</div>}
         </header>
+        {sapa && <Sapa pose={pose ?? "melambai"} ukuran={64}>{sapa}</Sapa>}
         {children}
       </main>
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Sapa } from "@/components/Sapa";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Atribusi } from "@/components/Atribusi";
@@ -23,6 +24,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   const [privasi, setPrivasi] = useState<boolean | null>(null);
   const [galat, setGalat] = useState<string | null>(null);
 
+  useEffect(() => { localStorage.setItem("caldera:dusun", kodeDusun); }, [kodeDusun]);
   useEffect(() => {
     // Dibuka dari ketukan notifikasi: kabarnya dulu, perkenalan tidak menghalangi.
     const dariNotifikasi = new URLSearchParams(window.location.search).get("dari") === "notifikasi";
@@ -55,7 +57,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   }
 
   if (status === "memuat" || privasi === null) {
-    return <main className="halaman"><p className="kartu" role="status">Memuat kabar…</p></main>;
+    return <main className="halaman tengah" style={{ paddingTop: 40 }}><div role="status"><Sapa pose="menunggu" ukuran={120} tengah>Memuat kabar…</Sapa></div></main>;
   }
   if (status === "tidak-ada") {
     return <main className="halaman"><p className="kartu" role="alert"><strong>Dusun tidak ditemukan.</strong> Minta tautan terbaru dari kepala dusun.</p></main>;
@@ -103,7 +105,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
         <section className="tumpuk" aria-labelledby="judul-kumpul">
           <h2 id="judul-kumpul">Titik kumpul yang ditetapkan BPBD</h2>
           {data.titikKumpul.length === 0 ? (
-            <p className="kartu">Belum ada titik kumpul yang ditetapkan BPBD.</p>
+            <Sapa pose="menunggu">Belum ada titik kumpul yang ditetapkan BPBD.</Sapa>
           ) : (
             data.titikKumpul.map((t) => (
               <article key={t.nama} className="kartu baris-ikon">
@@ -120,6 +122,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
         <TitikAmbil titik={data.titikAmbil} />
         <Link className="tombol kedua" href={`/w/${kodeDusun}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>
         <PanduanTigaLangkah peran="warga" otomatis={!kabar} />
+        <Link className="tautan-kecil" href="/mulai?pilih=1" style={{ justifyContent: "center" }}>Ganti dusun</Link>
 
         {kabar && !(sudah.BACA && sudah.DI_TITIK_KUMPUL) && (
           <div className="bilah-aksi">

@@ -1,5 +1,6 @@
 "use client";
 
+import { Kenti } from "@/components/Merek";
 import { useEffect, useRef, useState } from "react";
 import { Atribusi } from "@/components/Atribusi";
 import { Ikon } from "@/components/Ikon";
@@ -40,7 +41,7 @@ export function LayarPeringatan({ status, teksResmi, atribusi, baca, tutup }: Pr
     <dialog ref={dialog} className="layar" aria-labelledby="judul-layar" onCancel={(e) => { e.preventDefault(); tutup(); }}>
       <div className="layar-bingkai">
         <header className="layar-atas">
-          <span className="layar-ikon"><Ikon nama="toa" ukuran={28} /></span>
+          <span className="layar-kenti"><Kenti pose="toa" ukuran={96} /></span>
           {status !== "ACTUAL" && <p className="layar-label">{status === "SIMULASI" ? "SIMULASI, BUKAN STATUS RESMI" : "UJI COBA"}</p>}
           <h1 id="judul-layar">Kabar resmi baru</h1>
         </header>
