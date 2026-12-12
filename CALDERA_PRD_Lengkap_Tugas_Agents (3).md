@@ -1,7 +1,7 @@
 # CALDERA: PRD Lengkap, Pembagian Tugas, dan AGENTS.md
 
 **Confirmed Alerts, Learning, Dusun-level Evacuation, Relay, and Access**
-Tim MAGMA API Hack 2026 · Versi 1.1 (ditambah Bagian V: status dan serah terima, Sabtu 12 Des malam) · Disusun Sabtu, 12 Desember 2026 sekitar pukul 12.30 WIB
+Tim MAGMA API Hack 2026 · Versi 1.2 (Bagian V diperbarui Sabtu 12 Des sekitar 21.00 WIB) · Disusun Sabtu, 12 Desember 2026 sekitar pukul 12.30 WIB
 
 > Satu dokumen untuk semua anggota tim dan untuk coding agent. Isinya: PRD lengkap (Bagian A), panduan agen yang bisa disalin jadi `AGENTS.md` (Bagian B), rincian tugas per orang dengan prompt agen per tugas (Bagian C, D, E), referensi repo open source yang sudah dicek lisensinya (Bagian F), dan isi dokumentasi repo yang wajib ada (Bagian G).
 >
@@ -26,7 +26,7 @@ Tim MAGMA API Hack 2026 · Versi 1.1 (ditambah Bagian V: status dan serah terima
 | S | **Penyelarasan fase pasca dengan STOK SEBERANG (tab Gian):** tabel istilah yang beda, usulan penyelarasan (gudang pusat/titik cadangan, per warga vs per rumah, skenario terburuk, status distribusi), sumber Lewotobi | Gian, semua |
 | U | **Revisi 12 Des:** Salwa pegang setup awal (T-00, T-01, T-02) dan langsung front-end; Acan lanjut setelah kerangka di-push; jadwal Sabtu sore-malam baru; beban jam baru; aturan dokumentasi API dicek ulang terhadap Peraturan dan NDA | Semua |
 | T | **Gambaran UI/UX (tambahan):** tautan prototipe yang bisa diklik (14 layar), peta layar ke rute dan fitur, design tokens (warna, huruf, jarak), daftar komponen bersama | Salwa, Alifian, Gian, Ridho |
-| V | **Status pengerjaan dan serah terima ke Acan (12 Des malam):** apa yang sudah di `main`, status tiap tugas T-00..T-44, perubahan keputusan teknis, cara menjalankan, daftar kerja Acan/Alifian/Gian/Ridho, hal yang perlu diwaspadai | Semua, terutama Acan |
+| V | **Status pengerjaan dan serah terima (baca ini dulu kalau melanjutkan):** yang sudah jalan, yang belum, cara menjalankan, jebakan, daftar kerja per orang | Semua |
 
 ## Cara memakai dokumen ini
 
@@ -143,7 +143,7 @@ Prinsip: tiap peran hanya melihat yang ia butuhkan; **hak akses diperiksa di ser
 | R4 | Kepala dusun | Tautan undangan bertoken (tanpa sandi) + SMS | Semua | Balas SMS YA/SUDAH, tombol Sudah terima/Sudah diumumkan, Bagikan WA, isian warga tanpa HP, konfirmasi bantuan tiba | Melihat dusun lain secara rinci | Wajib |
 | R5 | Kontak cadangan | Sama dengan R4 | Saat | Menjawab atas nama dusun saat eskalasi sampai kepadanya | Menjawab sebelum gilirannya | Wajib |
 | R6 | Relawan / NGO | Login dari akun buatan BPBD + SMS | Saat, pasca | Terima SMS dan balas YA, bantu warga tanpa HP, catat dropping (GPS, jumlah paket) | Mencatat nama warga | Wajib |
-| R7 | Perantau | Kode langganan | Saat | Kabar kalau dusun asal diam, tombol Sudah saya telepon | Melihat kontak orang lain | Bisa |
+| R7 | Perantau (rencana, belum dibangun; A17.2) | Kode langganan | Saat | Kabar kalau dusun asal diam, tombol Sudah saya telepon | Melihat kontak orang lain | Rencana |
 | R8 | Warga | Tautan dari grup WA atau poster QR, tanpa akun | Semua | Baca teks resmi, Saya sudah baca, Saya sudah di titik kumpul, lihat titik kumpul BPBD, titik ambil dan jadwal | Mengirim laporan kondisi gunung, melihat data orang lain | Wajib |
 
 ## A5. Kanal pesan (keputusan Salf, 12 Des)
@@ -565,9 +565,11 @@ Dicentang pemilik, dicek ulang Gian sebelum kirim. Dasar: Peraturan MAGMA API Ha
 - Tab CALDERA (Konsep Final), PRD Final CALDERA, PRD Estafet, gian, Dokumentasi API MAGMA, Audit Kelayakan; notulen kickoff.
 ---
 
-## A17. Rencana lanjutan: tanda terima lewat Bluetooth (belum dibangun)
+## A17. Rencana lanjutan (belum dibangun)
 
-**Status: rencana. Tidak ada di versi lomba; jangan ditampilkan atau diklaim sebagai fitur yang sudah jalan.**
+Bagian ini **tidak ada di versi lomba**. Boleh disebut sebagai rencana, jangan ditampilkan atau diklaim sudah jalan.
+
+### A17.1 Tanda terima lewat Bluetooth
 
 **Masalah:** kalau menara seluler mati, tanda terima dari dusun tidak sampai ke BPBD, padahal kabarnya mungkin sudah diumumkan.
 
@@ -583,6 +585,14 @@ Dicentang pemilik, dicek ulang Gian sebelum kirim. Dasar: Peraturan MAGMA API Ha
 | Uji sebelum dipakai | jarak nyata, baterai, dan HP murah di lapangan |
 
 Selama belum ada, dusun yang tidak bisa menjawab tetap tampil **Diam** di Peta Diam dan didatangi atau dipanggil lewat HT.
+
+### A17.2 Perantau (R7)
+
+**Masalah:** keluarga di luar daerah tidak tahu apakah dusun asalnya sudah menerima kabar.
+
+**Gagasan:** perantau berlangganan dengan kode dusun. Kalau dusun asalnya belum menjawab, ia mendapat notifikasi "dusun asalmu belum menjawab", menelepon keluarga, lalu menekan **Sudah saya telepon**.
+
+**Batasan:** hanya status dusun, tanpa nama, nomor HP, atau kontak orang lain. Perlu kunci Web Push dan HTTPS lebih dulu.
 
 # BAGIAN B. AGENTS.md: PANDUAN UNTUK MANUSIA DAN CODING AGENT 
 
@@ -1709,7 +1719,7 @@ Buka tautan dari grup → layar privasi sekali ("kami tidak meminta nama, nomor,
 **JTBD (dari sisi keluarganya):** *Saya ingin Mbah tetap mendengar kabar resmi walau tidak punya HP.*
 Mendengar Naskah Toa dari masjid atau didatangi kepala dusun/relawan → dihitung sebagai angka di isian manual (tanpa nama) → angka ini tampil **terpisah** dari angka warga ber-HP.
 
-### P5.8 Perantau (R7, Bisa) — Dimas
+### P5.8 Perantau (R7, rencana lanjutan, belum dibangun) — Dimas
 
 **JTBD:** *Ketika dusun asal saya belum menjawab, saya ingin diberi tahu supaya bisa menelepon keluarga.*
 Berlangganan dengan kode dari kepala dusun → menerima Web Push hanya kalau dusunnya diam → tombol **Sudah saya telepon**.
@@ -2499,103 +2509,86 @@ Salf berpendapat dokumentasi API boleh dibaca (termasuk oleh coding agent) dan y
 
 ---
 
-# BAGIAN V. STATUS PENGERJAAN DAN SERAH TERIMA KE ACAN (SABTU 12 DES MALAM)
+# BAGIAN V. STATUS PENGERJAAN DAN SERAH TERIMA (SABTU 12 DES, ±21.00 WIB)
 
-> Ditulis setelah Salwa (dengan bantuan asisten AI, tercatat di `docs/AI.md`) mengerjakan hampir seluruh kode di `main`. Bagian ini adalah **sumber kebenaran status**; kalau tabel tugas di A12.2 atau Bagian C/D/E berbeda, Bagian V yang menang untuk keadaan kode. Rincian tambahan ada di repo: `docs/STATUS.md`, `docs/PILOT.md`, `docs/KEAMANAN.md`, `docs/SMS.md`, `docs/KEPUTUSAN.md`.
+> **Mulai dari sini kalau melanjutkan.** Untuk keadaan kode, bagian ini menang atas tabel tugas di A12.2 dan Bagian C/D/E, juga atas prompt tugas lama.
 
 ## V1. Ringkasan
 
-- Repo `salfyea/caldera`, cabang `main` berisi kerangka Next.js + Prisma + worker, semua layar Salwa (T-11..T-16, T-19, T-24..T-26), seluruh backend yang dijalankan lokal (login, kejadian, SMS, eskalasi, kades/warga, peta diam, ruas, dropping), dasbor BPBD/desa/admin, tes otomatis (18 lulus), build produksi lulus.
-- **Integrasi MAGMA asli sudah terbukti jalan** (login 1x, token tersimpan terenkripsi, tiga endpoint masuk cache, kuota 7 panggilan). Pemetaan ke teks kejadian baru dari field resmi, belum teks VAR kata per kata (lihat V5).
-- **Belum ada** (butuh manusia/perangkat): SMS ke HP nyata, VPS + HTTPS, Colab asli, teks resmi simulasi asli, README final, video, checklist A13, pengaturan akses GitHub.
-- **Pilot diganti:** demo kini **Desa Sumberwuluh, Kec. Candipuro, Kab. Lumajang**, replay Semeru **19 November 2025** (bukan 1 Des 2021). Data tetap sintetis. Rincian dan sumber: `docs/PILOT.md`. Kesediaan BPBD/desa untuk pilot **belum dikonfirmasi**; jangan diklaim.
+- Repo `salfyea/caldera` (private). Semua pekerjaan sampai malam ini sudah di `main`.
+- **Jalan di lokal:** login dan peran, masuk demo sekali klik, Mode Simulasi, SMS mode simulasi, balasan YA/SUDAH, eskalasi menit 3/6, Peta Diam, halaman kepala dusun, Kabar Warga, isian tanpa HP, ruas jalan, dropping, konfirmasi bantuan tiba, log audit, antrean notifikasi (push/email/WhatsApp, bawaan simulasi), mode arsip VAR tanpa polling.
+- **Tampilan:** desain "Kertas Kawung" di semua layar. Tanpa pita SIMULASI; asal data ditulis "Replay data historis 19 Nov 2025".
+- **Luring:** halaman kepala dusun dan warga tetap terbuka tanpa server sejak kunjungan pertama (diuji di Chrome, belum di HP).
+- **Sudah dicek:** `tsc`, 39 tes, build produksi.
+- **Dihapus:** layar Naskah Toa (SAAT-07, T-12).
 
-## V2. Status per tugas
+## V2. Yang belum selesai atau belum diuji
 
-Legenda: **Selesai** = kode ada dan lolos uji otomatis atau uji manual lokal; **Sebagian** = ada tapi ada bagian yang butuh orang/perangkat lain; **Belum**.
-
-| ID | Tugas | Status | Catatan untuk yang melanjutkan |
+| Prioritas | Pekerjaan | Pemilik | Catatan |
 |---|---|---|---|
-| T-00 | Repo + isi awal | Selesai (kode) | **Manual di GitHub:** undang Gian/Acan/Alifian/Ridho, pastikan Private, lindungi `main` (butuh GitHub Pro; kalau tidak, aturan tim), label isu |
-| T-01 | Kerangka | Selesai | DB lokal SQLite (V3) |
-| T-02 | Mock + Zod | Selesai | `src/mocks/`, `src/lib/schema/index.ts`, saklar `NEXT_PUBLIC_PAKAI_MOCK` |
-| T-03 | 12 dusun sintetis + impor | Sebagian | `data/sintetis/*.csv` + `npm run seed` jalan. Koordinat **bukan** dari OSM, nomor kontak **palsu** (+62800...). Ganti dengan HP tim sebelum uji SMS. Belum ada UI impor CSV (hanya seed) |
-| T-04 | Klien MAGMA | Selesai | Terverifikasi ke API asli. Login query-param (bukan body) |
-| T-05 | Polling, cache, kuota | Sebagian | Jalan di worker. Belum ada tes simulasi 24 jam (< 3.000 panggilan); panel `/admin` menampilkan pemakaian |
-| T-06 | Pembentuk kejadian | Selesai | Anti-ganda, SHA-256, kode 4 huruf, diuji |
-| T-07 | Mode Simulasi | Sebagian | Route + tombol "Putar simulasi" jalan. **Teks resmi skenario masih placeholder** (Gian) |
-| T-08 | HP gateway | Sebagian | `gateway.ts` + route webhook selesai. **Belum diuji dengan HP/gateway nyata** |
-| T-09 | Logika SMS | Selesai | Diuji di mode simulasi |
-| T-10 | Eskalasi | Selesai | Diuji dengan jam palsu: menit 3 cadangan sekali, menit 6 DIAM |
-| T-11..T-16 | Layar kepala dusun, Toa, Bagikan WA, isian, Kabar Warga PWA, atribusi | Selesai | Diuji di browser: halaman kepala dusun, layar privasi, peta dropping. Layar lain terkompilasi dan terhubung ke API yang diuji lewat curl |
-| T-17 | Login + hak akses | Selesai | Argon2id, sesi HMAC 8 jam, middleware per rute |
-| T-18 | Peta Diam + panel status | Selesai | `/bpbd`. Panel status menampilkan ringkasan dari field resmi; VAR kata per kata belum |
-| T-19 | Panduan 3 langkah | Sebagian | Komponen selesai; **teks dan gambar sementara** (Ridho: `src/content/panduan.ts`, `public/panduan/`) |
-| T-20 | SMS uji | Selesai | Tombol di `/desa`; lulus bila balas YA dalam 5 menit |
-| T-21 | Notebook Colab | **Kerangka saja** | `notebooks/pasca_jaringan_jalan.ipynb` belum dijalankan (Gian) |
-| T-22 | Status ruas | Selesai | `/bpbd/ruas`, ruas contoh `data/gis/ruas.geojson` (geometri contoh, bukan OSM) |
-| T-23 | Layar 3 opsi | Sebagian | `/bpbd/opsi` jalan, tapi membaca `data/gis/opsi_titik_S1/S2.json` yang **angkanya placeholder**, bukan hasil Colab |
-| T-24..T-26 | Dropping, bantuan tiba, titik ambil | Selesai | Titik ambil tersembunyi sampai dikonfirmasi (diuji) |
-| T-27 | Log audit | Sebagian | `catatAudit()` dipanggil di route yang mengubah data, kecuali logout, baca warga, dan webhook SMS. **Halaman `/admin/log` belum dibuat** |
-| T-28 | Validasi + batas laju | Sebagian | Zod di route yang menerima body. `rateLimit` **baru** di login, webhook SMS, `/api/kades/*`, `/api/warga/*`, dan pengiriman SMS per nomor; route dasbor (butuh login) belum dibatasi. Tabel di `docs/KEAMANAN.md`. Perlu audit manual oleh orang lain |
-| T-29 | Deploy VPS HTTPS | **Belum** | Alifian |
-| T-30 | Uji E2E | Sebagian | Alur utama diuji lewat curl/vitest lokal; belum diuji oleh orang lain dan di HP |
-| T-31..T-35 | Panitia, riset, naskah video, video, README | **Belum** | Ridho (README ada versi singkat) |
-| T-36 | Audit + komponen | Sebagian | `docs/audit/npm-audit.txt` (5 high + 1 moderate, transitif), `docs/KOMPONEN.md`. **`gitleaks` belum dijalankan** |
-| T-37, T-38 | Kepatuhan, kirim | **Belum** | Gian, Alifian |
-| T-39..T-44 | Sebaiknya/Bisa | Tidak dikerjakan | Sesuai aturan prioritas |
+| 1 | VPS + HTTPS (T-29), proses `npm run start` dan `npm run worker` | Alifian | Menahan uji di HP, luring di HP, dan Web Push |
+| 1 | SMS ke HP nyata + webhook (`SMS_MODE=gateway`) | Alifian | Belum pernah diuji dengan gateway asli |
+| 1 | Uji dari ujung ke ujung di HP Android (T-30) | Gian | Belum dicoba tangan: **Sudah saya umumkan**, Bagikan WhatsApp, isian tanpa HP, kartu bantuan |
+| 1 | Video, README final, checklist A13 (T-33..T-35, T-38) | Ridho, Alifian | Naskah video Q3/Q5 sudah disesuaikan (tanpa Naskah Toa); cek juga sebutan pita SIMULASI |
+| 2 | Koordinat dusun asli | Gian | Sekarang berderet lurus, nama di peta saling menutupi |
+| 2 | Colab (T-21), `data/gis/opsi_titik_*.json`, `ruas.geojson` | Gian | Angka dan geometri masih contoh. Kalau tidak sempat, jangan tampilkan di video |
+| 2 | Teks `data/simulasi/semeru-2025-11-19.json` | Gian | Masih placeholder; terpakai bila `MAGMA_OFFLINE_SNAPSHOT` kosong |
+| 2 | Teks panduan 3 langkah (`src/content/panduan.ts`) | Ridho | Teks sementara; gambar memakai maskot Kenti |
+| 2 | Tinjau PR #6 dan #9 | Acan | Di-merge tanpa peninjau; `docs/AI.md` menyatakan keluaran AI ditinjau tim |
+| 3 | `gitleaks` ulang atas riwayat penuh; `npm audit` (5 high, 1 moderate) | Acan | Laporan di `docs/audit/` dibuat sebelum commit terbaru |
+| 3 | `my-location` per dusun (label KRB, area CAP) | Acan | Kolomnya masih placeholder |
 
-## V3. Perubahan keputusan teknis (berbeda dari teks lama di dokumen ini)
+Belum diputuskan: berkas `LICENSE` (R2 menunda); apakah menu Pengiriman serta email/WhatsApp disembunyikan karena tumpang tindih dengan SMS dan tombol Bagikan.
 
-1. **SQLite untuk lokal/demo.** `prisma/schema.prisma` memakai `provider = "sqlite"` supaya semua orang bisa menjalankan tanpa Postgres. Untuk produksi ganti ke `postgresql` + `DATABASE_URL`. Migrasi **tidak** di-commit; pakai `npx prisma db push`. Acan memutuskan jadi Postgres atau tetap SQLite di VPS.
-2. **Model dan field tambahan:** `Lini` (lini waktu kejadian + SMS tak dikenal + SMS simulasi), `Dropping.nama`, `Dropping.statusDistribusi` (usulan S3 no. 4), `Eskalasi.petugasDikirim`. `DroppingReq.nama` opsional.
-3. **Endpoint tambahan di luar A9.3:** `GET /api/auth/saya`, `GET /api/desa/dusun`, `GET /api/dropping` (daftar), `GET /api/peta-diam/aktif` (alias kejadian terbaru), `GET /api/sms/simulasi`, `POST /api/simulasi/balas`, `POST /api/undangan` (buat tautan 7 hari), `GET /api/admin/kuota`, `GET /api/kejadian`.
-4. **SMS punya dua mode** (`SMS_MODE`): `simulasi` (bawaan; tidak ada SMS keluar; pesan disimpan dan tampil di **Kotak SMS simulasi** pada halaman Peta Diam, lengkap dengan tombol "Balas YA/SUDAH" yang melewati jalur parsing yang sama dengan webhook) dan `gateway` (SMS Gateway for Android). Balasan simulasi otomatis dimatikan saat mode `gateway`. Alasan: SMS terasa "tidak dipakai" di demo kalau tidak kelihatan; sekarang seluruh alur bisa didemokan tanpa HP. Peran SMS tetap: **hanya** ke kepala dusun/cadangan/relawan; warga lewat wa.me.
-5. **Login MAGMA memakai query param** (`?app_id=&secret_key=`), token di field `token`, masa berlaku mengikuti langganan (`days_remaining`), bukan interval tetap. Jalur v2 bawaan: `/api/v2/volcano/list/status-date`, `/api/v2/volcano/ven/latest`, `/api/v2/volcano/var/{kode}` (bisa ditimpa `MAGMA_PATH_*`).
-6. **Nama variabel `.env`:** kode membaca `MAGMA_APP_ID`, `MAGMA_SECRET_KEY`, `MAGMA_BASE_URL` (diisi alamat dasar **sampai `/data`**, tanpa `/api/...`), dan menerima `APP_ID`/`APP_SECRET`/`SECRET_KEY`/`secret_key` sebagai cadangan. `MAGMA_GUNUNG_DEMO=Semeru` (dicocokkan dengan nama di status-date), `MAGMA_KODE_GUNUNG=SMR`. Skrip `npm run worker` dan `npm run seed` memuat `.env` (`--env-file`) dan memakai `--conditions react-server` supaya `import "server-only"` tidak melempar galat di luar Next.
-7. **Pemetaan respons MAGMA** (`src/lib/magma/ekstrak.ts`): teks kejadian dari status-date = `"{nama}: Level {level} ({status}), berlaku sejak {tanggal}"`; dari ven/latest = `"Letusan {nama}, {waktu lokal} {zona}"` (hanya bila gunungnya = gunung demo). Disusun dari field resmi tanpa tafsir. Kejadian baru hanya terbentuk saat **jawaban berubah** dibanding cache sebelumnya (poll pertama tidak membuat kejadian).
-8. **Status warna Peta Diam:** dusun yang sudah dikirimi SMS tapi belum menjawab (sebelum menit 6) tetap abu-abu "Belum dikirim"; ungu hanya setelah tahap 3. Kalau tim ingin status "menunggu" tersendiri, itu perubahan kontrak.
-9. **Skenario simulasi** kini `data/simulasi/semeru-2025-11-19.json`; tombol "Putar simulasi" membuat kejadian baru tiap ditekan (supaya bisa diulang saat demo).
-10. **Titik kumpul** sementara = koordinat dusun (sintetis) sampai ada data resmi BPBD.
-11. **Batas laju di memori** (satu proses). Kalau web dijalankan lebih dari satu proses, pindahkan ke penyimpanan bersama.
+## V3. Jadwal (usulan U3, Gian memutuskan)
+
+Minggu 10.00 semua fitur Wajib daring lewat HTTPS · **14.00 kunci fitur** · **20.00 kirim** (cadangan sampai 23.59).
 
 ## V4. Menjalankan lokal
 
 ```
+git pull
 npm i
-cp .env.example .env     # isi SESSION_SECRET (32+ karakter), TOKEN_ENC_KEY (32 byte base64), SMS_WEBHOOK_SECRET, DATABASE_URL=file:./dev.db
-npx prisma db push && npx prisma generate
-npm run seed             # 12 dusun, kontak, 4 akun; sandi akun diacak lalu ditulis ke data/privat/akun-seed.txt (diabaikan git)
-npm run dev              # web
-npm run worker           # worker: polling MAGMA + eskalasi (butuh kredensial MAGMA di .env; tanpa itu hanya eskalasi yang jalan)
-npm test                 # 18 tes (DB uji terpisah prisma/test.db)
+cp .env.example .env       # hanya kalau belum punya .env
+npm run db:generate
+npm run db:push
+npm run seed               # hanya untuk basis data baru
+npm run dev                # web, http://localhost:3000
+npm run worker             # eskalasi dan antrean
+npm test
 ```
-Akun demo: `admin@contoh.id` (R1), `rina.bpbd@contoh.id` (R2), `anwar.desa@contoh.id` (R3), `siti.relawan@contoh.id` (R6). Demo cepat: login R2 → `/bpbd` → Putar simulasi → Kirim SMS ke dusun → buka Kotak SMS simulasi → Balas YA/SUDAH → warna Peta Diam berubah; buat tautan undangan di `/desa` untuk membuka `/k/{token}`.
 
-## V5. Daftar kerja berikutnya
+Isi `.env` yang sering terlewat:
 
-**Acan (backend):**
-1. Tinjau PR-less merge di `main` (tidak ada PR; semua langsung `main` atas permintaan Salf). Baca `src/lib/magma/*`, `src/lib/sms/*`, `src/lib/eskalasi.ts`, `worker/index.ts`.
-2. **Petakan teks resmi kata per kata**: tambah pemanggilan detail Laporan Khusus (`/api/v2/press-release/:route`) atau VAR (`/api/v2/volcano/var/:code/:noticenumber`) supaya kejadian ACTUAL memuat teks rekomendasi apa adanya (A8 no. 1), bukan ringkasan field. Hati-hati menambah panggilan: hitung ulang kuota (A9.1) dan cache.
-3. CAP feed (`/api/public/cap/feed`, XML Atom) belum dipakai sebagai pemicu kejadian (SAAT-03); `my-location` per dusun (label KRB, `diAreaCap`) belum diisi: kolom itu masih placeholder di CSV.
-4. Putuskan Postgres vs SQLite untuk VPS; kalau Postgres, ubah provider dan jalankan `db push`/migrasi.
-5. Tes kuota 24 jam (jam dipercepat), halaman `/admin/log`, audit route (T-28) oleh orang lain.
-6. Pasang `gitleaks protect --staged` sebagai pre-commit hook; jalankan `gitleaks detect` atas riwayat penuh.
-7. Pertimbangkan `npm audit fix` yang aman (lihat `docs/audit/npm-audit.txt`; semua transitif, perbaikan butuh `--force`).
+| Variabel | Isi untuk demo | Kalau salah |
+|---|---|---|
+| `NEXT_PUBLIC_PAKAI_MOCK` | `0` | Bawaan contoh `1`: layar menampilkan data tiruan |
+| `LOGIN_DEMO` | `1` | Tombol masuk demo tidak tampil |
+| `SMS_MODE` | `simulasi` | Di `gateway`, SMS benar-benar terkirim |
+| `MAGMA_OFFLINE_SNAPSHOT` | `data/privat/var-smr-2025-11-18_20.json` | Teks simulasi jadi placeholder |
 
-**Alifian:** pasang SMS Gateway for Android, uji `SMS_MODE=gateway` dan webhook HTTPS, catat jumlah bagian SMS untuk teks resmi terpanjang (A15.1); deploy VPS (T-29), unit systemd web + worker; uji pasang dari nol; kemas dan kirim (T-38).
+Berkas arsip VAR dan kredensial **tidak ada di git**. Minta ke anggota tim lewat jalur pribadi (`docs/MAGMA_ARSIP.md`).
 
-**Gian:** salin **teks resmi 19 Nov 2025 apa adanya** ke `data/simulasi/semeru-2025-11-19.json`; jalankan notebook Colab (T-21) dan timpa `data/gis/opsi_titik_S1.json`/`S2.json` (format = skema `OpsiTitikRes`); ganti koordinat dusun dengan koordinat OSM; uji E2E (T-30) dan kepatuhan (T-37).
+**Urutan demo:** masuk sebagai Petugas BPBD → Putar simulasi → **Kirim SMS ke dusun** → masuk sebagai Kepala dusun → Saya sudah terima → Sudah saya umumkan → lihat warna di Peta Diam.
 
-**Ridho:** isi `src/content/panduan.ts` + gambar `public/panduan/`; README (T-35) memakai `docs/PILOT.md` dan `docs/STATUS.md`; naskah dan video (Bagian Q) dengan adegan pilot Sumberwuluh; tanyakan ke panitia soal pertanyaan A15.3 yang belum dijawab.
+## V5. Jebakan yang sudah ketahuan
 
-**Salwa:** atur GitHub (undang tim, proteksi `main`, label); uji tampilan di HP Android murah (Kabar Warga mode pesawat, Naskah Toa 32 px); konfirmasi ke BPBD/desa soal kesediaan pilot.
-
-## V6. Hal yang perlu diwaspadai
-
-- **Kredensial MAGMA:** App ID + Secret Key sempat tertempel di chat. Aturan tidak berubah: jangan di chat, repo, dokumen, atau prompt AI. Kredensial berlaku sampai 14 Des 2026 07.00 WIB. Login dibatasi 1x/jam; token disimpan dan dipakai ulang (jangan menghapus baris `TokenMagma` tanpa perlu).
-- `.env`, `prisma/*.db`, `data/privat/` diabaikan git. Saat `.env` diisi manual, pastikan formatnya `NAMA=nilai` (pernah ada baris yang namanya berisi seluruh URL login).
+- Peta Diam menampilkan kejadian **terbaru**, halaman kepala dusun menampilkan yang **terakhir di-SMS**. Setelah Putar simulasi, selalu tekan Kirim SMS.
+- Judul Peta Diam menyebut replay 19 Nov, panel rekomendasi VAR menampilkan laporan terbaru di arsip (21 Nov).
+- Jangan `npm run build` saat `npm run dev` masih jalan (folder `.next` dipakai bersama).
+- `LOGIN_DEMO=1` di server publik berarti siapa pun yang punya tautan bisa masuk sebagai admin demo. Matikan setelah penjurian.
 - `server-only`: modul `src/lib/magma/**`, `sms/**`, `auth/**`, `db.ts`, `domain.ts`, `http.ts` tidak boleh di-import dari komponen klien.
-- Teks resmi tidak boleh di-trim/diubah di jalur mana pun (A8 no. 1). Untuk tampilan memakai `white-space: pre-wrap`.
-- Tidak ada klaim "AI-powered" di aplikasi; penggunaan asisten AI dicatat di `docs/AI.md` (wajib lomba).
-- Mock (`src/mocks/`) dan skema Zod harus tetap sama bentuknya; `npm test` memeriksanya.
+- Teks resmi tidak boleh diubah atau dipotong di jalur mana pun (A8 no. 1).
+- Mock (`src/mocks/`) dan skema Zod harus sama bentuknya; `npm test` memeriksanya.
+- Kredensial MAGMA jangan ditaruh di chat, repo, dokumen, atau prompt AI. Kalau pernah terkirim lewat chat, minta yang baru ke panitia. Berlaku sampai 14 Des 2026 07.00 WIB; login dibatasi 1x per jam, jadi jangan hapus token tersimpan tanpa perlu.
+
+## V6. Keputusan teknis (berbeda dari teks lama)
+
+1. **SQLite** (`prisma/schema.prisma`), tanpa berkas migrasi; pakai `npm run db:push`.
+2. **SMS dua mode:** `simulasi` (bawaan, pesan tampil di Kotak SMS simulasi pada Peta Diam dengan tombol Balas YA/SUDAH) dan `gateway`.
+3. **Kejadian ACTUAL** hanya terbentuk bila teks resmi utuh tersedia (VAR atau CAP).
+4. **Mode arsip:** bila `MAGMA_OFFLINE_SNAPSHOT` diisi, worker tidak memanggil MAGMA atau CAP.
+5. **Data `/api/*` tidak disimpan service worker**; cadangan luring ada di `localStorage` halaman.
+6. **Status warna Peta Diam:** abu-abu sampai menjawab; ungu setelah tahap 3 eskalasi.
+7. **Titik kumpul** sementara sama dengan koordinat dusun sampai ada data BPBD.
+8. **Batas laju di memori** (satu proses).
