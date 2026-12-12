@@ -9,6 +9,7 @@ import { KuotaHabis } from "../src/lib/magma/quota";
 import { JADWAL_DETIK, JALUR } from "./jadwal";
 import { kirimKejadian } from "../src/lib/sms/proses";
 import { db } from "../src/lib/db";
+import { ambilCap, bacaFeedCap, bacaPesanCap } from "../src/lib/magma/cap";
 
 const TICK_MS = 15_000;
 const tunggu: Record<string, number> = {}; // epoch ms: jangan panggil sebelum ini (Retry-After)
@@ -47,6 +48,31 @@ async function poll(nama: keyof typeof JALUR, interval: number) {
   }
 }
 
+async function pollCap() {
+  const endpoint = "https://vsi.esdm.go.id/data/api/public/cap/feed";
+  try {
+    const feed = bacaFeedCap(await ambilCap(endpoint));
+    const lama = await bacaCache("capFeed");
+    if (lama) {
+      const pernah = new Set((lama.data as { id: string }[]).map((x) => x.id));
+      const gunung = process.env.MAGMA_GUNUNG_DEMO || "Semeru";
+      for (const entri of feed) {
+        if (pernah.has(entri.id) || !entri.judul.toLowerCase().startsWith(gunung.toLowerCase())) continue;
+        const pesan = bacaPesanCap(await ambilCap(entri.url), gunung);
+        if (!pesan) continue;
+        const { kejadian, baru } = await buatKejadian({
+          sumber: "CAP", idSumber: pesan.id, teksResmi: pesan.teksResmi,
+          teksResmiUtuh: true, status: "ACTUAL", tanggalAsliData: pesan.tanggal,
+        });
+        if (baru) await kirimKejadian(kejadian.id);
+      }
+    }
+    await simpanCache("capFeed", feed, JADWAL_DETIK.capFeed);
+  } catch (e) {
+    console.error("[worker] CAP:", e instanceof Error ? e.message : "galat");
+  }
+}
+
 let terakhir: Record<string, number> = {};
 async function tick() {
   const now = Date.now();
@@ -56,6 +82,10 @@ async function tick() {
       terakhir[n] = now;
       await poll(n, iv);
     }
+  }
+  if (now - (terakhir.capFeed ?? 0) >= JADWAL_DETIK.capFeed * 1000) {
+    terakhir.capFeed = now;
+    await pollCap();
   }
   // Ulangi kiriman yang terputus bila proses mati di tengah pengiriman.
   const belumLama = new Date(now - 24 * 3600_000);

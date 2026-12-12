@@ -7,6 +7,7 @@ Runtime (dicek dari metadata paket npm, 12 Des 2026; verifikasi ulang di T-36).
 | Next.js | 15.x | npm `next` | MIT |
 | React, React DOM | 19.x | npm | MIT |
 | Zod | 4.x | npm `zod` | MIT |
+| fast-xml-parser | 5.12.1 | npm `fast-xml-parser` | MIT |
 | Prisma Client | 6.x | npm `@prisma/client` | Apache-2.0 |
 | Leaflet | 1.9.x | npm `leaflet` | BSD-2-Clause |
 | @node-rs/argon2 | 2.x | npm | MIT |
@@ -15,4 +16,10 @@ Runtime (dicek dari metadata paket npm, 12 Des 2026; verifikasi ulang di T-36).
 
 Dev: TypeScript (Apache-2.0), Prisma CLI (Apache-2.0), tsx (MIT), Vitest (MIT).
 
-Belum ada: OSM (ODbL, ubin peta), API MAGMA, SMS Gateway for Android (Apache-2.0), WireGuard.
+Sumber data dan alat eksternal:
+
+| Nama | Pemakaian | Sumber | Ketentuan |
+|---|---|---|---|
+| OpenStreetMap | Ubin peta dan jaringan jalan | openstreetmap.org | ODbL; atribusi © OpenStreetMap contributors |
+| MAGMA Indonesia API | Status, VAR, VEN, CAP | PVMBG, Badan Geologi | Ketentuan lomba dan NDA panitia; token hanya di server |
+| SMS Gateway for Android | Pengiriman SMS dari HP tim (belum diuji nyata) | github.com/capcom6/android-sms-gateway | Apache-2.0 |

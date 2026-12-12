@@ -16,6 +16,7 @@
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
     "@prisma/client": "^6.19.3",
+    "fast-xml-parser": "^5.12.1",
     "leaflet": "^1.9.4",
     "next": "^15.5.29",
     "react": "^19.3.1",
