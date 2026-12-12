@@ -5,5 +5,5 @@ import { pemakaianHariIni } from "@/lib/magma/quota";
 
 export const GET = api(async (req) => {
   await cekPeran(req, ["R1"]);
-  return ok({ ...(await pemakaianHariIni()), login: await statusLogin() });
+  return ok({ ...(await pemakaianHariIni()), login: await statusLogin(), modeData: process.env.MAGMA_OFFLINE_SNAPSHOT ? "ARSIP_LOKAL" : "MAGMA_LANGSUNG" });
 });

@@ -2,6 +2,7 @@ import "server-only";
 import { db } from "../db";
 import { dekripsi, enkripsi } from "./crypto";
 import { pakaiKuota } from "./quota";
+import { setTimeout as jeda } from "node:timers/promises";
 
 /**
  * Klien API MAGMA (SAAT-01). HANYA server. Token dienkripsi di DB, login hanya saat belum ada
@@ -39,6 +40,22 @@ export async function login(): Promise<string> {
     throw new LoginMenunggu(Math.ceil((baris.loginBerikutnya.getTime() - Date.now()) / 1000));
   }
   await pakaiKuota(true);
+  // Klaim jendela login di DB sebelum request. Dua proses web/worker tidak boleh login bersamaan.
+  const sekarang = new Date();
+  const berikutnya = new Date(sekarang.getTime() + 3600_000);
+  if (!baris) {
+    try {
+      await db.tokenMagma.create({ data: { id: 1, tokenEnc: "", iv: "", tag: "", dibuatPada: sekarang, loginBerikutnya: berikutnya } });
+    } catch {
+      throw new LoginMenunggu(3600);
+    }
+  } else {
+    const klaim = await db.tokenMagma.updateMany({
+      where: { id: 1, gagalBeruntun: { lt: 3 }, OR: [{ loginBerikutnya: null }, { loginBerikutnya: { lte: sekarang } }] },
+      data: { loginBerikutnya: berikutnya, dibuatPada: sekarang },
+    });
+    if (!klaim.count) throw new LoginMenunggu(3600);
+  }
   // Dokumentasi publik: POST /api/login/stakeholder?app_id=...&secret_key=... (query param). Respons: {token, type, days_remaining, expired_at}
   const q = `app_id=${encodeURIComponent(e.id)}&secret_key=${encodeURIComponent(e.rahasia)}`;
   const res = await fetchImpl(`${e.base}/api/login/stakeholder?${q}`, { method: "POST" });
@@ -46,10 +63,10 @@ export async function login(): Promise<string> {
     const tunggu = retryAfter(res.headers.get("Retry-After"), 3600);
     await db.tokenMagma.upsert({
       where: { id: 1 },
-      create: { id: 1, tokenEnc: "", iv: "", tag: "", dibuatPada: new Date(), loginBerikutnya: new Date(Date.now() + tunggu * 1000) },
-      update: { loginBerikutnya: new Date(Date.now() + tunggu * 1000) },
+      create: { id: 1, tokenEnc: "", iv: "", tag: "", dibuatPada: new Date(), loginBerikutnya: new Date(Date.now() + Math.max(3600, tunggu) * 1000) },
+      update: { loginBerikutnya: new Date(Date.now() + Math.max(3600, tunggu) * 1000) },
     });
-    throw new TerlaluSering(tunggu);
+    throw new TerlaluSering(Math.max(3600, tunggu));
   }
   const data = (await res.json().catch(() => null)) as Record<string, unknown> | null;
   const token = pilihToken(data);
@@ -87,7 +104,20 @@ function pilihToken(d: Record<string, unknown> | null): string | null {
 export async function getToken(): Promise<string> {
   const b = await db.tokenMagma.findUnique({ where: { id: 1 } });
   if (b?.tokenEnc) return dekripsi(b);
-  return login();
+  try {
+    return await login();
+  } catch (e) {
+    if (!(e instanceof LoginMenunggu)) throw e;
+    const klaim = await db.tokenMagma.findUnique({ where: { id: 1 } });
+    // Permintaan lain baru saja mengklaim login. Tunggu singkat sampai token tersimpan.
+    if (!klaim || Date.now() - klaim.dibuatPada.getTime() > 10_000) throw e;
+    for (let i = 0; i < 20; i++) {
+      await jeda(250);
+      const token = await db.tokenMagma.findUnique({ where: { id: 1 } });
+      if (token?.tokenEnc) return dekripsi(token);
+    }
+    throw e;
+  }
 }
 
 export async function magmaFetch(path: string, o: { penting?: boolean } = {}): Promise<unknown> {
