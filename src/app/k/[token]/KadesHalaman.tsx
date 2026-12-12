@@ -39,7 +39,6 @@ export function KadesHalaman({ token }: { token: string }) {
       <Kepala atas="Kepala dusun" judul={data.dusun.nama} />
       <main className="halaman">
         <PenandaLuring waktu={disimpanPukul} />
-        <PanduanTigaLangkah peran="kades" otomatis={!k} />
 
         {!k ? (
           <section className="tumpuk tengah" style={{ paddingTop: 16 }}>
@@ -106,6 +105,7 @@ export function KadesHalaman({ token }: { token: string }) {
           />
         ))}
         <Link className="tombol kedua" href={`/k/${token}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>
+        <PanduanTigaLangkah peran="kades" otomatis={!k} />
       </main>
     </>
   );

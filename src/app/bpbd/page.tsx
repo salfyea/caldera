@@ -230,7 +230,7 @@ export default function Page() {
       <section className="kartu tumpuk" aria-labelledby="lini">
         <h2 id="lini">Lini waktu {detail.data?.kode}</h2>
         <ol className="lini">
-          {detail.data?.lini.map((l, i) => (
+          {detail.data?.lini.filter((l) => l.jenis !== "SMS_SIMULASI").map((l, i) => (
             <li key={i}>
               <time>{jamWib(l.waktu)}</time>
               <span>{LINI[l.jenis] ?? l.jenis.replace(/_/g, " ").toLowerCase()}{l.dusun ? ` · ${namaDusun.get(l.dusun) ?? l.dusun}` : ""}</span>
