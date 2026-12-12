@@ -17,7 +17,6 @@ const PUSAT = { lat: -8.16, lng: 112.92 };
  */
 export function DroppingHalaman() {
   const [lokasi, setLokasi] = useState<Lokasi | null>(null);
-  const [pilihPeta, setPilihPeta] = useState(false);
   const [isi, setIsi] = useState<IsiBantuan>({});
   const [dusun, setDusun] = useState("");
   const [daftar, setDaftar] = useState<{ kode: string; nama: string }[]>([]);
@@ -39,13 +38,12 @@ export function DroppingHalaman() {
   function ambilGps() {
     setGalat(null);
     if (!("geolocation" in navigator)) {
-      setPilihPeta(true);
+      setGalat("HP ini tidak mendukung lokasi. Ketuk peta untuk memilih titik.");
       return;
     }
     navigator.geolocation.getCurrentPosition(
       (p) => setLokasi({ lat: p.coords.latitude, lng: p.coords.longitude, sumber: "GPS", akurasi: Math.round(p.coords.accuracy) }),
       () => {
-        setPilihPeta(true);
         setGalat("Lokasi tidak bisa diambil. Ketuk peta untuk memilih titik.");
       },
       { enableHighAccuracy: true, timeout: 15000 },
@@ -116,10 +114,8 @@ export function DroppingHalaman() {
           <strong>1. Lokasi</strong>
           <TombolBesar onClick={ambilGps} ikon="◎">Ambil lokasi saya</TombolBesar>
           {lokasi?.sumber === "GPS" && <p role="status" style={{ margin: 0 }}>Lokasi diambil (akurasi ±{lokasi.akurasi} m)</p>}
-          {!pilihPeta && <TombolBesar varian="kedua" onClick={() => setPilihPeta(true)}>Pilih di peta</TombolBesar>}
-          {pilihPeta && (
-            <PetaLeaflet pusat={lokasi ?? PUSAT} titik={lokasi} onPilih={(t) => setLokasi({ ...t, sumber: "PETA" })} />
-          )}
+          <p className="kecil" style={{ margin: 0 }}>Atau ketuk peta untuk menandai titiknya.</p>
+          <PetaLeaflet pusat={PUSAT} titik={lokasi} onPilih={(t) => setLokasi({ ...t, sumber: "PETA" })} tinggi={320} />
           {lokasi?.sumber === "PETA" && <p role="status" style={{ margin: 0 }}>Titik dipilih di peta</p>}
         </section>
 

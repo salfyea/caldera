@@ -58,6 +58,7 @@ export function PetaLeaflet({
       penanda.current?.remove();
       penanda.current = null;
       if (titik) {
+        m.setView([titik.lat, titik.lng], Math.max(m.getZoom(), 16));
         penanda.current = L.circleMarker([titik.lat, titik.lng], { radius: 10, color: "#111827", fillColor: "#111827", fillOpacity: 0.8 }).addTo(m);
       }
     })();
