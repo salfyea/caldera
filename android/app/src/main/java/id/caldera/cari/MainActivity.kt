@@ -1,0 +1,330 @@
+package id.caldera.cari
+
+import android.Manifest
+import android.app.Activity
+import android.app.AlertDialog
+import android.bluetooth.BluetoothAdapter
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.Spinner
+import android.widget.TextView
+import java.security.SecureRandom
+
+class MainActivity : Activity(), SensorEventListener {
+    private val jam = Handler(Looper.getMainLooper())
+    private var segarkan: () -> Unit = {}
+    private var setelahIzin: () -> Unit = {}
+    private var radar: RadarView? = null
+    private var hadap = 0.0
+    private var layarAktif = ""
+
+    private val detak = object : Runnable {
+        override fun run() {
+            // Layanan bisa berhenti sendiri (sesudah "sudah sampai"), jadi layar ikut kembali.
+            if (Keadaan.peran == Peran.MATI && (layarAktif == "warga" || layarAktif == "tim")) beranda()
+            segarkan()
+            jam.postDelayed(this, 1_000)
+        }
+    }
+
+    override fun onCreate(saved: Bundle?) {
+        super.onCreate(saved)
+        when (Keadaan.peran) {
+            Peran.WARGA -> layarWarga()
+            Peran.TIM -> layarTim()
+            Peran.MATI -> beranda()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val sensor = getSystemService(SensorManager::class.java)
+        sensor.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)?.let { sensor.registerListener(this, it, SensorManager.SENSOR_DELAY_UI) }
+        jam.post(detak)
+    }
+
+    override fun onPause() {
+        getSystemService(SensorManager::class.java).unregisterListener(this)
+        jam.removeCallbacks(detak)
+        super.onPause()
+    }
+
+    override fun onSensorChanged(e: SensorEvent) {
+        val matriks = FloatArray(9)
+        val sudut = FloatArray(3)
+        SensorManager.getRotationMatrixFromVector(matriks, e.values)
+        SensorManager.getOrientation(matriks, sudut)
+        hadap = Jarak.ratakanArah(hadap, Math.toDegrees(sudut[0].toDouble()))
+        radar?.let {
+            it.hadap = hadap
+            it.invalidate()
+        }
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+
+    // ---------- layar ----------
+
+    private fun beranda() {
+        val isi = layar("beranda")
+        isi.addView(teks("CALDERA Cari", 30f, tebal = true))
+        isi.addView(teks("Membantu tim menemukan warga yang belum sampai pos pengungsian, lewat Bluetooth, tanpa sinyal seluler."))
+        isi.addView(tombol("Saya warga, belum sampai pos", utama = true) { layarSiap() })
+        isi.addView(tombol("Saya tim pencari") {
+            minta {
+                mulai(Peran.TIM)
+                layarTim()
+            }
+        })
+        isi.addView(teks("Prototipe. Jangkauannya hanya HP yang berdekatan dan memasang aplikasi ini. Bukan pengganti petugas, HT, atau kanal peringatan resmi.", 14f, redup = true))
+    }
+
+    private fun layarSiap() {
+        val isi = layar("siap")
+        isi.addView(teks("Nyalakan sinyal", 26f, tebal = true))
+        isi.addView(teks("Lokasi HP ini akan dipancarkan lewat Bluetooth dan bisa dibaca HP di sekitarmu. Tidak ada nama atau nomor HP, dan tidak ada yang dikirim ke server."))
+        isi.addView(teks("Kamu dari dusun mana?", tebal = true))
+        val pilih = Spinner(this)
+        pilih.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, Keadaan.DUSUN)
+        pilih.setSelection(Keadaan.dusun)
+        pilih.minimumHeight = dp(56)
+        isi.addView(pilih)
+        fun nyalakan(status: Status) = minta {
+            Keadaan.dusun = pilih.selectedItemPosition
+            mulai(Peran.WARGA, status)
+            layarWarga()
+        }
+        isi.addView(tombol("Pancarkan: saya belum sampai", utama = true) { nyalakan(Status.BELUM_SAMPAI) })
+        isi.addView(tombol("Saya butuh bantuan") { nyalakan(Status.BUTUH_BANTUAN) })
+        isi.addView(tombol("Kembali") { beranda() })
+    }
+
+    private fun layarWarga() {
+        val isi = layar("warga")
+        val judul = teks("", 26f, tebal = true)
+        val ket = teks("")
+        val tim = teks("", tebal = true)
+        val masalah = teks("", tebal = true)
+        val bantuan = tombol("") {
+            Keadaan.status = if (Keadaan.status == Status.BUTUH_BANTUAN) Status.BELUM_SAMPAI else Status.BUTUH_BANTUAN
+            segarkan()
+        }
+        val sampai = tombol("Saya sudah sampai pos", utama = true) {
+            AlertDialog.Builder(this)
+                .setMessage("Sudah sampai di pos pengungsian? Sinyal akan dimatikan.")
+                .setPositiveButton("Ya, sudah sampai") { _, _ ->
+                    Keadaan.status = Status.SUDAH_SAMPAI
+                    Keadaan.sampaiSejakMs = SystemClock.elapsedRealtime()
+                }
+                .setNegativeButton("Belum", null)
+                .show()
+        }
+        for (v in listOf(judul, ket, masalah, tim, sampai, bantuan, tombol("Matikan sinyal") { matikan() })) isi.addView(v)
+        segarkan = {
+            val selesai = Keadaan.status == Status.SUDAH_SAMPAI
+            judul.text = when (Keadaan.status) {
+                Status.BUTUH_BANTUAN -> "Meminta bantuan"
+                Status.SUDAH_SAMPAI -> "Terima kasih, sudah sampai"
+                else -> "Sinyal dipancarkan"
+            }
+            val lokasi = Keadaan.lokasi
+            ket.text = when {
+                selesai -> "Tim diberi tahu sebentar, lalu sinyal mati sendiri."
+                lokasi == null -> "Mencari lokasi. Berdirilah di tempat terbuka."
+                else -> "Lokasi didapat (meleset sekitar ${lokasi.accuracy.toInt()} m). Biarkan aplikasi menyala, boleh dikantongi."
+            }
+            val dekat = temuan().filter { it.data.status == Status.TIM }
+            tim.text = if (dekat.isEmpty()) "" else "Ada tim pencari di dekatmu${jarakKe(dekat.first())}. Bersuaralah atau bunyikan peluit."
+            tim.setTextColor(Color.parseColor("#5B21B6"))
+            tim.visibility = if (dekat.isEmpty()) View.GONE else View.VISIBLE
+            tampilMasalah(masalah)
+            bantuan.text = if (Keadaan.status == Status.BUTUH_BANTUAN) "Batalkan minta bantuan" else "Saya butuh bantuan"
+            bantuan.visibility = if (selesai) View.GONE else View.VISIBLE
+            sampai.visibility = if (selesai) View.GONE else View.VISIBLE
+        }
+        segarkan()
+    }
+
+    private fun layarTim() {
+        val isi = layar("tim")
+        val hitung = teks("", 22f, tebal = true)
+        val masalah = teks("", tebal = true)
+        val gambar = RadarView(this)
+        radar = gambar
+        val daftar = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        for (v in listOf(hitung, masalah, gambar, daftar, tombol("Berhenti mencari") { matikan() })) isi.addView(v)
+        segarkan = {
+            val urut = temuan().filter { it.data.status != Status.TIM }.sortedWith(
+                compareBy<Temuan> { urutan(it.data.status) }.thenBy { meterKe(it) ?: Double.MAX_VALUE },
+            )
+            val belum = urut.count { it.data.status != Status.SUDAH_SAMPAI }
+            val minta = urut.count { it.data.status == Status.BUTUH_BANTUAN }
+            hitung.text = if (urut.isEmpty()) "Belum ada sinyal. Berjalanlah pelan." else "$belum belum sampai, $minta minta bantuan"
+            tampilMasalah(masalah)
+            gambar.lokasi = Keadaan.lokasi
+            gambar.temuan = urut
+            gambar.invalidate()
+            daftar.removeAllViews()
+            for (t in urut) daftar.addView(kartu(t))
+        }
+        segarkan()
+    }
+
+    private fun kartu(t: Temuan): View {
+        val d = t.data
+        val kotak = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Color.parseColor("#FFFDF9"), Color.parseColor("#F1E6D5"))).apply {
+                cornerRadius = dp(16).toFloat()
+                setStroke(dp(3), RadarView.warna(d.status))
+            }
+            layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(10) }
+        }
+        val label = when (d.status) {
+            Status.BUTUH_BANTUAN -> "! Butuh bantuan"
+            Status.SUDAH_SAMPAI -> "✓✓ Sudah sampai pos"
+            else -> "○ Belum sampai"
+        }
+        val umur = ((SystemClock.elapsedRealtime() - t.diperbaruiMs) / 1000).coerceAtLeast(0)
+        val jalur = if (d.loncatan >= Sinyal.LONCATAN_AWAL) "terdengar langsung" else "lewat HP lain"
+        kotak.addView(teks("$label · ${Keadaan.namaDusun(d.dusun)}", 18f, tebal = true, jarakAtas = 0))
+        kotak.addView(teks("${posisi(t)}\nKabar ${umur} detik lalu, $jalur · ID %06X".format(d.id), 16f, redup = true, jarakAtas = 4))
+        return kotak
+    }
+
+    private fun posisi(t: Temuan): String {
+        val saya = Keadaan.lokasi
+        val d = t.data
+        if (d.lat == null || d.lng == null || saya == null) {
+            val kuat = t.rssi?.let { if (it > -65) "sinyal kuat (dekat)" else if (it > -85) "sinyal sedang" else "sinyal lemah (jauh)" }
+            return (if (saya == null) "Menunggu lokasi HP ini" else "Lokasinya belum ada") + (kuat?.let { " · $it" } ?: "")
+        }
+        val meter = Jarak.meter(saya.latitude, saya.longitude, d.lat, d.lng)
+        val arah = Jarak.namaArah(Jarak.arah(saya.latitude, saya.longitude, d.lat, d.lng))
+        // Di bawah jumlah melesetnya dua GPS, arah tidak bisa dipercaya.
+        val kira = if (meter < saya.accuracy + d.akurasi) " (arah kira-kira)" else ""
+        return "${Jarak.teks(meter)} ke $arah$kira"
+    }
+
+    private fun meterKe(t: Temuan): Double? {
+        val saya = Keadaan.lokasi ?: return null
+        val d = t.data
+        return if (d.lat == null || d.lng == null) null else Jarak.meter(saya.latitude, saya.longitude, d.lat, d.lng)
+    }
+
+    private fun jarakKe(t: Temuan) = meterKe(t)?.let { " (${Jarak.teks(it)})" } ?: ""
+
+    private fun urutan(s: Status) = when (s) {
+        Status.BUTUH_BANTUAN -> 0
+        Status.BELUM_SAMPAI -> 1
+        else -> 2
+    }
+
+    private fun temuan() = Keadaan.penerus.semua(SystemClock.elapsedRealtime())
+
+    private fun tampilMasalah(v: TextView) {
+        v.text = Keadaan.masalah ?: ""
+        v.visibility = if (Keadaan.masalah == null) View.GONE else View.VISIBLE
+    }
+
+    // ---------- layanan dan izin ----------
+
+    private fun mulai(peran: Peran, status: Status = Status.BELUM_SAMPAI) {
+        Keadaan.penerus.kosongkan()
+        Keadaan.id = SecureRandom().nextInt(0xFFFFFF) + 1
+        Keadaan.peran = peran
+        Keadaan.status = status
+        Keadaan.masalah = null
+        startForegroundService(Intent(this, LayananSinyal::class.java))
+    }
+
+    private fun matikan() {
+        Keadaan.peran = Peran.MATI
+        stopService(Intent(this, LayananSinyal::class.java))
+        beranda()
+    }
+
+    private fun minta(lanjut: () -> Unit) {
+        val perlu = mutableListOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+        if (Build.VERSION.SDK_INT >= 31) {
+            perlu += listOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT)
+        }
+        if (Build.VERSION.SDK_INT >= 33) perlu += Manifest.permission.POST_NOTIFICATIONS
+        setelahIzin = lanjut
+        requestPermissions(perlu.toTypedArray(), 1)
+    }
+
+    override fun onRequestPermissionsResult(kode: Int, izin: Array<out String>, hasil: IntArray) {
+        // Izin pemberitahuan boleh ditolak; yang lain wajib.
+        val ditolak = izin.indices.any { hasil.getOrNull(it) != PackageManager.PERMISSION_GRANTED && izin[it] != Manifest.permission.POST_NOTIFICATIONS }
+        if (ditolak || izin.isEmpty()) {
+            AlertDialog.Builder(this).setMessage("Izin Lokasi (tepat) dan Perangkat di sekitar diperlukan. Buka Pengaturan aplikasi lalu izinkan.").setPositiveButton("Mengerti", null).show()
+            return
+        }
+        val adapter = getSystemService(android.bluetooth.BluetoothManager::class.java).adapter
+        if (adapter != null && !adapter.isEnabled) startActivity(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE))
+        setelahIzin()
+    }
+
+    // ---------- bahan tampilan ----------
+
+    private fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
+
+    private fun layar(nama: String): LinearLayout {
+        layarAktif = nama
+        segarkan = {}
+        radar = null
+        val isi = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(32), dp(20), dp(32))
+        }
+        val gulung = ScrollView(this)
+        gulung.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(Color.parseColor("#FBF6EE"), Color.parseColor("#EFE2CE")))
+        gulung.fitsSystemWindows = true
+        gulung.addView(isi)
+        setContentView(gulung)
+        return isi
+    }
+
+    private fun teks(isi: String, ukuran: Float = 17f, tebal: Boolean = false, redup: Boolean = false, jarakAtas: Int = 14) = TextView(this).apply {
+        text = isi
+        textSize = ukuran
+        setTextColor(Color.parseColor(if (redup) "#6B5A4C" else "#2B1D14"))
+        if (tebal) setTypeface(typeface, android.graphics.Typeface.BOLD)
+        layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(jarakAtas) }
+    }
+
+    private fun tombol(label: String, utama: Boolean = false, aksi: () -> Unit) = Button(this).apply {
+        text = label
+        textSize = 17f
+        isAllCaps = false
+        gravity = Gravity.CENTER
+        minHeight = dp(56)
+        setTextColor(Color.parseColor(if (utama) "#FFF8EC" else "#2B1D14"))
+        val warna = if (utama) intArrayOf(Color.parseColor("#6B4630"), Color.parseColor("#2B1D14")) else intArrayOf(Color.parseColor("#FFFDF9"), Color.parseColor("#EDE0CC"))
+        background = GradientDrawable(GradientDrawable.Orientation.TL_BR, warna).apply { cornerRadius = dp(28).toFloat() }
+        stateListAnimator = null
+        layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(14) }
+        setOnClickListener { aksi() }
+    }
+}
