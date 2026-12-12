@@ -301,7 +301,7 @@ Tambahkan ke `.env.example`: `SMS_GATEWAY_URL=http://10.8.0.2:8080` (contoh alam
 
 **Agen TIDAK BOLEH:**
 1. Membaca, mencetak, menyalin, atau mengirim isi `.env`, token MAGMA, App ID, Secret Key, kunci VAPID, sandi gateway. Jangan tempel nilai-nilai itu ke prompt.
-2. Menempelkan **dokumentasi API MAGMA asli, respons asli, atau isi tab NDA** ke prompt agen atau layanan AI mana pun (NDA PVMBG). Beri agen kontrak B5 dan nama endpoint saja; integrasi ke data asli dikerjakan/diperiksa manusia (Acan).
+2. **(Revisi 12 Des, PRD Bagian U)** Menempelkan **App ID, Secret Key, token akses, atau isi `.env`** ke prompt, repo, chat, atau dokumen. **Boleh:** dokumentasi API MAGMA yang dipublikasikan panitia (tautan Postman publik), nama endpoint, parameter, dan bentuk respons yang tertulis di sana. **Hindari:** menempelkan respons data asli hasil panggilan API atau materi yang panitia tandai rahasia; pakai contoh fiktif.
 3. Memanggil API MAGMA dari kode klien/peramban, atau memanggilnya di tes otomatis. Tes memakai mock.
 4. Mengubah, meringkas, menerjemahkan, atau "merapikan" teks resmi PVMBG; membuat logika yang memetakan status gunung ke warna, skor, radius, zona, "aman", atau "bahaya".
 5. Memakai warna hijau/kuning/oranye/merah untuk status tanda terima; memakai logo PVMBG/Badan Geologi/ESDM.

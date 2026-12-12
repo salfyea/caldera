@@ -1,0 +1,205 @@
+// Sketsa dari AGENTS.md B6 (pemilik: Acan). Ubah lewat PR dan umumkan di grup.
+// Provider postgresql; kalau waktu mepet bisa diganti sqlite.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Peran {
+  R1
+  R2
+  R3
+  R4
+  R5
+  R6
+  R7
+  R8
+}
+
+enum StatusKejadian {
+  ACTUAL
+  EXERCISE
+  SIMULASI
+}
+
+enum JenisTanda {
+  DITERIMA
+  DIUMUMKAN
+}
+
+enum Jalur {
+  SMS
+  WEB
+  PUSH
+}
+
+enum KategoriBantuan {
+  PANGAN
+  AIR_BERSIH
+  OBAT_KESEHATAN
+  SELIMUT_PAKAIAN
+  TERPAL_TENDA
+  MASKER
+  KEBERSIHAN
+  LAINNYA
+}
+
+model CacheApi {
+  id          String   @id @default(cuid())
+  endpoint    String   @unique
+  jawaban     Json
+  diambilPada DateTime
+  segarSampai DateTime
+}
+
+model TokenMagma {
+  id            Int      @id @default(1)
+  tokenEnc      String
+  iv            String
+  tag           String
+  dibuatPada    DateTime
+  gagalBeruntun Int      @default(0)
+}
+
+model KuotaHarian {
+  tanggal  String @id
+  jumlah   Int
+  perMenit Json
+}
+
+model Kejadian {
+  id              String         @id @default(cuid())
+  kode            String         @unique
+  sumber          String
+  teksResmi       String
+  sha256          String
+  status          StatusKejadian
+  tanggalAsliData String?
+  dibuatPada      DateTime       @default(now())
+  kunciAntiGanda  String         @unique
+}
+
+model Dusun {
+  kode        String  @id
+  nama        String
+  lat         Float
+  lng         Float
+  jumlahRumah Int
+  labelKrb    String?
+  diAreaCap   Boolean @default(false)
+  urutanKirim Int
+  desaId      String
+}
+
+model Kontak {
+  id       String  @id @default(cuid())
+  dusunKode String
+  peran    Peran
+  nama     String
+  nomor    String
+  urutan   Int
+  lulusUji Boolean @default(false)
+}
+
+model Akun {
+  id        String  @id @default(cuid())
+  email     String  @unique
+  peran     Peran
+  nama      String
+  hashSandi String
+  desaId    String?
+}
+
+model Undangan {
+  tokenHash  String   @id
+  kontakId   String
+  dusunKode  String
+  kedaluwarsa DateTime
+}
+
+model TandaTerima {
+  id         String     @id @default(cuid())
+  kejadianId String
+  dusunKode  String
+  kontakId   String
+  jenis      JenisTanda
+  jalur      Jalur
+  waktu      DateTime   @default(now())
+
+  @@unique([kejadianId, dusunKode, jenis])
+}
+
+model Eskalasi {
+  id             String   @id @default(cuid())
+  kejadianId     String
+  dusunKode      String
+  tahap          Int
+  waktu          DateTime @default(now())
+  petugasDikirim Boolean  @default(false)
+}
+
+// Dihapus setelah 30 hari
+model BacaWarga {
+  id             String   @id @default(cuid())
+  kejadianId     String
+  dusunKode      String
+  tokenPerangkat String
+  jenis          String
+  waktu          DateTime @default(now())
+
+  @@unique([kejadianId, tokenPerangkat, jenis])
+}
+
+model IsianManual {
+  id          String   @id @default(cuid())
+  kejadianId  String
+  dusunKode   String
+  jumlahRumah Int
+  waktu       DateTime @default(now())
+}
+
+model RuasJalan {
+  id        String   @id
+  status    String
+  sumber    String
+  waktu     DateTime
+  pengisiId String
+  geom      Json
+}
+
+// jumlahPaket = total semua kategori. Kategori hanya label, bukan inventaris.
+model Dropping {
+  id              String    @id @default(cuid())
+  lat             Float
+  lng             Float
+  sumberLokasi    String
+  jumlahPaket     Int
+  dusunKode       String
+  pengisiId       String
+  waktu           DateTime  @default(now())
+  tiba            Boolean   @default(false)
+  jadwalAmbil     String?
+  dikonfirmasiPada DateTime?
+}
+
+model IsiDropping {
+  id          String          @id @default(cuid())
+  droppingId  String
+  kategori    KategoriBantuan
+  jumlahPaket Int
+  keterangan  String?
+
+  @@unique([droppingId, kategori])
+}
+
+model LogAudit {
+  id       String   @id @default(cuid())
+  siapa    String
+  tindakan String
+  objek    String
+  waktu    DateTime @default(now())
+}

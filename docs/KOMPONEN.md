@@ -1,3 +1,15 @@
 # Daftar komponen dan lisensi
 
-Nama, versi, sumber, lisensi untuk semua dependensi runtime, OSM (ODbL), API MAGMA, SMS Gateway for Android.
+Runtime (dicek dari metadata paket npm, 12 Des 2026; verifikasi ulang di T-36).
+
+| Nama | Versi | Sumber | Lisensi |
+|---|---|---|---|
+| Next.js | 15.x | npm `next` | MIT |
+| React, React DOM | 19.x | npm | MIT |
+| Zod | 4.x | npm `zod` | MIT |
+| Prisma Client | 6.x | npm `@prisma/client` | Apache-2.0 |
+| Leaflet | 1.9.x | npm `leaflet` | BSD-2-Clause |
+
+Dev: TypeScript (Apache-2.0), Prisma CLI (Apache-2.0), tsx (MIT), Vitest (MIT).
+
+Belum ada: OSM (ODbL, ubin peta), API MAGMA, SMS Gateway for Android (Apache-2.0), WireGuard.

@@ -1,0 +1,42 @@
+/* Design tokens: AGENTS/PRD Bagian T2. Warna status HANYA untuk tanda terima. */
+:root {
+  --c-tinta: #111827;
+  --c-tinta-2: #374151;
+  --c-garis: #d1d5db;
+  --c-latar: #f9fafb;
+  --c-permukaan: #ffffff;
+  --c-simulasi: #1f2937;
+  --c-fokus: #2563eb;
+
+  --c-belum: #9ca3af;
+  --c-diterima: #60a5fa;
+  --c-diumumkan: #1e3a8a;
+  --c-diam: #7c3aed;
+
+  --t-kecil: 13px;
+  --t-isi: 16px;
+  --t-isi-besar: 18px;
+  --t-tombol: 19px;
+
+  --r-kartu: 12px;
+  --tombol-tinggi: 60px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  font-size: var(--t-isi);
+  line-height: 1.5;
+  color: var(--c-tinta);
+  background: var(--c-latar);
+}
+
+:focus-visible { outline: 3px solid var(--c-fokus); outline-offset: 2px; }
+
+.halaman { max-width: 560px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+.kartu { background: var(--c-permukaan); border: 1px solid var(--c-garis); border-radius: var(--r-kartu); padding: 16px; }
+.kecil { font-size: var(--t-kecil); line-height: 1.45; color: var(--c-tinta-2); }
+h1 { font-size: 24px; margin: 0; }
