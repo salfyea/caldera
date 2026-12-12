@@ -40,7 +40,7 @@ export function PreferensiNotifikasi({ endpoint }: { endpoint: string }) {
         <input type="checkbox" checked={wa} onChange={(e) => setWa(e.target.checked)} style={{ width: 24, height: 24 }} />
         Saya setuju menerima kabar lewat WhatsApp
       </label>
-      <p className="kecil" style={{ margin: 0 }}>SMS ke nomor terdaftar tetap menjadi jalur dasar. WhatsApp otomatis memerlukan gateway aktif.</p>
+      <p className="kecil" style={{ margin: 0 }}>Notifikasi aplikasi adalah jalur utama. SMS dan WhatsApp otomatis belum aktif.</p>
       <TombolBesar onClick={() => void simpan()}>Simpan pilihan</TombolBesar>
       {pesan && <p className="kartu" role="status" style={{ margin: 0 }}>{pesan}</p>}
     </section>

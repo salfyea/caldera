@@ -19,7 +19,7 @@ export default function Page() {
     setPesan(null);
     try {
       const r = await kirim<{ terkirim: number }>("/api/uji/sms", { dusun: [kode] });
-      setPesan(`SMS uji terkirim ke ${r.terkirim} kontak. Balasan YA dalam 5 menit = lulus.`);
+      setPesan(`SMS uji disimulasikan ke ${r.terkirim} kontak (tidak keluar ke HP).`);
     } catch (e) { setPesan(e instanceof Error ? e.message : "Gagal"); }
   }
   async function undang(id: string) {
@@ -41,7 +41,7 @@ export default function Page() {
                   <td><strong>{x.nama}</strong><div className="kecil">{x.jumlahRumah} rumah</div></td>
                   <td>{x.kontak.map((k) => <div key={k.id}>{k.peran} · {k.nama} · {k.nomor} <button type="button" onClick={() => undang(k.id)} className="tombol kedua kecil-t" style={{ display: "inline-flex", margin: "0 0 6px 8px" }}>Buat undangan</button></div>)}</td>
                   <td>{x.kontak.filter((k) => k.peran !== "R6").map((k) => <div key={k.id}><span className="badge" style={k.lulusUji ? { background: "var(--st-umum)", color: "#fff" } : { background: "var(--st-diam-lembut)", color: "var(--st-diam-tua)" }}>{k.lulusUji ? "✓ Lulus" : "! Belum lulus"}</span></div>)}</td>
-                  <td><TombolBesar className="kecil-t" onClick={() => uji(x.kode)}>Kirim SMS uji</TombolBesar></td>
+                  <td><TombolBesar className="kecil-t" onClick={() => uji(x.kode)}>Uji SMS (simulasi)</TombolBesar></td>
                 </tr>
               ))}
             </tbody>

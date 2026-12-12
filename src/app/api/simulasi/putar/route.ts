@@ -25,7 +25,7 @@ export const POST = api(async (req) => {
     : null;
   if (snapshot && !laporanArsip) throw new GalatServer("TIDAK_ADA", "Laporan resmi untuk tanggal simulasi tidak ada di arsip lokal");
   // idSumber unik per pemutaran supaya skenario yang sama bisa diputar ulang untuk demo
-  const { kejadian } = await buatKejadian({ sumber: `simulasi:${sk.id}`, teksResmi: laporanArsip?.rekomendasiResmi ?? sk.teksResmi, idSumber: String(Date.now()), status: "SIMULASI", tanggalAsliData: sk.tanggalAsliData });
+  const { kejadian } = await buatKejadian({ sumber: laporanArsip ? `simulasi:${sk.id}` : `simulasi-rilis:${sk.id}`, teksResmi: laporanArsip?.rekomendasiResmi ?? sk.teksResmi, idSumber: String(Date.now()), status: "SIMULASI", tanggalAsliData: sk.tanggalAsliData });
   await catatAudit({ siapa: s.id, tindakan: "SIMULASI_PUTAR", objek: kejadian.kode });
   return ok({ kejadianId: kejadian.id });
 });

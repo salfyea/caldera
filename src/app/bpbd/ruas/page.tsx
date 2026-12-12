@@ -42,7 +42,7 @@ export default function Page() {
         if (p) garis.bindTooltip(`${p.status === "TUTUP" ? "Ditutup" : "Dibuka"} menurut ${p.sumber}, ${jamWib(p.waktu)} · data contoh`, { sticky: true });
         else garis.bindTooltip(r.id, { sticky: true });
       }
-      if (semua.length) m.fitBounds(semua, { padding: [30, 30] });
+      if (semua.length) m.fitBounds(semua, { padding: [30, 30], maxZoom: 16 });
     })();
     return () => { hidup = false; m?.remove(); };
   }, [data]);

@@ -75,7 +75,7 @@ export function KadesHalaman({ token }: { token: string }) {
               )}
               <p className="catatan">
                 <Ikon nama="pesan" />
-                <span>Tidak ada kuota internet? Balas SMS <b className="kode">YA {k.kode}</b>, lalu <b className="kode">SUDAH {k.kode}</b>.</span>
+                <span>Tidak ada internet? Kabari petugas lewat HT atau telepon, sebut kode <b className="kode">{k.kode}</b>.</span>
               </p>
             </section>
 
