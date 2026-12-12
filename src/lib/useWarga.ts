@@ -30,6 +30,26 @@ export function useWarga(kodeDusun: string) {
   const [disimpan, setDisimpan] = useState<string | null>(null);
   const [sudah, setSudah] = useState<Record<JenisBaca, boolean>>({ BACA: false, DI_TITIK_KUMPUL: false });
 
+  const [versi, setVersi] = useState(0);
+
+  // Muat ulang saat ada kabar lewat notifikasi, saat aplikasi dibuka lagi, dan tiap 30 detik selama terlihat.
+  useEffect(() => {
+    const muatLagi = () => {
+      if (document.visibilityState === "visible") setVersi((v) => v + 1);
+    };
+    const dariPekerja = (e: MessageEvent) => {
+      if (e.data?.jenis === "KABAR_BARU") setVersi((v) => v + 1);
+    };
+    const id = setInterval(muatLagi, 30_000);
+    document.addEventListener("visibilitychange", muatLagi);
+    navigator.serviceWorker?.addEventListener("message", dariPekerja);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", muatLagi);
+      navigator.serviceWorker?.removeEventListener("message", dariPekerja);
+    };
+  }, []);
+
   const catatLokal = useCallback((w: Warga) => {
     if (!w.kabar) return;
     const kej = w.kabar.kejadianId;
@@ -75,7 +95,7 @@ export function useWarga(kodeDusun: string) {
     return () => {
       batal = true;
     };
-  }, [kodeDusun, catatLokal]);
+  }, [kodeDusun, catatLokal, versi]);
 
   const catat = useCallback(
     async (jenis: JenisBaca) => {

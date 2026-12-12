@@ -5,7 +5,7 @@
 //   Cadangan luring data ada di halaman (localStorage) dengan jam simpannya.
 // - halaman meminta SIMPAN begitu dibuka, jadi satu kali buka sudah cukup untuk luring.
 // POST tidak pernah di-cache.
-const VERSI = "caldera-v5";
+const VERSI = "caldera-v6";
 const ASET = /^\/(_next\/static|fonts|kenti|pola)\/|^\/manifest\.webmanifest$/;
 const HALAMAN = /^\/(k|w)\//;
 
@@ -70,7 +70,11 @@ self.addEventListener("push", (e) => {
   const title = String(payload.title || "Kabar CALDERA");
   const body = String(payload.body || "Ada kabar baru. Buka aplikasi untuk membaca.");
   const url = String(payload.url || "/");
-  e.waitUntil(self.registration.showNotification(title, { body, icon: "/icon-192.png", badge: "/icon-192.png", tag: "caldera-kabar", renotify: true, requireInteraction: true, vibrate: [300, 100, 300, 100, 500], data: { url } }));
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(title, { body, icon: "/icon-192.png", badge: "/icon-192.png", tag: "caldera-kabar", renotify: true, requireInteraction: true, vibrate: [500, 200, 500, 200, 800], data: { url } }),
+    // Halaman yang sedang terbuka langsung memuat kabarnya, tanpa menunggu ketukan.
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((ws) => ws.forEach((w) => w.postMessage({ jenis: "KABAR_BARU" }))),
+  ]));
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();

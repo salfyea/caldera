@@ -18,7 +18,7 @@ Status gunung dan rekomendasi resmi sudah diterbitkan. Yang belum terlihat di la
 |---|---|
 | Petugas BPBD | Peta Diam: status tanda terima tiap dusun, urutan kirim, eskalasi menit 3 dan 6, tombol "Petugas dikirim", label zona KRB; status ruas jalan, opsi titik distribusi, dan peta usulan titik bantuan (simulasi) |
 | Kepala dusun | Buka tautan, baca teks resmi, tekan "Saya sudah terima" dan "Sudah saya umumkan", bagikan ke WhatsApp, isian warga tanpa HP |
-| Warga | Pilih dusun, pasang di layar utama, nyalakan notifikasi, baca teks resmi, lihat titik kumpul dan titik ambil |
+| Warga | Pilih dusun, pasang di layar utama, nyalakan notifikasi, layar peringatan penuh berisi teks resmi, lihat titik kumpul dan titik ambil |
 | Relawan | Catat bantuan yang diturunkan (lokasi dan jumlah paket per kategori) |
 | Admin desa / sistem | Lihat dusun dan kontak, uji SMS (simulasi); kuota API dan log audit |
 
@@ -69,7 +69,8 @@ Variabel lain dijelaskan di [.env.example](.env.example). Kredensial MAGMA hanya
 
 ## Yang belum, dan batasannya
 
-- Notifikasi aplikasi butuh internet dan **belum diuji di HP asli**.
+- Notifikasi aplikasi butuh internet. Sudah dicoba di satu HP (13 Des); merek dan jenis HP lain belum.
+- Layar peringatan penuh muncul saat notifikasi diketuk atau saat halaman dusun terbuka. Aplikasi web tidak bisa mengambil alih layar seperti panggilan telepon.
 - SMS, email, dan WhatsApp otomatis masih **simulasi**.
 - Di demo Vercel tidak ada worker: eskalasi dan antrean berjalan saat Peta Diam dibuka, dan teks replay berasal dari siaran pers Kementerian ESDM.
 - Angka titik distribusi adalah simulasi dengan 600 rumah sintetis, bukan data lapangan. Peta usulan belum disetujui siapa pun.

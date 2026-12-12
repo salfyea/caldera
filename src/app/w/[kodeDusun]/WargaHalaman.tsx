@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Atribusi } from "@/components/Atribusi";
 import { Ikon } from "@/components/Ikon";
 import { KenalanWarga } from "@/components/KenalanWarga";
+import { LayarPeringatan } from "@/components/LayarPeringatan";
 import { Kenti, Kepala } from "@/components/Merek";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { PanduanTigaLangkah } from "@/components/PanduanTigaLangkah";
@@ -14,6 +15,7 @@ import { TombolBesar } from "@/components/TombolBesar";
 import { useWarga } from "@/lib/useWarga";
 
 const KUNCI_KENALAN = "caldera:kenalan-selesai";
+const kunciLayar = (kejadianId: string) => `caldera:layar:${kejadianId}`;
 
 export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   const { data, status, disimpan, sudah, catat } = useWarga(kodeDusun);
@@ -21,8 +23,23 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   const [galat, setGalat] = useState<string | null>(null);
 
   useEffect(() => {
-    setPrivasi(localStorage.getItem(KUNCI_KENALAN) !== "1");
+    // Dibuka dari ketukan notifikasi: kabarnya dulu, perkenalan tidak menghalangi.
+    const dariNotifikasi = new URLSearchParams(window.location.search).get("dari") === "notifikasi";
+    setPrivasi(!dariNotifikasi && localStorage.getItem(KUNCI_KENALAN) !== "1");
   }, []);
+
+  const [layar, setLayar] = useState<string | null>(null);
+  useEffect(() => {
+    const k = data?.kabar;
+    if (status !== "siap" || !k) return;
+    if (localStorage.getItem(kunciLayar(k.kejadianId)) === "1" || localStorage.getItem(`caldera:baca:${k.kejadianId}:BACA`) === "1") return;
+    setLayar(k.kejadianId);
+  }, [data, status]);
+
+  function tutupLayar(kejadianId: string) {
+    localStorage.setItem(kunciLayar(kejadianId), "1"); // sekali per kabar di HP ini
+    setLayar(null);
+  }
 
   if (privasi) {
     return (
@@ -59,6 +76,9 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
 
   return (
     <>
+      {kabar && layar === kabar.kejadianId && (
+        <LayarPeringatan key={kabar.kejadianId} status={kabar.status} teksResmi={kabar.teksResmi} atribusi={data.atribusi} baca={() => catat("BACA")} tutup={() => tutupLayar(kabar.kejadianId)} />
+      )}
       <Kepala atas="Kabar Warga" judul={data.dusun.nama} />
       <main className="halaman">
         <PenandaLuring waktu={disimpan} />
