@@ -1,0 +1,43 @@
+{
+  "dusun": {
+    "kode": "DSN01",
+    "nama": "Dusun Contoh Satu"
+  },
+  "kabar": {
+    "kejadianId": "kj_01",
+    "status": "SIMULASI",
+    "teksResmi": "<TEKS RESMI CONTOH, FIKTIF>",
+    "sha256": "9f2c4a7be1d03a55c8e61f0b2d94a7c3e5b81f6a0d2c9e47b3a158fd60c7e1e1"
+  },
+  "titikKumpul": [
+    {
+      "nama": "Titik kumpul yang ditetapkan BPBD: Balai Dusun (fiktif)",
+      "lat": -8.15,
+      "lng": 112.93
+    }
+  ],
+  "titikAmbil": [
+    {
+      "id": "dr_01",
+      "nama": "Titik ambil yang dikonfirmasi petugas desa: Pos Ronda RT 2 (fiktif)",
+      "lat": -8.17,
+      "lng": 112.94,
+      "jadwal": "Senin 14 Des, 09.00-12.00 WIB",
+      "jenisBantuan": [
+        "PANGAN",
+        "AIR_BERSIH",
+        "MASKER"
+      ],
+      "statusDistribusi": "TERSEDIA",
+      "dikonfirmasiPada": "2026-12-12T15:10:00+07:00"
+    }
+  ],
+  "atribusi": {
+    "sumber": "MAGMA Indonesia, PVMBG",
+    "waktuData": "2026-12-12T10:00:00+07:00",
+    "diambilPada": "2026-12-12T10:00:42+07:00",
+    "keterangan": "CALDERA bukan kanal peringatan resmi PVMBG",
+    "segar": true,
+    "simulasi": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "dusun": {
+    "kode": "DSN01",
+    "nama": "Dusun Contoh Satu",
+    "jumlahRumah": 84
+  },
+  "peran": "R4",
+  "kejadianAktif": null,
+  "isianManual": null,
+  "dropping": [],
+  "atribusi": {
+    "sumber": "MAGMA Indonesia, PVMBG",
+    "waktuData": "2026-12-12T10:00:00+07:00",
+    "diambilPada": "2026-12-12T10:00:42+07:00",
+    "keterangan": "CALDERA bukan kanal peringatan resmi PVMBG",
+    "segar": true,
+    "simulasi": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "req": {
+    "kejadianId": "kj_01",
+    "jenis": "DIUMUMKAN"
+  },
+  "res": {
+    "ok": true,
+    "tandaSaya": "DIUMUMKAN"
+  }
+}

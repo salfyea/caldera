@@ -1,0 +1,10 @@
+{
+  "req": {
+    "tiba": true,
+    "jadwalAmbil": "Senin 14 Des, 09.00-12.00 WIB"
+  },
+  "res": {
+    "ok": true,
+    "teksBagikanWa": "[CALDERA] Titik ambil yang dikonfirmasi petugas desa: Pos Ronda RT 2 (fiktif), Senin 14 Des, 09.00-12.00 WIB. https://domain/w/DSN01"
+  }
+}

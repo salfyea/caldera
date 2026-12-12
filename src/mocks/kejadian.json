@@ -1,0 +1,37 @@
+{
+  "id": "kj_01",
+  "kode": "KQ7M",
+  "status": "SIMULASI",
+  "sumber": "status-date",
+  "teksResmi": "<TEKS RESMI CONTOH, FIKTIF>",
+  "sha256": "9f2c4a7be1d03a55c8e61f0b2d94a7c3e5b81f6a0d2c9e47b3a158fd60c7e1e1",
+  "dibuatPada": "2026-12-12T10:01:00+07:00",
+  "tanggalAsliData": "2021-12-01",
+  "lini": [
+    {
+      "waktu": "2026-12-12T10:01:05+07:00",
+      "jenis": "SMS_TERKIRIM",
+      "dusun": "DSN01",
+      "ke": "KADUS"
+    },
+    {
+      "waktu": "2026-12-12T10:02:10+07:00",
+      "jenis": "DITERIMA",
+      "dusun": "DSN01",
+      "jalur": "SMS"
+    },
+    {
+      "waktu": "2026-12-12T10:04:05+07:00",
+      "jenis": "ESKALASI_CADANGAN",
+      "dusun": "DSN02"
+    }
+  ],
+  "atribusi": {
+    "sumber": "MAGMA Indonesia, PVMBG",
+    "waktuData": "2026-12-12T10:00:00+07:00",
+    "diambilPada": "2026-12-12T10:00:42+07:00",
+    "keterangan": "CALDERA bukan kanal peringatan resmi PVMBG",
+    "segar": true,
+    "simulasi": true
+  }
+}

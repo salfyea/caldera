@@ -1,0 +1,9 @@
+{
+  "req": {
+    "kejadianId": "kj_01",
+    "jenis": "BACA"
+  },
+  "res": {
+    "ok": true
+  }
+}

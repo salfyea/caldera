@@ -1,0 +1,27 @@
+{
+  "req": {
+    "lat": -8.17,
+    "lng": 112.94,
+    "sumberLokasi": "GPS",
+    "dusunTujuan": "DSN01",
+    "isi": [
+      {
+        "kategori": "PANGAN",
+        "jumlahPaket": 80
+      },
+      {
+        "kategori": "AIR_BERSIH",
+        "jumlahPaket": 40
+      },
+      {
+        "kategori": "LAINNYA",
+        "jumlahPaket": 10,
+        "keterangan": "senter"
+      }
+    ]
+  },
+  "res": {
+    "id": "dr_01",
+    "totalPaket": 130
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "gunung": {
+    "kode": "SMR",
+    "nama": "Semeru"
+  },
+  "status": {
+    "teksResmi": "<TEKS STATUS CONTOH, FIKTIF>",
+    "berlakuSejak": "2026-12-12T09:00:00+07:00"
+  },
+  "varTerakhir": {
+    "teksResmi": "<TEKS VAR CONTOH, FIKTIF>",
+    "rekomendasiResmi": "<TEKS REKOMENDASI CONTOH, FIKTIF>",
+    "periode": "2026-12-12 06:00-12:00 WIB"
+  },
+  "atribusi": {
+    "sumber": "MAGMA Indonesia, PVMBG",
+    "waktuData": "2026-12-12T10:00:00+07:00",
+    "diambilPada": "2026-12-12T10:00:42+07:00",
+    "keterangan": "CALDERA bukan kanal peringatan resmi PVMBG",
+    "segar": true,
+    "simulasi": true
+  }
+}

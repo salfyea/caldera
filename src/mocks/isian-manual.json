@@ -1,0 +1,9 @@
+{
+  "req": {
+    "kejadianId": "kj_01",
+    "jumlahRumah": 6
+  },
+  "res": {
+    "ok": true
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.9,
+          -8.16
+        ]
+      },
+      "properties": {
+        "kode": "DSN01",
+        "nama": "Dusun Contoh 1",
+        "status": "DIUMUMKAN",
+        "urutanKirim": 1,
+        "diAreaCap": true,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 60,
+        "bacaWarga": 10,
+        "isianManual": 6,
+        "perluDidatangi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.91000000000001,
+          -8.15
+        ]
+      },
+      "properties": {
+        "kode": "DSN02",
+        "nama": "Dusun Contoh 2",
+        "status": "DIUMUMKAN",
+        "urutanKirim": 2,
+        "diAreaCap": true,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 65,
+        "bacaWarga": "<3",
+        "isianManual": 6,
+        "perluDidatangi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.92,
+          -8.14
+        ]
+      },
+      "properties": {
+        "kode": "DSN03",
+        "nama": "Dusun Contoh 3",
+        "status": "DITERIMA",
+        "urutanKirim": 3,
+        "diAreaCap": true,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 70,
+        "bacaWarga": 16,
+        "isianManual": 0,
+        "perluDidatangi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.93,
+          -8.13
+        ]
+      },
+      "properties": {
+        "kode": "DSN04",
+        "nama": "Dusun Contoh 4",
+        "status": "DITERIMA",
+        "urutanKirim": 4,
+        "diAreaCap": true,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 75,
+        "bacaWarga": 19,
+        "isianManual": 0,
+        "perluDidatangi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.94000000000001,
+          -8.16
+        ]
+      },
+      "properties": {
+        "kode": "DSN05",
+        "nama": "Dusun Contoh 5",
+        "status": "DIAM",
+        "urutanKirim": 5,
+        "diAreaCap": true,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 80,
+        "bacaWarga": 22,
+        "isianManual": 0,
+        "perluDidatangi": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.95,
+          -8.15
+        ]
+      },
+      "properties": {
+        "kode": "DSN06",
+        "nama": "Dusun Contoh 6",
+        "status": "DIAM",
+        "urutanKirim": 6,
+        "diAreaCap": true,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 85,
+        "bacaWarga": 25,
+        "isianManual": 0,
+        "perluDidatangi": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.96000000000001,
+          -8.14
+        ]
+      },
+      "properties": {
+        "kode": "DSN07",
+        "nama": "Dusun Contoh 7",
+        "status": "BELUM_DIKIRIM",
+        "urutanKirim": 7,
+        "diAreaCap": true,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 90,
+        "bacaWarga": 0,
+        "isianManual": 0,
+        "perluDidatangi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.97,
+          -8.13
+        ]
+      },
+      "properties": {
+        "kode": "DSN08",
+        "nama": "Dusun Contoh 8",
+        "status": "BELUM_DIKIRIM",
+        "urutanKirim": 8,
+        "diAreaCap": true,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 95,
+        "bacaWarga": 0,
+        "isianManual": 0,
+        "perluDidatangi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98,
+          -8.16
+        ]
+      },
+      "properties": {
+        "kode": "DSN09",
+        "nama": "Dusun Contoh 9",
+        "status": "DIUMUMKAN",
+        "urutanKirim": 9,
+        "diAreaCap": false,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 100,
+        "bacaWarga": 34,
+        "isianManual": 6,
+        "perluDidatangi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.99000000000001,
+          -8.15
+        ]
+      },
+      "properties": {
+        "kode": "DSN10",
+        "nama": "Dusun Contoh 10",
+        "status": "DITERIMA",
+        "urutanKirim": 10,
+        "diAreaCap": false,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 105,
+        "bacaWarga": 37,
+        "isianManual": 0,
+        "perluDidatangi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113,
+          -8.14
+        ]
+      },
+      "properties": {
+        "kode": "DSN11",
+        "nama": "Dusun Contoh 11",
+        "status": "DIAM",
+        "urutanKirim": 11,
+        "diAreaCap": false,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 110,
+        "bacaWarga": 40,
+        "isianManual": 0,
+        "perluDidatangi": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.01,
+          -8.13
+        ]
+      },
+      "properties": {
+        "kode": "DSN12",
+        "nama": "Dusun Contoh 12",
+        "status": "BELUM_DIKIRIM",
+        "urutanKirim": 12,
+        "diAreaCap": false,
+        "labelKrb": "<LABEL DARI my-location>",
+        "jumlahRumah": 115,
+        "bacaWarga": 0,
+        "isianManual": 0,
+        "perluDidatangi": false
+      }
+    }
+  ],
+  "atribusi": {
+    "sumber": "MAGMA Indonesia, PVMBG",
+    "waktuData": "2026-12-12T10:00:00+07:00",
+    "diambilPada": "2026-12-12T10:00:42+07:00",
+    "keterangan": "CALDERA bukan kanal peringatan resmi PVMBG",
+    "segar": true,
+    "simulasi": true
+  }
+}

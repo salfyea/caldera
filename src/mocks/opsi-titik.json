@@ -1,0 +1,52 @@
+{
+  "skenario": "S1",
+  "label": "SIMULASI",
+  "totalPaket": 300,
+  "opsi": [
+    {
+      "id": "A",
+      "titik": [
+        {
+          "id": "T1",
+          "lat": -8.2,
+          "lng": 112.9,
+          "paket": 300
+        }
+      ],
+      "wargaTerlayani": 240,
+      "wargaBelumTerlayani": 60,
+      "kekuranganPerPermukiman": [
+        {
+          "permukiman": "P07",
+          "kurangPaket": 35
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "titik": [
+        {
+          "id": "T1",
+          "lat": -8.2,
+          "lng": 112.9,
+          "paket": 120
+        },
+        {
+          "id": "T2",
+          "lat": -8.18,
+          "lng": 112.95,
+          "paket": 180
+        }
+      ],
+      "wargaTerlayani": 280,
+      "wargaBelumTerlayani": 20,
+      "kekuranganPerPermukiman": [
+        {
+          "permukiman": "P07",
+          "kurangPaket": 12
+        }
+      ]
+    }
+  ],
+  "atribusiOsm": "© OpenStreetMap contributors (ODbL)"
+}

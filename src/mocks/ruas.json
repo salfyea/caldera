@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            112.92,
+            -8.16
+          ],
+          [
+            112.93,
+            -8.17
+          ]
+        ]
+      },
+      "properties": {
+        "status": "TUTUP",
+        "sumber": "BPBD Kab. Contoh",
+        "waktu": "2026-12-12T14:00:00+07:00",
+        "pengisi": "Rina (fiktif)",
+        "simulasi": true
+      }
+    }
+  ]
+}

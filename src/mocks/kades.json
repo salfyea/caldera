@@ -1,0 +1,56 @@
+{
+  "dusun": {
+    "kode": "DSN01",
+    "nama": "Dusun Contoh Satu",
+    "jumlahRumah": 84
+  },
+  "peran": "R4",
+  "kejadianAktif": {
+    "id": "kj_01",
+    "kode": "KQ7M",
+    "status": "SIMULASI",
+    "teksResmi": "<TEKS RESMI CONTOH, FIKTIF>",
+    "sha256": "9f2c4a7be1d03a55c8e61f0b2d94a7c3e5b81f6a0d2c9e47b3a158fd60c7e1e1",
+    "tandaSaya": "DITERIMA",
+    "naskahToa": {
+      "pembuka": "Perhatian, warga Dusun Contoh Satu. Berikut kabar resmi dari PVMBG.",
+      "penutup": "Sekali lagi, ini kabar resmi dari PVMBG. Ikuti arahan petugas BPBD dan perangkat desa."
+    },
+    "tautanWarga": "https://domain/w/DSN01?k=kj_01",
+    "teksBagikanWa": "[CALDERA] SIMULASI, BUKAN STATUS RESMI\n<TEKS RESMI CONTOH, FIKTIF>\nSumber: MAGMA Indonesia, PVMBG. CALDERA bukan kanal peringatan resmi PVMBG.\nhttps://domain/w/DSN01?k=kj_01"
+  },
+  "isianManual": {
+    "jumlahRumah": 6,
+    "waktu": "2026-12-12T10:06:00+07:00"
+  },
+  "dropping": [
+    {
+      "id": "dr_01",
+      "nama": "Pos Ronda RT 2 (fiktif)",
+      "totalPaket": 130,
+      "isi": [
+        {
+          "kategori": "PANGAN",
+          "jumlahPaket": 80
+        },
+        {
+          "kategori": "AIR_BERSIH",
+          "jumlahPaket": 40
+        },
+        {
+          "kategori": "MASKER",
+          "jumlahPaket": 10
+        }
+      ],
+      "tiba": false
+    }
+  ],
+  "atribusi": {
+    "sumber": "MAGMA Indonesia, PVMBG",
+    "waktuData": "2026-12-12T10:00:00+07:00",
+    "diambilPada": "2026-12-12T10:00:42+07:00",
+    "keterangan": "CALDERA bukan kanal peringatan resmi PVMBG",
+    "segar": true,
+    "simulasi": true
+  }
+}
