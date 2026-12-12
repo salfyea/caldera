@@ -24,6 +24,7 @@ export default function Page() {
   const aktif = daftar.data?.kejadian.find((k) => k.status !== "EXERCISE");
   const detail = useData<Detail>(aktif ? `/api/kejadian/${aktif.id}` : null, 5);
   const status = useData<Status>("/api/status");
+  const sms = useData<{ mode: string; sms: { waktu: string; dusunKode: string | null; ke: string; teks: string }[] }>(aktif ? `/api/sms/simulasi?kejadianId=${aktif.id}` : null, 5);
   const [pesan, setPesan] = useState<string | null>(null);
 
   const f = peta.data?.features.map((x) => x.properties) ?? [];
@@ -46,7 +47,7 @@ export default function Page() {
     <Dasbor judul="Peta Diam">
       {detail.data && <BannerSimulasi simulasi={detail.data.status === "SIMULASI"} tanggalAsliData={detail.data.tanggalAsliData} />}
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-        <TombolBesar style={{ width: "auto" }} onClick={() => aksi(() => kirim("/api/simulasi/putar", { skenarioId: "semeru-2021-12-01" }), "Simulasi diputar.")}>Putar simulasi</TombolBesar>
+        <TombolBesar style={{ width: "auto" }} onClick={() => aksi(() => kirim("/api/simulasi/putar", { skenarioId: "semeru-2025-11-19" }), "Simulasi diputar.")}>Putar simulasi</TombolBesar>
         {aktif && <TombolBesar varian="kedua" style={{ width: "auto" }} onClick={() => aksi(() => kirim(`/api/kejadian/${aktif.id}/kirim`, {}), "SMS dijadwalkan sesuai urutan kirim.")}>Kirim SMS ke dusun</TombolBesar>}
       </div>
       {pesan && <p className="kartu" role="status">{pesan}</p>}
@@ -91,6 +92,31 @@ export default function Page() {
           </section>
         </div>
       </div>
+
+      {sms.data?.mode !== "gateway" && aktif && (
+        <section className="kartu tumpuk" aria-labelledby="smsbox">
+          <h2 id="smsbox" style={{ margin: 0, fontSize: 20 }}>Kotak SMS simulasi</h2>
+          <p className="kecil" style={{ margin: 0 }}>
+            Mode simulasi: SMS tidak keluar ke HP. Ini isi SMS yang akan diterima kepala dusun dan relawan. Tombol balasan meniru kepala dusun membalas lewat jalur yang sama dengan SMS asli.
+          </p>
+          {sms.data?.sms.length === 0 && <p style={{ margin: 0 }}>Belum ada SMS. Tekan “Kirim SMS ke dusun”.</p>}
+          {sms.data?.sms.map((m, i) => (
+            <details key={i} className="kartu">
+              <summary><strong>{m.dusunKode}</strong> · ke {m.ke} · {jamWib(m.waktu)}</summary>
+              <div className="pratinjau" style={{ marginTop: 8 }}>{m.teks}</div>
+            </details>
+          ))}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {[...new Set(sms.data?.sms.map((m) => m.dusunKode).filter(Boolean))].map((d) => (
+              <span key={d} className="chip">
+                {d}
+                <button type="button" style={{ minHeight: 44 }} onClick={() => aksi(() => kirim("/api/simulasi/balas", { kejadianId: aktif.id, dusunKode: d, jenis: "YA" }), `Balasan YA dari ${d}.`)}>Balas YA</button>
+                <button type="button" style={{ minHeight: 44 }} onClick={() => aksi(() => kirim("/api/simulasi/balas", { kejadianId: aktif.id, dusunKode: d, jenis: "SUDAH" }), `Balasan SUDAH dari ${d}.`)}>Balas SUDAH</button>
+              </span>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="kartu tumpuk" aria-labelledby="lini">
         <h2 id="lini" style={{ margin: 0, fontSize: 20 }}>Lini waktu kejadian {detail.data?.kode}</h2>

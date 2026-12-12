@@ -1,13 +1,13 @@
 kode,nama,lat,lng,jumlah_rumah,label_krb,di_area_cap,urutan_kirim,desa_id
-DSN01,Dusun Sumbersari (fiktif),-8.132,112.909,56,"<LABEL KRB, ISI DARI my-location>",true,1,DESA01
-DSN02,Dusun Kajar Kuning (fiktif),-8.144,112.918,62,"<LABEL KRB, ISI DARI my-location>",true,2,DESA01
-DSN03,Dusun Curah Koboan (fiktif),-8.156,112.927,68,"<LABEL KRB, ISI DARI my-location>",true,3,DESA01
-DSN04,Dusun Pasrujambe Atas (fiktif),-8.168,112.936,74,"<LABEL KRB, ISI DARI my-location>",true,4,DESA01
-DSN05,Dusun Oro-oro Ombo (fiktif),-8.18,112.945,80,"<LABEL KRB, ISI DARI my-location>",true,5,DESA01
-DSN06,Dusun Supit Urang (fiktif),-8.192,112.954,86,"<LABEL KRB, ISI DARI my-location>",true,6,DESA01
-DSN07,Dusun Sumbermujur (fiktif),-8.204,112.963,92,"<LABEL KRB, ISI DARI my-location>",true,7,DESA01
-DSN08,Dusun Pronojiwo Timur (fiktif),-8.216,112.972,98,"<LABEL KRB, ISI DARI my-location>",true,8,DESA01
-DSN09,Dusun Sidomulyo (fiktif),-8.228,112.981,104,"<LABEL KRB, ISI DARI my-location>",false,9,DESA01
-DSN10,Dusun Bantengan (fiktif),-8.24,112.99,110,"<LABEL KRB, ISI DARI my-location>",false,10,DESA01
-DSN11,Dusun Tegalrejo (fiktif),-8.252,112.999,116,"<LABEL KRB, ISI DARI my-location>",false,11,DESA01
-DSN12,Dusun Karangsari (fiktif),-8.264,113.008,122,"<LABEL KRB, ISI DARI my-location>",false,12,DESA01
+DSN01,Dusun Contoh 1 (fiktif),-8.132,112.909,56,"<LABEL KRB, ISI DARI my-location>",true,1,SUMBERWULUH
+DSN02,Dusun Contoh 2 (fiktif),-8.144,112.918,62,"<LABEL KRB, ISI DARI my-location>",true,2,SUMBERWULUH
+DSN03,Dusun Contoh 3 (fiktif),-8.156,112.927,68,"<LABEL KRB, ISI DARI my-location>",true,3,SUMBERWULUH
+DSN04,Dusun Contoh 4 (fiktif),-8.168,112.936,74,"<LABEL KRB, ISI DARI my-location>",true,4,SUMBERWULUH
+DSN05,Dusun Contoh 5 (fiktif),-8.18,112.945,80,"<LABEL KRB, ISI DARI my-location>",true,5,SUMBERWULUH
+DSN06,Dusun Contoh 6 (fiktif),-8.192,112.954,86,"<LABEL KRB, ISI DARI my-location>",true,6,SUMBERWULUH
+DSN07,Dusun Contoh 7 (fiktif),-8.204,112.963,92,"<LABEL KRB, ISI DARI my-location>",true,7,SUMBERWULUH
+DSN08,Dusun Contoh 8 (fiktif),-8.216,112.972,98,"<LABEL KRB, ISI DARI my-location>",true,8,SUMBERWULUH
+DSN09,Dusun Contoh 9 (fiktif),-8.228,112.981,104,"<LABEL KRB, ISI DARI my-location>",false,9,SUMBERWULUH
+DSN10,Dusun Contoh 10 (fiktif),-8.24,112.99,110,"<LABEL KRB, ISI DARI my-location>",false,10,SUMBERWULUH
+DSN11,Dusun Contoh 11 (fiktif),-8.252,112.999,116,"<LABEL KRB, ISI DARI my-location>",false,11,SUMBERWULUH
+DSN12,Dusun Contoh 12 (fiktif),-8.264,113.008,122,"<LABEL KRB, ISI DARI my-location>",false,12,SUMBERWULUH

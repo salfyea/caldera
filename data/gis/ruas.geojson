@@ -5,7 +5,7 @@
    "type": "Feature",
    "id": "ruas_1",
    "properties": {
-    "nama": "Ruas contoh 1 (fiktif)"
+    "nama": "Ruas Gladak Perak (geometri CONTOH, bukan data OSM)"
    },
    "geometry": {
     "type": "LineString",

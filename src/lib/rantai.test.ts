@@ -120,3 +120,32 @@ describe("kuota", () => {
     await expect(pakaiKuota(true, t)).rejects.toBeInstanceOf(KuotaHabis);
   });
 });
+
+import { ekstrakStatus, ekstrakVen } from "./magma/ekstrak";
+
+describe("pemetaan respons MAGMA v2 (bentuk dari dokumentasi publik, data fiktif)", () => {
+  const status = { url: "x", latest: [{ level: 1, status: "Normal", jumlah: 0, daftar_gunungapi: [] }, { level: 4, status: "Awas", jumlah: 1, daftar_gunungapi: [{ name: "Semeru", date: "2025-11-19" }] }] };
+  it("status-date: gunung demo ketemu, gunung lain tidak", () => {
+    expect(ekstrakStatus(status, "semeru")).toEqual({ teks: "Semeru: Level 4 (Awas), berlaku sejak 2025-11-19", id: "4|2025-11-19" });
+    expect(ekstrakStatus(status, "Merapi")).toBeNull();
+    expect(ekstrakStatus({ aneh: 1 }, "Semeru")).toBeNull();
+  });
+  it("ven/latest: hanya untuk gunung demo", () => {
+    const ven = { success: true, data: { id: "u1", code_ga: "SMR", nama_gunung_api: "Semeru", local_datetime: "2025-11-19 10:00", time_zone: "WIB" } };
+    expect(ekstrakVen(ven, "Semeru")?.id).toBe("u1");
+    expect(ekstrakVen(ven, "SMR")?.teks).toContain("Semeru");
+    expect(ekstrakVen(ven, "Merapi")).toBeNull();
+  });
+});
+
+describe("SMS simulasi tersimpan untuk dasbor", () => {
+  beforeEach(resetData);
+  it("kirimKejadian menulis SMS_SIMULASI dengan nomor tersamar", async () => {
+    const { kejadian } = await buatKejadian({ sumber: "simulasi", teksResmi: TEKS, idSumber: "sim", status: "SIMULASI" });
+    await kirimKejadian(kejadian.id, ["DSN01"]);
+    const l = await db.lini.findFirstOrThrow({ where: { jenis: "SMS_SIMULASI" } });
+    expect(l.keterangan).toContain(TEKS);
+    expect(l.keterangan).not.toContain("+628000000011");
+    expect(l.dusunKode).toBe("DSN01");
+  });
+});

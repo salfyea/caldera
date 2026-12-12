@@ -3,10 +3,10 @@
 Sudah ada dan lolos uji otomatis (vitest) serta uji manual lokal via curl: login + peran, token undangan, kejadian + anti-ganda + SHA-256, simulasi, SMS (mode simulasi), balasan YA/SUDAH, eskalasi menit 3/6, Peta Diam, Kabar Warga (sekali per perangkat), isian manual, ruas jalan, dropping 8 kategori, konfirmasi bantuan tiba (titik ambil tersembunyi sebelum konfirmasi), log audit, batas laju, rem kuota.
 
 **Belum / butuh manusia** (jangan dianggap selesai):
-1. Klien MAGMA + polling: kode ada dan diuji dengan mock, tetapi jalur endpoint (`MAGMA_PATH_*`) dan pemetaan bentuk respons ke teks resmi belum diisi. Tanpa itu worker tidak membuat kejadian ACTUAL. (Acan, dengan dokumentasi resmi.)
+1. Klien MAGMA + polling: login (query param), jalur endpoint v2, dan pemetaan status-date + ven/latest sudah mengikuti dokumentasi Postman publik, diuji dengan data fiktif berbentuk sama. BELUM diuji ke server asli: di `.env` baru `APP_ID` yang terisi; `MAGMA_BASE_URL` dan secret key belum ada. Teks kejadian ACTUAL disusun dari field resmi (nama, level, status, tanggal), belum teks VAR/rekomendasi kata per kata. (Acan)
 2. SMS ke HP nyata, webhook HTTPS, WireGuard: belum diuji. (Alifian)
 3. Deploy VPS + HTTPS + systemd: belum. (Alifian)
-4. Teks resmi simulasi Semeru 2021 (`data/simulasi/`): masih placeholder; salin apa adanya dari sumber publik. (Gian)
+4. Teks resmi simulasi Semeru 19 Nov 2025 (`data/simulasi/semeru-2025-11-19.json`): masih placeholder; salin apa adanya dari sumber publik. (Gian)
 5. Notebook Colab dan `data/gis/opsi_titik_*.json`: kerangka dan angka PLACEHOLDER sintetis, bukan hasil analisis. (Gian)
 6. Data dusun/kontak: sintetis. Nomor kontak palsu; ganti dengan HP anggota tim lewat CSV sebelum uji SMS.
 7. Panduan (`src/content/panduan.ts`): teks sementara; gambar belum ada. (Ridho)
@@ -15,3 +15,7 @@ Sudah ada dan lolos uji otomatis (vitest) serta uji manual lokal via curl: login
 10. Cek akhir: `gitleaks`, `npm audit` ulang, README final, video, checklist A13.
 
 **npm audit (`docs/audit/npm-audit.txt`)**: 5 high + 1 moderate, semuanya di dependensi transitif (`effect`, `deepmerge-ts` dari Prisma CLI; `postcss` dari Next). Perbaikannya butuh `--force` (perubahan besar), jadi sengaja belum dijalankan. Putuskan di T-36 dan catat alasannya di README.
+
+Pilot: lihat `docs/PILOT.md` (Desa Sumberwuluh, replay 19 Nov 2025; kesediaan pilot belum dikonfirmasi).
+
+SMS: di mode simulasi pesan tampil di "Kotak SMS simulasi" pada halaman Peta Diam, lengkap dengan tombol balas YA/SUDAH untuk demo tanpa HP.

@@ -64,7 +64,7 @@ export async function kirimKejadian(kejadianId: string, dusunKodes?: string[]) {
     for (const c of kontak) {
       const token = await buatUndangan(c.id);
       const teks = formatSmsKejadian({ kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` });
-      await kirimSms([c.nomor], teks);
+      await kirimSms([c.nomor], teks, { kejadianId, dusunKode: d.kode });
       await db.lini.create({ data: { kejadianId, jenis: "SMS_TERKIRIM", dusunKode: d.kode, keterangan: c.peran } });
     }
     if (kontak.length) terjadwal++;
@@ -79,7 +79,7 @@ export async function kirimUji(dusunKodes: string[], buatKejadianFn: () => Promi
   for (const kode of dusunKodes) {
     const kontak = await db.kontak.findMany({ where: { dusunKode: kode, peran: { in: ["R4", "R5"] } } });
     for (const c of kontak) {
-      await kirimSms([c.nomor], formatSmsUji(k.kode));
+      await kirimSms([c.nomor], formatSmsUji(k.kode), { kejadianId: k.id, dusunKode: kode });
       await db.lini.create({ data: { kejadianId: k.id, jenis: "SMS_TERKIRIM", dusunKode: kode, keterangan: `UJI ${c.peran}` } });
       terkirim++;
     }
@@ -92,6 +92,6 @@ export async function eskalasiSms(dusunKode: string, kejadianId: string) {
   const cadangan = await db.kontak.findMany({ where: { dusunKode, peran: "R5" } });
   for (const c of cadangan) {
     const token = await buatUndangan(c.id);
-    await kirimSms([c.nomor], formatSmsKejadian({ kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` }));
+    await kirimSms([c.nomor], formatSmsKejadian({ kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` }), { kejadianId, dusunKode });
   }
 }

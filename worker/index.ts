@@ -2,7 +2,7 @@
 import { prosesEskalasi } from "../src/lib/eskalasi";
 import { bacaCache, simpanCache } from "../src/lib/magma/cache";
 import { LoginDihentikan, magmaFetch, TerlaluSering } from "../src/lib/magma/client";
-import { ekstrakTeks } from "../src/lib/magma/ekstrak";
+import { ekstrakStatus, ekstrakVen } from "../src/lib/magma/ekstrak";
 import { berubah, buatKejadian } from "../src/lib/magma/kejadian";
 import { KuotaHabis } from "../src/lib/magma/quota";
 import { JADWAL_DETIK, JALUR } from "./jadwal";
@@ -18,8 +18,9 @@ async function poll(nama: keyof typeof JALUR, interval: number) {
     const lama = await bacaCache(nama);
     await simpanCache(nama, baru, interval);
     if ((nama === "statusDate" || nama === "venLatest") && lama && berubah(lama.data, baru)) {
-      const e = ekstrakTeks(baru);
-      if (!e) return console.warn(`[worker] ${nama}: bentuk respons belum dipetakan ke teks resmi, kejadian tidak dibuat`);
+      const gunung = process.env.MAGMA_GUNUNG_DEMO || "Semeru";
+      const e = nama === "statusDate" ? ekstrakStatus(baru, gunung) : ekstrakVen(baru, gunung);
+      if (!e) return; // perubahan bukan untuk gunung demo (atau bentuk tak dikenal): tidak ada kejadian
       const { baru: dibuat } = await buatKejadian({ sumber: nama, teksResmi: e.teks, idSumber: e.id, status: "ACTUAL" });
       if (dibuat) console.log(`[worker] kejadian baru dari ${nama}`);
     }

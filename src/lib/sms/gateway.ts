@@ -1,5 +1,6 @@
 import "server-only";
 import { samarkanNomor } from "../audit";
+import { db } from "../db";
 import { rateLimit } from "../rateLimit";
 
 /** +62 normalisasi: 08xx -> +628xx, 62xx -> +62xx. */
@@ -11,18 +12,21 @@ export function normalisasiNomor(n: string): string {
   return d;
 }
 
-export type KirimFn = (nomor: string[], teks: string) => Promise<void>;
+export type Meta = { kejadianId?: string; dusunKode?: string };
+export type KirimFn = (nomor: string[], teks: string, meta?: Meta) => Promise<void>;
 export const terkirimSimulasi: { nomor: string; teks: string }[] = [];
 
 /**
- * SMS_MODE=simulasi (bawaan): tidak ada SMS keluar, hanya dicatat di memori + log tersamar.
+ * SMS_MODE=simulasi (bawaan): tidak ada SMS keluar. Pesan disimpan di lini waktu (jenis SMS_SIMULASI, nomor tersamar)
+ * supaya tampil di dasbor BPBD dan bisa "dibalas" lewat tombol simulasi untuk demo tanpa HP.
  * SMS_MODE=gateway: POST {SMS_GATEWAY_URL}/message (SMS Gateway for Android, mode lokal, basic auth).
  */
-export const kirimSms: KirimFn = async (nomor, teks) => {
+export const kirimSms: KirimFn = async (nomor, teks, meta) => {
   const daftar = nomor.map(normalisasiNomor);
   if ((process.env.SMS_MODE ?? "simulasi") !== "gateway") {
     for (const n of daftar) {
       terkirimSimulasi.push({ nomor: n, teks });
+      await db.lini.create({ data: { kejadianId: meta?.kejadianId, dusunKode: meta?.dusunKode, jenis: "SMS_SIMULASI", keterangan: `${samarkanNomor(n)} | ${teks}` } });
       console.log(`[sms simulasi] ke ${samarkanNomor(n)} (${teks.length} karakter)`);
     }
     return;

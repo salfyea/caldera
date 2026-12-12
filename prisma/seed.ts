@@ -14,7 +14,7 @@ async function main() {
     await db.dusun.upsert({
       where: { kode: r.kode },
       create: { kode: r.kode, nama: r.nama, lat: +r.lat, lng: +r.lng, jumlahRumah: +r.jumlah_rumah, labelKrb: r.label_krb, diAreaCap: r.di_area_cap === "true", urutanKirim: +r.urutan_kirim, desaId: r.desa_id },
-      update: {},
+      update: { nama: r.nama, desaId: r.desa_id },
     });
   }
   if ((await db.kontak.count()) === 0) {
@@ -31,7 +31,7 @@ async function main() {
   ] as const;
   const h = await hash(sandi, { algorithm: 2 });
   for (const [email, peran, nama] of akun) {
-    await db.akun.upsert({ where: { email }, create: { email, peran, nama, hashSandi: h, desaId: peran === "R3" ? "DESA01" : null }, update: { hashSandi: h } });
+    await db.akun.upsert({ where: { email }, create: { email, peran, nama, hashSandi: h, desaId: peran === "R3" ? "SUMBERWULUH" : null }, update: { hashSandi: h } });
   }
   if (!process.env.SEED_SANDI) {
     fs.mkdirSync("data/privat", { recursive: true });
