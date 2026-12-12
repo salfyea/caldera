@@ -1,37 +1,120 @@
 "use client";
-import { useEffect, useState } from "react";
 
-type Item = { id: string; judul: string; teks: string; dibuatPada: string; dibacaPada: string | null };
-function kunciByte(s: string) { const value = s.replace(/-/g, "+").replace(/_/g, "/"); const b = atob(value.padEnd(Math.ceil(value.length / 4) * 4, "=")); return Uint8Array.from(b, (c) => c.charCodeAt(0)); }
-export function KotakNotifikasi({ endpoint, pushEndpoint, bacaSaja = false }: { endpoint: string; pushEndpoint: string; bacaSaja?: boolean }) {
+import { useCallback, useEffect, useState } from "react";
+import { KotakTeksResmi } from "@/components/KotakTeksResmi";
+import { TombolBesar } from "@/components/TombolBesar";
+import { jamWib } from "@/lib/waktu";
+
+type Item = {
+  id: string;
+  judul: string;
+  teks: string;
+  dibuatPada: string;
+  dibacaPada: string | null;
+};
+
+type Props = {
+  endpoint: string;
+  pushEndpoint: string;
+  bacaSaja?: boolean;
+};
+
+function kunciByte(s: string) {
+  const value = s.replace(/-/g, "+").replace(/_/g, "/");
+  const decoded = atob(value.padEnd(Math.ceil(value.length / 4) * 4, "="));
+  return Uint8Array.from(decoded, (c) => c.charCodeAt(0));
+}
+
+export function KotakNotifikasi({ endpoint, pushEndpoint, bacaSaja = false }: Props) {
   const [items, setItems] = useState<Item[]>([]);
   const [pesan, setPesan] = useState("");
-  const muat = async () => { const r = await fetch(endpoint, { cache: "no-store" }); if (r.ok) setItems((await r.json()).daftar); };
-  useEffect(() => { void muat(); const id = setInterval(() => void muat(), 30000); return () => clearInterval(id); }, [endpoint]);
+  const [galat, setGalat] = useState("");
+  const [memuat, setMemuat] = useState(true);
+
+  const muat = useCallback(async () => {
+    try {
+      const res = await fetch(endpoint, { cache: "no-store" });
+      if (!res.ok) throw new Error("Kabar belum bisa dimuat. Periksa sinyal, lalu coba lagi.");
+      const data = await res.json();
+      setItems(data.daftar);
+      setGalat("");
+    } catch (e) {
+      setGalat(e instanceof Error ? e.message : "Kabar belum bisa dimuat.");
+    } finally {
+      setMemuat(false);
+    }
+  }, [endpoint]);
+
+  useEffect(() => {
+    void muat();
+    const id = setInterval(() => void muat(), 30_000);
+    return () => clearInterval(id);
+  }, [muat]);
+
   async function aktifkan() {
     try {
-      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) throw new Error("Perangkat ini belum mendukung push web.");
-      const keyRes = await fetch("/api/push/key"); const { key } = await keyRes.json();
-      if (!key) throw new Error("Kunci push belum diatur di server.");
-      const izin = await Notification.requestPermission();
-      if (izin !== "granted") throw new Error("Izin notifikasi belum diberikan.");
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+        throw new Error("HP ini belum mendukung push web.");
+      }
+      const keyRes = await fetch("/api/push/key");
+      const { key } = await keyRes.json();
+      if (!key) throw new Error("Push belum diatur di server.");
+      if (await Notification.requestPermission() !== "granted") {
+        throw new Error("Izin notifikasi belum diberikan.");
+      }
       const reg = await navigator.serviceWorker.register("/sw.js");
       const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: kunciByte(key) });
-      const res = await fetch(pushEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sub.toJSON()) });
+      const res = await fetch(pushEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(sub.toJSON()),
+      });
       if (!res.ok) throw new Error("Langganan push gagal disimpan.");
-      setPesan("Notifikasi HP aktif. Pastikan izin notifikasi aplikasi juga aktif di pengaturan HP.");
-    } catch (e) { setPesan(e instanceof Error ? e.message : "Gagal mengaktifkan push."); }
+      setPesan("Notifikasi HP aktif. Periksa juga izin notifikasi di pengaturan HP.");
+    } catch (e) {
+      setPesan(e instanceof Error ? e.message : "Gagal mengaktifkan notifikasi HP.");
+    }
   }
-  async function baca(id: string) { await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) }); void muat(); }
-  return <section className="kartu tumpuk" aria-label="Notifikasi">
-    <h2 style={{ margin: 0 }}>Notifikasi</h2>
-    <button className="tombol kedua" type="button" onClick={aktifkan}>Aktifkan push di HP ini</button>
-    {pesan && <p role="status">{pesan}</p>}
-    {!items.length && <p>Belum ada notifikasi.</p>}
-    {items.map((n) => <article key={n.id} className="kartu tumpuk" style={{ borderLeft: n.dibacaPada ? undefined : "4px solid #b45309" }}>
-      <strong>{n.judul}</strong><small>{new Date(n.dibuatPada).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })} WIB</small>
-      <p style={{ whiteSpace: "pre-wrap", margin: 0 }}>{n.teks}</p>
-      {!bacaSaja && !n.dibacaPada && <button className="tombol kedua" type="button" onClick={() => baca(n.id)}>Tandai dibaca</button>}
-    </article>)}
-  </section>;
+
+  async function tandaiDibaca(id: string) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      if (!res.ok) throw new Error("Belum tersimpan. Periksa sinyal, lalu tekan lagi.");
+      await muat();
+    } catch (e) {
+      setGalat(e instanceof Error ? e.message : "Belum tersimpan.");
+    }
+  }
+
+  return (
+    <section className="tumpuk" aria-label="Notifikasi">
+      <div className="kartu tumpuk">
+        <h2 style={{ margin: 0, fontSize: 20 }}>Kabar di HP ini</h2>
+        <p className="kecil" style={{ margin: 0 }}>Izinkan notifikasi agar kabar baru dapat muncul tanpa membuka halaman ini.</p>
+        <TombolBesar varian="kedua" onClick={aktifkan}>Aktifkan notifikasi HP</TombolBesar>
+        {pesan && <p className="kartu" role="status" style={{ margin: 0 }}>{pesan}</p>}
+      </div>
+
+      {galat && <p className="galat" role="alert">{galat}</p>}
+      {memuat && <p className="kartu" role="status">Memuat kabar…</p>}
+      {!memuat && !galat && items.length === 0 && <p className="kartu">Belum ada kabar baru.</p>}
+
+      {items.map((n) => (
+        <article key={n.id} className="kartu tumpuk">
+          <div>
+            <strong>{n.judul}</strong>
+            <div className="kecil">{jamWib(n.dibuatPada)}{n.dibacaPada ? " · Sudah dibaca" : " · Baru"}</div>
+          </div>
+          <KotakTeksResmi teks={n.teks} />
+          {!bacaSaja && !n.dibacaPada && (
+            <TombolBesar varian="kedua" onClick={() => void tandaiDibaca(n.id)}>Tandai dibaca</TombolBesar>
+          )}
+        </article>
+      ))}
+    </section>
+  );
 }

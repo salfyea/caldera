@@ -5,7 +5,7 @@ import { useEffect } from "react";
 export function DaftarServiceWorker() {
   useEffect(() => {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register("/sw.js?v=3").catch(() => {});
     }
   }, []);
   return null;
