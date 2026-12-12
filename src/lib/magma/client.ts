@@ -15,11 +15,11 @@ export class TerlaluSering extends Error {
 }
 export class LoginDihentikan extends Error {}
 
-// Nama variabel: MAGMA_* (utama), APP_ID / APP_SECRET / SECRET_KEY diterima sebagai cadangan.
+// Nama variabel: MAGMA_* (utama); APP_ID, APP_SECRET, SECRET_KEY (huruf besar/kecil) diterima sebagai cadangan.
 const env = () => ({
   base: (process.env.MAGMA_BASE_URL ?? "").replace(/\/$/, ""),
-  id: process.env.MAGMA_APP_ID ?? process.env.APP_ID ?? "",
-  rahasia: process.env.MAGMA_SECRET_KEY ?? process.env.APP_SECRET ?? process.env.SECRET_KEY ?? "",
+  id: process.env.MAGMA_APP_ID ?? process.env.APP_ID ?? process.env.app_id ?? "",
+  rahasia: process.env.MAGMA_SECRET_KEY ?? process.env.APP_SECRET ?? process.env.SECRET_KEY ?? process.env.secret_key ?? "",
 });
 
 let fetchImpl: typeof fetch = (...a) => fetch(...a);
