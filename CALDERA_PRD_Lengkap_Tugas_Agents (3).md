@@ -2509,36 +2509,32 @@ Salf berpendapat dokumentasi API boleh dibaca (termasuk oleh coding agent) dan y
 
 ---
 
-# BAGIAN V. STATUS PENGERJAAN DAN SERAH TERIMA (SABTU 12 DES, ±21.00 WIB)
+# BAGIAN V. STATUS PENGERJAAN DAN SERAH TERIMA (MINGGU 13 DES, DINI HARI)
 
 > **Mulai dari sini kalau melanjutkan.** Untuk keadaan kode, bagian ini menang atas tabel tugas di A12.2 dan Bagian C/D/E, juga atas prompt tugas lama.
 
 ## V1. Ringkasan
 
-- Repo `salfyea/caldera` (private). Semua pekerjaan sampai malam ini sudah di `main`.
-- **Jalan di lokal:** login dan peran, masuk demo sekali klik, Mode Simulasi, SMS mode simulasi, balasan YA/SUDAH, eskalasi menit 3/6, Peta Diam, halaman kepala dusun, Kabar Warga, isian tanpa HP, ruas jalan, dropping, konfirmasi bantuan tiba, log audit, antrean notifikasi (push/email/WhatsApp, bawaan simulasi), mode arsip VAR tanpa polling.
-- **Tampilan:** desain "Kertas Kawung" di semua layar. Tanpa pita SIMULASI; asal data ditulis "Replay data historis 19 Nov 2025".
-- **Luring:** halaman kepala dusun dan warga tetap terbuka tanpa server sejak kunjungan pertama (diuji di Chrome, belum di HP).
-- **Sudah dicek:** `tsc`, 39 tes, build produksi.
-- **Dihapus:** layar Naskah Toa (SAAT-07, T-12).
+- Repo `salfyea/caldera` (private). Semua pekerjaan sudah di `main` dan ter-deploy ke https://caldera-tau.vercel.app.
+- **Jalan:** masuk demo, replay, Peta Diam, eskalasi, halaman kepala dusun, `/mulai` dan perkenalan warga, notifikasi aplikasi (kunci sudah dipasang), isian tanpa HP, ruas, opsi titik, dropping, konfirmasi bantuan, label zona KRB, log audit.
+- **Data pilot:** 12 dusun bernama fiktif di titik permukiman OSM sekitar Sumberwuluh; teks replay dari siaran pers ESDM 19 Nov (atau arsip VAR di laptop).
+- **Ambil data MAGMA langsung:** diuji sekali di laptop 13 Des (worker 60 detik: status, VEN, VAR, CAP; satu kejadian ACTUAL terbentuk dari VAR).
+- **Sudah dicek:** `tsc`, 42 tes, build Vercel, halaman dan API admin menolak tanpa login, pola rahasia di riwayat git (0 temuan, tanpa gitleaks).
+- README lengkap dan naskah video (`docs/VIDEO.md`) sudah ada.
 
-## V2. Yang belum selesai atau belum diuji
+## V2. Yang belum (perlu orang)
 
 | Prioritas | Pekerjaan | Pemilik | Catatan |
 |---|---|---|---|
-| 1 | VPS + HTTPS (T-29), proses `npm run start` dan `npm run worker` | Alifian | Menahan uji di HP, luring di HP, dan Web Push |
-| 1 | SMS ke HP nyata + webhook (`SMS_MODE=gateway`) | Alifian | Belum pernah diuji dengan gateway asli |
-| 1 | Uji dari ujung ke ujung di HP Android (T-30) | Gian | Belum dicoba tangan: **Sudah saya umumkan**, Bagikan WhatsApp, isian tanpa HP, kartu bantuan |
-| 1 | Video, README final, checklist A13 (T-33..T-35, T-38) | Ridho, Alifian | Naskah video Q3/Q5 sudah disesuaikan (tanpa Naskah Toa); cek juga sebutan pita SIMULASI |
-| 2 | Cek titik dusun di lapangan | Gian | Sekarang dari permukiman OSM sekitar Sumberwuluh dengan nama fiktif; `ruas.geojson` dan opsi titik masih di lokasi contoh lama |
-| 2 | Colab (T-21), `data/gis/opsi_titik_*.json`, `ruas.geojson` | Gian | Angka dan geometri masih contoh. Kalau tidak sempat, jangan tampilkan di video |
-| 2 | Teks `data/simulasi/semeru-2025-11-19.json` | Gian | Masih placeholder; terpakai bila `MAGMA_OFFLINE_SNAPSHOT` kosong |
-| 2 | Teks panduan 3 langkah (`src/content/panduan.ts`) | Ridho | Teks sementara; gambar memakai maskot Kenti |
-| 2 | Tinjau PR #6 dan #9 | Acan | Di-merge tanpa peninjau; `docs/AI.md` menyatakan keluaran AI ditinjau tim |
-| 3 | `gitleaks` ulang atas riwayat penuh; `npm audit` (5 high, 1 moderate) | Acan | Laporan di `docs/audit/` dibuat sebelum commit terbaru |
-| 3 | Layer KRB di Peta Diam (WMS, T-40) | Gian | WMS publik `/api/public/geohazard/map-layer/wms`, **tanpa token**, tetapi nama layer hanya diberikan panitia lewat jalur resmi (`/layers` selalu kosong). Tetap lewat server kita |
-
-Belum diputuskan: berkas `LICENSE` (R2 menunda); apakah menu Pengiriman serta email/WhatsApp disembunyikan karena tumpang tindih dengan SMS dan tombol Bagikan.
+| 1 | Notifikasi dan alur penuh di HP Android dan iPhone | Gian, semua | Belum pernah dicoba di HP asli |
+| 1 | Rekam video (`docs/VIDEO.md`) | Ridho | Butir 4 checklist meminta label SIMULASI terlihat: tambahkan saat mengedit |
+| 1 | Kirim sebelum 14 Des 00.00 WIB (target Minggu 20.00) | Alifian | Simpan bukti kirim |
+| 1 | Tanya panitia: izin Vercel; nama layer WMS KRB | Ridho | Vercel dan Prisma Postgres layanan proprietary |
+| 2 | Jalankan notebook `notebooks/pasca_jaringan_jalan.ipynb` di Colab | Gian | Angka opsi titik masih contoh |
+| 2 | Cek titik dusun dan teks panduan | Gian, Ridho | |
+| 2 | `gitleaks` atas riwayat terbaru; klon bersih di laptop lain | Acan | Butir 1 dan 7 checklist |
+| 3 | Berkas `LICENSE`; `npm audit` (perlu naik versi besar) | Tim | Ditunda |
+| 3 | Kredensial MAGMA habis 14 Des 07.00 WIB; arsip VAR hanya di laptop | Salwa | Cadangkan `data/privat/` |
 
 ## V3. Jadwal (usulan U3, Gian memutuskan)
 
@@ -2565,11 +2561,11 @@ Isi `.env` yang sering terlewat:
 | `NEXT_PUBLIC_PAKAI_MOCK` | `0` | Bawaan contoh `1`: layar menampilkan data tiruan |
 | `LOGIN_DEMO` | `1` | Tombol masuk demo tidak tampil |
 | `SMS_MODE` | `simulasi` | Di `gateway`, SMS benar-benar terkirim |
-| `MAGMA_OFFLINE_SNAPSHOT` | `data/privat/var-smr-2025-11-18_20.json` | Teks simulasi jadi placeholder |
+| `MAGMA_OFFLINE_SNAPSHOT` | `data/privat/var-smr-2025-11-18_20.json` | Teks replay dari siaran pers ESDM, bukan arsip VAR |
 
 Berkas arsip VAR dan kredensial **tidak ada di git**. Minta ke anggota tim lewat jalur pribadi (`docs/MAGMA_ARSIP.md`).
 
-**Urutan demo:** masuk sebagai Petugas BPBD → Putar simulasi → **Kirim SMS ke dusun** → masuk sebagai Kepala dusun → Saya sudah terima → Sudah saya umumkan → lihat warna di Peta Diam.
+**Urutan demo:** masuk sebagai Petugas BPBD → Putar simulasi → **Kirim kabar ke dusun** → masuk sebagai Kepala dusun → Saya sudah terima → Sudah saya umumkan → lihat warna di Peta Diam.
 
 ## V4c. Kanal kabar (keputusan Salwa, 12 Des malam; beri tahu tim)
 
@@ -2586,7 +2582,7 @@ Teks dari `my-location` (tanpa token), ditampilkan apa adanya di penanda Peta Di
 
 - `main` otomatis ter-deploy ke https://caldera-tau.vercel.app (`scripts/vercel-build.mjs`: skema disalin menjadi Postgres, `db push`, seed, `next build`).
 - Basis data: Prisma Postgres. Worker tidak ada di Vercel: eskalasi dan antrean berjalan **hanya saat Peta Diam dibuka** (`src/lib/detak.ts`).
-- Arsip VAR tidak ikut ter-deploy, jadi teks simulasi di Vercel adalah placeholder.
+- Arsip VAR tidak ikut ter-deploy, jadi teks replay di Vercel berasal dari siaran pers ESDM.
 - Belum ada izin tertulis panitia untuk Vercel (layanan proprietary).
 
 ## V5. Jebakan yang sudah ketahuan

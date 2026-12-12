@@ -18,6 +18,9 @@ Semua route memakai `api()` (format galat B5) dan memeriksa peran di server. Cek
 | POST /api/undangan | R1,R3 | Zod | - |
 | GET/POST /api/kades/:token(+/tanda, /isian-manual, /dropping/:id/konfirmasi) | token undangan (hash, 7 hari, dusunnya saja) | Zod, jumlah ≤ jumlah rumah | 60/menit per IP |
 | GET /api/peta-diam/:id | R1,R2 | - | - |
+| Halaman `/mulai` | publik, hanya nama dan kode dusun | - | - |
+| GET /api/warga/:kode/notifikasi, POST /api/warga/:kode/push | publik | alamat push hanya dari layanan push dikenal | 60 dan 10/menit per IP |
+| GET /api/push/key | publik (kunci publik saja) | - | - |
 | GET /api/warga/:kode, POST /api/warga/:kode/baca | publik | UUID perangkat, Zod | 60 dan 30/menit per IP |
 | POST /api/uji/sms | R1,R3 | Zod | - |
 | GET/POST /api/ruas | GET R2,R3; POST R2 | Zod, sumber 3-100, waktu tidak di masa depan | - |

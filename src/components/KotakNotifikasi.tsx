@@ -89,6 +89,7 @@ export function KotakNotifikasi({ endpoint, pushEndpoint, bacaSaja = false }: Pr
             <div className="kecil">{jamWib(n.dibuatPada)}{n.dibacaPada ? " · Sudah dibaca" : " · Baru"}</div>
           </div>
           <KotakTeksResmi teks={n.teks} />
+          <p className="kecil" style={{ margin: 0 }}>Teks resmi PVMBG. CALDERA bukan kanal peringatan resmi PVMBG.</p>
           {!bacaSaja && !n.dibacaPada && (
             <TombolBesar varian="kedua" onClick={() => void tandaiDibaca(n.id)}>Tandai dibaca</TombolBesar>
           )}
