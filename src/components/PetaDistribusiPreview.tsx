@@ -72,22 +72,26 @@ export function PetaDistribusiPreview() {
   }, [s,o]);
   const d = data?.skenario === s && data.opsi.option === o ? data : null;
   return <section id="preview-05d" className="kartu tumpuk" aria-labelledby="judul-05d">
-    <h2 id="judul-05d">Peta usulan titik bantuan</h2>
-    <p className="catatan">SIMULASI 05D · Draft untuk ditinjau petugas. Tidak menyatakan lokasi atau jalan bebas bahaya.</p>
-    <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-      <label>Skenario <select value={s} onChange={e => setS(e.target.value)}><option value="S0">S0 — tanpa penutupan tambahan</option><option value="S1">S1 — satu gangguan latihan</option><option value="S2">S2 — dua gangguan latihan</option></select></label>
-      <label>Opsi <select value={o} onChange={e => setO(e.target.value)}>{["A","B","C"].map(x => <option key={x}>{x}</option>)}</select></label>
-      <label><input type="checkbox" checked={grid} onChange={e => setGrid(e.target.checked)} /> Tampilkan grid permukiman</label>
+    <h2 id="judul-05d">Peta jangkauan titik bantuan</h2>
+    <p className="catatan">SIMULASI · Draf untuk ditinjau petugas. Tidak menyatakan lokasi atau jalan bebas bahaya.</p>
+    <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+      <div className="pilihan" role="group" aria-label="Jalan putus (latihan)">
+        {([["S0", "Tanpa jalan putus"], ["S1", "Satu putus"], ["S2", "Dua putus"]] as const).map(([v, l]) => <button key={v} type="button" aria-pressed={s === v} onClick={() => setS(v)}>{l}</button>)}
+      </div>
+      <div className="pilihan" role="group" aria-label="Opsi titik">
+        {["A", "B", "C"].map((x) => <button key={x} type="button" aria-pressed={o === x} onClick={() => setO(x)}>Opsi {x}</button>)}
+      </div>
+      <label className="tautan-kecil"><input type="checkbox" checked={grid} onChange={e => setGrid(e.target.checked)} /> Grid permukiman</label>
     </div>
     {error ? <p role="alert">{error}</p> : !d ? <p role="status">Memuat preview…</p> : <>
       <p className="kecil">{d.konteks ? `Kejadian terakhir ${d.konteks.kode} (${d.konteks.status}); ${d.konteks.tanggalAsliData ?? "tanggal sumber belum tersedia"}. ${d.konteks.reviewSumber === "REPLAY_PERLU_TINJAU_PETUGAS" ? "Replay perlu peninjauan petugas." : "Sumber perlu verifikasi."}` : "Belum ada kejadian; preview analisis mandiri."} Bukan rencana yang telah disetujui.</p>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}><strong>{angka(d.opsi.served_weight / d.totalPaket * 100)}% perkiraan kebutuhan terlayani</strong><span>{angka(d.opsi.unserved_weight)} ekuivalen rumah belum terlayani</span><span>{d.totalPaket} paket gabungan latihan</span></div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}><strong>{angka(d.opsi.served_weight / d.totalPaket * 100)}% perkiraan kebutuhan terlayani</strong><span>{angka(d.opsi.unserved_weight)} rumah (perkiraan) belum terlayani</span><span>{d.totalPaket} paket gabungan latihan</span></div>
       <Peta d={d} showGrid={grid} />
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
         {[10,20,30].map(t => <span key={t} style={{ borderBottom: `4px solid ${band(t)}` }}>{t === 10 ? "0–10" : t === 20 ? ">10–20" : ">20–30"} menit</span>)}
         <span>📦 Usulan titik</span><span>Garis hitam putus-putus: gangguan latihan</span>{grid && <span>Grid 100 m: ungu makin pekat = makin banyak bangunan terjangkau; abu gelap = 0%</span>}
       </div>
-      <p className="kecil">Waktu perjalanan satu arah menuju fasilitas melalui jaringan jalan, dengan estimasi kemiringan. Bukan radius lingkaran. Grid menunjukkan jangkauan, bukan jumlah bantuan yang benar-benar diterima. Hasil eksperimen berbeda dari baseline T-21.</p>
+      <p className="kecil">Waktu perjalanan satu arah menuju fasilitas melalui jaringan jalan, dengan estimasi kemiringan. Bukan radius lingkaran. Grid menunjukkan jangkauan, bukan jumlah bantuan yang benar-benar diterima. Dihitung dengan cara berbeda dari perbandingan opsi di atas, jadi angkanya tidak sama.</p>
       <ul>{d.opsi.sites.map(p => <li key={p.titik_id}>{p.name || p.titik_id}: {p.paket} paket direncanakan<br /><span className="kecil">{krbLengkap(p.krb)}</span></li>)}</ul>
       <p className="kecil">Zona KRB titik diambil dari MAGMA Indonesia, PVMBG (Geohazard Location Awareness). Zona di titik fasilitas tidak menilai jalan menuju ke sana.</p>
       <p className="kecil">Sumber: © OpenStreetMap contributors (ODbL); Google Open Buildings V3 dan GEM-15 v1.1 (CC BY 4.0; This dataset is produced by Google); BIG. Verifikasi izin redistribusi sebelum publikasi.</p>

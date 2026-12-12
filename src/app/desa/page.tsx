@@ -9,6 +9,8 @@ import { kirim, useData } from "@/lib/useData";
 type Desa = { dusun: { kode: string; nama: string; jumlahRumah: number; kontak: { id: string; peran: string; nama: string; nomor: string; lulusUji: boolean }[] }[] };
 type Drop = { dropping: (DroppingKartu & { dusunNama: string })[] };
 
+const PERAN: Record<string, string> = { R4: "Kepala dusun", R5: "Cadangan", R6: "Relawan" };
+
 export default function Page() {
   const d = useData<Desa>("/api/desa/dusun", 10);
   const b = useData<Drop>("/api/dropping", 10);
@@ -30,22 +32,30 @@ export default function Page() {
     <Dasbor judul="Dasbor desa">
       {pesan && <p className="kartu" role="status">{pesan}</p>}
       {tautan && <p className="kartu" style={{ overflowWrap: "anywhere" }}><strong>Tautan undangan (berlaku 7 hari, hanya tampil sekali):</strong><br />{tautan}</p>}
-      <section className="kartu tumpuk" aria-labelledby="dusun">
+      <section className="tumpuk" aria-labelledby="dusun">
         <h2 id="dusun">Dusun dan kontak</h2>
-        <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", minWidth: 640, borderCollapse: "collapse" }}>
-            <thead><tr><th align="left">Dusun</th><th align="left">Kontak</th><th align="left">Uji SMS</th><th></th></tr></thead>
-            <tbody>
-              {d.data?.dusun.map((x) => (
-                <tr key={x.kode} style={{ verticalAlign: "top" }}>
-                  <td><strong>{x.nama}</strong><div className="kecil">{x.jumlahRumah} rumah</div></td>
-                  <td>{x.kontak.map((k) => <div key={k.id}>{k.peran} · {k.nama} · {k.nomor} <button type="button" onClick={() => undang(k.id)} className="tombol kedua kecil-t" style={{ display: "inline-flex", margin: "0 0 6px 8px" }}>Buat undangan</button></div>)}</td>
-                  <td>{x.kontak.filter((k) => k.peran !== "R6").map((k) => <div key={k.id}><span className="badge" style={k.lulusUji ? { background: "var(--st-umum)", color: "#fff" } : { background: "var(--st-diam-lembut)", color: "var(--st-diam-tua)" }}>{k.lulusUji ? "✓ Lulus" : "! Belum lulus"}</span></div>)}</td>
-                  <td><TombolBesar className="kecil-t" onClick={() => uji(x.kode)}>Uji SMS (simulasi)</TombolBesar></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))" }}>
+          {d.data?.dusun.map((x) => {
+            const diuji = x.kontak.filter((k) => k.peran !== "R6");
+            const lulus = diuji.filter((k) => k.lulusUji).length;
+            return (
+              <article key={x.kode} className="kartu tumpuk">
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "baseline" }}>
+                  <strong>{x.nama}</strong><span className="kecil">{x.jumlahRumah} rumah</span>
+                </div>
+                {x.kontak.map((k) => (
+                  <div key={k.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                    <span style={{ display: "grid", minWidth: 0 }}><b style={{ fontSize: 14 }}>{k.nama}</b><span className="kecil">{PERAN[k.peran] ?? k.peran} · {k.nomor}</span></span>
+                    <button type="button" onClick={() => undang(k.id)} className="tombol kedua kecil-t" style={{ fontSize: 13, minHeight: 40 }}>Undang</button>
+                  </div>
+                ))}
+                <details className="lipat">
+                  <summary>Uji SMS: {lulus}/{diuji.length} lulus</summary>
+                  <TombolBesar varian="kedua" className="kecil-t" onClick={() => uji(x.kode)}>Uji SMS (simulasi)</TombolBesar>
+                </details>
+              </article>
+            );
+          })}
         </div>
         {d.galat && <p className="galat">{d.galat.pesan}</p>}
       </section>

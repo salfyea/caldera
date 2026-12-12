@@ -15,11 +15,14 @@ export default async function Page() {
       <Kepala atas="Untuk warga" judul="Pilih dusun Anda" kanan={<Kenti pose="melambai" ukuran={84} />} />
       <main className="halaman tumpuk">
         {dusun.length === 0 && <p className="kartu">Belum ada daftar dusun.</p>}
-        {dusun.map((d) => (
-          <Link key={d.kode} className="tombol kedua" href={`/w/${encodeURIComponent(d.kode)}`}>
-            <Ikon nama="pin" />{d.nama}
-          </Link>
-        ))}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
+          {dusun.map((d) => (
+            <Link key={d.kode} className="tombol kedua" style={{ justifyContent: "flex-start", padding: "0 12px", fontSize: 14 }} href={`/w/${encodeURIComponent(d.kode)}`}>
+              <Ikon nama="pin" />{d.nama.replace(/\s*\(fiktif\)/i, "").replace(/^Dusun\s+/i, "")}
+            </Link>
+          ))}
+        </div>
+        {dusun.length > 0 && <p className="kecil tengah">Nama dusun di demo ini fiktif.</p>}
       </main>
     </>
   );

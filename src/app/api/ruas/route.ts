@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 import { api, bacaJson, GalatServer, ok } from "@/lib/http";
 import { RuasReq } from "@/lib/schema";
 
-type Geo = { features: { id?: string; geometry: { type: "LineString"; coordinates: [number, number][] } }[] };
+type Geo = { features: { id?: string; properties?: { nama?: string }; geometry: { type: "LineString"; coordinates: [number, number][] } }[] };
 const muatGeo = (): Geo => JSON.parse(fs.readFileSync(path.join(process.cwd(), "data/gis/ruas.geojson"), "utf-8"));
 
 /** PASCA-01. Status jalan SELALU diisi manusia dengan sumber dan waktu. */
@@ -36,6 +36,6 @@ export const GET = api(async (req) => {
       geometry: r.geom,
       properties: { id: r.id, status: r.status, sumber: r.sumber, waktu: r.waktu.toISOString(), pengisi: akun.find((a) => a.id === r.pengisiId)?.nama ?? "-", simulasi: true },
     })),
-    semuaRuas: semua.features.map((f) => ({ type: "Feature", id: f.id, geometry: f.geometry, properties: {} })),
+    semuaRuas: semua.features.map((f) => ({ type: "Feature", id: f.id, geometry: f.geometry, properties: { nama: f.properties?.nama ?? f.id } })),
   });
 });

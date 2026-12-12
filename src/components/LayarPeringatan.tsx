@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Atribusi } from "@/components/Atribusi";
+import { Ikon } from "@/components/Ikon";
+import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { TombolBesar } from "@/components/TombolBesar";
 import type { AtribusiT } from "@/lib/schema";
 
@@ -37,18 +39,20 @@ export function LayarPeringatan({ status, teksResmi, atribusi, baca, tutup }: Pr
   return (
     <dialog ref={dialog} className="layar" aria-labelledby="judul-layar" onCancel={(e) => { e.preventDefault(); tutup(); }}>
       <div className="layar-bingkai">
-        <header>
+        <header className="layar-atas">
+          <span className="layar-ikon"><Ikon nama="toa" ukuran={28} /></span>
           {status !== "ACTUAL" && <p className="layar-label">{status === "SIMULASI" ? "SIMULASI, BUKAN STATUS RESMI" : "UJI COBA"}</p>}
           <h1 id="judul-layar">Kabar resmi baru</h1>
         </header>
-        <div className="layar-isi" tabIndex={0}>
-          <p className="layar-teks">{teksResmi}</p>
+        <div className="layar-isi">
+          <KotakTeksResmi teks={teksResmi} />
           <Atribusi atribusi={atribusi} />
-          <p className="kecil">CALDERA bukan kanal peringatan resmi PVMBG.</p>
         </div>
-        {galat && <p className="layar-label" role="alert">{galat}</p>}
-        <TombolBesar autoFocus onClick={() => void sudahBaca()}>Saya sudah baca</TombolBesar>
-        <button type="button" className="layar-tutup" onClick={tutup}>Tutup dulu</button>
+        <div className="layar-bawah">
+          {galat && <p className="galat" role="alert">{galat}</p>}
+          <TombolBesar autoFocus ikon={<Ikon nama="centang" ukuran={22} />} onClick={() => void sudahBaca()}>Saya sudah baca</TombolBesar>
+          <button type="button" className="layar-tutup" onClick={tutup}>Tutup dulu</button>
+        </div>
       </div>
     </dialog>
   );

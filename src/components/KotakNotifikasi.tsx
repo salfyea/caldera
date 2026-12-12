@@ -69,6 +69,20 @@ export function KotakNotifikasi({ endpoint, pushEndpoint, bacaSaja = false }: Pr
     }
   }
 
+  const kartu = (n: Item) => (
+    <article key={n.id} className="kartu tumpuk">
+      <div>
+        <strong>{n.judul}</strong>
+        <div className="kecil">{jamWib(n.dibuatPada)}{n.dibacaPada ? " · Sudah dibaca" : " · Baru"}</div>
+      </div>
+      <KotakTeksResmi teks={n.teks} />
+      <p className="kecil" style={{ margin: 0 }}>Teks resmi PVMBG. CALDERA bukan kanal peringatan resmi PVMBG.</p>
+      {!bacaSaja && !n.dibacaPada && (
+        <TombolBesar varian="kedua" onClick={() => void tandaiDibaca(n.id)}>Tandai dibaca</TombolBesar>
+      )}
+    </article>
+  );
+
   return (
     <section className="tumpuk" aria-label="Notifikasi">
       <div className="kartu tumpuk">
@@ -82,19 +96,13 @@ export function KotakNotifikasi({ endpoint, pushEndpoint, bacaSaja = false }: Pr
       {memuat && <p className="kartu" role="status">Memuat kabar…</p>}
       {!memuat && !galat && items.length === 0 && <p className="kartu">Belum ada kabar baru.</p>}
 
-      {items.map((n) => (
-        <article key={n.id} className="kartu tumpuk">
-          <div>
-            <strong>{n.judul}</strong>
-            <div className="kecil">{jamWib(n.dibuatPada)}{n.dibacaPada ? " · Sudah dibaca" : " · Baru"}</div>
-          </div>
-          <KotakTeksResmi teks={n.teks} />
-          <p className="kecil" style={{ margin: 0 }}>Teks resmi PVMBG. CALDERA bukan kanal peringatan resmi PVMBG.</p>
-          {!bacaSaja && !n.dibacaPada && (
-            <TombolBesar varian="kedua" onClick={() => void tandaiDibaca(n.id)}>Tandai dibaca</TombolBesar>
-          )}
-        </article>
-      ))}
+      {items.slice(0, 1).map((n) => kartu(n))}
+      {items.length > 1 && (
+        <details className="lipat">
+          <summary>Kabar sebelumnya ({items.length - 1})</summary>
+          <div className="tumpuk">{items.slice(1).map((n) => kartu(n))}</div>
+        </details>
+      )}
     </section>
   );
 }

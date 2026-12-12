@@ -13,6 +13,7 @@ import { PenandaLuring } from "@/components/StatusMuat";
 import { TitikAmbil } from "@/components/TitikAmbil";
 import { TombolBesar } from "@/components/TombolBesar";
 import { useWarga } from "@/lib/useWarga";
+import { jamWib } from "@/lib/waktu";
 
 const KUNCI_KENALAN = "caldera:kenalan-selesai";
 const kunciLayar = (kejadianId: string) => `caldera:layar:${kejadianId}`;
@@ -82,34 +83,20 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
       <Kepala atas="Kabar Warga" judul={data.dusun.nama} />
       <main className="halaman">
         <PenandaLuring waktu={disimpan} />
-        <PanduanTigaLangkah peran="warga" />
 
         {!kabar ? (
-          <div className="tumpuk tengah"><Kenti pose="tidur" ukuran={160} className="ayun" alt="Kenti, maskot CALDERA, sedang tidur" /><h2>Belum ada kabar baru.</h2></div>
+          <div className="tumpuk tengah"><Kenti pose="tidur" ukuran={150} className="ayun" alt="Kenti, maskot CALDERA, sedang tidur" /><h2>Belum ada kabar baru.</h2></div>
         ) : (
           <>
+            <section className="kartu baris-ikon" role="status">
+              <span className="ubin"><Ikon nama={sudah.BACA ? "centang" : "toa"} ukuran={24} /></span>
+              <div>
+                <strong>{sudah.BACA ? "Sudah Anda baca" : "Ada kabar resmi baru"}</strong>
+                <span className="kecil">Masuk {jamWib(data.atribusi.waktuData)}{sudah.DI_TITIK_KUMPUL ? " · Anda sudah di titik kumpul" : ""}</span>
+              </div>
+            </section>
             <KotakTeksResmi teks={kabar.teksResmi} sha256={kabar.sha256} />
             <Atribusi atribusi={data.atribusi} />
-            {galat && <p className="galat" role="alert">{galat}</p>}
-            <div className="tumpuk">
-              <TombolBesar
-                ikon={<Ikon nama="centang" ukuran={24} />}
-                disabled={sudah.BACA || status === "luring"}
-                onClick={() => tekan("BACA")}
-              >
-                {sudah.BACA ? "Terima kasih, sudah tercatat" : "Saya sudah baca"}
-              </TombolBesar>
-              {sudah.BACA && (
-                <TombolBesar
-                  varian="kedua"
-                  ikon={<Ikon nama="pin" />}
-                  disabled={sudah.DI_TITIK_KUMPUL || status === "luring"}
-                  onClick={() => tekan("DI_TITIK_KUMPUL")}
-                >
-                  {sudah.DI_TITIK_KUMPUL ? "Terima kasih, sudah tercatat" : "Saya sudah di titik kumpul"}
-                </TombolBesar>
-              )}
-            </div>
           </>
         )}
 
@@ -118,16 +105,32 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
           {data.titikKumpul.length === 0 ? (
             <p className="kartu">Belum ada titik kumpul yang ditetapkan BPBD.</p>
           ) : (
-            <ul className="kartu" style={{ margin: 0, paddingLeft: 20 }}>
-              {data.titikKumpul.map((t) => (
-                <li key={t.nama}>{t.nama}</li>
-              ))}
-            </ul>
+            data.titikKumpul.map((t) => (
+              <article key={t.nama} className="kartu baris-ikon">
+                <span className="ubin"><Ikon nama="pin" ukuran={24} /></span>
+                <div>
+                  <strong>{t.nama}</strong>
+                  <a className="tautan-kecil" href={`https://www.openstreetmap.org/?mlat=${t.lat}&mlon=${t.lng}#map=17/${t.lat}/${t.lng}`} target="_blank" rel="noopener noreferrer">Buka di peta</a>
+                </div>
+              </article>
+            ))
           )}
         </section>
 
         <TitikAmbil titik={data.titikAmbil} />
         <Link className="tombol kedua" href={`/w/${kodeDusun}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>
+        <PanduanTigaLangkah peran="warga" otomatis={!kabar} />
+
+        {kabar && !(sudah.BACA && sudah.DI_TITIK_KUMPUL) && (
+          <div className="bilah-aksi">
+            {galat && <p className="galat" role="alert">{galat}</p>}
+            {!sudah.BACA ? (
+              <TombolBesar ikon={<Ikon nama="centang" ukuran={22} />} disabled={status === "luring"} onClick={() => tekan("BACA")}>Saya sudah baca</TombolBesar>
+            ) : (
+              <TombolBesar ikon={<Ikon nama="pin" />} disabled={status === "luring"} onClick={() => tekan("DI_TITIK_KUMPUL")}>Saya sudah di titik kumpul</TombolBesar>
+            )}
+          </div>
+        )}
       </main>
     </>
   );
