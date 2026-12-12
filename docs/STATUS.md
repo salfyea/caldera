@@ -14,7 +14,7 @@ Sudah ada dan lolos uji otomatis (vitest) serta uji manual lokal via curl: login
 7. Panduan (`src/content/panduan.ts`): teks sementara; gambar belum ada. (Ridho)
 8. Fitur Sebaiknya/Bisa (Web Push, WMS KRB, latihan UJI + rapor, foto, persetujuan rencana, poster QR, dll.) tidak dikerjakan sesuai aturan prioritas.
 9. Tidak ada klaim "AI-powered" di aplikasi. Penggunaan asisten AI dicatat di docs/AI.md.
-10. Cek akhir: `gitleaks`, `npm audit` ulang, README final, video, checklist A13.
+10. Cek akhir: `gitleaks` sudah bersih untuk diff staged dan riwayat saat pemeriksaan (`docs/audit/gitleaks.txt`); `npm audit` masih 5 high + 1 moderate, butuh keputusan pembaruan mayor. README final, video, dan checklist A13 belum selesai.
 
 **npm audit (`docs/audit/npm-audit.txt`)**: 5 high + 1 moderate, semuanya di dependensi transitif (`effect`, `deepmerge-ts` dari Prisma CLI; `postcss` dari Next). Perbaikannya butuh `--force` (perubahan besar), jadi sengaja belum dijalankan. Putuskan di T-36 dan catat alasannya di README.
 
@@ -22,4 +22,4 @@ Pilot: lihat `docs/PILOT.md` (Desa Sumberwuluh, replay 19 Nov 2025; kesediaan pi
 
 SMS: di mode simulasi pesan tampil di "Kotak SMS simulasi" pada halaman Peta Diam, lengkap dengan tombol balas YA/SUDAH untuk demo tanpa HP.
 
-Backend 12 Des: balasan SMS kini terikat pada kontak yang benar-benar mendapat kiriman untuk kejadian itu; kontak cadangan baru dapat menjawab setelah SMS eskalasi. Pengiriman yang terputus diulang per kontak, `Retry-After` disimpan lintas restart, dan admin dapat membaca 30 log audit terbaru. Setelah mengambil perubahan skema, jalankan `npm run db:generate` dan `npm run db:push` pada basis data lokal/demo sebelum worker dinyalakan.
+Backend 12 Des: balasan SMS kini terikat pada kontak yang benar-benar mendapat kiriman untuk kejadian itu; kontak cadangan baru dapat menjawab setelah SMS eskalasi. Pengiriman yang terputus diulang per kontak, `Retry-After` disimpan lintas restart, dan admin dapat membaca log audit di `/admin/log`. Setelah mengambil perubahan skema, jalankan `npm run db:generate` dan `npm run db:push` pada basis data lokal/demo sebelum worker dinyalakan.

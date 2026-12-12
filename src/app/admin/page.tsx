@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Dasbor } from "@/components/Dasbor";
 import { useData } from "@/lib/useData";
 
@@ -21,6 +22,7 @@ export default function Page() {
       </section>
       <section className="kartu tumpuk">
         <h2 style={{ margin: 0, fontSize: 20 }}>Log audit terbaru</h2>
+        <Link href="/admin/log">Lihat seluruh log audit</Link>
         {audit.data ? audit.data.log.length ? (
           <ol style={{ margin: 0, paddingLeft: 24 }}>
             {audit.data.log.map((l) => <li key={l.id} style={{ marginBottom: 12, overflowWrap: "anywhere" }}>
