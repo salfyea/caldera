@@ -29,6 +29,8 @@ export const GET = api(async (req) => {
     const hasil = bacaHasilVar(snapshot.data, q.code, { awal: q.start_date, akhir: q.end_date, arsip: true });
     return ok({ ...hasil, atribusi: bangunAtribusi({ waktuData: hasil.laporan.at(0)?.tanggal ?? q.end_date, diambilPada: snapshot.diambilPada, segarSampai: new Date(0), simulasi: false }), arsipLokal: true });
   }
+  // Mode arsip berarti tidak pernah memanggil MAGMA, juga saat berkas arsipnya tidak ada di server ini.
+  if (process.env.MAGMA_OFFLINE_SNAPSHOT) throw new GalatServer("TIDAK_ADA", "Arsip VAR tidak tersedia di server ini");
   const key = `var:${q.code}:${q.start_date}:${q.end_date}:${q.page}`;
   let cache = await bacaCache(key);
   if (!cache?.segar) {

@@ -1,5 +1,6 @@
 import { cekPeran } from "@/lib/auth/akses";
 import { db } from "@/lib/db";
+import { detakTanpaWorker } from "@/lib/detak";
 import { atribusiKejadian } from "@/lib/domain";
 import { api, GalatServer, ok } from "@/lib/http";
 
@@ -8,6 +9,7 @@ type Status = "BELUM_DIKIRIM" | "DITERIMA" | "DIUMUMKAN" | "DIAM";
 /** SAAT-11. Warna = status tanda terima, bukan status gunung. `aktif` = kejadian terbaru. */
 export const GET = api(async (req, ctx: { params: Promise<{ kejadianId: string }> }) => {
   await cekPeran(req, ["R1", "R2"]);
+  detakTanpaWorker();
   const { kejadianId } = await ctx.params;
   const k = kejadianId === "aktif"
     ? await db.kejadian.findFirst({ where: { status: { in: ["ACTUAL", "SIMULASI"] } }, orderBy: { dibuatPada: "desc" } })
