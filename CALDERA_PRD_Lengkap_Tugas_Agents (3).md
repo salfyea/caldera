@@ -2571,6 +2571,13 @@ Berkas arsip VAR dan kredensial **tidak ada di git**. Minta ke anggota tim lewat
 
 **Urutan demo:** masuk sebagai Petugas BPBD → Putar simulasi → **Kirim SMS ke dusun** → masuk sebagai Kepala dusun → Saya sudah terima → Sudah saya umumkan → lihat warna di Peta Diam.
 
+## V4c. Kanal kabar (keputusan Salwa, 12 Des malam; beri tahu tim)
+
+- **Kanal utama: notifikasi aplikasi (Web Push).** SMS asli tidak dikejar untuk lomba; SMS tetap mode simulasi dan disebut cadangan yang belum diuji. Jangan klaim kabar tetap masuk tanpa internet.
+- Warga mulai dari `/mulai` (pilih dusun) lalu perkenalan tiga langkah: privasi, pasang di layar utama, notifikasi.
+- Isi notifikasi tidak memuat teks resmi (supaya tidak terpotong); teks lengkap ada di halaman yang dibuka.
+- Belum diuji di HP asli.
+
 ## V4a. Label zona KRB per dusun
 
 Teks dari `my-location` (tanpa token), ditampilkan apa adanya di penanda Peta Diam dan daftar "perlu didatangi". Isi ulang: `npm run krb` (di Vercel otomatis saat build). Mengikuti koordinat dusun, yang sekarang masih contoh. Tanpa data **bukan** berarti aman.

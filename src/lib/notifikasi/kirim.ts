@@ -59,7 +59,7 @@ async function kirimPush(jenis: string, id: string, title: string, body: string,
   let terkirim = 0;
   for (const s of subs) {
     try {
-      await sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ title, body: body.slice(0, 180), url }), { TTL: 3600, urgency: "high" });
+      await sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ title, body, url }), { TTL: 3600, urgency: "high" });
       terkirim++;
     } catch (e) {
       const code = (e as { statusCode?: number }).statusCode;
@@ -72,15 +72,20 @@ async function kirimPush(jenis: string, id: string, title: string, body: string,
 
 export async function prosesPengiriman(limit = 30) {
   const now = new Date();
-  const daftar = await db.pengirimanNotifikasi.findMany({ where: { kanal: { not: "SMS" }, status: { in: ["PENDING", "WAITING", "SENDING"] }, cobaPada: { lte: now } }, orderBy: { cobaPada: "asc" }, take: limit });
+  const daftar = await db.pengirimanNotifikasi.findMany({ where: { kanal: { not: "SMS" }, status: { in: ["PENDING", "WAITING", "SENDING"] }, cobaPada: { lte: now } }, orderBy: [{ status: "asc" }, { cobaPada: "asc" }], take: limit });
   for (const p of daftar) {
     const claimed = await db.pengirimanNotifikasi.updateMany({ where: { id: p.id, status: p.status, cobaPada: { lte: now } }, data: { status: "SENDING", cobaPada: new Date(Date.now() + 60000), percobaan: { increment: 1 } } });
     if (!claimed.count) continue;
     try {
       const n = await db.notifikasi.findUniqueOrThrow({ where: { id: p.notifikasiId } });
+      // Kabar lama tidak dikirim sebagai notifikasi ke HP yang baru berlangganan.
+      if (p.kanal === "PUSH" && Date.now() - n.dibuatPada.getTime() > 3600_000) {
+        await db.pengirimanNotifikasi.update({ where: { id: p.id }, data: { status: "FAILED", kodeGalat: "KEDALUWARSA" } });
+        continue;
+      }
       let status: "SENT" | "SIMULATED" | "WAITING" = "WAITING";
       const url = n.penerimaJenis === "KONTAK" ? `${baseUrl()}/k/${await buatUndangan(n.penerimaId)}` : n.penerimaJenis === "DUSUN" ? `${baseUrl()}/w/${encodeURIComponent(n.penerimaId)}` : `${baseUrl()}/notifikasi`;
-      if (p.kanal === "PUSH") status = await kirimPush(n.penerimaJenis, n.penerimaId, n.judul, n.teks, url);
+      if (p.kanal === "PUSH") status = await kirimPush(n.penerimaJenis, n.penerimaId, n.judul, "Ada kabar resmi baru. Buka untuk membaca teks lengkapnya.", url);
       if (p.kanal === "EMAIL") {
         const to = n.penerimaJenis === "KONTAK" ? (await db.kontak.findUnique({ where: { id: n.penerimaId } }))?.email : (await db.akun.findUnique({ where: { id: n.penerimaId } }))?.email;
         if (to) status = await kirimEmail(to, n.judul, `${n.teks}\n\nBuka: ${url}`, p.id);

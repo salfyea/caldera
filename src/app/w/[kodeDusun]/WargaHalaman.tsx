@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Atribusi } from "@/components/Atribusi";
 import { Ikon } from "@/components/Ikon";
+import { KenalanWarga } from "@/components/KenalanWarga";
 import { Kenti, Kepala } from "@/components/Merek";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { PanduanTigaLangkah } from "@/components/PanduanTigaLangkah";
@@ -12,7 +13,7 @@ import { TitikAmbil } from "@/components/TitikAmbil";
 import { TombolBesar } from "@/components/TombolBesar";
 import { useWarga } from "@/lib/useWarga";
 
-const KUNCI_PRIVASI = "caldera:privasi-dilihat";
+const KUNCI_KENALAN = "caldera:kenalan-selesai";
 
 export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   const { data, status, disimpan, sudah, catat } = useWarga(kodeDusun);
@@ -20,26 +21,18 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   const [galat, setGalat] = useState<string | null>(null);
 
   useEffect(() => {
-    setPrivasi(localStorage.getItem(KUNCI_PRIVASI) !== "1");
+    setPrivasi(localStorage.getItem(KUNCI_KENALAN) !== "1");
   }, []);
 
   if (privasi) {
     return (
-      <main className="halaman tengah" style={{ paddingTop: 32 }}>
-        <Kenti pose="melambai" ukuran={200} className="naik-anim" alt="Kenti melambai" />
-        <h1>Sebelum mulai</h1>
-        <p className="kartu">
-          Halaman ini tidak meminta nama, nomor HP, atau lokasi Anda. Kami hanya menghitung berapa HP yang sudah membaca.
-        </p>
-        <TombolBesar
-          onClick={() => {
-            localStorage.setItem(KUNCI_PRIVASI, "1");
-            setPrivasi(false);
-          }}
-        >
-          Saya mengerti, tampilkan kabar
-        </TombolBesar>
-      </main>
+      <KenalanWarga
+        kodeDusun={kodeDusun}
+        selesai={() => {
+          localStorage.setItem(KUNCI_KENALAN, "1");
+          setPrivasi(false);
+        }}
+      />
     );
   }
 

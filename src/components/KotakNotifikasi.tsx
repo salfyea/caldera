@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { TombolBesar } from "@/components/TombolBesar";
+import { aktifkanPush } from "@/lib/pushKlien";
 import { jamWib } from "@/lib/waktu";
 
 type Item = {
@@ -18,12 +19,6 @@ type Props = {
   pushEndpoint: string;
   bacaSaja?: boolean;
 };
-
-function kunciByte(s: string) {
-  const value = s.replace(/-/g, "+").replace(/_/g, "/");
-  const decoded = atob(value.padEnd(Math.ceil(value.length / 4) * 4, "="));
-  return Uint8Array.from(decoded, (c) => c.charCodeAt(0));
-}
 
 export function KotakNotifikasi({ endpoint, pushEndpoint, bacaSaja = false }: Props) {
   const [items, setItems] = useState<Item[]>([]);
@@ -53,23 +48,7 @@ export function KotakNotifikasi({ endpoint, pushEndpoint, bacaSaja = false }: Pr
 
   async function aktifkan() {
     try {
-      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
-        throw new Error("HP ini belum mendukung push web.");
-      }
-      const keyRes = await fetch("/api/push/key");
-      const { key } = await keyRes.json();
-      if (!key) throw new Error("Push belum diatur di server.");
-      if (await Notification.requestPermission() !== "granted") {
-        throw new Error("Izin notifikasi belum diberikan.");
-      }
-      const reg = await navigator.serviceWorker.register("/sw.js");
-      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: kunciByte(key) });
-      const res = await fetch(pushEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(sub.toJSON()),
-      });
-      if (!res.ok) throw new Error("Langganan push gagal disimpan.");
+      await aktifkanPush(pushEndpoint);
       setPesan("Notifikasi HP aktif. Periksa juga izin notifikasi di pengaturan HP.");
     } catch (e) {
       setPesan(e instanceof Error ? e.message : "Gagal mengaktifkan notifikasi HP.");
