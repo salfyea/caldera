@@ -2527,7 +2527,7 @@ Salf berpendapat dokumentasi API boleh dibaca (termasuk oleh coding agent) dan y
 
 | Prioritas | Pekerjaan | Pemilik | Catatan |
 |---|---|---|---|
-| 1 | Notifikasi dan alur penuh di HP Android dan iPhone | Gian, semua | Belum pernah dicoba di HP asli |
+| 1 | Alur penuh di HP Android dan iPhone | Gian, semua | Notifikasi masuk di satu HP (13 Des, Salwa); layar peringatan penuh dan HP lain belum dicoba |
 | 1 | Rekam video (`docs/VIDEO.md`) | Ridho | Butir 4 checklist meminta label SIMULASI terlihat: tambahkan saat mengedit |
 | 1 | Kirim sebelum 14 Des 00.00 WIB (target Minggu 20.00) | Alifian | Simpan bukti kirim |
 | 1 | Tanya panitia: izin Vercel; nama layer WMS KRB | Ridho | Vercel dan Prisma Postgres layanan proprietary |
