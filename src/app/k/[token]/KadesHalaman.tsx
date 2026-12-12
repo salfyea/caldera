@@ -82,11 +82,6 @@ export function KadesHalaman({ token }: { token: string }) {
             <section className="tumpuk">
               <p className="label">Setelah menerima, lakukan ini</p>
               <nav className="daftar" aria-label="Menu kepala dusun">
-                <Link className="baris" href={`/k/${token}/toa`}>
-                  <span className="ubin"><Ikon nama="toa" ukuran={24} /></span>
-                  <span><b>Buka Naskah Toa</b><span className="kecil">Huruf besar untuk dibacakan</span></span>
-                  <Ikon nama="lanjut" />
-                </Link>
                 <button type="button" className="baris" onClick={() => setBagikan((b) => !b)} aria-expanded={bagikan}>
                   <span className="ubin"><Ikon nama="bagikan" ukuran={24} /></span>
                   <span><b>Bagikan ke grup WhatsApp</b><span className="kecil">Teks resmi utuh, siap dikirim</span></span>

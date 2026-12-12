@@ -30,6 +30,10 @@ Tim MAGMA API Hack 2026 · Versi 1.1 (ditambah Bagian V: status dan serah terima
 
 ## Cara memakai dokumen ini
 
+> **Revisi 12 Des malam (keputusan Salf).**
+> - **Naskah Toa (SAAT-07, T-12) dihapus.** Kepala dusun membacakan teks resmi langsung dari kotak "Teks resmi PVMBG" di halamannya. Sebutan Naskah Toa yang masih ada di bagian lama tidak berlaku.
+> - **Luring:** service worker (`caldera-v5`) menyimpan halaman dan aset `/k` serta `/w` sejak kunjungan pertama. Data `/api/*` tidak lagi disimpan di service worker (aturan stale-while-revalidate lama tidak berlaku); cadangan data ada di `localStorage` halaman, tampil dengan jam simpannya.
+
 1. **Semua orang:** baca A0-A8 (sekitar 15 menit), lalu bagian tugasmu sendiri (C, D, atau E).
 2. **Acan:** salin Bagian B ke `AGENTS.md` di akar repo saat T-01, buat `CLAUDE.md` berisi `Baca AGENTS.md`.
 3. **Pakai coding agent:** gabungkan template B11 dengan prompt tugas di Bagian C/D/E. Jangan pernah menempelkan token, App ID, Secret Key, atau isi `.env` ke agen. **Revisi 12 Des:** dokumentasi API MAGMA yang dipublikasikan panitia (tautan Postman publik) **boleh** dibaca agen; respons data asli tetap jangan ditempel ke repo atau prompt (lihat B8 dan Bagian U).
@@ -136,7 +140,7 @@ Prinsip: tiap peran hanya melihat yang ia butuhkan; **hak akses diperiksa di ser
 | R1 | Admin sistem (tim) | Login dasbor | Semua | Membuat akun BPBD, melihat kuota API dan log, menyalakan Mode Simulasi | Mengubah teks resmi | Wajib |
 | R2 | Petugas BPBD | Login dasbor | Semua | Peta Diam, batas eskalasi, jadwal latihan, status ruas jalan dengan sumber, banding opsi titik, setujui rencana, geotag dropping | Melihat identitas warga (hanya angka) | Wajib |
 | R3 | Admin desa / posko | Login dasbor versi desa | Pra, pasca | Kelola dusun, kontak, jumlah rumah; konfirmasi bantuan tiba dan jadwal ambil | Melihat desa lain | Wajib |
-| R4 | Kepala dusun | Tautan undangan bertoken (tanpa sandi) + SMS | Semua | Balas SMS YA/SUDAH, tombol Sudah terima/Sudah diumumkan, Naskah Toa, Bagikan WA, isian warga tanpa HP, konfirmasi bantuan tiba | Melihat dusun lain secara rinci | Wajib |
+| R4 | Kepala dusun | Tautan undangan bertoken (tanpa sandi) + SMS | Semua | Balas SMS YA/SUDAH, tombol Sudah terima/Sudah diumumkan, Bagikan WA, isian warga tanpa HP, konfirmasi bantuan tiba | Melihat dusun lain secara rinci | Wajib |
 | R5 | Kontak cadangan | Sama dengan R4 | Saat | Menjawab atas nama dusun saat eskalasi sampai kepadanya | Menjawab sebelum gilirannya | Wajib |
 | R6 | Relawan / NGO | Login dari akun buatan BPBD + SMS | Saat, pasca | Terima SMS dan balas YA, bantu warga tanpa HP, catat dropping (GPS, jumlah paket) | Mencatat nama warga | Wajib |
 | R7 | Perantau | Kode langganan | Saat | Kabar kalau dusun asal diam, tombol Sudah saya telepon | Melihat kontak orang lain | Bisa |
@@ -147,14 +151,14 @@ Prinsip: tiap peran hanya melihat yang ia butuhkan; **hak akses diperiksa di ser
 - **Ke kepala dusun dan relawan: SMS** lewat HP Android gateway (aplikasi open source *SMS Gateway for Android*, capcom6, Apache-2.0). Balas **"YA kode"** = Sudah terima, **"SUDAH kode"** = Sudah diumumkan.
 - **Ke warga:** kepala dusun menekan **Bagikan ke WhatsApp** (tautan `wa.me`, tanpa API, server tidak memanggil WhatsApp) ke grup dusun/RT, plus **Web Push standar** (Sebaiknya) bagi yang memasang PWA.
 - **Tidak ada balasan beberapa menit:** eskalasi ke cadangan, lalu BPBD menelepon atau mendatangi dusun.
-- **Warga tanpa HP:** kepala dusun membacakan **Naskah Toa** lewat toa masjid, lalu mengisi jumlah rumah yang sudah diberi tahu langsung.
+- **Warga tanpa HP:** kepala dusun membacakan **teks resmi** lewat toa masjid, lalu mengisi jumlah rumah yang sudah diberi tahu langsung.
 
 | Kanal | Untuk siapa | Biaya | Aturan open source | Status |
 |---|---|---|---|---|
 | SMS gateway HP Android | Kepala dusun, cadangan, relawan | Pulsa | Open source | **Wajib, jalur utama** |
 | Tautan wa.me | Kepala dusun → grup warga; BPBD → grup kepala dusun | Gratis | Server tidak memanggil WA; tetap ditanyakan ke panitia | Wajib |
 | Halaman konfirmasi bertoken (Kabar Warga) | Warga | Gratis | Aplikasi kita | Wajib |
-| Naskah Toa | Warga tanpa HP | Gratis | Aplikasi kita | Wajib |
+| Teks resmi dibacakan lewat toa | Warga tanpa HP | Gratis | Aplikasi kita | Wajib |
 | Web Push (pustaka `web-push`, VAPID) | Yang memasang PWA | Gratis | Standar terbuka, tanpa Firebase SDK | Sebaiknya |
 | Toa ESP32, bunyi kode, Bluetooth, LoRa | Warga sekitar masjid | Alat | Open source | Tidak sekarang |
 | WhatsApp Business API / Fonnte | Semua | Berbayar | Proprietary, butuh izin tertulis panitia | Tidak dipakai (Bisa hanya dengan izin) |
@@ -169,7 +173,7 @@ Prinsip: tiap peran hanya melihat yang ia butuhkan; **hak akses diperiksa di ser
 **Saat bencana**
 1. Admin memutar Mode Simulasi data historis Semeru bertanggal asli. Server membentuk satu kejadian berisi teks resmi utuh (SAAT-03, SAAT-05).
 2. SMS masuk ke HP Pak Darmo dan relawan. Pak Darmo membalas YA → dusunnya biru muda di Peta Diam (SAAT-06, SAAT-11).
-3. Pak Darmo membuka Naskah Toa, membacakannya, menekan Bagikan ke WhatsApp, lalu membalas SUDAH → biru tua (SAAT-07, SAAT-08).
+3. Pak Darmo membacakan teks resmi, menekan Bagikan ke WhatsApp, lalu membalas SUDAH → biru tua (SAAT-07, SAAT-08).
 4. Yoga membuka tautan dari grup, menekan Saya sudah baca → angka perkiraan naik. Pak Darmo mengisi 6 rumah lansia yang diberi tahu langsung (SAAT-09, SAAT-10).
 5. Dusun tetangga diam: menit ke-3 SMS naik ke cadangan; menit ke-6 dusun ungu, BPBD menekan Petugas dikirim (SAAT-12).
 
@@ -224,7 +228,7 @@ Fitur Sebaiknya, Bisa, dan Tidak sekarang **tidak boleh dikerjakan** sebelum sem
 | SAAT-05 | Mode Simulasi | R1, R2 | Wajib | Saat simulasi, setiap layar dan pesan diawali "SIMULASI, BUKAN STATUS RESMI", tanggal asli data historis tampil, simulasi tidak memanggil API MAGMA | T-07 |
 | SAAT-06 | SMS ke kepala dusun dan relawan, balasan YA/SUDAH | R4, R5, R6 | Wajib | Dengan kejadian baru, SMS berisi teks resmi utuh, atribusi, kode kejadian, tautan bertoken sampai dalam 60 detik. "YA kode" dari nomor terdaftar = Sudah terima; "SUDAH kode" = Sudah diumumkan; dari nomor lain diabaikan dan dicatat | T-08, T-09 |
 | SAAT-06B | Web Push dua tombol | R4, R5 | Sebaiknya | Notifikasi muncul di Android Chrome dan iPhone yang memasang PWA; tombol memanggil server dengan kode sekali pakai | T-39 |
-| SAAT-07 | Naskah Toa | R4 | Wajib | Tampil pembuka, teks resmi utuh, penutup; huruf minimal 24 pt; tanpa gulir ke samping | T-12 |
+| SAAT-07 | ~~Naskah Toa~~ (dihapus 12 Des) | - | - | - | - |
 | SAAT-08 | Bagikan ke WhatsApp (wa.me) | R4, R2 | Wajib | WhatsApp terbuka dengan teks resmi utuh, atribusi, dan tautan Kabar Warga bertoken dusun; server tidak memanggil layanan WhatsApp | T-13 |
 | SAAT-09 | Kabar Warga | R8 | Wajib | Warga menekan Saya sudah baca → angka perkiraan dusun naik di dasbor dalam 10 detik. Satu perangkat dihitung sekali per kejadian, angka tidak melebihi jumlah rumah, di bawah 3 tampil "kurang dari 3", kabar terakhir tetap terbuka dalam mode pesawat | T-15 |
 | SAAT-10 | Isian manual warga tanpa HP | R4 | Wajib | Jumlah rumah yang diberi tahu langsung tersimpan dengan waktunya; ditolak kalau bukan angka atau melebihi jumlah rumah | T-14 |
@@ -561,6 +565,25 @@ Dicentang pemilik, dicek ulang Gian sebelum kirim. Dasar: Peraturan MAGMA API Ha
 - Tab CALDERA (Konsep Final), PRD Final CALDERA, PRD Estafet, gian, Dokumentasi API MAGMA, Audit Kelayakan; notulen kickoff.
 ---
 
+## A17. Rencana lanjutan: tanda terima lewat Bluetooth (belum dibangun)
+
+**Status: rencana. Tidak ada di versi lomba; jangan ditampilkan atau diklaim sebagai fitur yang sudah jalan.**
+
+**Masalah:** kalau menara seluler mati, tanda terima dari dusun tidak sampai ke BPBD, padahal kabarnya mungkin sudah diumumkan.
+
+**Gagasan:** aplikasi pendamping Android meneruskan **tanda terima** dari HP ke HP lewat Bluetooth Low Energy sampai bertemu HP yang punya sinyal, lalu HP itu mengirimnya ke server.
+
+| Hal | Rancangan awal |
+|---|---|
+| Isi paket | kode kejadian, kode dusun, status (diterima atau diumumkan), jam, tanda tangan. Tanpa nama, nomor HP, atau lokasi |
+| Teks resmi | tidak dikirim di tahap pertama (terlalu panjang untuk paket kecil) |
+| Kenapa perlu aplikasi | peramban tidak bisa memancarkan Bluetooth ke HP lain, jadi PWA saja tidak cukup |
+| Keamanan | paket harus ditandatangani dan diperiksa server; paket ganda dibuang; jumlah loncatan dibatasi |
+| Batasan | hanya menjangkau HP yang berdekatan dan memasang aplikasi; antar-dusun yang berjauhan bisa putus |
+| Uji sebelum dipakai | jarak nyata, baterai, dan HP murah di lapangan |
+
+Selama belum ada, dusun yang tidak bisa menjawab tetap tampil **Diam** di Peta Diam dan didatangi atau dipanggil lewat HT.
+
 # BAGIAN B. AGENTS.md: PANDUAN UNTUK MANUSIA DAN CODING AGENT 
 
 > Salin bagian ini apa adanya ke `AGENTS.md` di akar repo, lalu buat `CLAUDE.md` berisi satu baris: `Baca AGENTS.md`. Agen apa pun (Claude Code, Cursor, Copilot, Codex, dll.) harus membaca bagian ini sebelum menulis kode. Struktur folder, nama variabel, dan paket di bawah adalah **usulan** untuk disepakati di rapat; kalau Acan mengubahnya, perbarui bagian ini di repo.
@@ -748,7 +771,6 @@ Kode galat: `VALIDASI` 400, `TIDAK_LOGIN` 401, `DILARANG` 403, `TIDAK_ADA` 404, 
   "kejadianAktif": {
     "id": "kj_01", "kode": "KQ7M", "status": "SIMULASI", "teksResmi": "<TEKS RESMI CONTOH, FIKTIF>",
     "sha256": "9f2c...e1", "tandaSaya": "DITERIMA",
-    "naskahToa": { "pembuka": "Perhatian, warga Dusun Contoh Satu. Berikut kabar resmi dari PVMBG.", "penutup": "Sekali lagi, ini kabar resmi dari PVMBG. Ikuti arahan petugas BPBD dan perangkat desa." },
     "tautanWarga": "https://domain/w/DSN01?k=kj_01",
     "teksBagikanWa": "[CALDERA] SIMULASI, BUKAN STATUS RESMI ... <TEKS RESMI CONTOH, FIKTIF> ... Sumber: MAGMA Indonesia, PVMBG ... https://domain/w/DSN01?k=kj_01"
   },
@@ -756,7 +778,7 @@ Kode galat: `VALIDASI` 400, `TIDAK_LOGIN` 401, `DILARANG` 403, `TIDAK_ADA` 404, 
   "atribusi": { "...": "..." }
 }
 ```
-Kalimat pembuka/penutup Naskah Toa **tidak boleh** menafsir status (tanpa "bahaya", "aman", "segera mengungsi" kecuali kata itu ada di teks resmi).
+**(Revisi 12 Des)** Layar Naskah Toa dan field `naskahToa` dihapus.
 
 **POST /api/kades/:token/tanda** `{ "kejadianId": "kj_01", "jenis": "DITERIMA" | "DIUMUMKAN" }` → `{ "ok": true, "tandaSaya": "DIUMUMKAN" }`
 
@@ -1140,6 +1162,7 @@ Min 12.00: T-36   Min 17.00: T-38
   ```
 
 ### T-12 Naskah Toa (1,5 jam, Wajib, Sab 12.00) → SAAT-07
+> Dihapus 12 Des. Jangan dikerjakan.
 - Rute `/k/[token]/toa`. Latar putih, huruf hitam, min 32 px, `line-height` 1.5, tanpa gulir samping. Urutan: **pembuka** (dari API) → **teks resmi utuh** → **penutup**. Tombol "Perbesar huruf" (3 tingkat) dan "Layar jangan mati" (Wake Lock API kalau ada). Tombol bawah: "Sudah saya umumkan".
 - **Kriteria:** SAAT-07; teks di layar = teks API (sha256 cocok, tampilkan 8 karakter pertama kecil di bawah sebagai "kode keutuhan").
 - **Prompt agen:**
@@ -1208,7 +1231,7 @@ Min 12.00: T-36   Min 17.00: T-38
 | Atribusi | Sumber: MAGMA Indonesia, PVMBG · {waktu} WIB · CALDERA bukan kanal peringatan resmi PVMBG |
 | Data lama | Data terakhir pukul {HH.MM} WIB, belum diperbarui |
 | Simulasi | SIMULASI, BUKAN STATUS RESMI |
-| Tombol R4 | Saya sudah terima · Sudah saya umumkan · Buka Naskah Toa · Bagikan ke grup WhatsApp · Warga tanpa HP |
+| Tombol R4 | Saya sudah terima · Sudah saya umumkan · Bagikan ke grup WhatsApp · Warga tanpa HP |
 | Tombol R8 | Saya sudah baca · Saya sudah di titik kumpul |
 | Titik kumpul | Titik kumpul yang ditetapkan BPBD |
 | Titik ambil | Titik ambil yang dikonfirmasi petugas desa |
@@ -1218,7 +1241,6 @@ Min 12.00: T-36   Min 17.00: T-38
 
 ## D5. Checklist area ini sebelum Kunci fitur
 - [ ] Semua layar ber-data MAGMA punya `Atribusi` (+ `BannerSimulasi` saat simulasi)
-- [ ] Naskah Toa ≥ 32 px, tanpa gulir samping, kode keutuhan cocok
 - [ ] wa.me membuka teks utuh; tidak ada pemanggilan API WhatsApp
 - [ ] Kabar Warga terbuka di mode pesawat; tekan dua kali tetap dihitung sekali
 - [ ] Titik ambil hanya muncul setelah konfirmasi
@@ -2007,7 +2029,7 @@ Kolom **Narasi** siap dibaca apa adanya (± 130 kata per menit). Kolom **Layar**
 | 1:12-1:20 | Dasbor admin: tombol **Putar simulasi** → pita ungu tua di atas semua layar "SIMULASI, BUKAN STATUS RESMI · data asli 19 Nov 2025" | "Untuk demo, kami memutar ulang kejadian historis bertanggal asli. Semua layar dan pesan diberi label simulasi." | Pita SIMULASI |
 | 1:20-1:30 | Peta Diam: 12 titik abu-abu → mulai berubah; HP Pak Darmo bergetar, SMS masuk berisi teks resmi utuh + "Balas YA KQ7M" | "Dalam satu menit, SMS berisi teks resmi utuh sampai ke HP kepala dusun. SMS biasa, jalan di HP murah tanpa paket data." | Awalan SIMULASI di SMS, atribusi di SMS |
 | 1:30-1:38 | Pak Darmo mengetik **YA KQ7M** → kirim → peta: titiknya jadi **biru muda satu centang** | "Pak Darmo membalas YA. Di peta BPBD, dusunnya langsung berubah: sudah diterima." | Legenda "Warna ini status tanda terima, bukan status gunung" |
-| 1:38-1:50 | HP: buka **Naskah Toa** (huruf besar) → potongan video tangan memegang mikrofon toa (tanpa wajah) | "Lalu ia membuka Naskah Toa: teks resmi dalam huruf besar, siap dibacakan dari masjid untuk warga yang tidak punya HP." | Huruf besar, teks utuh |
+| 1:38-1:50 | HP: halaman kepala dusun, kotak teks resmi → potongan video tangan memegang mikrofon toa (tanpa wajah) | "Lalu ia membacakan teks resmi itu lewat toa masjid, untuk warga yang tidak punya HP." | Teks resmi utuh |
 | 1:50-2:00 | HP: tombol **Bagikan ke grup WhatsApp** → WhatsApp terbuka dengan teks siap kirim → pilih grup "Dusun Contoh Satu (fiktif)" → kirim | "Dengan satu tombol, kabar yang sama diteruskan ke grup WhatsApp dusun, lengkap dengan tautan untuk warga. Tidak ada teks yang diketik ulang." | Nama grup fiktif, nomor anggota disembunyikan |
 | 2:00-2:10 | HP kedua (Yoga): buka tautan dari grup → layar privasi → teks resmi + atribusi → tekan **Saya sudah baca** → dasbor: angka "rumah sudah membaca" naik | "Yoga, warga, membuka tautan itu dan menekan Saya sudah baca. Tanpa akun, tanpa nama, tanpa lokasi. Di dasbor, angka dusunnya naik." | Layar privasi, atribusi |
 | 2:10-2:18 | HP Pak Darmo: balas **SUDAH KQ7M** + isian **6 rumah** warga tanpa HP → peta: **biru tua dua centang** | "Pak Darmo membalas SUDAH, artinya sudah diumumkan, dan mencatat enam rumah lansia yang ia datangi langsung." | Angka manual terpisah dari angka warga ber-HP |
@@ -2066,7 +2088,7 @@ Dipakai kalau panitia membatasi 1 menit, untuk media sosial internal, atau pembu
 3. HP A: balas `YA`. HP C: **jangan** balas (supaya ada "belum lulus").
 4. Laptop: logout → login R2 → `/bpbd` → rekam panel status resmi (data asli).
 5. Login R1 → `/admin` → Putar simulasi `semeru-2025-11-19`.
-6. HP A: SMS masuk → balas `YA KQ7M` (kode sesuai yang muncul) → buka tautan → Naskah Toa → Bagikan ke WhatsApp → kirim ke grup.
+6. HP A: SMS masuk → balas `YA KQ7M` (kode sesuai yang muncul) → buka tautan → baca teks resmi → Bagikan ke WhatsApp → kirim ke grup.
 7. HP B: buka tautan dari grup → Saya sudah baca → Saya sudah di titik kumpul.
 8. HP A: balas `SUDAH KQ7M` → Isian warga tanpa HP = 6.
 9. Tunggu eskalasi DSN02 → HP C menerima SMS cadangan (jangan balas) → dusun ungu → laptop: Petugas dikirim.
