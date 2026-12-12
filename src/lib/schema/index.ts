@@ -209,7 +209,7 @@ export const OpsiTitikRes = z.object({
   opsi: z.array(
     z.object({
       id: z.string(),
-      titik: z.array(z.object({ id: z.string(), lat: z.number(), lng: z.number(), paket: z.number().int() })),
+      titik: z.array(z.object({ id: z.string(), lat: z.number(), lng: z.number(), paket: z.number().int(), nama: z.string().optional(), krb: z.string().optional() })),
       wargaTerlayani: z.number().int(),
       wargaBelumTerlayani: z.number().int(),
       kekuranganPerPermukiman: z.array(z.object({ permukiman: z.string(), kurangPaket: z.number().int() })),

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { z } from "zod";
 import { Dasbor } from "@/components/Dasbor";
+import { PetaDistribusiPreview } from "@/components/PetaDistribusiPreview";
 import type { OpsiTitikRes } from "@/lib/schema";
 import { useData } from "@/lib/useData";
 
@@ -16,11 +17,12 @@ export default function Page() {
   const d = (sk === "S1" ? s1 : s2).data;
   const worst = (id: string) => Math.max(...[s1.data, s2.data].map((x) => x?.opsi.find((o) => o.id === id)?.wargaBelumTerlayani ?? 0));
   const ids = d?.opsi.map((o) => o.id) ?? [];
-  const kecil = ids.length ? ids.reduce((a, b) => (worst(a) <= worst(b) ? a : b)) : "";
+  const kecil = ids.length && s1.data && s2.data ? ids.reduce((a, b) => (worst(a) <= worst(b) ? a : b)) : "";
 
   return (
     <Dasbor judul="Logistik bantuan: perbandingan opsi titik">
-      <p className="catatan">Angka pada halaman ini data contoh (sintetis), belum hasil analisis jalan.</p>
+      <PetaDistribusiPreview />
+      <p className="catatan">Simulasi T-21: jarak melalui jaringan jalan, 12 titik permukiman sintetis, 600 paket gabungan.</p>
       <div role="tablist" aria-label="Skenario penutupan" style={{ display: "flex", gap: 12 }}>
         {["S1", "S2"].map((s) => (
           <button key={s} role="tab" aria-selected={sk === s} className={`tombol ${sk === s ? "utama" : "kedua"}`} style={{ width: "auto" }} onClick={() => setSk(s)}>Skenario penutupan {s}</button>
@@ -34,10 +36,10 @@ export default function Page() {
               <article key={o.id} className="kartu tumpuk" style={o.id === kecil ? { borderColor: "var(--kopi)", borderWidth: 3 } : undefined}>
                 <strong style={{ fontSize: 20 }}>Opsi {o.id}</strong>
                 {o.id === kecil && <span className="badge">Paling kecil kekurangannya (skenario terburuk)</span>}
-                <div className="kecil">Warga belum terlayani</div>
+                <div className="kecil">Rumah sintetis belum terlayani</div>
                 <div className="angka-tampil" style={{ fontSize: 44 }}>{o.wargaBelumTerlayani}</div>
                 <div className="kecil">Pada skenario terburuk: {worst(o.id)} · Terlayani: {o.wargaTerlayani}</div>
-                <ul style={{ margin: 0, paddingLeft: 18 }}>{o.titik.map((t) => <li key={t.id}>{t.id}: {t.paket} paket</li>)}</ul>
+                <ul style={{ margin: 0, paddingLeft: 18 }}>{o.titik.map((t) => <li key={t.id}>{t.nama ?? t.id}: {t.paket} paket<br /><span className="kecil">{t.krb}</span></li>)}</ul>
                 <table style={{ width: "100%", fontSize: 14 }}>
                   <thead><tr><th align="left">Permukiman</th><th align="right">Kurang paket</th></tr></thead>
                   <tbody>{o.kekuranganPerPermukiman.map((k) => <tr key={k.permukiman}><td>{k.permukiman}</td><td align="right">{k.kurangPaket}</td></tr>)}</tbody>

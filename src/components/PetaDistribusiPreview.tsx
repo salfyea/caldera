@@ -1,0 +1,96 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { FeatureCollection } from "geojson";
+import "leaflet/dist/leaflet.css";
+import { teksKrbTitik, type KrbTitik } from "@/lib/krb";
+import { jamWib, tanggalPanjang } from "@/lib/waktu";
+
+type Site = { titik_id: string; name: string; paket: number; poi_lat: number; poi_lng: number; krb: KrbTitik | null };
+const krbLengkap = (k: KrbTitik | null) => teksKrbTitik(k) + (k ? ` · diperiksa ${tanggalPanjang(k.diperiksaPada)} ${jamWib(k.diperiksaPada)}` : "");
+type Model = { versi: string; label: string; skenario: string; totalPaket: number; thresholdMinutes: number;
+  opsi: { option: string; served_weight: number; unserved_weight: number; reachable_weight: number; sites: Site[] };
+  konteks: { kode: string; status: string; tanggalAsliData: string | null; reviewSumber: string } | null;
+  layer: { batas: FeatureCollection; jalan: FeatureCollection; jangkauan: FeatureCollection; grid: FeatureCollection; gangguan: FeatureCollection } };
+const band = (n: unknown) => n === 10 ? "#1d4ed8" : n === 20 ? "#60a5fa" : "#bfdbfe";
+const angka = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+
+function Peta({ d, showGrid }: { d: Model; showGrid: boolean }) {
+  const el = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let active = true;
+    let m: import("leaflet").Map | undefined;
+    void (async () => {
+      const L = (await import("leaflet")).default;
+      if (!active || !el.current) return;
+      m = L.map(el.current).setView([-8.185, 113.035], 13);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(m);
+      L.geoJSON(d.layer.jalan, { style: { color: "#9ca3af", weight: 1, opacity: 0.6 }, interactive: false }).addTo(m);
+      const batas = L.geoJSON(d.layer.batas, { style: { color: "#3D2B1F", weight: 2, fill: false }, interactive: false }).addTo(m);
+      if (showGrid) L.geoJSON(d.layer.grid, { style: (f) => {
+        const v = Number(f?.properties?.persen_bangunan_terjangkau ?? 0);
+        return { color: "#64748b", weight: 0.3, fillColor: v === 0 ? "#57534e" : "#6d28d9", fillOpacity: v === 0 ? 0.35 : 0.12 + 0.48 * v / 100 };
+      }, onEachFeature: (f, layer) => {
+        const p = document.createElement("p");
+        p.textContent = `Bangunan terjangkau: ${f.properties?.bangunan_terjangkau}/${f.properties?.bangunan} (${angka(Number(f.properties?.persen_bangunan_terjangkau))}%)`;
+        layer.bindPopup(p);
+      } }).addTo(m);
+      for (const t of [30, 20, 10]) L.geoJSON(d.layer.jangkauan, {
+        filter: (f) => f.properties?.band_max_min === t, style: { color: band(t), weight: 4, opacity: 0.85 }, interactive: false,
+      }).addTo(m);
+      L.geoJSON(d.layer.gangguan, { style: { color: "#292524", weight: 5, dashArray: "6 5" }, interactive: false }).addTo(m);
+      for (const p of d.opsi.sites) {
+        const icon = L.divIcon({ className: "caldera-preview-drop", html: '<span aria-hidden="true" style="display:grid;place-items:center;width:34px;height:34px;border:2px solid white;border-radius:9px;background:#3D2B1F;color:white;box-shadow:0 0 0 5px #6d28d933;font-size:20px">📦</span>', iconSize: [34,34], iconAnchor: [17,17] });
+        const popup = document.createElement("div");
+        for (const line of [p.name || p.titik_id, `${p.paket} paket direncanakan`, "Usulan lokasi (SIMULASI)", krbLengkap(p.krb), "Kelayakan, kategori bantuan dan jadwal belum diverifikasi."]) {
+          const row = document.createElement("div"); row.textContent = line; popup.append(row);
+        }
+        L.marker([p.poi_lat, p.poi_lng], { icon, title: p.name || p.titik_id }).bindPopup(popup).addTo(m);
+      }
+      if (batas.getBounds().isValid()) m.fitBounds(batas.getBounds(), { padding: [12,12] });
+    })().catch(() => { if (active && el.current) el.current.setAttribute("aria-label", "Peta gagal dimuat; gunakan daftar lokasi di bawah."); });
+    return () => { active = false; m?.remove(); };
+  }, [d, showGrid]);
+  return <div ref={el} className="peta" style={{ height: 430, width: "100%" }} role="region" aria-label="Peta usulan distribusi bantuan simulasi" />;
+}
+
+/** Additive preview; does not write approval or actual dropping. */
+export function PetaDistribusiPreview() {
+  const [s, setS] = useState("S2");
+  const [o, setO] = useState("C");
+  const [grid, setGrid] = useState(false);
+  const [data, setData] = useState<Model | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const c = new AbortController();
+    setData(null); setError("");
+    void fetch(`/api/opsi-titik/preview?skenario=${s}&opsi=${o}`, { signal: c.signal, credentials: "same-origin", cache: "no-store" })
+      .then(async (r) => { if (!r.ok) throw Error("Tidak dapat memuat preview"); return await r.json() as Model; })
+      .then((d) => { if (!c.signal.aborted) setData(d); })
+      .catch(() => { if (!c.signal.aborted) setError("Preview gagal dimuat. Tidak ada rencana yang disetujui."); });
+    return () => c.abort();
+  }, [s,o]);
+  const d = data?.skenario === s && data.opsi.option === o ? data : null;
+  return <section id="preview-05d" className="kartu tumpuk" aria-labelledby="judul-05d">
+    <h2 id="judul-05d">Peta usulan titik bantuan</h2>
+    <p className="catatan">SIMULASI 05D · Draft untuk ditinjau petugas. Tidak menyatakan lokasi atau jalan bebas bahaya.</p>
+    <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+      <label>Skenario <select value={s} onChange={e => setS(e.target.value)}><option value="S0">S0 — tanpa penutupan tambahan</option><option value="S1">S1 — satu gangguan latihan</option><option value="S2">S2 — dua gangguan latihan</option></select></label>
+      <label>Opsi <select value={o} onChange={e => setO(e.target.value)}>{["A","B","C"].map(x => <option key={x}>{x}</option>)}</select></label>
+      <label><input type="checkbox" checked={grid} onChange={e => setGrid(e.target.checked)} /> Tampilkan grid permukiman</label>
+    </div>
+    {error ? <p role="alert">{error}</p> : !d ? <p role="status">Memuat preview…</p> : <>
+      <p className="kecil">{d.konteks ? `Kejadian terakhir ${d.konteks.kode} (${d.konteks.status}); ${d.konteks.tanggalAsliData ?? "tanggal sumber belum tersedia"}. ${d.konteks.reviewSumber === "REPLAY_PERLU_TINJAU_PETUGAS" ? "Replay perlu peninjauan petugas." : "Sumber perlu verifikasi."}` : "Belum ada kejadian; preview analisis mandiri."} Bukan rencana yang telah disetujui.</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}><strong>{angka(d.opsi.served_weight / d.totalPaket * 100)}% perkiraan kebutuhan terlayani</strong><span>{angka(d.opsi.unserved_weight)} ekuivalen rumah belum terlayani</span><span>{d.totalPaket} paket gabungan latihan</span></div>
+      <Peta d={d} showGrid={grid} />
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
+        {[10,20,30].map(t => <span key={t} style={{ borderBottom: `4px solid ${band(t)}` }}>{t === 10 ? "0–10" : t === 20 ? ">10–20" : ">20–30"} menit</span>)}
+        <span>📦 Usulan titik</span><span>Garis hitam putus-putus: gangguan latihan</span>{grid && <span>Grid 100 m: ungu makin pekat = makin banyak bangunan terjangkau; abu gelap = 0%</span>}
+      </div>
+      <p className="kecil">Waktu perjalanan satu arah menuju fasilitas melalui jaringan jalan, dengan estimasi kemiringan. Bukan radius lingkaran. Grid menunjukkan jangkauan, bukan jumlah bantuan yang benar-benar diterima. Hasil eksperimen berbeda dari baseline T-21.</p>
+      <ul>{d.opsi.sites.map(p => <li key={p.titik_id}>{p.name || p.titik_id}: {p.paket} paket direncanakan<br /><span className="kecil">{krbLengkap(p.krb)}</span></li>)}</ul>
+      <p className="kecil">Zona KRB titik diambil dari MAGMA Indonesia, PVMBG (Geohazard Location Awareness). Zona di titik fasilitas tidak menilai jalan menuju ke sana.</p>
+      <p className="kecil">Sumber: © OpenStreetMap contributors (ODbL); Google Open Buildings V3 dan GEM-15 v1.1 (CC BY 4.0; This dataset is produced by Google); BIG. Verifikasi izin redistribusi sebelum publikasi.</p>
+    </>}
+  </section>;
+}

@@ -2521,6 +2521,7 @@ Salf berpendapat dokumentasi API boleh dibaca (termasuk oleh coding agent) dan y
 - **Ambil data MAGMA langsung:** diuji sekali di laptop 13 Des (worker 60 detik: status, VEN, VAR, CAP; satu kejadian ACTUAL terbentuk dari VAR).
 - **Sudah dicek:** `tsc`, 42 tes, build Vercel, halaman dan API admin menolak tanpa login, pola rahasia di riwayat git (0 temuan, tanpa gitleaks).
 - README lengkap dan naskah video (`docs/VIDEO.md`) sudah ada.
+- **Paket 05F (13 Des):** peta usulan titik bantuan 05D di `/bpbd/opsi` (SIMULASI, terpisah dari angka T-21), angka T-21 dari 600 rumah sintetis, koordinat dan jumlah rumah 12 dusun ikut paket, dan cek KRB MAGMA untuk 9 fasilitas kandidat. Belum dibuat: draft rencana otomatis dari kejadian, persetujuan BPBD, optimasi ulang setelah screening, marker di halaman warga.
 
 ## V2. Yang belum (perlu orang)
 
@@ -2530,7 +2531,8 @@ Salf berpendapat dokumentasi API boleh dibaca (termasuk oleh coding agent) dan y
 | 1 | Rekam video (`docs/VIDEO.md`) | Ridho | Butir 4 checklist meminta label SIMULASI terlihat: tambahkan saat mengedit |
 | 1 | Kirim sebelum 14 Des 00.00 WIB (target Minggu 20.00) | Alifian | Simpan bukti kirim |
 | 1 | Tanya panitia: izin Vercel; nama layer WMS KRB | Ridho | Vercel dan Prisma Postgres layanan proprietary |
-| 2 | Jalankan notebook `notebooks/pasca_jaringan_jalan.ipynb` di Colab | Gian | Angka opsi titik masih contoh |
+| 1 | Tinjau titik usulan yang berketerangan zona lahar (a.l. SDN Sumberwuluh 03) | Gian | Model belum mengeliminasi kandidat berdasarkan KRB; keputusan tetap di petugas |
+| 2 | Izin sebar ulang batas desa BIG (`data/gis/05d/batas_desa.geojson`) | Gian | Belum diverifikasi |
 | 2 | Cek titik dusun dan teks panduan | Gian, Ridho | |
 | 2 | `gitleaks` atas riwayat terbaru; klon bersih di laptop lain | Acan | Butir 1 dan 7 checklist |
 | 3 | Berkas `LICENSE`; `npm audit` (perlu naik versi besar) | Tim | Ditunda |

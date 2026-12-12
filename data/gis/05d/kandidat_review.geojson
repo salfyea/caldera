@@ -1,0 +1,1496 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.01347890144898,
+          -8.16570956659691
+        ]
+      },
+      "properties": {
+        "id": "POI0001",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0001",
+        "lat": -8.16570956659691,
+        "lng": 113.01347890144898,
+        "dalam_matriks_05d": true,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.9947748218145,
+          -8.185590600157546
+        ]
+      },
+      "properties": {
+        "id": "POI0002",
+        "jenis": "FASILITAS",
+        "nama": "DESA SUPITURANG",
+        "lat": -8.185590600157546,
+        "lng": 112.9947748218145,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.9909476000067,
+          -8.187634900017018
+        ]
+      },
+      "properties": {
+        "id": "POI0003",
+        "jenis": "FASILITAS",
+        "nama": "Masjid Nurul Jadid",
+        "lat": -8.187634900017018,
+        "lng": 112.9909476000067,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.9885832380556,
+          -8.189035417727757
+        ]
+      },
+      "properties": {
+        "id": "POI0004",
+        "jenis": "FASILITAS",
+        "nama": "SD Oro oro ombo I",
+        "lat": -8.189035417727757,
+        "lng": 112.9885832380556,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98836227951693,
+          -8.188830727437441
+        ]
+      },
+      "properties": {
+        "id": "POI0005",
+        "jenis": "FASILITAS",
+        "nama": "SMP NUSANTARA",
+        "lat": -8.188830727437441,
+        "lng": 112.98836227951693,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.97940065000373,
+          -8.190831500006562
+        ]
+      },
+      "properties": {
+        "id": "POI0006",
+        "jenis": "FASILITAS",
+        "nama": "Masjid Baitur Rohman",
+        "lat": -8.190831500006562,
+        "lng": 112.97940065000373,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.04471799440729,
+          -8.184866549291431
+        ]
+      },
+      "properties": {
+        "id": "POI0007",
+        "jenis": "FASILITAS",
+        "nama": "Balai Desa Sumberwuluh",
+        "lat": -8.184866549291431,
+        "lng": 113.04471799440729,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.99647828578392,
+          -8.194390441912228
+        ]
+      },
+      "properties": {
+        "id": "POI0008",
+        "jenis": "FASILITAS",
+        "nama": "MI NURUL ISLAM",
+        "lat": -8.194390441912228,
+        "lng": 112.99647828578392,
+        "dalam_matriks_05d": true,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98810858190727,
+          -8.175247501839186
+        ]
+      },
+      "properties": {
+        "id": "POI0009",
+        "jenis": "FASILITAS",
+        "nama": "SD Supiturang I",
+        "lat": -8.175247501839186,
+        "lng": 112.98810858190727,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.97738764998735,
+          -8.191918200026125
+        ]
+      },
+      "properties": {
+        "id": "POI0010",
+        "jenis": "FASILITAS",
+        "nama": "SD Oro oro ombo I",
+        "lat": -8.191918200026125,
+        "lng": 112.97738764998735,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.00417610634584,
+          -8.170323050520238
+        ]
+      },
+      "properties": {
+        "id": "POI0011",
+        "jenis": "FASILITAS",
+        "nama": "SD Supiturang 3",
+        "lat": -8.170323050520238,
+        "lng": 113.00417610634584,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.04742360333678,
+          -8.187377346954158
+        ]
+      },
+      "properties": {
+        "id": "POI0012",
+        "jenis": "FASILITAS",
+        "nama": "Masjid Al Amin",
+        "lat": -8.187377346954158,
+        "lng": 113.04742360333678,
+        "dalam_matriks_05d": true,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98864371828905,
+          -8.207161563606924
+        ]
+      },
+      "properties": {
+        "id": "POI0013",
+        "jenis": "FASILITAS",
+        "nama": "SDN Oro-oro Ombo 02",
+        "lat": -8.207161563606924,
+        "lng": 112.98864371828905,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.00016674256278,
+          -8.201279841753289
+        ]
+      },
+      "properties": {
+        "id": "POI0014",
+        "jenis": "FASILITAS",
+        "nama": "SDN Oro-oro Ombo 03",
+        "lat": -8.201279841753289,
+        "lng": 113.00016674256278,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07169287294258,
+          -8.185957661657019
+        ]
+      },
+      "properties": {
+        "id": "POI0015",
+        "jenis": "FASILITAS",
+        "nama": "SDN Sumberejo 01",
+        "lat": -8.185957661657019,
+        "lng": 113.07169287294258,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.05058417667081,
+          -8.191742658706824
+        ]
+      },
+      "properties": {
+        "id": "POI0016",
+        "jenis": "FASILITAS",
+        "nama": "SDN Sumberwuluh 01",
+        "lat": -8.191742658706824,
+        "lng": 113.05058417667081,
+        "dalam_matriks_05d": true,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.03539216274622,
+          -8.179262453479609
+        ]
+      },
+      "properties": {
+        "id": "POI0017",
+        "jenis": "FASILITAS",
+        "nama": "SDN Sumberwuluh 03",
+        "lat": -8.179262453479609,
+        "lng": 113.03539216274622,
+        "dalam_matriks_05d": true,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.0770771790557,
+          -8.190153634198358
+        ]
+      },
+      "properties": {
+        "id": "POI0018",
+        "jenis": "FASILITAS",
+        "nama": "SMPN 01 Candipuro",
+        "lat": -8.190153634198358,
+        "lng": 113.0770771790557,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98532492238209,
+          -8.212264832775412
+        ]
+      },
+      "properties": {
+        "id": "POI0019",
+        "jenis": "FASILITAS",
+        "nama": "SMPN 02 Pronojiwo",
+        "lat": -8.212264832775412,
+        "lng": 112.98532492238209,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.08293846601326,
+          -8.196493235240643
+        ]
+      },
+      "properties": {
+        "id": "POI0020",
+        "jenis": "FASILITAS",
+        "nama": "Masjid Al Ikhwan",
+        "lat": -8.196493235240643,
+        "lng": 113.08293846601326,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.09506363752446,
+          -8.206950693417651
+        ]
+      },
+      "properties": {
+        "id": "POI0021",
+        "jenis": "FASILITAS",
+        "nama": "SDN Candipuro 01",
+        "lat": -8.206950693417651,
+        "lng": 113.09506363752446,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07287551014834,
+          -8.200538099965243
+        ]
+      },
+      "properties": {
+        "id": "POI0022",
+        "jenis": "FASILITAS",
+        "nama": "Masjid At Taqwa",
+        "lat": -8.200538099965243,
+        "lng": 113.07287551014834,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07436186621963,
+          -8.194691362270284
+        ]
+      },
+      "properties": {
+        "id": "POI0023",
+        "jenis": "FASILITAS",
+        "nama": "Masjid Nurul Hasan",
+        "lat": -8.194691362270284,
+        "lng": 113.07436186621963,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07222447949266,
+          -8.201657301127765
+        ]
+      },
+      "properties": {
+        "id": "POI0024",
+        "jenis": "FASILITAS",
+        "nama": "SDN Candipuro 01",
+        "lat": -8.201657301127765,
+        "lng": 113.07222447949266,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.03595901369007,
+          -8.140403080065449
+        ]
+      },
+      "properties": {
+        "id": "POI0025",
+        "jenis": "FASILITAS",
+        "nama": "SMA Rosul Muslikhah",
+        "lat": -8.140403080065449,
+        "lng": 113.03595901369007,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.01860287248594,
+          -8.14931334991645
+        ]
+      },
+      "properties": {
+        "id": "POI0026",
+        "jenis": "FASILITAS",
+        "nama": "SDN Sumbermujur 05",
+        "lat": -8.14931334991645,
+        "lng": 113.01860287248594,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.08230687042293,
+          -8.153462413683503
+        ]
+      },
+      "properties": {
+        "id": "POI0027",
+        "jenis": "FASILITAS",
+        "nama": "Kantor Desa Kloposawit",
+        "lat": -8.153462413683503,
+        "lng": 113.08230687042293,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.08138740000817,
+          -8.15350290006125
+        ]
+      },
+      "properties": {
+        "id": "POI0028",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0028",
+        "lat": -8.15350290006125,
+        "lng": 113.08138740000817,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07887921642414,
+          -8.152609007651554
+        ]
+      },
+      "properties": {
+        "id": "POI0029",
+        "jenis": "FASILITAS",
+        "nama": "SDN Kloposawit 01",
+        "lat": -8.152609007651554,
+        "lng": 113.07887921642414,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.08324408979537,
+          -8.154229835381082
+        ]
+      },
+      "properties": {
+        "id": "POI0030",
+        "jenis": "FASILITAS",
+        "nama": "SMPN 02 Candipuro",
+        "lat": -8.154229835381082,
+        "lng": 113.08324408979537,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.06782371103442,
+          -8.149396922940317
+        ]
+      },
+      "properties": {
+        "id": "POI0031",
+        "jenis": "FASILITAS",
+        "nama": "Kantor Desa Tambahrejo",
+        "lat": -8.149396922940317,
+        "lng": 113.06782371103442,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.06352099009763,
+          -8.14769917875519
+        ]
+      },
+      "properties": {
+        "id": "POI0032",
+        "jenis": "FASILITAS",
+        "nama": "SDN Tambahrejo 01",
+        "lat": -8.14769917875519,
+        "lng": 113.06352099009763,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.06850817325272,
+          -8.149580356281628
+        ]
+      },
+      "properties": {
+        "id": "POI0033",
+        "jenis": "FASILITAS",
+        "nama": "SDN Tambahrejo 03 dan SMP (Satu Atap)",
+        "lat": -8.149580356281628,
+        "lng": 113.06850817325272,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98935640000563,
+          -8.204152900012515
+        ]
+      },
+      "properties": {
+        "id": "POI0034",
+        "jenis": "FASILITAS",
+        "nama": "KANTOR DESA ORO ORO OMBO",
+        "lat": -8.204152900012515,
+        "lng": 112.98935640000563,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98098004999987,
+          -8.189612250000527
+        ]
+      },
+      "properties": {
+        "id": "POI0035",
+        "jenis": "FASILITAS",
+        "nama": "Balai Dusun Kebonan",
+        "lat": -8.189612250000527,
+        "lng": 112.98098004999987,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98120350000109,
+          -8.189624900002487
+        ]
+      },
+      "properties": {
+        "id": "POI0036",
+        "jenis": "FASILITAS",
+        "nama": "Musholla",
+        "lat": -8.189624900002487,
+        "lng": 112.98120350000109,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98165444330647,
+          -8.188517450034862
+        ]
+      },
+      "properties": {
+        "id": "POI0037",
+        "jenis": "FASILITAS",
+        "nama": "Mushola RT 1 RW 3",
+        "lat": -8.188517450034862,
+        "lng": 112.98165444330647,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98828490534527,
+          -8.175025501724006
+        ]
+      },
+      "properties": {
+        "id": "POI0038",
+        "jenis": "FASILITAS",
+        "nama": "SD Supiturang I",
+        "lat": -8.175025501724006,
+        "lng": 112.98828490534527,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.99279865534398,
+          -8.183348649996068
+        ]
+      },
+      "properties": {
+        "id": "POI0039",
+        "jenis": "FASILITAS",
+        "nama": "masjid kamar a",
+        "lat": -8.183348649996068,
+        "lng": 112.99279865534398,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.99880435000313,
+          -8.17790510000947
+        ]
+      },
+      "properties": {
+        "id": "POI0040",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0040",
+        "lat": -8.17790510000947,
+        "lng": 112.99880435000313,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98582026448709,
+          -8.177242550181722
+        ]
+      },
+      "properties": {
+        "id": "POI0041",
+        "jenis": "FASILITAS",
+        "nama": "Masjid Nurul Huda",
+        "lat": -8.177242550181722,
+        "lng": 112.98582026448709,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.00283505000473,
+          -8.18626290000992
+        ]
+      },
+      "properties": {
+        "id": "POI0042",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0042",
+        "lat": -8.18626290000992,
+        "lng": 113.00283505000473,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.00953077178495,
+          -8.171900248531973
+        ]
+      },
+      "properties": {
+        "id": "POI0043",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0043",
+        "lat": -8.171900248531973,
+        "lng": 113.00953077178495,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.01783065000176,
+          -8.155753650005904
+        ]
+      },
+      "properties": {
+        "id": "POI0044",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0044",
+        "lat": -8.155753650005904,
+        "lng": 113.01783065000176,
+        "dalam_matriks_05d": true,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.0126911832145,
+          -8.168203900089043
+        ]
+      },
+      "properties": {
+        "id": "POI0045",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0045",
+        "lat": -8.168203900089043,
+        "lng": 113.0126911832145,
+        "dalam_matriks_05d": true,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.00020250345561,
+          -8.195020949995527
+        ]
+      },
+      "properties": {
+        "id": "POI0046",
+        "jenis": "FASILITAS",
+        "nama": "Masjid Nurul Jadid",
+        "lat": -8.195020949995527,
+        "lng": 113.00020250345561,
+        "dalam_matriks_05d": true,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98311840607292,
+          -8.213959749977075
+        ]
+      },
+      "properties": {
+        "id": "POI0047",
+        "jenis": "FASILITAS",
+        "nama": "Masjid Ar Rahman",
+        "lat": -8.213959749977075,
+        "lng": 112.98311840607292,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.97786375000338,
+          -8.216542450021628
+        ]
+      },
+      "properties": {
+        "id": "POI0048",
+        "jenis": "FASILITAS",
+        "nama": "Balai Desa Sumberurip",
+        "lat": -8.216542450021628,
+        "lng": 112.97786375000338,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.97981759319548,
+          -8.207820950044391
+        ]
+      },
+      "properties": {
+        "id": "POI0049",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0049",
+        "lat": -8.207820950044391,
+        "lng": 112.97981759319548,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98241797811791,
+          -8.189925049588387
+        ]
+      },
+      "properties": {
+        "id": "POI0050",
+        "jenis": "FASILITAS",
+        "nama": "KUD KARYA MULYA",
+        "lat": -8.189925049588387,
+        "lng": 112.98241797811791,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.98941115485168,
+          -8.192853599978728
+        ]
+      },
+      "properties": {
+        "id": "POI0051",
+        "jenis": "FASILITAS",
+        "nama": "Mushola Ar-Rohmah",
+        "lat": -8.192853599978728,
+        "lng": 112.98941115485168,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.02869125379445,
+          -8.176059649989897
+        ]
+      },
+      "properties": {
+        "id": "POI0052",
+        "jenis": "FASILITAS",
+        "nama": "Masjid Nurul Huda",
+        "lat": -8.176059649989897,
+        "lng": 113.02869125379445,
+        "dalam_matriks_05d": true,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.97508624436503,
+          -8.196244050044564
+        ]
+      },
+      "properties": {
+        "id": "POI0053",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0053",
+        "lat": -8.196244050044564,
+        "lng": 112.97508624436503,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.05389315000053,
+          -8.252506800001532
+        ]
+      },
+      "properties": {
+        "id": "POI0054",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0054",
+        "lat": -8.252506800001532,
+        "lng": 113.05389315000053,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.06499880620177,
+          -8.192570549979171
+        ]
+      },
+      "properties": {
+        "id": "POI0055",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0055",
+        "lat": -8.192570549979171,
+        "lng": 113.06499880620177,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.00339923400988,
+          -8.132609700087826
+        ]
+      },
+      "properties": {
+        "id": "POI0056",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0056",
+        "lat": -8.132609700087826,
+        "lng": 113.00339923400988,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07661040587931,
+          -8.227281694724008
+        ]
+      },
+      "properties": {
+        "id": "POI0057",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0057",
+        "lat": -8.227281694724008,
+        "lng": 113.07661040587931,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.08173704437883,
+          -8.233237450030604
+        ]
+      },
+      "properties": {
+        "id": "POI0058",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0058",
+        "lat": -8.233237450030604,
+        "lng": 113.08173704437883,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.06501640000081,
+          -8.18946300000241
+        ]
+      },
+      "properties": {
+        "id": "POI0059",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0059",
+        "lat": -8.18946300000241,
+        "lng": 113.06501640000081,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07730640841115,
+          -8.19061555048062
+        ]
+      },
+      "properties": {
+        "id": "POI0060",
+        "jenis": "FASILITAS",
+        "nama": "Kantor Kepala Desa Candipuro",
+        "lat": -8.19061555048062,
+        "lng": 113.07730640841115,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07735126091663,
+          -8.19074300329357
+        ]
+      },
+      "properties": {
+        "id": "POI0061",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0061",
+        "lat": -8.19074300329357,
+        "lng": 113.07735126091663,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07740179817036,
+          -8.190660501298444
+        ]
+      },
+      "properties": {
+        "id": "POI0062",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0062",
+        "lat": -8.190660501298444,
+        "lng": 113.07740179817036,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07760473871976,
+          -8.190949797749848
+        ]
+      },
+      "properties": {
+        "id": "POI0063",
+        "jenis": "FASILITAS",
+        "nama": "Kantor Urusan Agama Kecamatan, Candipuro",
+        "lat": -8.190949797749848,
+        "lng": 113.07760473871976,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07564340382066,
+          -8.19163560645554
+        ]
+      },
+      "properties": {
+        "id": "POI0064",
+        "jenis": "FASILITAS",
+        "nama": "SDN Candipuro 3",
+        "lat": -8.19163560645554,
+        "lng": 113.07564340382066,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07550402754266,
+          -8.191410601604964
+        ]
+      },
+      "properties": {
+        "id": "POI0065",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0065",
+        "lat": -8.191410601604964,
+        "lng": 113.07550402754266,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.075739617175,
+          -8.191459746283705
+        ]
+      },
+      "properties": {
+        "id": "POI0066",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0066",
+        "lat": -8.191459746283705,
+        "lng": 113.075739617175,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.0756706759935,
+          -8.191289041894562
+        ]
+      },
+      "properties": {
+        "id": "POI0067",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0067",
+        "lat": -8.191289041894562,
+        "lng": 113.0756706759935,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07573868057237,
+          -8.191274895731105
+        ]
+      },
+      "properties": {
+        "id": "POI0068",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0068",
+        "lat": -8.191274895731105,
+        "lng": 113.07573868057237,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07587520679607,
+          -8.191300044055243
+        ]
+      },
+      "properties": {
+        "id": "POI0069",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0069",
+        "lat": -8.191300044055243,
+        "lng": 113.07587520679607,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07588303762948,
+          -8.19119770536901
+        ]
+      },
+      "properties": {
+        "id": "POI0070",
+        "jenis": "FASILITAS",
+        "nama": "Fasilitas POI0070",
+        "lat": -8.19119770536901,
+        "lng": 113.07588303762948,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.07622179615731,
+          -8.190104202610438
+        ]
+      },
+      "properties": {
+        "id": "POI0071",
+        "jenis": "FASILITAS",
+        "nama": "Dinas Kesehatan, Puskesmas Candipuro",
+        "lat": -8.190104202610438,
+        "lng": 113.07622179615731,
+        "dalam_matriks_05d": false,
+        "krb": null,
+        "lookup_status": "BELUM_DICEK",
+        "keputusan": "MENUNGGU_REVIEW"
+      }
+    }
+  ]
+}

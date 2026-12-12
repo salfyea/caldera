@@ -10,10 +10,10 @@ Demo berbasis **replay historis Semeru 19 November 2025**. Data dusun, kontak, d
 ## Pemetaan ke aplikasi
 | Kejadian nyata | Di CALDERA |
 |---|---|
-| Status Semeru naik ke Level IV (19 Nov 2025) | Skenario `data/simulasi/semeru-2025-11-19.json` (teks resmi harus disalin apa adanya dari sumber publik; sekarang placeholder) |
-| Dusun-dusun mengungsi ke lokasi berbeda | 12 dusun dengan nama, rumah, dan kontak **fiktif** di `data/sintetis/` (`desa_id` = SUMBERWULUH); koordinat dari titik permukiman OpenStreetMap di dalam dan sekitar Sumberwuluh. Nama warga tidak disimpan |
+| Status Semeru naik ke Level IV (19 Nov 2025) | Skenario `data/simulasi/semeru-2025-11-19.json` (teks resmi disalin apa adanya dari siaran pers publik) |
+| Dusun-dusun mengungsi ke lokasi berbeda | 12 dusun dengan nama, rumah, dan kontak **fiktif** di `data/sintetis/` (`desa_id` = SUMBERWULUH); koordinat dan jumlah rumah (total 600, sintetis) dari analisis permukiman tim (paket 05F). Nama warga tidak disimpan |
 | Gladak Perak ditutup sementara | Ruas contoh `ruas_1` di `data/gis/ruas.geojson` (geometri CONTOH, bukan OSM). Status tutup/buka tetap diisi manusia dengan sumber dan waktu |
-| Distribusi bantuan | Opsi titik (S1/S2) dari Colab; sementara placeholder |
+| Distribusi bantuan | Opsi titik (S1/S2) dari analisis T-21 dengan rumah sintetis; peta usulan 05D ditampilkan terpisah dan berlabel SIMULASI |
 
 Aturan lomba tetap: tanpa kata "aman" untuk tempat/jalur, warna status bukan hijau/kuning/oranye/merah, teks resmi tidak ditulis ulang. Data "stok" hanya total paket per skenario (PRD memang tidak membuat inventaris).
 

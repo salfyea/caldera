@@ -1,0 +1,997 @@
+{
+  "status": "SIMULASI",
+  "schema": "05D experimental preview; NOT T21 API replacement",
+  "unit": "synthetic_household_equivalent",
+  "stock_total": 600,
+  "threshold_minutes": 30,
+  "connector_limit_m": 250,
+  "scenarios": {
+    "S0": [
+      {
+        "option": "A",
+        "served_weight": 493.97234895,
+        "unserved_weight": 106.02765105,
+        "reachable_weight": 493.97234895,
+        "sites": [
+          {
+            "titik_id": "POI0012",
+            "name": "Masjid Al Amin",
+            "paket": 520,
+            "poi_lat": -8.187377346954158,
+            "poi_lng": 113.04742360333678,
+            "node_lat": -8.1873493,
+            "node_lng": 113.0472002
+          },
+          {
+            "titik_id": "POI0044",
+            "name": "",
+            "paket": 80,
+            "poi_lat": -8.155753650005904,
+            "poi_lng": 113.01783065000176,
+            "node_lat": -8.1556572,
+            "node_lng": 113.0178053
+          }
+        ],
+        "dusun": [
+          {
+            "kode": "DSN01",
+            "rumah_sintetis": 43.0,
+            "rumah_menerima_paket": 24.72893773,
+            "kurang_paket": 18.27106227
+          },
+          {
+            "kode": "DSN02",
+            "rumah_sintetis": 38.0,
+            "rumah_menerima_paket": 36.55084746,
+            "kurang_paket": 1.44915254
+          },
+          {
+            "kode": "DSN03",
+            "rumah_sintetis": 58.0,
+            "rumah_menerima_paket": 50.33962264,
+            "kurang_paket": 7.66037736
+          },
+          {
+            "kode": "DSN04",
+            "rumah_sintetis": 12.0,
+            "rumah_menerima_paket": 7.41176471,
+            "kurang_paket": 4.58823529
+          },
+          {
+            "kode": "DSN05",
+            "rumah_sintetis": 17.0,
+            "rumah_menerima_paket": 4.78640777,
+            "kurang_paket": 12.21359223
+          },
+          {
+            "kode": "DSN06",
+            "rumah_sintetis": 59.0,
+            "rumah_menerima_paket": 58.53050398,
+            "kurang_paket": 0.46949602
+          },
+          {
+            "kode": "DSN07",
+            "rumah_sintetis": 54.0,
+            "rumah_menerima_paket": 2.05865103,
+            "kurang_paket": 51.94134897
+          },
+          {
+            "kode": "DSN08",
+            "rumah_sintetis": 87.0,
+            "rumah_menerima_paket": 87.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN09",
+            "rumah_sintetis": 90.0,
+            "rumah_menerima_paket": 90.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN10",
+            "rumah_sintetis": 57.0,
+            "rumah_menerima_paket": 54.34520548,
+            "kurang_paket": 2.65479452
+          },
+          {
+            "kode": "DSN11",
+            "rumah_sintetis": 46.0,
+            "rumah_menerima_paket": 42.24489796,
+            "kurang_paket": 3.75510204
+          },
+          {
+            "kode": "DSN12",
+            "rumah_sintetis": 39.0,
+            "rumah_menerima_paket": 35.9755102,
+            "kurang_paket": 3.0244898
+          }
+        ]
+      },
+      {
+        "option": "B",
+        "served_weight": 518.33314986,
+        "unserved_weight": 81.66685014,
+        "reachable_weight": 518.33314986,
+        "sites": [
+          {
+            "titik_id": "POI0016",
+            "name": "SDN Sumberwuluh 01",
+            "paket": 347,
+            "poi_lat": -8.191742658706824,
+            "poi_lng": 113.0505841766708,
+            "node_lat": -8.1924554,
+            "node_lng": 113.0515837
+          },
+          {
+            "titik_id": "POI0017",
+            "name": "SDN Sumberwuluh 03",
+            "paket": 177,
+            "poi_lat": -8.179262453479609,
+            "poi_lng": 113.03539216274622,
+            "node_lat": -8.1799226,
+            "node_lng": 113.0356385
+          },
+          {
+            "titik_id": "POI0044",
+            "name": "",
+            "paket": 76,
+            "poi_lat": -8.155753650005904,
+            "poi_lng": 113.01783065000176,
+            "node_lat": -8.1556572,
+            "node_lng": 113.0178053
+          }
+        ],
+        "dusun": [
+          {
+            "kode": "DSN01",
+            "rumah_sintetis": 43.0,
+            "rumah_menerima_paket": 24.72893773,
+            "kurang_paket": 18.27106227
+          },
+          {
+            "kode": "DSN02",
+            "rumah_sintetis": 38.0,
+            "rumah_menerima_paket": 36.55084746,
+            "kurang_paket": 1.44915254
+          },
+          {
+            "kode": "DSN03",
+            "rumah_sintetis": 58.0,
+            "rumah_menerima_paket": 56.12398922,
+            "kurang_paket": 1.87601078
+          },
+          {
+            "kode": "DSN04",
+            "rumah_sintetis": 12.0,
+            "rumah_menerima_paket": 7.58823529,
+            "kurang_paket": 4.41176471
+          },
+          {
+            "kode": "DSN05",
+            "rumah_sintetis": 17.0,
+            "rumah_menerima_paket": 13.53398058,
+            "kurang_paket": 3.46601942
+          },
+          {
+            "kode": "DSN06",
+            "rumah_sintetis": 59.0,
+            "rumah_menerima_paket": 58.53050398,
+            "kurang_paket": 0.46949602
+          },
+          {
+            "kode": "DSN07",
+            "rumah_sintetis": 54.0,
+            "rumah_menerima_paket": 13.14369501,
+            "kurang_paket": 40.85630499
+          },
+          {
+            "kode": "DSN08",
+            "rumah_sintetis": 87.0,
+            "rumah_menerima_paket": 87.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN09",
+            "rumah_sintetis": 90.0,
+            "rumah_menerima_paket": 90.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN10",
+            "rumah_sintetis": 57.0,
+            "rumah_menerima_paket": 54.34520548,
+            "kurang_paket": 2.65479452
+          },
+          {
+            "kode": "DSN11",
+            "rumah_sintetis": 46.0,
+            "rumah_menerima_paket": 42.24489796,
+            "kurang_paket": 3.75510204
+          },
+          {
+            "kode": "DSN12",
+            "rumah_sintetis": 39.0,
+            "rumah_menerima_paket": 34.54285714,
+            "kurang_paket": 4.45714286
+          }
+        ]
+      },
+      {
+        "option": "C",
+        "served_weight": 518.33314986,
+        "unserved_weight": 81.66685014,
+        "reachable_weight": 518.33314986,
+        "sites": [
+          {
+            "titik_id": "POI0016",
+            "name": "SDN Sumberwuluh 01",
+            "paket": 337,
+            "poi_lat": -8.191742658706824,
+            "poi_lng": 113.0505841766708,
+            "node_lat": -8.1924554,
+            "node_lng": 113.0515837
+          },
+          {
+            "titik_id": "POI0017",
+            "name": "SDN Sumberwuluh 03",
+            "paket": 172,
+            "poi_lat": -8.179262453479609,
+            "poi_lng": 113.03539216274622,
+            "node_lat": -8.1799226,
+            "node_lng": 113.0356385
+          },
+          {
+            "titik_id": "POI0044",
+            "name": "",
+            "paket": 63,
+            "poi_lat": -8.155753650005904,
+            "poi_lng": 113.01783065000176,
+            "node_lat": -8.1556572,
+            "node_lng": 113.0178053
+          },
+          {
+            "titik_id": "POI0045",
+            "name": "",
+            "paket": 28,
+            "poi_lat": -8.168203900089043,
+            "poi_lng": 113.0126911832145,
+            "node_lat": -8.1683112,
+            "node_lng": 113.0125972
+          }
+        ],
+        "dusun": [
+          {
+            "kode": "DSN01",
+            "rumah_sintetis": 43.0,
+            "rumah_menerima_paket": 24.72893773,
+            "kurang_paket": 18.27106227
+          },
+          {
+            "kode": "DSN02",
+            "rumah_sintetis": 38.0,
+            "rumah_menerima_paket": 36.55084746,
+            "kurang_paket": 1.44915254
+          },
+          {
+            "kode": "DSN03",
+            "rumah_sintetis": 58.0,
+            "rumah_menerima_paket": 56.12398922,
+            "kurang_paket": 1.87601078
+          },
+          {
+            "kode": "DSN04",
+            "rumah_sintetis": 12.0,
+            "rumah_menerima_paket": 7.58823529,
+            "kurang_paket": 4.41176471
+          },
+          {
+            "kode": "DSN05",
+            "rumah_sintetis": 17.0,
+            "rumah_menerima_paket": 13.53398058,
+            "kurang_paket": 3.46601942
+          },
+          {
+            "kode": "DSN06",
+            "rumah_sintetis": 59.0,
+            "rumah_menerima_paket": 58.53050398,
+            "kurang_paket": 0.46949602
+          },
+          {
+            "kode": "DSN07",
+            "rumah_sintetis": 54.0,
+            "rumah_menerima_paket": 13.14369501,
+            "kurang_paket": 40.85630499
+          },
+          {
+            "kode": "DSN08",
+            "rumah_sintetis": 87.0,
+            "rumah_menerima_paket": 87.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN09",
+            "rumah_sintetis": 90.0,
+            "rumah_menerima_paket": 90.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN10",
+            "rumah_sintetis": 57.0,
+            "rumah_menerima_paket": 54.34520548,
+            "kurang_paket": 2.65479452
+          },
+          {
+            "kode": "DSN11",
+            "rumah_sintetis": 46.0,
+            "rumah_menerima_paket": 42.24489796,
+            "kurang_paket": 3.75510204
+          },
+          {
+            "kode": "DSN12",
+            "rumah_sintetis": 39.0,
+            "rumah_menerima_paket": 34.54285714,
+            "kurang_paket": 4.45714286
+          }
+        ]
+      }
+    ],
+    "S1": [
+      {
+        "option": "A",
+        "served_weight": 493.97234895,
+        "unserved_weight": 106.02765105,
+        "reachable_weight": 493.97234895,
+        "sites": [
+          {
+            "titik_id": "POI0012",
+            "name": "Masjid Al Amin",
+            "paket": 520,
+            "poi_lat": -8.187377346954158,
+            "poi_lng": 113.04742360333678,
+            "node_lat": -8.1873493,
+            "node_lng": 113.0472002
+          },
+          {
+            "titik_id": "POI0044",
+            "name": "",
+            "paket": 80,
+            "poi_lat": -8.155753650005904,
+            "poi_lng": 113.01783065000176,
+            "node_lat": -8.1556572,
+            "node_lng": 113.0178053
+          }
+        ],
+        "dusun": [
+          {
+            "kode": "DSN01",
+            "rumah_sintetis": 43.0,
+            "rumah_menerima_paket": 24.72893773,
+            "kurang_paket": 18.27106227
+          },
+          {
+            "kode": "DSN02",
+            "rumah_sintetis": 38.0,
+            "rumah_menerima_paket": 36.55084746,
+            "kurang_paket": 1.44915254
+          },
+          {
+            "kode": "DSN03",
+            "rumah_sintetis": 58.0,
+            "rumah_menerima_paket": 50.33962264,
+            "kurang_paket": 7.66037736
+          },
+          {
+            "kode": "DSN04",
+            "rumah_sintetis": 12.0,
+            "rumah_menerima_paket": 7.41176471,
+            "kurang_paket": 4.58823529
+          },
+          {
+            "kode": "DSN05",
+            "rumah_sintetis": 17.0,
+            "rumah_menerima_paket": 4.78640777,
+            "kurang_paket": 12.21359223
+          },
+          {
+            "kode": "DSN06",
+            "rumah_sintetis": 59.0,
+            "rumah_menerima_paket": 58.53050398,
+            "kurang_paket": 0.46949602
+          },
+          {
+            "kode": "DSN07",
+            "rumah_sintetis": 54.0,
+            "rumah_menerima_paket": 2.05865103,
+            "kurang_paket": 51.94134897
+          },
+          {
+            "kode": "DSN08",
+            "rumah_sintetis": 87.0,
+            "rumah_menerima_paket": 87.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN09",
+            "rumah_sintetis": 90.0,
+            "rumah_menerima_paket": 90.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN10",
+            "rumah_sintetis": 57.0,
+            "rumah_menerima_paket": 54.34520548,
+            "kurang_paket": 2.65479452
+          },
+          {
+            "kode": "DSN11",
+            "rumah_sintetis": 46.0,
+            "rumah_menerima_paket": 42.24489796,
+            "kurang_paket": 3.75510204
+          },
+          {
+            "kode": "DSN12",
+            "rumah_sintetis": 39.0,
+            "rumah_menerima_paket": 35.9755102,
+            "kurang_paket": 3.0244898
+          }
+        ]
+      },
+      {
+        "option": "B",
+        "served_weight": 518.33314986,
+        "unserved_weight": 81.66685014,
+        "reachable_weight": 518.33314986,
+        "sites": [
+          {
+            "titik_id": "POI0016",
+            "name": "SDN Sumberwuluh 01",
+            "paket": 347,
+            "poi_lat": -8.191742658706824,
+            "poi_lng": 113.0505841766708,
+            "node_lat": -8.1924554,
+            "node_lng": 113.0515837
+          },
+          {
+            "titik_id": "POI0017",
+            "name": "SDN Sumberwuluh 03",
+            "paket": 177,
+            "poi_lat": -8.179262453479609,
+            "poi_lng": 113.03539216274622,
+            "node_lat": -8.1799226,
+            "node_lng": 113.0356385
+          },
+          {
+            "titik_id": "POI0044",
+            "name": "",
+            "paket": 76,
+            "poi_lat": -8.155753650005904,
+            "poi_lng": 113.01783065000176,
+            "node_lat": -8.1556572,
+            "node_lng": 113.0178053
+          }
+        ],
+        "dusun": [
+          {
+            "kode": "DSN01",
+            "rumah_sintetis": 43.0,
+            "rumah_menerima_paket": 24.72893773,
+            "kurang_paket": 18.27106227
+          },
+          {
+            "kode": "DSN02",
+            "rumah_sintetis": 38.0,
+            "rumah_menerima_paket": 36.55084746,
+            "kurang_paket": 1.44915254
+          },
+          {
+            "kode": "DSN03",
+            "rumah_sintetis": 58.0,
+            "rumah_menerima_paket": 56.12398922,
+            "kurang_paket": 1.87601078
+          },
+          {
+            "kode": "DSN04",
+            "rumah_sintetis": 12.0,
+            "rumah_menerima_paket": 7.58823529,
+            "kurang_paket": 4.41176471
+          },
+          {
+            "kode": "DSN05",
+            "rumah_sintetis": 17.0,
+            "rumah_menerima_paket": 13.53398058,
+            "kurang_paket": 3.46601942
+          },
+          {
+            "kode": "DSN06",
+            "rumah_sintetis": 59.0,
+            "rumah_menerima_paket": 58.53050398,
+            "kurang_paket": 0.46949602
+          },
+          {
+            "kode": "DSN07",
+            "rumah_sintetis": 54.0,
+            "rumah_menerima_paket": 13.14369501,
+            "kurang_paket": 40.85630499
+          },
+          {
+            "kode": "DSN08",
+            "rumah_sintetis": 87.0,
+            "rumah_menerima_paket": 87.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN09",
+            "rumah_sintetis": 90.0,
+            "rumah_menerima_paket": 90.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN10",
+            "rumah_sintetis": 57.0,
+            "rumah_menerima_paket": 54.34520548,
+            "kurang_paket": 2.65479452
+          },
+          {
+            "kode": "DSN11",
+            "rumah_sintetis": 46.0,
+            "rumah_menerima_paket": 42.24489796,
+            "kurang_paket": 3.75510204
+          },
+          {
+            "kode": "DSN12",
+            "rumah_sintetis": 39.0,
+            "rumah_menerima_paket": 34.54285714,
+            "kurang_paket": 4.45714286
+          }
+        ]
+      },
+      {
+        "option": "C",
+        "served_weight": 518.33314986,
+        "unserved_weight": 81.66685014,
+        "reachable_weight": 518.33314986,
+        "sites": [
+          {
+            "titik_id": "POI0016",
+            "name": "SDN Sumberwuluh 01",
+            "paket": 337,
+            "poi_lat": -8.191742658706824,
+            "poi_lng": 113.0505841766708,
+            "node_lat": -8.1924554,
+            "node_lng": 113.0515837
+          },
+          {
+            "titik_id": "POI0017",
+            "name": "SDN Sumberwuluh 03",
+            "paket": 172,
+            "poi_lat": -8.179262453479609,
+            "poi_lng": 113.03539216274622,
+            "node_lat": -8.1799226,
+            "node_lng": 113.0356385
+          },
+          {
+            "titik_id": "POI0044",
+            "name": "",
+            "paket": 63,
+            "poi_lat": -8.155753650005904,
+            "poi_lng": 113.01783065000176,
+            "node_lat": -8.1556572,
+            "node_lng": 113.0178053
+          },
+          {
+            "titik_id": "POI0045",
+            "name": "",
+            "paket": 28,
+            "poi_lat": -8.168203900089043,
+            "poi_lng": 113.0126911832145,
+            "node_lat": -8.1683112,
+            "node_lng": 113.0125972
+          }
+        ],
+        "dusun": [
+          {
+            "kode": "DSN01",
+            "rumah_sintetis": 43.0,
+            "rumah_menerima_paket": 24.72893773,
+            "kurang_paket": 18.27106227
+          },
+          {
+            "kode": "DSN02",
+            "rumah_sintetis": 38.0,
+            "rumah_menerima_paket": 36.55084746,
+            "kurang_paket": 1.44915254
+          },
+          {
+            "kode": "DSN03",
+            "rumah_sintetis": 58.0,
+            "rumah_menerima_paket": 56.12398922,
+            "kurang_paket": 1.87601078
+          },
+          {
+            "kode": "DSN04",
+            "rumah_sintetis": 12.0,
+            "rumah_menerima_paket": 7.58823529,
+            "kurang_paket": 4.41176471
+          },
+          {
+            "kode": "DSN05",
+            "rumah_sintetis": 17.0,
+            "rumah_menerima_paket": 13.53398058,
+            "kurang_paket": 3.46601942
+          },
+          {
+            "kode": "DSN06",
+            "rumah_sintetis": 59.0,
+            "rumah_menerima_paket": 58.53050398,
+            "kurang_paket": 0.46949602
+          },
+          {
+            "kode": "DSN07",
+            "rumah_sintetis": 54.0,
+            "rumah_menerima_paket": 13.14369501,
+            "kurang_paket": 40.85630499
+          },
+          {
+            "kode": "DSN08",
+            "rumah_sintetis": 87.0,
+            "rumah_menerima_paket": 87.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN09",
+            "rumah_sintetis": 90.0,
+            "rumah_menerima_paket": 90.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN10",
+            "rumah_sintetis": 57.0,
+            "rumah_menerima_paket": 54.34520548,
+            "kurang_paket": 2.65479452
+          },
+          {
+            "kode": "DSN11",
+            "rumah_sintetis": 46.0,
+            "rumah_menerima_paket": 42.24489796,
+            "kurang_paket": 3.75510204
+          },
+          {
+            "kode": "DSN12",
+            "rumah_sintetis": 39.0,
+            "rumah_menerima_paket": 34.54285714,
+            "kurang_paket": 4.45714286
+          }
+        ]
+      }
+    ],
+    "S2": [
+      {
+        "option": "A",
+        "served_weight": 484.99432697,
+        "unserved_weight": 115.00567303,
+        "reachable_weight": 484.99432697,
+        "sites": [
+          {
+            "titik_id": "POI0012",
+            "name": "Masjid Al Amin",
+            "paket": 520,
+            "poi_lat": -8.187377346954158,
+            "poi_lng": 113.04742360333678,
+            "node_lat": -8.1873493,
+            "node_lng": 113.0472002
+          },
+          {
+            "titik_id": "POI0044",
+            "name": "",
+            "paket": 80,
+            "poi_lat": -8.155753650005904,
+            "poi_lng": 113.01783065000176,
+            "node_lat": -8.1556572,
+            "node_lng": 113.0178053
+          }
+        ],
+        "dusun": [
+          {
+            "kode": "DSN01",
+            "rumah_sintetis": 43.0,
+            "rumah_menerima_paket": 15.75091575,
+            "kurang_paket": 27.24908425
+          },
+          {
+            "kode": "DSN02",
+            "rumah_sintetis": 38.0,
+            "rumah_menerima_paket": 36.55084746,
+            "kurang_paket": 1.44915254
+          },
+          {
+            "kode": "DSN03",
+            "rumah_sintetis": 58.0,
+            "rumah_menerima_paket": 50.33962264,
+            "kurang_paket": 7.66037736
+          },
+          {
+            "kode": "DSN04",
+            "rumah_sintetis": 12.0,
+            "rumah_menerima_paket": 7.41176471,
+            "kurang_paket": 4.58823529
+          },
+          {
+            "kode": "DSN05",
+            "rumah_sintetis": 17.0,
+            "rumah_menerima_paket": 4.78640777,
+            "kurang_paket": 12.21359223
+          },
+          {
+            "kode": "DSN06",
+            "rumah_sintetis": 59.0,
+            "rumah_menerima_paket": 58.53050398,
+            "kurang_paket": 0.46949602
+          },
+          {
+            "kode": "DSN07",
+            "rumah_sintetis": 54.0,
+            "rumah_menerima_paket": 2.05865103,
+            "kurang_paket": 51.94134897
+          },
+          {
+            "kode": "DSN08",
+            "rumah_sintetis": 87.0,
+            "rumah_menerima_paket": 87.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN09",
+            "rumah_sintetis": 90.0,
+            "rumah_menerima_paket": 90.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN10",
+            "rumah_sintetis": 57.0,
+            "rumah_menerima_paket": 54.34520548,
+            "kurang_paket": 2.65479452
+          },
+          {
+            "kode": "DSN11",
+            "rumah_sintetis": 46.0,
+            "rumah_menerima_paket": 42.24489796,
+            "kurang_paket": 3.75510204
+          },
+          {
+            "kode": "DSN12",
+            "rumah_sintetis": 39.0,
+            "rumah_menerima_paket": 35.9755102,
+            "kurang_paket": 3.0244898
+          }
+        ]
+      },
+      {
+        "option": "B",
+        "served_weight": 509.35512788,
+        "unserved_weight": 90.64487212,
+        "reachable_weight": 509.35512788,
+        "sites": [
+          {
+            "titik_id": "POI0016",
+            "name": "SDN Sumberwuluh 01",
+            "paket": 347,
+            "poi_lat": -8.191742658706824,
+            "poi_lng": 113.0505841766708,
+            "node_lat": -8.1924554,
+            "node_lng": 113.0515837
+          },
+          {
+            "titik_id": "POI0017",
+            "name": "SDN Sumberwuluh 03",
+            "paket": 177,
+            "poi_lat": -8.179262453479609,
+            "poi_lng": 113.03539216274622,
+            "node_lat": -8.1799226,
+            "node_lng": 113.0356385
+          },
+          {
+            "titik_id": "POI0044",
+            "name": "",
+            "paket": 76,
+            "poi_lat": -8.155753650005904,
+            "poi_lng": 113.01783065000176,
+            "node_lat": -8.1556572,
+            "node_lng": 113.0178053
+          }
+        ],
+        "dusun": [
+          {
+            "kode": "DSN01",
+            "rumah_sintetis": 43.0,
+            "rumah_menerima_paket": 15.75091575,
+            "kurang_paket": 27.24908425
+          },
+          {
+            "kode": "DSN02",
+            "rumah_sintetis": 38.0,
+            "rumah_menerima_paket": 36.55084746,
+            "kurang_paket": 1.44915254
+          },
+          {
+            "kode": "DSN03",
+            "rumah_sintetis": 58.0,
+            "rumah_menerima_paket": 56.12398922,
+            "kurang_paket": 1.87601078
+          },
+          {
+            "kode": "DSN04",
+            "rumah_sintetis": 12.0,
+            "rumah_menerima_paket": 7.58823529,
+            "kurang_paket": 4.41176471
+          },
+          {
+            "kode": "DSN05",
+            "rumah_sintetis": 17.0,
+            "rumah_menerima_paket": 13.53398058,
+            "kurang_paket": 3.46601942
+          },
+          {
+            "kode": "DSN06",
+            "rumah_sintetis": 59.0,
+            "rumah_menerima_paket": 58.53050398,
+            "kurang_paket": 0.46949602
+          },
+          {
+            "kode": "DSN07",
+            "rumah_sintetis": 54.0,
+            "rumah_menerima_paket": 13.14369501,
+            "kurang_paket": 40.85630499
+          },
+          {
+            "kode": "DSN08",
+            "rumah_sintetis": 87.0,
+            "rumah_menerima_paket": 87.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN09",
+            "rumah_sintetis": 90.0,
+            "rumah_menerima_paket": 90.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN10",
+            "rumah_sintetis": 57.0,
+            "rumah_menerima_paket": 54.34520548,
+            "kurang_paket": 2.65479452
+          },
+          {
+            "kode": "DSN11",
+            "rumah_sintetis": 46.0,
+            "rumah_menerima_paket": 42.24489796,
+            "kurang_paket": 3.75510204
+          },
+          {
+            "kode": "DSN12",
+            "rumah_sintetis": 39.0,
+            "rumah_menerima_paket": 34.54285714,
+            "kurang_paket": 4.45714286
+          }
+        ]
+      },
+      {
+        "option": "C",
+        "served_weight": 518.33314986,
+        "unserved_weight": 81.66685014,
+        "reachable_weight": 518.33314986,
+        "sites": [
+          {
+            "titik_id": "POI0016",
+            "name": "SDN Sumberwuluh 01",
+            "paket": 337,
+            "poi_lat": -8.191742658706824,
+            "poi_lng": 113.0505841766708,
+            "node_lat": -8.1924554,
+            "node_lng": 113.0515837
+          },
+          {
+            "titik_id": "POI0017",
+            "name": "SDN Sumberwuluh 03",
+            "paket": 172,
+            "poi_lat": -8.179262453479609,
+            "poi_lng": 113.03539216274622,
+            "node_lat": -8.1799226,
+            "node_lng": 113.0356385
+          },
+          {
+            "titik_id": "POI0044",
+            "name": "",
+            "paket": 63,
+            "poi_lat": -8.155753650005904,
+            "poi_lng": 113.01783065000176,
+            "node_lat": -8.1556572,
+            "node_lng": 113.0178053
+          },
+          {
+            "titik_id": "POI0045",
+            "name": "",
+            "paket": 28,
+            "poi_lat": -8.168203900089043,
+            "poi_lng": 113.0126911832145,
+            "node_lat": -8.1683112,
+            "node_lng": 113.0125972
+          }
+        ],
+        "dusun": [
+          {
+            "kode": "DSN01",
+            "rumah_sintetis": 43.0,
+            "rumah_menerima_paket": 24.72893773,
+            "kurang_paket": 18.27106227
+          },
+          {
+            "kode": "DSN02",
+            "rumah_sintetis": 38.0,
+            "rumah_menerima_paket": 36.55084746,
+            "kurang_paket": 1.44915254
+          },
+          {
+            "kode": "DSN03",
+            "rumah_sintetis": 58.0,
+            "rumah_menerima_paket": 56.12398922,
+            "kurang_paket": 1.87601078
+          },
+          {
+            "kode": "DSN04",
+            "rumah_sintetis": 12.0,
+            "rumah_menerima_paket": 7.58823529,
+            "kurang_paket": 4.41176471
+          },
+          {
+            "kode": "DSN05",
+            "rumah_sintetis": 17.0,
+            "rumah_menerima_paket": 13.53398058,
+            "kurang_paket": 3.46601942
+          },
+          {
+            "kode": "DSN06",
+            "rumah_sintetis": 59.0,
+            "rumah_menerima_paket": 58.53050398,
+            "kurang_paket": 0.46949602
+          },
+          {
+            "kode": "DSN07",
+            "rumah_sintetis": 54.0,
+            "rumah_menerima_paket": 13.14369501,
+            "kurang_paket": 40.85630499
+          },
+          {
+            "kode": "DSN08",
+            "rumah_sintetis": 87.0,
+            "rumah_menerima_paket": 87.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN09",
+            "rumah_sintetis": 90.0,
+            "rumah_menerima_paket": 90.0,
+            "kurang_paket": 0.0
+          },
+          {
+            "kode": "DSN10",
+            "rumah_sintetis": 57.0,
+            "rumah_menerima_paket": 54.34520548,
+            "kurang_paket": 2.65479452
+          },
+          {
+            "kode": "DSN11",
+            "rumah_sintetis": 46.0,
+            "rumah_menerima_paket": 42.24489796,
+            "kurang_paket": 3.75510204
+          },
+          {
+            "kode": "DSN12",
+            "rumah_sintetis": 39.0,
+            "rumah_menerima_paket": 34.54285714,
+            "kurang_paket": 4.45714286
+          }
+        ]
+      }
+    ]
+  }
+}

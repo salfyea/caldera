@@ -82,6 +82,11 @@ export default function Page() {
       }
     >
       {pesan && <p className="kartu" role="status">{pesan}</p>}
+      {aktif && <section className="kartu tumpuk" aria-label="Peninjauan distribusi bantuan">
+        <strong>Peninjauan distribusi bantuan · Kejadian {aktif.kode}</strong>
+        <p className="kecil">Tinjau alternatif latihan dan pembatasan resmi. Kejadian baru tidak otomatis berarti bantuan perlu dikirim.</p>
+        <a className="tombol kedua" href="/bpbd/opsi#preview-05d">Tinjau usulan titik bantuan</a>
+      </section>}
       {peta.galat && !peta.data && (
         <div className="kartu tumpuk tengah">
           <Kenti pose={peta.galat.status === 404 ? "tidur" : "maaf"} ukuran={130} />
