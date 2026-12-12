@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { Atribusi } from "@/components/Atribusi";
 import { BannerSimulasi } from "@/components/BannerSimulasi";
+import { KartuBantuanTiba } from "@/components/KartuBantuanTiba";
 import { KartuStatusSaya } from "@/components/KartuStatusSaya";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { LayarStatus, PenandaLuring } from "@/components/StatusMuat";
+import { PanduanTigaLangkah } from "@/components/PanduanTigaLangkah";
 import { TombolBagikanWa } from "@/components/TombolBagikanWa";
 import { TombolBesar } from "@/components/TombolBesar";
 import { useKades } from "@/lib/useKades";
@@ -40,6 +42,15 @@ export function KadesHalaman({ token }: { token: string }) {
           <h1>{data.dusun.nama}</h1>
         </header>
         <PenandaLuring waktu={disimpanPukul} />
+        <PanduanTigaLangkah peran="kades" />
+
+        {data.dropping.filter((d) => !d.tiba).map((d) => (
+          <KartuBantuanTiba
+            key={d.id}
+            dropping={d}
+            endpoint={`/api/kades/${encodeURIComponent(token)}/dropping/${encodeURIComponent(d.id)}/konfirmasi`}
+          />
+        ))}
 
         {!k ? (
           <section className="kartu tumpuk">

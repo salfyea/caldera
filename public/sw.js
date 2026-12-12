@@ -1,0 +1,42 @@
+// Service worker CALDERA (T-15): luring untuk Kabar Warga dan halaman kepala dusun.
+// - aset /_next/static: cache-first
+// - /api/warga/* dan /api/kades/* (GET): stale-while-revalidate (kabar terakhir tetap terbuka)
+// - halaman /w/* dan /k/*: network-first, cadangan dari cache
+// POST tidak pernah di-cache.
+const VERSI = "caldera-v1";
+
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSI).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
+  );
+});
+
+async function simpan(req, res) {
+  if (res && res.ok) (await caches.open(VERSI)).put(req, res.clone());
+  return res;
+}
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  if (url.pathname.startsWith("/_next/static/") || url.pathname === "/manifest.webmanifest") {
+    e.respondWith(caches.match(req).then((c) => c || fetch(req).then((r) => simpan(req, r))));
+    return;
+  }
+  if (url.pathname.startsWith("/api/warga/") || url.pathname.startsWith("/api/kades/")) {
+    e.respondWith(
+      caches.match(req).then((c) => {
+        const jaringan = fetch(req).then((r) => simpan(req, r)).catch(() => c);
+        return c || jaringan;
+      }),
+    );
+    return;
+  }
+  if (req.mode === "navigate" && (url.pathname.startsWith("/w/") || url.pathname.startsWith("/k/"))) {
+    e.respondWith(fetch(req).then((r) => simpan(req, r)).catch(() => caches.match(req)));
+  }
+});
