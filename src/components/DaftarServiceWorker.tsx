@@ -8,8 +8,8 @@ export function DaftarServiceWorker() {
 
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.register("/sw.js?v=6").catch(() => {});
-    if (!/^\/(k|w)\/[^/]+$/.test(jalur)) return;
+    navigator.serviceWorker.register("/sw.js?v=7").catch(() => {});
+    if (!/^\/((k|w)\/[^/]+|siaga)$/.test(jalur)) return;
     // Kunjungan pertama belum dilayani service worker, jadi halaman dan asetnya diminta disimpan di sini.
     const id = setTimeout(async () => {
       const reg = await navigator.serviceWorker.ready;

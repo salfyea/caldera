@@ -5,9 +5,9 @@
 //   Cadangan luring data ada di halaman (localStorage) dengan jam simpannya.
 // - halaman meminta SIMPAN begitu dibuka, jadi satu kali buka sudah cukup untuk luring.
 // POST tidak pernah di-cache.
-const VERSI = "caldera-v8";
+const VERSI = "caldera-v9";
 const ASET = /^\/(_next\/static|fonts|kenti)\/|^\/(manifest\.webmanifest|logo\.svg)$/;
-const HALAMAN = /^\/(k|w)\//;
+const HALAMAN = /^\/(k|w)\/|^\/siaga$/;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {

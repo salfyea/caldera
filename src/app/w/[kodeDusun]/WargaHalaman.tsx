@@ -121,6 +121,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
 
         <TitikAmbil titik={data.titikAmbil} />
         <Link className="tombol kedua" href={`/w/${kodeDusun}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>
+        <a className="tombol kedua" href="/siaga">Siapkan tas siaga dan pelajari langkahnya</a>
         <PanduanTigaLangkah peran="warga" otomatis={!kabar} />
         <Link className="tautan-kecil" href="/mulai?pilih=1" style={{ justifyContent: "center" }}>Ganti dusun</Link>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NavPublik } from "@/components/NavPublik";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Dunia3D } from "@/components/Dunia3D";
@@ -244,12 +245,7 @@ export function Beranda() {
 
   return (
     <div className="b-akar">
-      <nav className="b-nav" aria-label="Menu halaman">
-        <Merek ukuran={22} />
-        <div className="b-nav-tautan"><a href="#masalah">Masalah</a><a href="#cara-kerja">Cara kerja</a><a href="#coba">Coba</a><a href="#tanya">Tanya</a></div>
-        <Link className="tombol utama kecil-t" href="/login">Coba demo</Link>
-        <span className="b-maju" ref={garis} />
-      </nav>
+      <NavPublik maju={garis} />
 
       <Cerita />
       <Coba />
