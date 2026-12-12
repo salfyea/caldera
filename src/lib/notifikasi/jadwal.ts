@@ -6,7 +6,7 @@ type Penerima = { jenis: "AKUN" | "KONTAK"; id: string; tahap: "AWAL" | "CADANGA
 async function buat(kejadianId: string, penerima: Penerima) {
   const k = await db.kejadian.findUniqueOrThrow({ where: { id: kejadianId } });
   if (k.status === "ACTUAL" && !k.teksResmiUtuh) return null;
-  const judul = `${k.status === "SIMULASI" ? "SIMULASI, BUKAN STATUS RESMI — " : ""}${penerima.tahap === "CADANGAN" ? "Eskalasi — " : ""}Kabar CALDERA ${k.kode}`;
+  const judul = `${k.status === "SIMULASI" ? "SIMULASI, BUKAN STATUS RESMI — " : k.status === "EXERCISE" ? "UJI (LATIHAN) — " : ""}${penerima.tahap === "CADANGAN" ? "Eskalasi — " : ""}Kabar CALDERA ${k.kode}`;
   const n = await db.notifikasi.upsert({
     where: { kejadianId_penerimaJenis_penerimaId_tahap: { kejadianId, penerimaJenis: penerima.jenis, penerimaId: penerima.id, tahap: penerima.tahap } },
     create: { kejadianId, penerimaJenis: penerima.jenis, penerimaId: penerima.id, tahap: penerima.tahap, judul, teks: k.teksResmi },
@@ -41,7 +41,8 @@ export async function jadwalkanAkun(kejadianId: string) {
 
 export async function jadwalkanDusun(kejadianId: string) {
   const k = await db.kejadian.findUniqueOrThrow({ where: { id: kejadianId } });
-  if (k.status === "ACTUAL" && !k.teksResmiUtuh) return;
+  // Uji dan latihan hanya untuk petugas dan kepala dusun; warga tidak dikirimi.
+  if (k.status === "EXERCISE" || (k.status === "ACTUAL" && !k.teksResmiUtuh)) return;
   const dusun = await db.dusun.findMany({ select: { kode: true } });
   for (const d of dusun) {
     const n = await db.notifikasi.upsert({

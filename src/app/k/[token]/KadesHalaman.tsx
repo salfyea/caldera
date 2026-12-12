@@ -8,6 +8,7 @@ import { Kenti, Kepala } from "@/components/Merek";
 import { KartuBantuanTiba } from "@/components/KartuBantuanTiba";
 import { KartuStatusSaya } from "@/components/KartuStatusSaya";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
+import { LatihanKades } from "@/components/LatihanKades";
 import { LayarStatus, PenandaLuring } from "@/components/StatusMuat";
 import { PanduanTigaLangkah } from "@/components/PanduanTigaLangkah";
 import { TombolBagikanWa } from "@/components/TombolBagikanWa";
@@ -39,6 +40,7 @@ export function KadesHalaman({ token }: { token: string }) {
       <Kepala atas="Kepala dusun" judul={data.dusun.nama} />
       <main className="halaman">
         <PenandaLuring waktu={disimpanPukul} />
+        <LatihanKades token={token} />
 
         {!k ? (
           <section className="tumpuk tengah" style={{ paddingTop: 16 }}>

@@ -85,7 +85,7 @@ export async function prosesPengiriman(limit = 30) {
       }
       let status: "SENT" | "SIMULATED" | "WAITING" = "WAITING";
       const url = n.penerimaJenis === "KONTAK" ? `${baseUrl()}/k/${await buatUndangan(n.penerimaId)}` : n.penerimaJenis === "DUSUN" ? `${baseUrl()}/w/${encodeURIComponent(n.penerimaId)}?dari=notifikasi` : `${baseUrl()}/notifikasi`;
-      if (p.kanal === "PUSH") status = await kirimPush(n.penerimaJenis, n.penerimaId, n.judul, "Ada kabar resmi baru. Buka untuk membaca teks lengkapnya.", url);
+      if (p.kanal === "PUSH") status = await kirimPush(n.penerimaJenis, n.penerimaId, n.judul, n.judul.startsWith("UJI") ? "Ini latihan, bukan kejadian. Buka lalu jawab." : "Ada kabar resmi baru. Buka untuk membaca teks lengkapnya.", url);
       if (p.kanal === "EMAIL") {
         const to = n.penerimaJenis === "KONTAK" ? (await db.kontak.findUnique({ where: { id: n.penerimaId } }))?.email : (await db.akun.findUnique({ where: { id: n.penerimaId } }))?.email;
         if (to) status = await kirimEmail(to, n.judul, `${n.teks}\n\nBuka: ${url}`, p.id);

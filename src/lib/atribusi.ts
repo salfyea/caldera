@@ -5,7 +5,7 @@ const SEGAR_MENIT = 10;
 
 /** Tanpa arsip VAR, teks replay berasal dari siaran pers ESDM, bukan dari API MAGMA. */
 export const sumberTeks = (sumber?: string) =>
-  sumber?.startsWith("simulasi-rilis:") ? "Siaran pers Kementerian ESDM (PVMBG)" : "MAGMA Indonesia, PVMBG";
+  sumber?.startsWith("simulasi-rilis:") ? "Siaran pers Kementerian ESDM (PVMBG)" : sumber === "latihan" || sumber === "uji" ? "Latihan CALDERA (bukan data MAGMA)" : "MAGMA Indonesia, PVMBG";
 
 export function bangunAtribusi(o: { waktuData: Date | string; diambilPada?: Date | string; simulasi: boolean; segarSampai?: Date | string; tanggalAsliData?: string | null }): AtribusiT {
   const waktu = new Date(o.waktuData).toISOString();

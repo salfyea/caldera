@@ -35,6 +35,10 @@ export async function prosesBalasan(p: { sender: string; message: string; receiv
   if (!kiriman) return catatTakDikenal("kontak belum menerima pesan kejadian ini");
 
   // Balasan YA untuk pesan uji dalam 5 menit -> lulus uji (PRA-04)
+  if (kejadian.status === "EXERCISE" && kejadian.sumber === "latihan") {
+    await catatTanda(kejadian.id, kontak.dusunKode, kontak.id, b.jenis, "SMS");
+    return;
+  }
   if (kejadian.status === "EXERCISE") {
     if (b.jenis === "DITERIMA" && Date.now() - kejadian.dibuatPada.getTime() <= 5 * 60_000) {
       await db.kontak.update({ where: { id: kontak.id }, data: { lulusUji: true } });

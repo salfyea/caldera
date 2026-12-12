@@ -322,3 +322,9 @@ details.lipat[open] > summary::after { content: "\2212"; }
 .siaga-langkah li::before { content: counter(l); flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--g-kopi); color: #fff; font-weight: 800; font-size: 14px; }
 .siaga-kejadian { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
 .siaga-kejadian button { display: grid; gap: 6px; align-content: start; text-align: left; font: inherit; color: var(--arang); cursor: pointer; }
+
+/* Latihan dan rapor */
+.kartu.latihan { border: 3px dashed var(--arang); background: var(--g-pasir); }
+.rapor { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rapor th, .rapor td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--garis); }
+.rapor thead th { font-size: 12px; color: var(--arang-2); }
