@@ -1,0 +1,101 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ruas_1",
+   "properties": {
+    "nama": "Ruas contoh 1 (fiktif)"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      112.909,
+      -8.132
+     ],
+     [
+      112.919,
+      -8.142000000000001
+     ],
+     [
+      112.929,
+      -8.157
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ruas_2",
+   "properties": {
+    "nama": "Ruas contoh 2 (fiktif)"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      112.918,
+      -8.143999999999998
+     ],
+     [
+      112.928,
+      -8.154
+     ],
+     [
+      112.938,
+      -8.168999999999999
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ruas_3",
+   "properties": {
+    "nama": "Ruas contoh 3 (fiktif)"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      112.927,
+      -8.155999999999999
+     ],
+     [
+      112.937,
+      -8.166
+     ],
+     [
+      112.947,
+      -8.181
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ruas_4",
+   "properties": {
+    "nama": "Ruas contoh 4 (fiktif)"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      112.936,
+      -8.168
+     ],
+     [
+      112.946,
+      -8.178
+     ],
+     [
+      112.956,
+      -8.193
+     ]
+    ]
+   }
+  }
+ ]
+}

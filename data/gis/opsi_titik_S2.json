@@ -1,0 +1,88 @@
+{
+ "skenario": "S2",
+ "label": "SIMULASI",
+ "totalPaket": 300,
+ "catatan": "PLACEHOLDER sintetis. Ganti dengan keluaran notebooks/pasca_jaringan_jalan.ipynb (T-21, Gian).",
+ "opsi": [
+  {
+   "id": "A",
+   "titik": [
+    {
+     "id": "GUDANG",
+     "lat": -8.2,
+     "lng": 112.9,
+     "paket": 300
+    }
+   ],
+   "wargaTerlayani": 210,
+   "wargaBelumTerlayani": 90,
+   "kekuranganPerPermukiman": [
+    {
+     "permukiman": "P07",
+     "kurangPaket": 35
+    },
+    {
+     "permukiman": "P03",
+     "kurangPaket": 25
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "titik": [
+    {
+     "id": "GUDANG",
+     "lat": -8.2,
+     "lng": 112.9,
+     "paket": 120
+    },
+    {
+     "id": "T1",
+     "lat": -8.18,
+     "lng": 112.95,
+     "paket": 180
+    }
+   ],
+   "wargaTerlayani": 255,
+   "wargaBelumTerlayani": 45,
+   "kekuranganPerPermukiman": [
+    {
+     "permukiman": "P07",
+     "kurangPaket": 20
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "titik": [
+    {
+     "id": "GUDANG",
+     "lat": -8.2,
+     "lng": 112.9,
+     "paket": 60
+    },
+    {
+     "id": "T1",
+     "lat": -8.18,
+     "lng": 112.95,
+     "paket": 120
+    },
+    {
+     "id": "T2",
+     "lat": -8.15,
+     "lng": 112.93,
+     "paket": 120
+    }
+   ],
+   "wargaTerlayani": 275,
+   "wargaBelumTerlayani": 25,
+   "kekuranganPerPermukiman": [
+    {
+     "permukiman": "P07",
+     "kurangPaket": 8
+    }
+   ]
+  }
+ ],
+ "atribusiOsm": "© OpenStreetMap contributors (ODbL)"
+}

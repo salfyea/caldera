@@ -1,11 +1,11 @@
-// Sketsa dari AGENTS.md B6 (pemilik: Acan). Ubah lewat PR dan umumkan di grup.
-// Provider postgresql; kalau waktu mepet bisa diganti sqlite.
+// Sketsa dari AGENTS.md B6. Lokal/demo memakai SQLite (cadangan yang diizinkan B2).
+// Untuk produksi ganti provider ke "postgresql" dan DATABASE_URL; bentuk model sama.
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -184,6 +184,8 @@ model Dropping {
   tiba            Boolean   @default(false)
   jadwalAmbil     String?
   dikonfirmasiPada DateTime?
+  nama             String?
+  statusDistribusi String    @default("TERSEDIA")
 }
 
 model IsiDropping {
@@ -202,4 +204,14 @@ model LogAudit {
   tindakan String
   objek    String
   waktu    DateTime @default(now())
+}
+
+// Lini waktu kejadian (SAAT-03, SAAT-12). kejadianId kosong untuk SMS tak dikenal.
+model Lini {
+  id         String   @id @default(cuid())
+  kejadianId String?
+  waktu      DateTime @default(now())
+  jenis      String
+  dusunKode  String?
+  keterangan String?
 }

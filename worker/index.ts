@@ -1,19 +1,56 @@
-// Worker terpisah dari web (bukan serverless). Kerangka kosong T-01.
-// Acan mengisi polling MAGMA (T-05) dan eskalasi (T-10).
-const INTERVAL_MS = 15_000;
+// Worker terpisah dari web (bukan serverless): polling MAGMA sesuai A9.1 + tick eskalasi tiap 15 detik.
+import { prosesEskalasi } from "../src/lib/eskalasi";
+import { bacaCache, simpanCache } from "../src/lib/magma/cache";
+import { LoginDihentikan, magmaFetch, TerlaluSering } from "../src/lib/magma/client";
+import { ekstrakTeks } from "../src/lib/magma/ekstrak";
+import { berubah, buatKejadian } from "../src/lib/magma/kejadian";
+import { KuotaHabis } from "../src/lib/magma/quota";
+import { JADWAL_DETIK, JALUR } from "./jadwal";
 
-function tick() {
-  console.log("tick", new Date().toISOString());
+const TICK_MS = 15_000;
+const tunggu: Record<string, number> = {}; // epoch ms: jangan panggil sebelum ini (Retry-After)
+
+async function poll(nama: keyof typeof JALUR, interval: number) {
+  const path = JALUR[nama];
+  if (!path || (tunggu[nama] ?? 0) > Date.now()) return;
+  try {
+    const baru = await magmaFetch(path, { penting: nama === "statusDate" || nama === "venLatest" });
+    const lama = await bacaCache(nama);
+    await simpanCache(nama, baru, interval);
+    if ((nama === "statusDate" || nama === "venLatest") && lama && berubah(lama.data, baru)) {
+      const e = ekstrakTeks(baru);
+      if (!e) return console.warn(`[worker] ${nama}: bentuk respons belum dipetakan ke teks resmi, kejadian tidak dibuat`);
+      const { baru: dibuat } = await buatKejadian({ sumber: nama, teksResmi: e.teks, idSumber: e.id, status: "ACTUAL" });
+      if (dibuat) console.log(`[worker] kejadian baru dari ${nama}`);
+    }
+  } catch (e) {
+    if (e instanceof TerlaluSering) tunggu[nama] = Date.now() + e.tungguDetik * 1000;
+    else if (e instanceof KuotaHabis || e instanceof LoginDihentikan) console.warn(`[worker] ${nama}: ${e.message}`);
+    else console.error(`[worker] ${nama}: ${e instanceof Error ? e.message : "galat"}`);
+  }
 }
 
-const timer = setInterval(tick, INTERVAL_MS);
-tick();
+let terakhir: Record<string, number> = {};
+async function tick() {
+  const now = Date.now();
+  for (const n of ["statusDate", "venLatest", "var"] as const) {
+    const iv = JADWAL_DETIK[n];
+    if (now - (terakhir[n] ?? 0) >= iv * 1000) {
+      terakhir[n] = now;
+      await poll(n, iv);
+    }
+  }
+  await prosesEskalasi().catch((e) => console.error("[worker] eskalasi:", e instanceof Error ? e.message : "galat"));
+}
+
+const timer = setInterval(() => void tick(), TICK_MS);
+void tick();
+console.log("[worker] hidup");
 
 function berhenti() {
   clearInterval(timer);
-  console.log("worker berhenti");
+  console.log("[worker] berhenti");
   process.exit(0);
 }
-
 process.on("SIGTERM", berhenti);
 process.on("SIGINT", berhenti);

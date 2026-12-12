@@ -140,6 +140,7 @@ export const PetaDiamRes = z.object({
         bacaWarga: z.union([z.number().int(), z.literal("<3")]),
         isianManual: z.number().int(),
         perluDidatangi: z.boolean(),
+        petugasDikirim: z.boolean().optional(),
       }),
     }),
   ),
@@ -223,6 +224,7 @@ export const DroppingReq = z
     lng: z.number().min(-180).max(180),
     sumberLokasi: z.enum(["GPS", "PETA"]),
     dusunTujuan: z.string(),
+    nama: z.string().min(2).max(60).optional(),
     isi: z
       .array(
         z.object({

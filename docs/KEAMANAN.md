@@ -1,0 +1,32 @@
+# Keamanan: route, peran, skema, batas laju
+
+Semua route memakai `api()` (format galat B5) dan memeriksa peran di server. Cek ulang di T-28.
+
+| Route | Peran / akses | Validasi | Batas laju |
+|---|---|---|---|
+| POST /api/auth/login | publik | Zod email+sandi | 5/menit per IP+email |
+| POST /api/auth/logout, GET /api/auth/saya | sesi | - | - |
+| GET /api/status | R1,R2,R3,R6 | - | - |
+| GET /api/kejadian, /api/kejadian/:id | R1,R2 | - | - |
+| POST /api/simulasi/putar | R1,R2 | Zod regex skenarioId, berkas dari `data/simulasi/` | - |
+| POST /api/kejadian/:id/kirim | R1,R2 | Zod dusun[] | - |
+| POST /api/kejadian/:id/dusun/:kode/petugas-dikirim | R2 | - | - |
+| POST /api/sms/webhook | rahasia `?k=` (timingSafeEqual) | Zod payload | 120/menit per IP |
+| POST /api/undangan | R1,R3 | Zod | - |
+| GET/POST /api/kades/:token(+/tanda, /isian-manual, /dropping/:id/konfirmasi) | token undangan (hash, 7 hari, dusunnya saja) | Zod, jumlah ≤ jumlah rumah | 60/menit per IP |
+| GET /api/peta-diam/:id | R1,R2 | - | - |
+| GET /api/warga/:kode, POST /api/warga/:kode/baca | publik | UUID perangkat, Zod | 60 dan 30/menit per IP |
+| POST /api/uji/sms | R1,R3 | Zod | - |
+| GET/POST /api/ruas | GET R2,R3; POST R2 | Zod, sumber 3-100, waktu tidak di masa depan | - |
+| GET /api/opsi-titik | R2 | regex skenario | - |
+| GET/POST /api/dropping, POST /api/dropping/:id/konfirmasi | GET R1,R2,R3,R6; POST R2,R6; konfirmasi R1,R3 | Zod: kategori unik, 1..10.000, LAINNYA wajib keterangan ≤ 50 | - |
+| GET /api/desa/dusun | R1,R2,R3 | - | - |
+| GET /api/admin/kuota | R1 | - | - |
+
+Halaman `/admin`, `/bpbd`, `/desa`, `/relawan` dijaga `src/middleware.ts` (tanpa login dialihkan ke `/login`).
+
+- Sandi: Argon2id. Sesi: cookie httpOnly, sameSite=lax, secure di produksi, 8 jam, ditandatangani HMAC (`SESSION_SECRET`).
+- Token undangan: 32 byte acak, hanya sha256 di DB, dibandingkan konstan-waktu.
+- Token MAGMA: AES-256-GCM di DB (`TOKEN_ENC_KEY`), tidak pernah dicetak. Klien MAGMA hanya di server (`server-only`).
+- Nomor HP di log disamarkan. Warga: tanpa akun, nama, nomor, atau lokasi.
+- Batas laju di memori (satu proses). Kalau web dijalankan multi-proses, pindahkan ke penyimpanan bersama.
