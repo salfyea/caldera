@@ -39,7 +39,7 @@ export function KadesHalaman({ token }: { token: string }) {
       <Kepala atas="Kepala dusun" judul={data.dusun.nama} />
       <main className="halaman">
         <PenandaLuring waktu={disimpanPukul} />
-        <PanduanTigaLangkah peran="kades" />
+        <PanduanTigaLangkah peran="kades" otomatis={!k} />
 
         {!k ? (
           <section className="tumpuk tengah" style={{ paddingTop: 16 }}>
@@ -54,14 +54,13 @@ export function KadesHalaman({ token }: { token: string }) {
             <Atribusi atribusi={data.atribusi} />
             {galat && <p className="galat" role="alert">{galat}</p>}
 
-            <section className="tumpuk" aria-label="Tanda terima">
+            <section className="bilah-aksi" style={{ margin: "0 -16px" }} aria-label="Tanda terima">
               {k.tandaSaya === "BELUM" ? (
                 <>
                   <TombolBesar disabled={status === "luring"} ikon={<Ikon nama="centang" ukuran={24} tebal={2.600} />} onClick={() => tekan("DITERIMA")}>
                     Saya sudah terima
                   </TombolBesar>
                   <TombolBesar disabled ikon={<Ikon nama="seru" />}>Sudah saya umumkan</TombolBesar>
-                  <p className="kecil" style={{ margin: 0, textAlign: "center" }}>Tombol kedua terbuka setelah Anda menekan <b>Saya sudah terima</b>.</p>
                 </>
               ) : (
                 <>
@@ -73,11 +72,12 @@ export function KadesHalaman({ token }: { token: string }) {
                   )}
                 </>
               )}
-              <p className="catatan">
-                <Ikon nama="pesan" />
-                <span>Tidak ada internet? Kabari petugas lewat HT atau telepon, sebut kode <b className="kode">{k.kode}</b>.</span>
-              </p>
             </section>
+
+            <p className="catatan">
+              <Ikon nama="pesan" />
+              <span>Tidak ada internet? Kabari petugas lewat HT atau telepon, sebut kode <b className="kode">{k.kode}</b>.</span>
+            </p>
 
             <section className="tumpuk">
               <p className="label">Setelah menerima, lakukan ini</p>

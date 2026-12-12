@@ -7,7 +7,7 @@ import { TombolBesar } from "@/components/TombolBesar";
 import { kirim, useData } from "@/lib/useData";
 import { jamWib } from "@/lib/waktu";
 
-type Geo = { semuaRuas: { id: string; geometry: { coordinates: [number, number][] } }[]; features: { geometry: { coordinates: [number, number][] }; properties: { id: string; status: string; sumber: string; waktu: string } }[] };
+type Geo = { semuaRuas: { id: string; properties?: { nama?: string }; geometry: { coordinates: [number, number][] } }[]; features: { geometry: { coordinates: [number, number][] }; properties: { id: string; status: string; sumber: string; waktu: string } }[] };
 
 /** PASCA-01. Ruas tutup = garis putus-putus abu tua + label sumber (bukan merah). */
 export default function Page() {
@@ -40,7 +40,7 @@ export default function Page() {
         const garis = L.polyline(ll, p?.status === "TUTUP" ? { color: "#2A211C", weight: 6, dashArray: "10 8" } : { color: "#8C7660", weight: 4 }).addTo(m);
         garis.on("click", () => pilihRef.current(r.id));
         if (p) garis.bindTooltip(`${p.status === "TUTUP" ? "Ditutup" : "Dibuka"} menurut ${p.sumber}, ${jamWib(p.waktu)} · data contoh`, { sticky: true });
-        else garis.bindTooltip(r.id, { sticky: true });
+        else garis.bindTooltip(r.properties?.nama ?? r.id, { sticky: true });
       }
       if (semua.length) m.fitBounds(semua, { padding: [30, 30], maxZoom: 16 });
     })();
@@ -65,7 +65,18 @@ export default function Page() {
       <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(340px,1fr))" }}>
         <div ref={el} className="peta" style={{ height: 460 }} role="application" aria-label="Peta ruas jalan, klik ruas untuk mengubah statusnya" />
         <form onSubmit={simpan} className="kartu tumpuk">
-          <strong>{pilih ? `Ruas dipilih: ${pilih}` : "Klik ruas di peta"}</strong>
+          <strong>Pilih ruas</strong>
+          <div className="tumpuk" style={{ gap: 8 }}>
+            {data?.semuaRuas.map((r) => {
+              const s = data.features.find((f) => f.properties.id === r.id)?.properties.status;
+              return (
+                <button key={r.id} type="button" className={`tombol ${pilih === r.id ? "utama" : "kedua"}`} style={{ justifyContent: "space-between", fontSize: 14, textAlign: "left" }} aria-pressed={pilih === r.id} onClick={() => setPilih(r.id)}>
+                  <span>{(r.properties?.nama ?? r.id).replace(/\s*\(geometri OpenStreetMap\)/i, "")}</span>
+                  <span className="kecil" style={{ color: "inherit" }}>{s === "TUTUP" ? "Ditutup" : s === "BUKA" ? "Dibuka" : "Belum diisi"}</span>
+                </button>
+              );
+            })}
+          </div>
           <label className="tumpuk">Status<select value={status} onChange={(e) => setStatus(e.target.value as "TUTUP" | "BUKA")} className="isian"><option value="TUTUP">Tutup</option><option value="BUKA">Buka</option></select></label>
           <label className="tumpuk">Sumber (wajib)<input required minLength={3} maxLength={100} value={sumber} onChange={(e) => setSumber(e.target.value)} className="isian" /></label>
           <label className="tumpuk">Waktu (wajib)<input required type="datetime-local" value={waktu} onChange={(e) => setWaktu(e.target.value)} className="isian" /></label>

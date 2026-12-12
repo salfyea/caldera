@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import type { z } from "zod";
 import { Dasbor } from "@/components/Dasbor";
+import { Ikon } from "@/components/Ikon";
 import { PetaDistribusiPreview } from "@/components/PetaDistribusiPreview";
 import type { OpsiTitikRes } from "@/lib/schema";
 import { useData } from "@/lib/useData";
@@ -11,45 +11,57 @@ type Opsi = z.infer<typeof OpsiTitikRes>;
 
 /** PASCA-03: opsi dibandingkan dengan total paket sama. Tanpa kata "aman"; label SIMULASI. */
 export default function Page() {
-  const [sk, setSk] = useState("S1");
   const s1 = useData<Opsi>("/api/opsi-titik?skenario=S1");
   const s2 = useData<Opsi>("/api/opsi-titik?skenario=S2");
-  const d = (sk === "S1" ? s1 : s2).data;
-  const worst = (id: string) => Math.max(...[s1.data, s2.data].map((x) => x?.opsi.find((o) => o.id === id)?.wargaBelumTerlayani ?? 0));
-  const ids = d?.opsi.map((o) => o.id) ?? [];
-  const kecil = ids.length && s1.data && s2.data ? ids.reduce((a, b) => (worst(a) <= worst(b) ? a : b)) : "";
+  const d1 = s1.data, d2 = s2.data;
+  const kurang = (x: Opsi | null, id: string) => x?.opsi.find((o) => o.id === id)?.wargaBelumTerlayani ?? 0;
+  const worst = (id: string) => Math.max(kurang(d1, id), kurang(d2, id));
+  const terkecil = d1 && d2 ? Math.min(...d2.opsi.map((o) => worst(o.id))) : null;
+  const galat = s1.galat ?? s2.galat;
 
   return (
-    <Dasbor judul="Logistik bantuan: perbandingan opsi titik">
-      <PetaDistribusiPreview />
-      <p className="catatan">Simulasi T-21: jarak melalui jaringan jalan, 12 titik permukiman sintetis, 600 paket gabungan.</p>
-      <div role="tablist" aria-label="Skenario penutupan" style={{ display: "flex", gap: 12 }}>
-        {["S1", "S2"].map((s) => (
-          <button key={s} role="tab" aria-selected={sk === s} className={`tombol ${sk === s ? "utama" : "kedua"}`} style={{ width: "auto" }} onClick={() => setSk(s)}>Skenario penutupan {s}</button>
-        ))}
-      </div>
-      {!d ? <p className="kartu">{(sk === "S1" ? s1 : s2).galat?.pesan ?? "Memuat…"}</p> : (
+    <Dasbor judul="Titik bantuan">
+      <p className="catatan">SIMULASI: jarak lewat jalan, 12 permukiman sintetis, total paket sama untuk semua opsi. Pilihan akhir ada pada BPBD.</p>
+      {!d1 || !d2 ? <p className="kartu">{galat?.pesan ?? "Memuat…"}</p> : (
         <>
-          <p className="kecil" style={{ margin: 0 }}>Total paket sama untuk semua opsi: {d.totalPaket}. {d.atribusiOsm}</p>
-          <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
-            {d.opsi.map((o) => (
-              <article key={o.id} className="kartu tumpuk" style={o.id === kecil ? { borderColor: "var(--kopi)", borderWidth: 3 } : undefined}>
-                <strong style={{ fontSize: 20 }}>Opsi {o.id}</strong>
-                {o.id === kecil && <span className="badge">Paling kecil kekurangannya (skenario terburuk)</span>}
-                <div className="kecil">Rumah sintetis belum terlayani</div>
-                <div className="angka-tampil" style={{ fontSize: 44 }}>{o.wargaBelumTerlayani}</div>
-                <div className="kecil">Pada skenario terburuk: {worst(o.id)} · Terlayani: {o.wargaTerlayani}</div>
-                <ul style={{ margin: 0, paddingLeft: 18 }}>{o.titik.map((t) => <li key={t.id}>{t.nama ?? t.id}: {t.paket} paket<br /><span className="kecil">{t.krb}</span></li>)}</ul>
-                <table style={{ width: "100%", fontSize: 14 }}>
-                  <thead><tr><th align="left">Permukiman</th><th align="right">Kurang paket</th></tr></thead>
-                  <tbody>{o.kekuranganPerPermukiman.map((k) => <tr key={k.permukiman}><td>{k.permukiman}</td><td align="right">{k.kurangPaket}</td></tr>)}</tbody>
-                </table>
+          <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))" }}>
+            {d2.opsi.map((o) => (
+              <article key={o.id} className="kartu tumpuk" style={worst(o.id) === terkecil ? { border: "2px solid var(--kopi)" } : undefined}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <h2>Opsi {o.id}</h2>
+                  {worst(o.id) === terkecil && <span className="badge">Paling sedikit kekurangan</span>}
+                </div>
+                {([["Satu jalan putus", d1], ["Dua jalan putus", d2]] as const).map(([label, d]) => {
+                  const terlayani = d.opsi.find((x) => x.id === o.id)?.wargaTerlayani ?? 0;
+                  return (
+                    <div key={label} style={{ display: "grid", gap: 4 }}>
+                      <div className="kecil" style={{ display: "flex", justifyContent: "space-between" }}><span>{label}</span><span><b>{terlayani}</b> / {d.totalPaket} rumah</span></div>
+                      <div className="batang" aria-hidden="true"><span style={{ width: `${(terlayani / d.totalPaket) * 100}%` }} /></div>
+                    </div>
+                  );
+                })}
+                <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 8 }}>
+                  {o.titik.map((t) => (
+                    <li key={t.id} className="baris-ikon" style={{ alignItems: "flex-start" }}>
+                      <Ikon nama="kotak" ukuran={18} />
+                      <div><strong>{t.nama ?? t.id} · {t.paket} paket</strong><span className="kecil">{t.krb}</span></div>
+                    </li>
+                  ))}
+                </ul>
+                <details className="lipat">
+                  <summary>Kekurangan per permukiman</summary>
+                  <table style={{ width: "100%", fontSize: 14 }}>
+                    <thead><tr><th align="left">Permukiman</th><th align="right">Satu putus</th><th align="right">Dua putus</th></tr></thead>
+                    <tbody>{o.kekuranganPerPermukiman.map((k) => <tr key={k.permukiman}><td>{k.permukiman}</td><td align="right">{d1.opsi.find((x) => x.id === o.id)?.kekuranganPerPermukiman.find((y) => y.permukiman === k.permukiman)?.kurangPaket ?? 0}</td><td align="right">{k.kurangPaket}</td></tr>)}</tbody>
+                  </table>
+                </details>
               </article>
             ))}
           </div>
-          <p className="kecil">Opsi ini membandingkan jarak jangkau paket, bukan tingkat bahaya. Pilihan akhir ada pada BPBD.</p>
+          <p className="kecil" style={{ margin: 0 }}>Perbandingan ini soal jarak jangkau paket, bukan tingkat bahaya. {d2.atribusiOsm}</p>
         </>
       )}
+      <PetaDistribusiPreview />
     </Dasbor>
   );
 }

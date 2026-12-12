@@ -11,14 +11,15 @@ const POSE: Pose[] = ["melambai", "tanda-terima", "toa", "senang"];
 const kunci = (p: string) => `caldera:panduan:${p}`;
 
 /** PRA-03: tampil otomatis pertama kali; bisa dibuka lagi lewat tombol "Cara pakai". */
-export function PanduanTigaLangkah({ peran }: { peran: "kades" | "warga" }) {
+export function PanduanTigaLangkah({ peran, otomatis = true }: { peran: "kades" | "warga"; otomatis?: boolean }) {
   const [tampil, setTampil] = useState(false);
   const [n, setN] = useState(0);
   const kartu = [...PANDUAN[peran], KARTU_LAYAR_UTAMA];
 
   useEffect(() => {
-    if (localStorage.getItem(kunci(peran)) !== "1") setTampil(true);
-  }, [peran]);
+    // Saat ada kabar, panduan tidak membuka sendiri supaya kabarnya tidak terdorong ke bawah.
+    if (otomatis && localStorage.getItem(kunci(peran)) !== "1") setTampil(true);
+  }, [peran, otomatis]);
 
   function selesai() {
     localStorage.setItem(kunci(peran), "1");
@@ -37,10 +38,10 @@ export function PanduanTigaLangkah({ peran }: { peran: "kades" | "warga" }) {
   const k = kartu[n];
   return (
     <section className="kartu tumpuk tengah" aria-label="Cara pakai" aria-live="polite">
-      <Kenti key={n} pose={POSE[n] ?? "senang"} ukuran={180} className="naik-anim" />
+      <Kenti key={n} pose={POSE[n] ?? "senang"} ukuran={104} className="naik-anim" />
       {k.gambar && <img src={k.gambar} alt="" style={{ maxWidth: "100%" }} />}
       <h2>{k.judul}</h2>
-      <p style={{ margin: 0, fontSize: 18 }}>{k.teks}</p>
+      <p style={{ margin: 0 }}>{k.teks}</p>
       <div aria-hidden="true" style={{ display: "flex", gap: 6, justifyContent: "center" }}>
         {kartu.map((_, i) => (
           <span key={i} style={{ width: 28, height: 6, borderRadius: 3, background: i === n ? "var(--kopi)" : "var(--garis)" }} />

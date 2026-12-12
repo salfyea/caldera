@@ -13,7 +13,7 @@ export function Dasbor({ judul, atas, aksi, children }: { judul: string; atas?: 
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 12 }}>
           <div style={{ display: "grid", gap: 4 }}>
             {atas && <p className="label">{atas}</p>}
-            <h1 style={{ fontSize: 34 }}>{judul}</h1>
+            <h1 style={{ fontSize: 26 }}>{judul}</h1>
           </div>
           {aksi && <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>{aksi}</div>}
         </header>

@@ -17,10 +17,10 @@ export function KartuStatusSaya({ status, masuk, kode }: { status: TandaSaya; ma
   return (
     <section className="kartu tumpuk" role="status">
       <div key={status} className="naik-anim" style={{ display: "flex", gap: 12, alignItems: "center" }}>
-        <Kenti pose={t.pose} ukuran={60} />
+        <Kenti pose={t.pose} ukuran={48} />
         <div style={{ display: "grid", gap: 2 }}>
-          <b style={{ fontSize: 19, lineHeight: 1.25 }}>{t.judul}</b>
-          <span className="bantu" style={{ fontSize: 15 }}>{status === "BELUM" ? <>Masuk {jamWib(masuk)} · Kode <span className="kode">{kode}</span></> : t.teks}</span>
+          <b style={{ fontSize: 17, lineHeight: 1.25 }}>{t.judul}</b>
+          <span className="kecil">{status === "BELUM" ? <>Masuk {jamWib(masuk)} · Kode <span className="kode">{kode}</span></> : t.teks}</span>
         </div>
       </div>
       <ol className="jejak" aria-label="Jejak tanda terima">
