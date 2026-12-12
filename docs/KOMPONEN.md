@@ -12,7 +12,10 @@ Runtime (dicek dari metadata paket npm, 12 Des 2026; verifikasi ulang di T-36).
 | Leaflet | 1.9.x | npm `leaflet` | BSD-2-Clause |
 | @node-rs/argon2 | 2.x | npm | MIT |
 | server-only | 0.0.1 | npm | MIT |
-| SQLite (via Prisma, dev/demo) | - | sqlite.org | Domain publik |
+| nodemailer | 10.x | npm `nodemailer` | MIT-0 |
+| web-push | 4.x | npm `web-push` | MPL-2.0 |
+| SQLite (via Prisma, di laptop) | - | sqlite.org | Domain publik |
+| PostgreSQL (demo daring) | - | postgresql.org | PostgreSQL License |
 
 Dev: TypeScript (Apache-2.0), Prisma CLI (Apache-2.0), tsx (MIT), Vitest (MIT).
 
@@ -27,8 +30,9 @@ Sumber data dan alat eksternal:
 
 | Nama | Pemakaian | Sumber | Ketentuan |
 |---|---|---|---|
-| OpenStreetMap | Ubin peta dan jaringan jalan | openstreetmap.org | ODbL; atribusi © OpenStreetMap contributors |
+| OpenStreetMap | Ubin peta, titik permukiman, geometri ruas Gladak Perak | openstreetmap.org | ODbL; atribusi © OpenStreetMap contributors |
 | MAGMA Indonesia API | Status, VAR, VEN, CAP | PVMBG, Badan Geologi | Ketentuan lomba dan NDA panitia; token hanya di server |
-| SMS Gateway for Android | Pengiriman SMS dari HP tim (belum diuji nyata) | github.com/capcom6/android-sms-gateway | Apache-2.0 |
+| SMS Gateway for Android | Pengiriman SMS cadangan (tidak diaktifkan) | github.com/capcom6/android-sms-gateway | Apache-2.0 |
 | Vercel | Hosting demo (deploy otomatis dari `main`) | vercel.com | Layanan proprietary; alternatif open source: VPS (PRD P8). Perlu izin panitia |
 | Prisma Postgres | Basis data deployment Vercel (laptop tetap SQLite) | prisma.io/postgres | Layanan terkelola; alternatif open source: PostgreSQL sendiri |
+| Siaran pers Kementerian ESDM, 19 Nov 2025 | Teks replay bila arsip VAR tidak ada | esdm.go.id | Disalin apa adanya dengan sumber |

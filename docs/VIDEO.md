@@ -1,0 +1,21 @@
+# Naskah video (sekitar 3 menit)
+
+Rekam dari https://caldera-tau.vercel.app atau laptop. Jangan tampilkan `.env`, terminal berisi kredensial, atau halaman login panitia.
+
+| Waktu | Layar | Narasi |
+|---|---|---|
+| 0:00 | Judul + Kenti | "Saat status gunung naik, petugas tahu kabar sudah dikirim. Belum tentu tahu kabar itu sampai." |
+| 0:20 | Peta Diam, **Putar simulasi** | "Ini replay data historis Semeru, 19 November 2025. Teks resmi ditampilkan apa adanya, dengan sumbernya." |
+| 0:45 | **Kirim kabar ke dusun** | "Kabar dikirim ke kepala dusun sesuai urutan. Semua dusun masih abu-abu: belum menjawab." |
+| 1:00 | HP: `/mulai`, pilih dusun, pasang, nyalakan notifikasi | "Warga tidak diminta nama atau nomor. Cukup pilih dusun dan nyalakan notifikasi." |
+| 1:25 | HP kepala dusun: **Saya sudah terima**, **Sudah saya umumkan**, bagikan | "Satu ketukan. Status dusun berubah di peta petugas." |
+| 1:50 | Peta Diam: dusun diam, eskalasi, **Petugas dikirim** | "Yang diam terlihat. Menit ke-3 kontak cadangan, menit ke-6 petugas." |
+| 2:10 | Klik penanda dusun (Melati atau Flamboyan) | "Tiap dusun punya keterangan zona dari MAGMA. Tanpa data bukan berarti aman." |
+| 2:25 | Ruas jalan, opsi titik, dropping, konfirmasi | "Setelah erupsi: ruas ditutup, titik bantuan dipilih, bantuan dicatat dan dikonfirmasi." |
+| 2:45 | Mode pesawat, halaman masih terbuka | "Kabar yang sudah dibuka tetap bisa dibaca tanpa sinyal." |
+| 3:00 | Penutup | "CALDERA bukan kanal peringatan resmi. Ia membantu petugas tahu siapa yang belum menjawab." |
+
+Sebelum merekam:
+- Notifikasi di HP harus sudah dicoba. Kalau belum berhasil, lewati narasinya.
+- Angka opsi titik masih contoh: sebut "contoh" atau jangan diperlihatkan.
+- Checklist lomba (A13 butir 4) meminta label SIMULASI terlihat. Layar sekarang menulis "Replay data historis"; tambahkan teks "SIMULASI" di video saat mengedit.

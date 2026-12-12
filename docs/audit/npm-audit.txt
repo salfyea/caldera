@@ -1,3 +1,6 @@
+npm audit --omit=dev, 13 Des 2026
+Semua perbaikan yang tersedia memerlukan naik versi besar (Next 16, Prisma 7); ditunda sampai setelah pengumpulan.
+
 # npm audit report
 
 deepmerge-ts  <8.0.0

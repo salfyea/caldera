@@ -1,5 +1,5 @@
 import "server-only";
-import { bangunAtribusi } from "./atribusi";
+import { bangunAtribusi, sumberTeks } from "./atribusi";
 import { db } from "./db";
 import { GalatServer } from "./http";
 import { validasiToken } from "./auth/undangan";
@@ -35,8 +35,7 @@ export function teksBagikan(k: { status: string; teksResmi: string; dibuatPada: 
 
 export const atribusiKejadian = (k: { status: string; dibuatPada: Date; tanggalAsliData?: string | null; sumber?: string }) => {
   const a = bangunAtribusi({ waktuData: k.dibuatPada, simulasi: k.status === "SIMULASI", tanggalAsliData: k.tanggalAsliData });
-  // Tanpa arsip VAR, teks replay berasal dari siaran pers ESDM, bukan dari API MAGMA.
-  return k.sumber?.startsWith("simulasi-rilis:") ? { ...a, sumber: "Siaran pers Kementerian ESDM (PVMBG)" } : a;
+  return { ...a, sumber: sumberTeks(k.sumber) };
 };
 
 export async function droppingDusun(dusunKode: string) {

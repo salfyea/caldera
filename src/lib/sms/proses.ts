@@ -7,6 +7,7 @@ import { kirimSms, normalisasiNomor } from "./gateway";
 import { parseBalasan } from "./parse";
 import { GalatServer } from "../http";
 import { jadwalkanKontak, tandaiSms } from "../notifikasi/jadwal";
+import { sumberTeks } from "../atribusi";
 
 const dasarUrl = () => (process.env.PUBLIC_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
@@ -76,7 +77,7 @@ export async function kirimKejadian(kejadianId: string, dusunKodes?: string[]) {
       if (sudah) continue;
       const notifikasi = await jadwalkanKontak(kejadianId, c.id);
       const token = await buatUndangan(c.id);
-      const teks = formatSmsKejadian({ kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` });
+      const teks = formatSmsKejadian({ sumber: sumberTeks(k.sumber), kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` });
       try {
         await kirimSms([c.nomor], teks, { kejadianId, dusunKode: d.kode });
         await tandaiSms(notifikasi?.id, (process.env.SMS_MODE ?? "simulasi") === "gateway" ? "SENT" : "SIMULATED");
@@ -117,7 +118,7 @@ export async function eskalasiSms(dusunKode: string, kejadianId: string) {
     const notifikasi = await jadwalkanKontak(kejadianId, c.id, "CADANGAN");
     const token = await buatUndangan(c.id);
     try {
-      await kirimSms([c.nomor], formatSmsKejadian({ kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` }), { kejadianId, dusunKode });
+      await kirimSms([c.nomor], formatSmsKejadian({ sumber: sumberTeks(k.sumber), kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` }), { kejadianId, dusunKode });
       await tandaiSms(notifikasi?.id, (process.env.SMS_MODE ?? "simulasi") === "gateway" ? "SENT" : "SIMULATED");
     } catch (e) {
       await tandaiSms(notifikasi?.id, "FAILED");
