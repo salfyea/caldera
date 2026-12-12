@@ -16,7 +16,7 @@ Status gunung dan rekomendasi resmi sudah diterbitkan. Yang belum terlihat di la
 
 | Peran | Yang dilakukan |
 |---|---|
-| Petugas BPBD | Peta Diam: status tanda terima tiap dusun, urutan kirim, eskalasi menit 3 dan 6, tombol "Petugas dikirim", label zona KRB; status ruas jalan dan opsi titik distribusi |
+| Petugas BPBD | Peta Diam: status tanda terima tiap dusun, urutan kirim, eskalasi menit 3 dan 6, tombol "Petugas dikirim", label zona KRB; status ruas jalan, opsi titik distribusi, dan peta usulan titik bantuan (simulasi) |
 | Kepala dusun | Buka tautan, baca teks resmi, tekan "Saya sudah terima" dan "Sudah saya umumkan", bagikan ke WhatsApp, isian warga tanpa HP |
 | Warga | Pilih dusun, pasang di layar utama, nyalakan notifikasi, baca teks resmi, lihat titik kumpul dan titik ambil |
 | Relawan | Catat bantuan yang diturunkan (lokasi dan jumlah paket per kategori) |
@@ -32,7 +32,7 @@ Teks resmi ditampilkan **apa adanya**, dengan sumber dan waktu. Warna di Peta Di
 | Letusan terkini (VEN) | `/api/v2/volcano/ven/latest` | Pemantauan kejadian |
 | Laporan aktivitas (VAR) | `/api/v2/volcano/var/{kode}` dan `/var/filter` | Rekomendasi resmi, pembentukan kejadian, replay |
 | CAP | `/api/public/cap/feed` | Peringatan berformat standar |
-| Geohazard Location Awareness | `/api/public/geohazard/my-location` | Label zona KRB per dusun |
+| Geohazard Location Awareness | `/api/public/geohazard/my-location` | Label zona KRB per dusun dan per titik fasilitas calon titik bantuan |
 
 Semua panggilan dari server. Token disimpan terenkripsi, login dibatasi 1 kali per jam, ada cache dan rem kuota.
 
@@ -72,8 +72,9 @@ Variabel lain dijelaskan di [.env.example](.env.example). Kredensial MAGMA hanya
 - Notifikasi aplikasi butuh internet dan **belum diuji di HP asli**.
 - SMS, email, dan WhatsApp otomatis masih **simulasi**.
 - Di demo Vercel tidak ada worker: eskalasi dan antrean berjalan saat Peta Diam dibuka, dan teks replay berasal dari siaran pers Kementerian ESDM.
-- Angka titik distribusi masih contoh. Notebook analisis jalan (`notebooks/`) belum dijalankan.
-- Koordinat dusun diambil dari permukiman OpenStreetMap; belum dicek di lapangan.
+- Angka titik distribusi adalah simulasi dengan 600 rumah sintetis, bukan data lapangan. Peta usulan belum disetujui siapa pun.
+- Izin sebar ulang data batas desa (BIG) belum diverifikasi.
+- Koordinat dusun berasal dari analisis permukiman; belum dicek di lapangan.
 - Kesediaan BPBD atau pemerintah desa untuk pilot belum dikonfirmasi.
 
 ## Asisten AI

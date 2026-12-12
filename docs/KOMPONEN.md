@@ -36,3 +36,6 @@ Sumber data dan alat eksternal:
 | Vercel | Hosting demo (deploy otomatis dari `main`) | vercel.com | Layanan proprietary; alternatif open source: VPS (PRD P8). Perlu izin panitia |
 | Prisma Postgres | Basis data deployment Vercel (laptop tetap SQLite) | prisma.io/postgres | Layanan terkelola; alternatif open source: PostgreSQL sendiri |
 | Siaran pers Kementerian ESDM, 19 Nov 2025 | Teks replay bila arsip VAR tidak ada | esdm.go.id | Disalin apa adanya dengan sumber |
+| Google Open Buildings V3 | Deteksi bangunan untuk peta usulan titik bantuan | sites.research.google/open-buildings | CC BY 4.0 |
+| GEM-15 v1.1 | Kemiringan untuk waktu tempuh | Google | CC BY 4.0; atribusi "This dataset is produced by Google" |
+| Batas desa BIG | Garis batas di peta usulan | Badan Informasi Geospasial | **Izin sebar ulang belum diverifikasi** |

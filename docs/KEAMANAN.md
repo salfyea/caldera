@@ -24,6 +24,7 @@ Semua route memakai `api()` (format galat B5) dan memeriksa peran di server. Cek
 | GET /api/warga/:kode, POST /api/warga/:kode/baca | publik | UUID perangkat, Zod | 60 dan 30/menit per IP |
 | POST /api/uji/sms | R1,R3 | Zod | - |
 | GET/POST /api/ruas | GET R2,R3; POST R2 | Zod, sumber 3-100, waktu tidak di masa depan | - |
+| GET /api/opsi-titik/preview | R2, hanya baca, `no-store` | pilihan skenario dan opsi dari daftar tetap | - |
 | GET /api/opsi-titik | R2 | regex skenario | - |
 | GET/POST /api/dropping, POST /api/dropping/:id/konfirmasi | GET R1,R2,R3,R6; POST R2,R6; konfirmasi R1,R3 | Zod: kategori unik, 1..10.000, LAINNYA wajib keterangan ≤ 50 | - |
 | GET /api/desa/dusun | R1,R2,R3 | - | - |

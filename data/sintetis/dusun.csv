@@ -1,13 +1,13 @@
 kode,nama,lat,lng,jumlah_rumah,label_krb,di_area_cap,urutan_kirim,desa_id
-DSN01,Dusun Cempaka (fiktif),-8.17621,113.02889,84,,true,1,SUMBERWULUH
-DSN02,Dusun Kenanga (fiktif),-8.17965,113.03664,56,,true,2,SUMBERWULUH
-DSN03,Dusun Melati (fiktif),-8.15786,113.05404,112,,true,3,SUMBERWULUH
-DSN04,Dusun Teratai (fiktif),-8.18038,113.04740,67,,true,4,SUMBERWULUH
-DSN05,Dusun Anggrek (fiktif),-8.17242,113.05607,95,,true,5,SUMBERWULUH
-DSN06,Dusun Flamboyan (fiktif),-8.19446,113.04710,73,,true,6,SUMBERWULUH
-DSN07,Dusun Dahlia (fiktif),-8.19337,113.05089,128,,true,7,SUMBERWULUH
-DSN08,Dusun Seruni (fiktif),-8.17605,113.06707,61,,true,8,SUMBERWULUH
-DSN09,Dusun Kamboja (fiktif),-8.18768,113.06243,102,,false,9,SUMBERWULUH
-DSN10,Dusun Tanjung (fiktif),-8.20761,113.05038,49,,false,10,SUMBERWULUH
-DSN11,Dusun Soka (fiktif),-8.17965,113.07235,88,,false,11,SUMBERWULUH
-DSN12,Dusun Wijaya Kusuma (fiktif),-8.21141,113.05474,76,,false,12,SUMBERWULUH
+DSN01,Dusun Cempaka (fiktif),-8.1683112,113.0125972,43,,false,2,SUMBERWULUH
+DSN02,Dusun Kenanga (fiktif),-8.1576461,113.0165506,38,,false,1,SUMBERWULUH
+DSN03,Dusun Melati (fiktif),-8.1763111,113.0307168,58,,false,4,SUMBERWULUH
+DSN04,Dusun Teratai (fiktif),-8.1894589,113.0336818,12,,false,5,SUMBERWULUH
+DSN05,Dusun Anggrek (fiktif),-8.1652051,113.0353525,17,,false,3,SUMBERWULUH
+DSN06,Dusun Flamboyan (fiktif),-8.1823684,113.0387814,59,,false,6,SUMBERWULUH
+DSN07,Dusun Dahlia (fiktif),-8.2077525,113.0444404,54,,false,12,SUMBERWULUH
+DSN08,Dusun Seruni (fiktif),-8.1860272,113.0434082,87,,false,7,SUMBERWULUH
+DSN09,Dusun Kamboja (fiktif),-8.1938786,113.0492091,90,,false,9,SUMBERWULUH
+DSN10,Dusun Tanjung (fiktif),-8.1808033,113.0483401,57,,false,8,SUMBERWULUH
+DSN11,Dusun Soka (fiktif),-8.1966744,113.0515159,46,,false,10,SUMBERWULUH
+DSN12,Dusun Wijaya Kusuma (fiktif),-8.1899136,113.0566496,39,,false,11,SUMBERWULUH
