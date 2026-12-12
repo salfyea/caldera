@@ -24,3 +24,9 @@ export function tanggalPanjang(iso: string): string {
   const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
   return Number.isNaN(d.getTime()) ? iso : tgl.format(d);
 }
+
+/** "13 Des 2026 01.31 WIB" dari waktu ISO; tanggalnya ikut WIB, bukan UTC. */
+export function tanggalJamWib(iso: string): string {
+  const ms = Date.parse(iso);
+  return Number.isNaN(ms) ? "-" : `${tanggalPanjang(new Date(ms + 7 * 3_600_000).toISOString())} ${jamWib(iso)}`;
+}

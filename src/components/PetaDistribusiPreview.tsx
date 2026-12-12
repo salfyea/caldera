@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import type { FeatureCollection } from "geojson";
 import "leaflet/dist/leaflet.css";
 import { teksKrbTitik, type KrbTitik } from "@/lib/krb";
-import { jamWib, tanggalPanjang } from "@/lib/waktu";
+import { tanggalJamWib } from "@/lib/waktu";
 
 type Site = { titik_id: string; name: string; paket: number; poi_lat: number; poi_lng: number; krb: KrbTitik | null };
-const krbLengkap = (k: KrbTitik | null) => teksKrbTitik(k) + (k ? ` · diperiksa ${tanggalPanjang(k.diperiksaPada)} ${jamWib(k.diperiksaPada)}` : "");
+const krbLengkap = (k: KrbTitik | null) => teksKrbTitik(k) + (k ? ` · diperiksa ${tanggalJamWib(k.diperiksaPada)}` : "");
 type Model = { versi: string; label: string; skenario: string; totalPaket: number; thresholdMinutes: number;
   opsi: { option: string; served_weight: number; unserved_weight: number; reachable_weight: number; sites: Site[] };
   konteks: { kode: string; status: string; tanggalAsliData: string | null; reviewSumber: string } | null;
@@ -23,7 +23,7 @@ function Peta({ d, showGrid }: { d: Model; showGrid: boolean }) {
     void (async () => {
       const L = (await import("leaflet")).default;
       if (!active || !el.current) return;
-      m = L.map(el.current).setView([-8.185, 113.035], 13);
+      m = L.map(el.current, { scrollWheelZoom: false }).setView([-8.185, 113.035], 13);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(m);
       L.geoJSON(d.layer.jalan, { style: { color: "#9ca3af", weight: 1, opacity: 0.6 }, interactive: false }).addTo(m);
       const batas = L.geoJSON(d.layer.batas, { style: { color: "#3D2B1F", weight: 2, fill: false }, interactive: false }).addTo(m);
