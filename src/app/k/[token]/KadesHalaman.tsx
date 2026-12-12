@@ -43,6 +43,7 @@ export function KadesHalaman({ token }: { token: string }) {
         </header>
         <PenandaLuring waktu={disimpanPukul} />
         <PanduanTigaLangkah peran="kades" />
+        <Link className="tombol kedua" href={`/k/${token}/notifikasi`}>Kabar & notifikasi HP</Link>
 
         {data.dropping.filter((d) => !d.tiba).map((d) => (
           <KartuBantuanTiba

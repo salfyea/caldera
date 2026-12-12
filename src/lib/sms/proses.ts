@@ -6,6 +6,7 @@ import { formatSmsKejadian, formatSmsUji } from "./format";
 import { kirimSms, normalisasiNomor } from "./gateway";
 import { parseBalasan } from "./parse";
 import { GalatServer } from "../http";
+import { jadwalkanKontak, tandaiSms } from "../notifikasi/jadwal";
 
 const dasarUrl = () => (process.env.PUBLIC_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
@@ -73,9 +74,16 @@ export async function kirimKejadian(kejadianId: string, dusunKodes?: string[]) {
     for (const c of kontak) {
       const sudah = await db.lini.findFirst({ where: { kejadianId, kontakId: c.id, jenis: "SMS_TERKIRIM" } });
       if (sudah) continue;
+      const notifikasi = await jadwalkanKontak(kejadianId, c.id);
       const token = await buatUndangan(c.id);
       const teks = formatSmsKejadian({ kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` });
-      await kirimSms([c.nomor], teks, { kejadianId, dusunKode: d.kode });
+      try {
+        await kirimSms([c.nomor], teks, { kejadianId, dusunKode: d.kode });
+        await tandaiSms(notifikasi?.id, (process.env.SMS_MODE ?? "simulasi") === "gateway" ? "SENT" : "SIMULATED");
+      } catch (e) {
+        await tandaiSms(notifikasi?.id, "FAILED");
+        throw e;
+      }
       await db.lini.create({ data: { kejadianId, kontakId: c.id, jenis: "SMS_TERKIRIM", dusunKode: d.kode, keterangan: c.peran } });
       await catatAudit({ siapa: "sistem", tindakan: "SMS_TERKIRIM", objek: `${kejadianId}/${d.kode}/${c.id}` });
       terkirimDusun = true;
@@ -106,8 +114,15 @@ export async function eskalasiSms(dusunKode: string, kejadianId: string) {
   for (const c of cadangan) {
     const sudah = await db.lini.findFirst({ where: { kejadianId, kontakId: c.id, jenis: "SMS_CADANGAN_TERKIRIM" } });
     if (sudah) continue;
+    const notifikasi = await jadwalkanKontak(kejadianId, c.id, "CADANGAN");
     const token = await buatUndangan(c.id);
-    await kirimSms([c.nomor], formatSmsKejadian({ kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` }), { kejadianId, dusunKode });
+    try {
+      await kirimSms([c.nomor], formatSmsKejadian({ kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` }), { kejadianId, dusunKode });
+      await tandaiSms(notifikasi?.id, (process.env.SMS_MODE ?? "simulasi") === "gateway" ? "SENT" : "SIMULATED");
+    } catch (e) {
+      await tandaiSms(notifikasi?.id, "FAILED");
+      throw e;
+    }
     await db.lini.create({ data: { kejadianId, kontakId: c.id, jenis: "SMS_CADANGAN_TERKIRIM", dusunKode, keterangan: c.peran } });
     await catatAudit({ siapa: "sistem", tindakan: "SMS_CADANGAN_TERKIRIM", objek: `${kejadianId}/${dusunKode}/${c.id}` });
   }
