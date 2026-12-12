@@ -10,10 +10,8 @@ const BERANDA: Record<string, string> = { R1: "/admin", R2: "/bpbd", R3: "/desa"
 
 const PILIHAN_DEMO = [
   { peran: "R2", ikon: "peta", teks: "Petugas BPBD", ket: "Peta Diam dan bantuan" },
-  { peran: "R3", ikon: "rumah", teks: "Admin desa", ket: "Dusun, kontak, SMS uji" },
   { peran: "R4", ikon: "toa", teks: "Kepala dusun", ket: "Terima dan umumkan kabar" },
-  { peran: "R6", ikon: "kotak", teks: "Relawan", ket: "Catat dropping bantuan" },
-  { peran: "R1", ikon: "roda", teks: "Admin sistem", ket: "Kuota dan log audit" },
+  { peran: "R3", ikon: "rumah", teks: "Petugas desa", ket: "Dusun, kontak, catat bantuan" },
 ] as const;
 
 /** Tombol masuk sekali klik; hanya tampil bila server menyalakan LOGIN_DEMO. */
@@ -94,7 +92,7 @@ function Form() {
     <>
     <Kepala judul="Masuk CALDERA" kanan={<Kenti pose="senang" ukuran={84} />} />
     <main className="halaman">
-      <p className="kecil" style={{ margin: 0 }}>Untuk BPBD, admin desa, dan relawan. Kepala dusun masuk lewat tautan. Warga <a href="/mulai">mulai di sini</a>.</p>
+      <p className="kecil" style={{ margin: 0 }}>Untuk BPBD dan petugas desa. Kepala dusun masuk lewat tautan. Warga <a href="/mulai">mulai di sini</a>.</p>
       <MasukDemo />
       <form onSubmit={masuk} className="kartu tumpuk">
         <label className="tumpuk">Email<input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className="isian" /></label>

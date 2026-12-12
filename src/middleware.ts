@@ -6,7 +6,7 @@ const ATURAN: [string, string[]][] = [
   ["/admin", ["R1"]],
   ["/bpbd", ["R1", "R2"]],
   ["/desa", ["R1", "R3"]],
-  ["/relawan", ["R1", "R2", "R6"]],
+  ["/relawan", ["R1", "R2", "R3", "R6"]],
   ["/notifikasi", ["R1", "R2", "R3", "R6"]],
 ];
 

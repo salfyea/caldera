@@ -7,6 +7,7 @@ import { Ikon, type NamaIkon } from "./Ikon";
 import { Merek } from "./Merek";
 
 type Menu = [href: string, label: string, ikon: NamaIkon];
+const BANTUAN: Menu = ["/relawan/dropping", "Catat bantuan", "kotak"];
 const PETA: Menu = ["/bpbd", "Peta Diam", "peta"];
 const DESA: Menu = ["/desa", "Dasbor desa", "rumah"];
 const KABAR: Menu = ["/notifikasi", "Notifikasi", "lonceng"];
@@ -14,8 +15,8 @@ const PASCA: Menu[] = [["/bpbd/ruas", "Ruas jalan", "jalan"], ["/bpbd/opsi", "Op
 const MENU: Record<string, [grup: string, isi: Menu[]][]> = {
   R1: [["Sistem", [["/admin", "Admin", "roda"], ["/admin/pengiriman", "Pengiriman", "kirim"]]], ["Saat kejadian", [PETA]], ["Persiapan", [DESA, KABAR]]],
   R2: [["Saat kejadian", [PETA]], ["Pasca-bencana", PASCA], ["Lainnya", [KABAR]]],
-  R3: [["Persiapan", [DESA, KABAR]]],
-  R6: [["Pasca-bencana", [["/relawan/dropping", "Catat bantuan", "kotak"]]], ["Lainnya", [KABAR]]],
+  R3: [["Persiapan", [DESA]], ["Pasca-bencana", [BANTUAN]], ["Lainnya", [KABAR]]],
+  R6: [["Pasca-bencana", [BANTUAN]], ["Lainnya", [KABAR]]],
 };
 
 export function Navigasi({ peran, nama }: { peran: string; nama?: string }) {
