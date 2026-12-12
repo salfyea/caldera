@@ -5,6 +5,7 @@ import { api, GalatServer, ok } from "@/lib/http";
 import { bacaCache, simpanCache } from "@/lib/magma/cache";
 import { magmaFetch } from "@/lib/magma/client";
 import { bacaHasilVar } from "@/lib/magma/var";
+import { bacaSnapshotVar } from "@/lib/magma/snapshot";
 
 const Query = z.object({
   code: z.string().regex(/^[A-Z0-9]{2,8}$/).default("SMR"),
@@ -22,6 +23,12 @@ export const GET = api(async (req) => {
   if (akhir < awal || akhir.getTime() - awal.getTime() > 31 * 86_400_000 || akhir > new Date()) {
     throw new GalatServer("VALIDASI", "Rentang tanggal harus 0–31 hari dan tidak boleh di masa depan", "end_date");
   }
+  const snapshot = await bacaSnapshotVar();
+  if (snapshot) {
+    if (q.page !== 1) throw new GalatServer("VALIDASI", "Arsip lokal hanya memiliki satu halaman", "page");
+    const hasil = bacaHasilVar(snapshot.data, q.code, { awal: q.start_date, akhir: q.end_date, arsip: true });
+    return ok({ ...hasil, atribusi: bangunAtribusi({ waktuData: hasil.laporan.at(0)?.tanggal ?? q.end_date, diambilPada: snapshot.diambilPada, segarSampai: new Date(0), simulasi: false }), arsipLokal: true });
+  }
   const key = `var:${q.code}:${q.start_date}:${q.end_date}:${q.page}`;
   let cache = await bacaCache(key);
   if (!cache?.segar) {
@@ -31,5 +38,5 @@ export const GET = api(async (req) => {
     cache = await bacaCache(key);
   }
   if (!cache) throw new GalatServer("SERVER", "Cache VAR belum tersedia");
-  return ok({ ...bacaHasilVar(cache.data, q.code), atribusi: bangunAtribusi({ waktuData: cache.diambilPada, segarSampai: cache.segarSampai, simulasi: false }) });
+  return ok({ ...bacaHasilVar(cache.data, q.code, { awal: q.start_date, akhir: q.end_date }), atribusi: bangunAtribusi({ waktuData: cache.diambilPada, segarSampai: cache.segarSampai, simulasi: false }) });
 });

@@ -77,14 +77,15 @@ async function pollCap() {
 let terakhir: Record<string, number> = {};
 async function tick() {
   const now = Date.now();
-  for (const n of ["statusDate", "venLatest", "var"] as const) {
+  const offline = !!process.env.MAGMA_OFFLINE_SNAPSHOT;
+  for (const n of (offline ? [] : ["statusDate", "venLatest", "var"]) as (keyof typeof JALUR)[]) {
     const iv = JADWAL_DETIK[n];
     if (now - (terakhir[n] ?? 0) >= iv * 1000) {
       terakhir[n] = now;
       await poll(n, iv);
     }
   }
-  if (now - (terakhir.capFeed ?? 0) >= JADWAL_DETIK.capFeed * 1000) {
+  if (!offline && now - (terakhir.capFeed ?? 0) >= JADWAL_DETIK.capFeed * 1000) {
     terakhir.capFeed = now;
     await pollCap();
   }
@@ -100,7 +101,7 @@ async function tick() {
 
 const timer = setInterval(() => void tick(), TICK_MS);
 void tick();
-console.log("[worker] hidup");
+console.log(process.env.MAGMA_OFFLINE_SNAPSHOT ? "[worker] hidup: arsip lokal, polling MAGMA/CAP nonaktif" : "[worker] hidup: polling MAGMA/CAP aktif");
 
 function berhenti() {
   clearInterval(timer);
