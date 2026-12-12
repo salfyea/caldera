@@ -96,7 +96,6 @@ export const KadesRes = z.object({
       teksResmi: z.string(),
       sha256: z.string(),
       tandaSaya: z.enum(["BELUM", "DITERIMA", "DIUMUMKAN"]),
-      naskahToa: z.object({ pembuka: z.string(), penutup: z.string() }),
       tautanWarga: z.string(),
       teksBagikanWa: z.string(),
     })

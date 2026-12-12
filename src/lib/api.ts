@@ -21,7 +21,9 @@ export async function ambil<T>(
   init?: RequestInit,
 ): Promise<T> {
   if (PAKAI_MOCK) return skema.parse(await mock());
-  const res = await fetch(jalur, { ...init, headers: { "Content-Type": "application/json", ...init?.headers } });
+  // GET dibatasi 8 detik supaya sinyal lemah jatuh ke kabar tersimpan, bukan memuat terus.
+  const signal = !init?.method ? AbortSignal.timeout?.(8000) : undefined;
+  const res = await fetch(jalur, { signal, ...init, headers: { "Content-Type": "application/json", ...init?.headers } });
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const e = data?.error;

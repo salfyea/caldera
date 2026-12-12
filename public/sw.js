@@ -1,9 +1,13 @@
 // Service worker CALDERA (T-15): luring untuk Kabar Warga dan halaman kepala dusun.
-// - aset /_next/static: cache-first
-// - /api/warga/* dan /api/kades/* (GET): stale-while-revalidate (kabar terakhir tetap terbuka)
-// - halaman /w/* dan /k/*: network-first, cadangan dari cache
+// - halaman /w/* dan /k/*: jaringan dulu (maks 5 detik), cadangan dari simpanan
+// - aset (/_next/static, huruf, gambar): simpanan dulu
+// - data /api/*: TIDAK disimpan di sini, supaya kabar lama tidak pernah tampil sebagai kabar baru.
+//   Cadangan luring data ada di halaman (localStorage) dengan jam simpannya.
+// - halaman meminta SIMPAN begitu dibuka, jadi satu kali buka sudah cukup untuk luring.
 // POST tidak pernah di-cache.
-const VERSI = "caldera-v4";
+const VERSI = "caldera-v5";
+const ASET = /^\/(_next\/static|fonts|kenti|pola)\/|^\/manifest\.webmanifest$/;
+const HALAMAN = /^\/(k|w)\//;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
@@ -24,24 +28,40 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   // Next dev memakai URL aset yang sama untuk isi yang berubah; jangan simpan JS pengembangan.
   if (location.hostname === "localhost" && url.pathname.startsWith("/_next/")) return;
-  if (url.pathname.endsWith("/notifikasi") || url.pathname.endsWith("/preferensi") || url.pathname.startsWith("/api/push/")) return;
+  if (url.pathname.endsWith("/notifikasi") || url.pathname.endsWith("/preferensi") || url.pathname.startsWith("/api/")) return;
 
-  if (/^\/(fonts|kenti|pola)\//.test(url.pathname) || url.pathname.startsWith("/_next/static/") || url.pathname === "/manifest.webmanifest") {
+  if (ASET.test(url.pathname)) {
     e.respondWith(caches.match(req).then((c) => c || fetch(req).then((r) => simpan(req, r))));
     return;
   }
-  if (url.pathname.startsWith("/api/warga/") || url.pathname.startsWith("/api/kades/")) {
+  if (req.mode === "navigate" && HALAMAN.test(url.pathname)) {
+    // Sinyal lemah bisa menggantung lama; setelah 5 detik pakai simpanan.
+    const jaringan = fetch(req).then((r) => simpan(req, r));
+    const cadangan = () => caches.match(req, { ignoreSearch: true });
     e.respondWith(
-      caches.match(req).then((c) => {
-        const jaringan = fetch(req).then((r) => simpan(req, r)).catch(() => c);
-        return c || jaringan;
-      }),
+      Promise.race([jaringan, new Promise((_, tolak) => setTimeout(tolak, 5000))])
+        .catch(() => cadangan().then((c) => c || jaringan)),
     );
-    return;
   }
-  if (req.mode === "navigate" && (url.pathname.startsWith("/w/") || url.pathname.startsWith("/k/"))) {
-    e.respondWith(fetch(req).then((r) => simpan(req, r)).catch(() => caches.match(req)));
-  }
+});
+
+self.addEventListener("message", (e) => {
+  if (e.data?.jenis !== "SIMPAN" || !Array.isArray(e.data.url)) return;
+  e.waitUntil(
+    caches.open(VERSI).then((c) =>
+      Promise.all(
+        e.data.url.slice(0, 80).map(async (u) => {
+          const url = new URL(u, self.location.origin);
+          if (url.origin !== self.location.origin) return;
+          const aset = ASET.test(url.pathname);
+          if (!aset && !HALAMAN.test(url.pathname)) return;
+          if (aset && (await c.match(url.href))) return;
+          const r = await fetch(url.href).catch(() => null);
+          if (r?.ok) await c.put(url.href, r);
+        }),
+      ),
+    ),
+  );
 });
 
 self.addEventListener("push", (e) => {

@@ -45,7 +45,7 @@ caldera/
 │  │  ├─ desa/              # dasbor R3: dusun, kontak, uji SMS, konfirmasi bantuan
 │  │  ├─ relawan/           # R6: dropping
 │  │  ├─ admin/             # R1: kuota, log, simulasi
-│  │  ├─ k/[token]/         # halaman kepala dusun (R4/R5): kabar, toa, bagikan, isian
+│  │  ├─ k/[token]/         # halaman kepala dusun (R4/R5): kabar, bagikan, isian
 │  │  ├─ w/[kodeDusun]/     # Kabar Warga (R8), publik
 │  │  └─ api/**             # kontrak B5
 │  ├─ components/           # Atribusi, Merek, Ikon, PetaLeaflet, TombolBesar, ...
@@ -185,7 +185,6 @@ Kode galat: `VALIDASI` 400, `TIDAK_LOGIN` 401, `DILARANG` 403, `TIDAK_ADA` 404, 
   "kejadianAktif": {
     "id": "kj_01", "kode": "KQ7M", "status": "SIMULASI", "teksResmi": "<TEKS RESMI CONTOH, FIKTIF>",
     "sha256": "9f2c...e1", "tandaSaya": "DITERIMA",
-    "naskahToa": { "pembuka": "Perhatian, warga Dusun Contoh Satu. Berikut kabar resmi dari PVMBG.", "penutup": "Sekali lagi, ini kabar resmi dari PVMBG. Ikuti arahan petugas BPBD dan perangkat desa." },
     "tautanWarga": "https://domain/w/DSN01?k=kj_01",
     "teksBagikanWa": "[CALDERA] SIMULASI, BUKAN STATUS RESMI ... <TEKS RESMI CONTOH, FIKTIF> ... Sumber: MAGMA Indonesia, PVMBG ... https://domain/w/DSN01?k=kj_01"
   },
@@ -193,7 +192,7 @@ Kode galat: `VALIDASI` 400, `TIDAK_LOGIN` 401, `DILARANG` 403, `TIDAK_ADA` 404, 
   "atribusi": { "...": "..." }
 }
 ```
-Kalimat pembuka/penutup Naskah Toa **tidak boleh** menafsir status (tanpa "bahaya", "aman", "segera mengungsi" kecuali kata itu ada di teks resmi).
+**(Revisi 12 Des)** Layar Naskah Toa dan field `naskahToa` dihapus. Kepala dusun membacakan teks resmi langsung dari halamannya.
 
 **POST /api/kades/:token/tanda** `{ "kejadianId": "kj_01", "jenis": "DITERIMA" | "DIUMUMKAN" }` → `{ "ok": true, "tandaSaya": "DIUMUMKAN" }`
 
@@ -326,7 +325,7 @@ Tambahkan ke `.env.example`: `SMS_GATEWAY_URL=http://10.8.0.2:8080` (contoh alam
 - Semua waktu disimpan UTC, ditampilkan WIB dengan zona ("10.01 WIB").
 - Komponen `<Atribusi />` wajib di setiap layar yang memuat data MAGMA. **(Revisi 12 Des, keputusan Salf)** Tidak ada pita SIMULASI; saat `simulasi=true`, atribusi diawali "Replay data historis {tanggalAsliData}".
 - Huruf minimal 16 px di HP, tombol utama tinggi ≥ 56 px, ikon + teks (bukan warna saja).
-- Git: cabang `nama/T-xx-singkat` (mis. `salwa/T-12-naskah-toa`), PR kecil per tugas, judul `T-xx: ...`, minimal satu orang lain mengecek kriteria penerimaan sebelum merge. Pesan commit menyebut ID tugas.
+- Git: cabang `nama/T-xx-singkat` (mis. `salwa/T-13-bagikan-wa`), PR kecil per tugas, judul `T-xx: ...`, minimal satu orang lain mengecek kriteria penerimaan sebelum merge. Pesan commit menyebut ID tugas.
 - Setiap PR mengisi: tugas, kriteria penerimaan yang diuji (centang), tangkapan layar (untuk UI), dependensi baru + lisensi, asisten AI yang dipakai (untuk `docs/AI.md`).
 
 ## B10. Definisi selesai (berlaku untuk semua tugas)

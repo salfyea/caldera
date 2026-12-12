@@ -1,12 +1,23 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export function DaftarServiceWorker() {
+  const jalur = usePathname();
+
   useEffect(() => {
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js?v=3").catch(() => {});
-    }
-  }, []);
+    if (!("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/sw.js?v=3").catch(() => {});
+    if (!/^\/(k|w)\/[^/]+$/.test(jalur)) return;
+    // Kunjungan pertama belum dilayani service worker, jadi halaman dan asetnya diminta disimpan di sini.
+    const id = setTimeout(async () => {
+      const reg = await navigator.serviceWorker.ready;
+      const aset = performance.getEntriesByType("resource").map((r) => r.name);
+      reg.active?.postMessage({ jenis: "SIMPAN", url: [location.href, "/manifest.webmanifest", ...aset] });
+    }, 1500);
+    return () => clearTimeout(id);
+  }, [jalur]);
+
   return null;
 }

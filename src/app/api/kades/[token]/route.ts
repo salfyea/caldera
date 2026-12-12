@@ -18,10 +18,6 @@ export const GET = api(async (req, ctx: { params: Promise<{ token: string }> }) 
     kejadianAktif: k && {
       id: k.id, kode: k.kode, status: k.status, teksResmi: k.teksResmi, sha256: k.sha256,
       tandaSaya: await tandaDusun(k.id, dusun.kode),
-      naskahToa: {
-        pembuka: `Perhatian, warga ${dusun.nama}. Berikut kabar resmi dari PVMBG.`,
-        penutup: "Sekali lagi, ini kabar resmi dari PVMBG. Ikuti arahan petugas BPBD dan perangkat desa.",
-      },
       tautanWarga,
       teksBagikanWa: teksBagikan(k, tautanWarga),
     },
