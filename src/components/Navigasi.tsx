@@ -1,25 +1,43 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { kirim } from "@/lib/useData";
+import { Ikon, type NamaIkon } from "./Ikon";
+import { Merek } from "./Merek";
 
-const MENU: Record<string, [string, string][]> = {
-  R1: [["/admin", "Admin"], ["/admin/pengiriman", "Pengiriman"], ["/bpbd", "Peta Diam"], ["/desa", "Desa"], ["/notifikasi", "Notifikasi"]],
-  R2: [["/bpbd", "Peta Diam"], ["/bpbd/ruas", "Ruas jalan"], ["/bpbd/opsi", "Opsi titik"], ["/notifikasi", "Notifikasi"]],
-  R3: [["/desa", "Desa"], ["/notifikasi", "Notifikasi"]],
-  R6: [["/relawan/dropping", "Catat bantuan"], ["/notifikasi", "Notifikasi"]],
+type Menu = [href: string, label: string, ikon: NamaIkon];
+const PETA: Menu = ["/bpbd", "Peta Diam", "peta"];
+const DESA: Menu = ["/desa", "Dasbor desa", "rumah"];
+const KABAR: Menu = ["/notifikasi", "Notifikasi", "lonceng"];
+const PASCA: Menu[] = [["/bpbd/ruas", "Ruas jalan", "jalan"], ["/bpbd/opsi", "Opsi titik distribusi", "pin"]];
+const MENU: Record<string, [grup: string, isi: Menu[]][]> = {
+  R1: [["Sistem", [["/admin", "Admin", "roda"], ["/admin/pengiriman", "Pengiriman", "kirim"]]], ["Saat kejadian", [PETA]], ["Persiapan", [DESA, KABAR]]],
+  R2: [["Saat kejadian", [PETA]], ["Pasca-bencana", PASCA], ["Lainnya", [KABAR]]],
+  R3: [["Persiapan", [DESA, KABAR]]],
+  R6: [["Pasca-bencana", [["/relawan/dropping", "Catat bantuan", "kotak"]]], ["Lainnya", [KABAR]]],
 };
 
-export function Navigasi({ peran }: { peran: string }) {
+export function Navigasi({ peran, nama }: { peran: string; nama?: string }) {
   const r = useRouter();
+  const jalur = usePathname();
   return (
-    <nav aria-label="Menu" style={{ display: "flex", gap: 12, flexWrap: "wrap", padding: "8px 16px", background: "#fff", borderBottom: "1px solid #d1d5db", alignItems: "center" }}>
-      <strong>CALDERA</strong>
-      {(MENU[peran] ?? []).map(([h, l]) => (
-        <Link key={h} href={h} style={{ color: "#111827", fontWeight: 600, minHeight: 44, display: "inline-flex", alignItems: "center" }}>{l}</Link>
-      ))}
-      <button type="button" className="tombol kedua" style={{ width: "auto", minHeight: 44, marginLeft: "auto", fontSize: 16 }} onClick={async () => { await kirim("/api/auth/logout").catch(() => {}); r.push("/login"); }}>Keluar</button>
-    </nav>
+    <aside className="rel">
+      <div style={{ padding: "0 6px" }}><Merek ukuran={26} /></div>
+      <nav aria-label="Menu dasbor">
+        {(MENU[peran] ?? []).map(([grup, isi]) => (
+          <div key={grup} style={{ display: "contents" }}>
+            <span className="grup">{grup}</span>
+            {isi.map(([h, l, i]) => (
+              <Link key={h} href={h} aria-current={jalur === h ? "page" : undefined}><Ikon nama={i} />{l}</Link>
+            ))}
+          </div>
+        ))}
+      </nav>
+      <div className="saya">
+        {nama && <strong style={{ display: "flex", alignItems: "center", gap: 8 }}><Ikon nama="orang" ukuran={16} />{nama}</strong>}
+        <button type="button" onClick={async () => { await kirim("/api/auth/logout").catch(() => {}); r.push("/login"); }}><Ikon nama="keluar" ukuran={16} />Keluar</button>
+      </div>
+    </aside>
   );
 }

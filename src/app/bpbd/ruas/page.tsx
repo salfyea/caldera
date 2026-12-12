@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
-import { BannerSimulasi } from "@/components/BannerSimulasi";
 import { Dasbor } from "@/components/Dasbor";
 import { TombolBesar } from "@/components/TombolBesar";
 import { kirim, useData } from "@/lib/useData";
@@ -38,9 +37,9 @@ export default function Page() {
         const ll = r.geometry.coordinates.map(([lng, lat]) => [lat, lng] as [number, number]);
         semua.push(...ll);
         const p = tutup.get(r.id);
-        const garis = L.polyline(ll, p?.status === "TUTUP" ? { color: "#1F2937", weight: 6, dashArray: "10 8" } : { color: "#6B7280", weight: 4 }).addTo(m);
+        const garis = L.polyline(ll, p?.status === "TUTUP" ? { color: "#2A211C", weight: 6, dashArray: "10 8" } : { color: "#8C7660", weight: 4 }).addTo(m);
         garis.on("click", () => pilihRef.current(r.id));
-        if (p) garis.bindTooltip(`${p.status === "TUTUP" ? "Ditutup" : "Dibuka"} menurut ${p.sumber}, ${jamWib(p.waktu)} · SIMULASI`, { sticky: true });
+        if (p) garis.bindTooltip(`${p.status === "TUTUP" ? "Ditutup" : "Dibuka"} menurut ${p.sumber}, ${jamWib(p.waktu)} · data contoh`, { sticky: true });
         else garis.bindTooltip(r.id, { sticky: true });
       }
       if (semua.length) m.fitBounds(semua, { padding: [30, 30] });
@@ -60,20 +59,17 @@ export default function Page() {
       setPesan(er instanceof Error ? er.message : "Gagal");
     }
   }
-  const input = { minHeight: 48, fontSize: 16, padding: "0 12px", borderRadius: 8, border: "2px solid #111827", width: "100%" } as const;
-
-  return (
+    return (
     <Dasbor judul="Status ruas jalan">
-      <BannerSimulasi simulasi />
       <p className="kecil" style={{ margin: 0 }}>Status jalan selalu diisi petugas dengan sumbernya. CALDERA tidak menutup ruas dari data gunung.</p>
       <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(340px,1fr))" }}>
-        <div ref={el} style={{ height: 460, borderRadius: 12, border: "1px solid #d1d5db" }} role="application" aria-label="Peta ruas jalan, klik ruas untuk mengubah statusnya" />
+        <div ref={el} className="peta" style={{ height: 460 }} role="application" aria-label="Peta ruas jalan, klik ruas untuk mengubah statusnya" />
         <form onSubmit={simpan} className="kartu tumpuk">
           <strong>{pilih ? `Ruas dipilih: ${pilih}` : "Klik ruas di peta"}</strong>
-          <label className="tumpuk">Status<select value={status} onChange={(e) => setStatus(e.target.value as "TUTUP" | "BUKA")} style={input}><option value="TUTUP">Tutup</option><option value="BUKA">Buka</option></select></label>
-          <label className="tumpuk">Sumber (wajib)<input required minLength={3} maxLength={100} value={sumber} onChange={(e) => setSumber(e.target.value)} style={input} /></label>
-          <label className="tumpuk">Waktu (wajib)<input required type="datetime-local" value={waktu} onChange={(e) => setWaktu(e.target.value)} style={input} /></label>
-          <label className="tumpuk">Catatan<input maxLength={200} value={catatan} onChange={(e) => setCatatan(e.target.value)} style={input} /></label>
+          <label className="tumpuk">Status<select value={status} onChange={(e) => setStatus(e.target.value as "TUTUP" | "BUKA")} className="isian"><option value="TUTUP">Tutup</option><option value="BUKA">Buka</option></select></label>
+          <label className="tumpuk">Sumber (wajib)<input required minLength={3} maxLength={100} value={sumber} onChange={(e) => setSumber(e.target.value)} className="isian" /></label>
+          <label className="tumpuk">Waktu (wajib)<input required type="datetime-local" value={waktu} onChange={(e) => setWaktu(e.target.value)} className="isian" /></label>
+          <label className="tumpuk">Catatan<input maxLength={200} value={catatan} onChange={(e) => setCatatan(e.target.value)} className="isian" /></label>
           {pesan && <p className="kartu" role="status">{pesan}</p>}
           <TombolBesar type="submit" disabled={!pilih}>Simpan status ruas</TombolBesar>
         </form>

@@ -1,19 +1,22 @@
 import type { AtribusiT } from "@/lib/schema";
-import { jamWib } from "@/lib/waktu";
+import { jamWib, tanggalPanjang } from "@/lib/waktu";
+import { Ikon } from "./Ikon";
 
-/** SAAT-04: sumber, waktu, keterangan; badge bila data lama. */
+/** SAAT-04: asal data, sumber, waktu, keterangan; badge bila data lama. Data simulasi selalu ditandai "Replay data historis". */
 export function Atribusi({ atribusi }: { atribusi: AtribusiT }) {
+  const asal = atribusi.simulasi ? `Replay data historis${atribusi.tanggalAsliData ? ` ${tanggalPanjang(atribusi.tanggalAsliData)}` : ""} · ` : "";
   return (
-    <p className="atribusi">
-      Sumber: {atribusi.sumber} · {jamWib(atribusi.waktuData)} · {atribusi.keterangan}
+    <div style={{ display: "grid", gap: 6, justifyItems: "start" }}>
+      <p className="atribusi">
+        <Ikon nama="info" ukuran={16} />
+        <span>{asal}Sumber: {atribusi.sumber} · {jamWib(atribusi.waktuData)} · {atribusi.keterangan}</span>
+      </p>
       {!atribusi.segar && (
-        <>
-          <br />
-          <span className="badge" role="status">
-            Data terakhir pukul {jamWib(atribusi.waktuData).replace(" WIB", "")} WIB, belum diperbarui
-          </span>
-        </>
+        <span className="badge" role="status">
+          <Ikon nama="jam" ukuran={14} />
+          Data terakhir pukul {jamWib(atribusi.waktuData)}, belum diperbarui
+        </span>
       )}
-    </p>
+    </div>
   );
 }

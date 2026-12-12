@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BannerSimulasi } from "@/components/BannerSimulasi";
+import { Ikon } from "@/components/Ikon";
+import { Kenti, Kepala } from "@/components/Merek";
 import { PetaLeaflet } from "@/components/PetaLeaflet";
 import { PilihKategoriBantuan, totalPaket, type IsiBantuan } from "@/components/PilihKategoriBantuan";
 import { TombolBesar } from "@/components/TombolBesar";
@@ -93,9 +94,9 @@ export function DroppingHalaman() {
   if (hasil) {
     return (
       <>
-        <BannerSimulasi simulasi />
-        <main className="halaman">
-          <h1>Tersimpan</h1>
+        <Kepala atas="Relawan" judul="Tersimpan" />
+        <main className="halaman tengah">
+          <Kenti pose="bantuan" ukuran={180} className="naik-anim" />
           <p className="kartu" role="status">Bantuan {hasil.total} paket sudah dicatat. Kepala dusun akan mengonfirmasi saat bantuan tiba.</p>
           <TombolBesar onClick={() => { setHasil(null); setIsi({}); setLokasi(null); }}>Catat bantuan lain</TombolBesar>
         </main>
@@ -105,14 +106,13 @@ export function DroppingHalaman() {
 
   return (
     <>
-      <BannerSimulasi simulasi />
+      <Kepala atas="Relawan" judul="Catat bantuan" kanan={<Kenti pose="bantuan" ukuran={72} />} />
       <main className="halaman">
-        <h1>Catat bantuan</h1>
         <p className="kecil" style={{ margin: 0 }}>Tidak perlu nama warga. Hanya lokasi, jenis, dan jumlah paket.</p>
 
         <section className="kartu tumpuk">
           <strong>1. Lokasi</strong>
-          <TombolBesar onClick={ambilGps} ikon="◎">Ambil lokasi saya</TombolBesar>
+          <TombolBesar onClick={ambilGps} ikon={<Ikon nama="pin" />}>Ambil lokasi saya</TombolBesar>
           {lokasi?.sumber === "GPS" && <p role="status" style={{ margin: 0 }}>Lokasi diambil (akurasi ±{lokasi.akurasi} m)</p>}
           <p className="kecil" style={{ margin: 0 }}>Atau ketuk peta untuk menandai titiknya.</p>
           <PetaLeaflet pusat={PUSAT} titik={lokasi} onPilih={(t) => setLokasi({ ...t, sumber: "PETA" })} tinggi={320} />
@@ -126,7 +126,7 @@ export function DroppingHalaman() {
 
         <section className="kartu tumpuk">
           <label htmlFor="dusun"><strong>3. Dusun tujuan</strong></label>
-          <select id="dusun" value={dusun} onChange={(e) => setDusun(e.target.value)} style={{ minHeight: 56, fontSize: 18, borderRadius: 8, border: "2px solid #111827", padding: "0 8px" }}>
+          <select id="dusun" value={dusun} onChange={(e) => setDusun(e.target.value)} className="isian">
             <option value="">Pilih dusun</option>
             {daftar.map((d) => (
               <option key={d.kode} value={d.kode}>{d.nama}</option>
@@ -135,7 +135,7 @@ export function DroppingHalaman() {
         </section>
 
         {galat && <p className="galat" role="alert">{galat}</p>}
-        <TombolBesar onClick={simpan} disabled={sedang} ikon="✓">{sedang ? "Menyimpan…" : "Simpan bantuan"}</TombolBesar>
+        <TombolBesar onClick={simpan} disabled={sedang} ikon={<Ikon nama="centang" ukuran={24} />}>{sedang ? "Menyimpan…" : "Simpan bantuan"}</TombolBesar>
         {PAKAI_MOCK && <p className="kecil">Mode contoh: data tidak dikirim ke server.</p>}
       </main>
     </>

@@ -13,12 +13,13 @@ const STATUS_DISTRIBUSI = {
 export function TitikAmbil({ titik }: { titik: Warga["titikAmbil"] }) {
   return (
     <section className="tumpuk" aria-labelledby="judul-ambil">
-      <h2 id="judul-ambil" style={{ margin: 0, fontSize: 20 }}>Titik Ambil dan Jadwal</h2>
+      <h2 id="judul-ambil">Titik Ambil dan Jadwal</h2>
       {titik.length === 0 ? (
         <p className="kartu">Belum ada titik ambil yang dikonfirmasi petugas desa.</p>
       ) : (
         titik.map((t) => (
-          <article key={t.id} className="kartu tumpuk">
+          <article key={t.id} className="tiket">
+            <div className="tiket-isi">
             <strong>{t.nama}</strong>
             <span>Jadwal: {t.jadwal}</span>
             {t.statusDistribusi && <span>Status: {STATUS_DISTRIBUSI[t.statusDistribusi]}</span>}
@@ -28,10 +29,14 @@ export function TitikAmbil({ titik }: { titik: Warga["titikAmbil"] }) {
               ))}
             </div>
             <span className="kecil">Dikonfirmasi pukul {jamWib(t.dikonfirmasiPada)}</span>
+            </div>
+            <div className="tiket-sobek" aria-hidden="true" />
+            <div className="tiket-isi">
             <a className="tombol kedua" href={`https://www.openstreetmap.org/?mlat=${t.lat}&mlon=${t.lng}#map=17/${t.lat}/${t.lng}`} target="_blank" rel="noopener noreferrer">
               Buka di peta
             </a>
             <a className="kecil" href={`geo:${t.lat},${t.lng}`}>Buka di aplikasi peta di HP</a>
+            </div>
           </article>
         ))
       )}

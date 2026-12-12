@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Ikon } from "./Ikon";
 import { TombolBesar } from "./TombolBesar";
 
 export function IsianAngka({
@@ -48,7 +49,7 @@ export function IsianAngka({
       </div>
       <p className="kecil" style={{ margin: 0, textAlign: "center" }}>Paling banyak {max} rumah</p>
       {galat && <p className="galat" role="alert">{galat}</p>}
-      <TombolBesar onClick={simpan} disabled={!valid || sedang} ikon="✓">
+      <TombolBesar onClick={simpan} disabled={!valid || sedang} ikon={<Ikon nama="centang" ukuran={24} />}>
         {sedang ? "Menyimpan…" : "Simpan"}
       </TombolBesar>
     </div>

@@ -33,7 +33,7 @@ export function teksBagikan(k: { status: string; teksResmi: string; dibuatPada: 
   return `${awal}[CALDERA] ${k.teksResmi}\nSumber: MAGMA Indonesia, PVMBG. CALDERA bukan kanal peringatan resmi PVMBG.\n${tautan}`;
 }
 
-export const atribusiKejadian = (k: { status: string; dibuatPada: Date }) => bangunAtribusi({ waktuData: k.dibuatPada, simulasi: k.status === "SIMULASI" });
+export const atribusiKejadian = (k: { status: string; dibuatPada: Date; tanggalAsliData?: string | null }) => bangunAtribusi({ waktuData: k.dibuatPada, simulasi: k.status === "SIMULASI", tanggalAsliData: k.tanggalAsliData });
 
 export async function droppingDusun(dusunKode: string) {
   const baris = await db.dropping.findMany({ where: { dusunKode }, orderBy: { waktu: "desc" }, take: 20 });

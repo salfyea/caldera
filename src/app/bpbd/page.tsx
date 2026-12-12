@@ -1,17 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { z } from "zod";
 import { Atribusi } from "@/components/Atribusi";
-import { BannerSimulasi } from "@/components/BannerSimulasi";
 import { Dasbor } from "@/components/Dasbor";
+import { Ikon } from "@/components/Ikon";
+import { Kenti } from "@/components/Merek";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
-import { LegendaPetaDiam, PenandaStatusTandaTerima } from "@/components/PenandaStatusTandaTerima";
+import { LegendaPetaDiam, PenandaStatusTandaTerima, TAMPIL_STATUS } from "@/components/PenandaStatusTandaTerima";
 import { PetaDiam } from "@/components/PetaDiam";
 import { TombolBesar } from "@/components/TombolBesar";
 import type { PetaDiamRes } from "@/lib/schema";
 import { kirim, useData } from "@/lib/useData";
-import { jamWib } from "@/lib/waktu";
+import { jamWib, tanggalPanjang } from "@/lib/waktu";
 
 type Peta = z.infer<typeof PetaDiamRes>;
 type Status = { gunung: { nama: string }; status: { teksResmi: string; levelAktivitas: number }; varTerakhir: { rekomendasiResmi: string; nomorLaporan: string; tanggal: string; periode: string }; tautanSumber: string; atribusi: Peta["atribusi"] };
@@ -43,45 +44,95 @@ export default function Page() {
     }
   }
 
+  const mulai = detail.data?.lini.find((l) => l.jenis === "SMS_TERKIRIM")?.waktu;
+  const [kini, setKini] = useState(0);
+  useEffect(() => {
+    setKini(Date.now());
+    const id = setInterval(() => setKini(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const detik = mulai && kini ? Math.max(0, Math.floor((kini - Date.parse(mulai)) / 1000)) : null;
+  const dua = (n: number) => String(n).padStart(2, "0");
+  const lama = detik === null ? "--:--" : detik >= 3600 ? `${Math.floor(detik / 3600)}j ${dua(Math.floor((detik % 3600) / 60))}m` : `${dua(Math.floor(detik / 60))}:${dua(detik % 60)}`;
+  const menjawab = hitung("DITERIMA") + hitung("DIUMUMKAN");
+  const hp = f.reduce((a, x) => a + (typeof x.bacaWarga === "number" ? x.bacaWarga : 0), 0);
+  const tersamar = f.some((x) => typeof x.bacaWarga !== "number");
+  const manual = f.reduce((a, x) => a + x.isianManual, 0);
+  const diam = f.filter((x) => x.perluDidatangi);
+  const sel = (urutan: string[]) => (
+    <div className="sel" aria-hidden="true">
+      {f.map((x) => x.status).sort((a, b) => urutan.indexOf(a) - urutan.indexOf(b)).map((s, i) => (
+        <span key={i} style={urutan.includes(s) ? { background: TAMPIL_STATUS[s].latar } : undefined} />
+      ))}
+    </div>
+  );
+  const asli = detail.data?.tanggalAsliData;
+  const atas = detail.data?.status === "SIMULASI" ? `Replay data historis${asli ? ` ${tanggalPanjang(asli)}` : ""}${mulai ? ` · kabar dikirim ${jamWib(mulai)}` : ""}` : mulai ? `Kabar dikirim ${jamWib(mulai)}` : undefined;
+
   return (
-    <Dasbor judul="Peta Diam">
-      {detail.data && <BannerSimulasi simulasi={detail.data.status === "SIMULASI"} tanggalAsliData={detail.data.tanggalAsliData} />}
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-        <TombolBesar style={{ width: "auto" }} onClick={() => aksi(() => kirim("/api/simulasi/putar", { skenarioId: "semeru-2025-11-19" }), "Simulasi diputar.")}>Putar simulasi</TombolBesar>
-        {aktif && <TombolBesar varian="kedua" style={{ width: "auto" }} onClick={() => aksi(() => kirim(`/api/kejadian/${aktif.id}/kirim`, {}), "SMS dijadwalkan sesuai urutan kirim.")}>Kirim SMS ke dusun</TombolBesar>}
-      </div>
+    <Dasbor
+      judul="Peta Diam"
+      atas={atas}
+      aksi={
+        <>
+          <TombolBesar varian="kedua" className="kecil-t" ikon={<Ikon nama="putar" ukuran={18} />} onClick={() => aksi(() => kirim("/api/simulasi/putar", { skenarioId: "semeru-2025-11-19" }), "Simulasi diputar.")}>Putar simulasi</TombolBesar>
+          {aktif && <TombolBesar className="kecil-t" ikon={<Ikon nama="kirim" ukuran={18} />} onClick={() => aksi(() => kirim(`/api/kejadian/${aktif.id}/kirim`, {}), "SMS dijadwalkan sesuai urutan kirim.")}>Kirim SMS ke dusun</TombolBesar>}
+        </>
+      }
+    >
       {pesan && <p className="kartu" role="status">{pesan}</p>}
-      {peta.galat && !peta.data && <p className="kartu">{peta.galat.status === 404 ? "Belum ada kejadian. Putar simulasi untuk mulai." : peta.galat.pesan}</p>}
+      {peta.galat && !peta.data && (
+        <div className="kartu tumpuk tengah">
+          <Kenti pose={peta.galat.status === 404 ? "tidur" : "maaf"} ukuran={130} />
+          <p style={{ margin: 0 }}>{peta.galat.status === 404 ? "Belum ada kejadian. Putar simulasi untuk mulai." : peta.galat.pesan}</p>
+        </div>
+      )}
 
-      <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))" }}>
-        {([["DIUMUMKAN", "Diumumkan"], ["DITERIMA", "Diterima"], ["DIAM", "Diam"], ["BELUM_DIKIRIM", "Belum dikirim"]] as const).map(([s, l]) => (
-          <div key={s} className="kartu"><div className="kecil">{l}</div><div style={{ fontSize: 36, fontWeight: 800 }}>{hitung(s)}</div></div>
-        ))}
-        <div className="kartu"><div className="kecil">Perkiraan jangkauan warga</div><div style={{ fontSize: 36, fontWeight: 800 }}>{rumah ? Math.round((perkiraan / rumah) * 100) : 0}%</div><div className="kecil">(sudah baca + isian manual) / jumlah rumah</div></div>
-      </div>
+      <section className="kartu ringkasan" aria-label="Ringkasan">
+        <div className="gelap">
+          <span style={{ fontSize: 13, fontWeight: 600 }}>Sejak kabar dikirim</span>
+          <span className="kode" style={{ fontSize: 40, fontWeight: 700, lineHeight: 1.1 }}>{lama}</span>
+          <span style={{ fontSize: 13 }}>Batas eskalasi: menit 3 dan 6</span>
+        </div>
+        <div>
+          <span className="kecil">Dusun menjawab</span>
+          <span className="angka-tampil">{menjawab}<span className="bantu" style={{ fontSize: 20 }}> / {f.length}</span></span>
+          {sel(["DIUMUMKAN", "DITERIMA", "DIAM"])}
+        </div>
+        <div>
+          <span className="kecil">Dusun mengumumkan</span>
+          <span className="angka-tampil">{hitung("DIUMUMKAN")}<span className="bantu" style={{ fontSize: 20 }}> / {f.length}</span></span>
+          {sel(["DIUMUMKAN"])}
+        </div>
+        <div>
+          <span className="kecil">Perkiraan jangkauan warga</span>
+          <span className="angka-tampil">{tersamar ? "≥ " : ""}{hp}<span className="bantu" style={{ fontSize: 20 }}> HP</span></span>
+          <span className="kecil">+ {manual} rumah tanpa HP (isian kepala dusun) · {rumah ? Math.round((perkiraan / rumah) * 100) : 0}% rumah</span>
+        </div>
+      </section>
 
-      <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(340px,1fr))" }}>
-        <div className="tumpuk">
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start" }}>
+        <div className="tumpuk" style={{ flex: "999 1 480px", minWidth: 0 }}>
           <PetaDiam data={peta.data} />
           <LegendaPetaDiam />
           {peta.data && <Atribusi atribusi={peta.data.atribusi} />}
         </div>
-        <div className="tumpuk">
-          <section className="kartu tumpuk" aria-labelledby="perlu">
-            <h2 id="perlu" style={{ margin: 0, fontSize: 20 }}>Perlu ditelepon atau didatangi</h2>
-            {f.filter((x) => x.perluDidatangi).length === 0 && <p style={{ margin: 0 }}>Tidak ada.</p>}
-            {f.filter((x) => x.perluDidatangi).map((x) => (
-              <div key={x.kode} className="kartu" style={{ borderColor: "#7C3AED", borderWidth: 2, display: "grid", gap: 8 }}>
+        <div className="tumpuk" style={{ flex: "1 1 320px", minWidth: 0 }}>
+          <section className="kartu tumpuk" aria-labelledby="perlu" style={diam.length ? { border: "2px solid var(--st-diam)" } : undefined}>
+            <h2 id="perlu">Perlu ditelepon atau didatangi{diam.length ? ` (${diam.length})` : ""}</h2>
+            {diam.length === 0 && <p style={{ margin: 0 }}>Tidak ada.</p>}
+            {diam.map((x) => (
+              <div key={x.kode} style={{ display: "grid", gap: 8, paddingTop: 12, borderTop: "1px solid var(--garis)" }}>
                 <strong>{x.nama}</strong>
                 <PenandaStatusTandaTerima status="DIAM" />
                 {x.petugasDikirim ? <strong>Petugas dikirim</strong> : (
-                  <TombolBesar style={{ minHeight: 48, fontSize: 16 }} onClick={() => aksi(() => kirim(`/api/kejadian/${aktif!.id}/dusun/${x.kode}/petugas-dikirim`), `Petugas dikirim ke ${x.nama}.`)}>Petugas dikirim</TombolBesar>
+                  <TombolBesar className="kecil-t" style={{ width: "100%" }} onClick={() => aksi(() => kirim(`/api/kejadian/${aktif!.id}/dusun/${x.kode}/petugas-dikirim`), `Petugas dikirim ke ${x.nama}.`)}>Petugas dikirim</TombolBesar>
                 )}
               </div>
             ))}
           </section>
           <section className="tumpuk" aria-labelledby="resmi">
-            <h2 id="resmi" style={{ margin: 0, fontSize: 20 }}>Rekomendasi resmi VAR</h2>
+            <h2 id="resmi">Rekomendasi resmi VAR</h2>
             {status.data ? (
               <>
                 <p style={{ margin: 0 }}>{status.data.gunung.nama} · Level {status.data.status.levelAktivitas} · Laporan {status.data.varTerakhir.nomorLaporan} · {status.data.varTerakhir.tanggal}</p>
@@ -97,7 +148,7 @@ export default function Page() {
 
       {sms.data?.mode !== "gateway" && aktif && (
         <section className="kartu tumpuk" aria-labelledby="smsbox">
-          <h2 id="smsbox" style={{ margin: 0, fontSize: 20 }}>Kotak SMS simulasi</h2>
+          <h2 id="smsbox">Kotak SMS simulasi</h2>
           <p className="kecil" style={{ margin: 0 }}>
             Mode simulasi: SMS tidak keluar ke HP. Ini isi SMS yang akan diterima kepala dusun dan relawan. Tombol balasan meniru kepala dusun membalas lewat jalur yang sama dengan SMS asli.
           </p>
@@ -121,7 +172,7 @@ export default function Page() {
       )}
 
       <section className="kartu tumpuk" aria-labelledby="lini">
-        <h2 id="lini" style={{ margin: 0, fontSize: 20 }}>Lini waktu kejadian {detail.data?.kode}</h2>
+        <h2 id="lini">Lini waktu kejadian {detail.data?.kode}</h2>
         <ol style={{ margin: 0, paddingLeft: 20, maxHeight: 280, overflow: "auto" }}>
           {detail.data?.lini.map((l, i) => <li key={i}>{jamWib(l.waktu)} · {l.jenis}{l.dusun ? ` · ${l.dusun}` : ""}{l.jalur ? ` · ${l.jalur}` : ""}</li>)}
         </ol>

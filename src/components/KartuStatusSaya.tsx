@@ -1,19 +1,33 @@
+import { jamWib } from "@/lib/waktu";
+import { Ikon } from "./Ikon";
+import { Kenti } from "./Merek";
+
 export type TandaSaya = "BELUM" | "DITERIMA" | "DIUMUMKAN";
 
-const TAMPIL: Record<TandaSaya, { ikon: string; teks: string; latar: string; warna: string }> = {
-  BELUM: { ikon: "○", teks: "Belum ada tanda dari Anda", latar: "#9CA3AF", warna: "#111827" },
-  DITERIMA: { ikon: "✓", teks: "Anda sudah menerima kabar ini", latar: "#60A5FA", warna: "#0B1F44" },
-  DIUMUMKAN: { ikon: "✓✓", teks: "Anda sudah mengumumkan kabar ini", latar: "#1E3A8A", warna: "#FFFFFF" },
+const TAMPIL: Record<TandaSaya, { pose: "waspada" | "tanda-terima"; judul: string; teks: string }> = {
+  BELUM: { pose: "waspada", judul: "Ada kabar resmi baru", teks: "Belum ada tanda dari Anda." },
+  DITERIMA: { pose: "tanda-terima", judul: "Tanda terima tercatat", teks: "Sekarang umumkan ke warga, lalu tekan tombol kedua." },
+  DIUMUMKAN: { pose: "tanda-terima", judul: "Sudah diumumkan", teks: "Terima kasih. BPBD sudah melihat tanda ini." },
 };
 
-export function KartuStatusSaya({ status }: { status: TandaSaya }) {
+export function KartuStatusSaya({ status, masuk, kode }: { status: TandaSaya; masuk: string; kode: string }) {
   const t = TAMPIL[status];
+  const terima = status !== "BELUM";
+  const umum = status === "DIUMUMKAN";
   return (
-    <div className="kartu status-saya" role="status">
-      <div className="lingkar" style={{ background: t.latar, color: t.warna }} aria-hidden="true">
-        {t.ikon}
+    <section className="kartu tumpuk" role="status">
+      <div key={status} className="naik-anim" style={{ display: "flex", gap: 12, alignItems: "center" }}>
+        <Kenti pose={t.pose} ukuran={60} />
+        <div style={{ display: "grid", gap: 2 }}>
+          <b style={{ fontSize: 19, lineHeight: 1.25 }}>{t.judul}</b>
+          <span className="bantu" style={{ fontSize: 15 }}>{status === "BELUM" ? <>Masuk {jamWib(masuk)} · Kode <span className="kode">{kode}</span></> : t.teks}</span>
+        </div>
       </div>
-      <strong>{t.teks}</strong>
-    </div>
+      <ol className="jejak" aria-label="Jejak tanda terima">
+        <li className="masuk"><span className="titik"><Ikon nama="pesan" ukuran={18} /></span><span>Kabar masuk</span></li>
+        <li className={terima ? "terima" : ""}><span className="titik">{terima && <Ikon nama="centang" tebal={3} />}</span><span>Sudah terima</span></li>
+        <li className={umum ? "umum" : ""}><span className="titik">{umum && <Ikon nama="centang2" ukuran={22} tebal={2.600} />}</span><span>Sudah diumumkan</span></li>
+      </ol>
+    </section>
   );
 }

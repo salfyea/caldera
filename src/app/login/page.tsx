@@ -2,17 +2,19 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Ikon } from "@/components/Ikon";
+import { Kenti, Kepala } from "@/components/Merek";
 import { TombolBesar } from "@/components/TombolBesar";
 
 const BERANDA: Record<string, string> = { R1: "/admin", R2: "/bpbd", R3: "/desa", R6: "/relawan/dropping" };
 
 const PILIHAN_DEMO = [
-  { peran: "R2", ikon: "🗺️", teks: "Petugas BPBD" },
-  { peran: "R3", ikon: "🏘️", teks: "Admin desa" },
-  { peran: "R4", ikon: "📢", teks: "Kepala dusun" },
-  { peran: "R6", ikon: "📦", teks: "Relawan" },
-  { peran: "R1", ikon: "⚙️", teks: "Admin sistem" },
-];
+  { peran: "R2", ikon: "peta", teks: "Petugas BPBD", ket: "Peta Diam dan bantuan" },
+  { peran: "R3", ikon: "rumah", teks: "Admin desa", ket: "Dusun, kontak, SMS uji" },
+  { peran: "R4", ikon: "toa", teks: "Kepala dusun", ket: "Terima dan umumkan kabar" },
+  { peran: "R6", ikon: "kotak", teks: "Relawan", ket: "Catat dropping bantuan" },
+  { peran: "R1", ikon: "roda", teks: "Admin sistem", ket: "Kuota dan log audit" },
+] as const;
 
 /** Tombol masuk sekali klik; hanya tampil bila server menyalakan LOGIN_DEMO. */
 function MasukDemo() {
@@ -42,14 +44,22 @@ function MasukDemo() {
 
   return (
     <section className="kartu tumpuk" aria-labelledby="judul-demo">
-      <h2 id="judul-demo" style={{ margin: 0, fontSize: 20 }}>Coba demo</h2>
+      <h2 id="judul-demo">Coba demo</h2>
       <p className="kecil" style={{ margin: 0 }}>Pilih peran, langsung masuk tanpa sandi. Semua orang dan dusun di sini fiktif.</p>
-      {PILIHAN_DEMO.map((p) => (
-        <TombolBesar key={p.peran} varian="kedua" ikon={p.ikon} disabled={sedang !== null} onClick={() => masuk(p.peran)}>
-          {sedang === p.peran ? "Membuka…" : p.teks}
-        </TombolBesar>
-      ))}
-      <a className="tombol kedua" href={`/w/${dusun}`}><span aria-hidden="true">👪</span>Warga (tanpa akun)</a>
+      <div className="daftar">
+        {PILIHAN_DEMO.map((p) => (
+          <button key={p.peran} type="button" className="baris" disabled={sedang !== null} onClick={() => masuk(p.peran)}>
+            <span className="ubin"><Ikon nama={p.ikon} ukuran={24} /></span>
+            <span><b>{sedang === p.peran ? "Membuka…" : p.teks}</b><span className="kecil">{p.ket}</span></span>
+            <Ikon nama="lanjut" />
+          </button>
+        ))}
+        <a className="baris" href={`/w/${dusun}`}>
+          <span className="ubin"><Ikon nama="orang" ukuran={24} /></span>
+          <span><b>Warga</b><span className="kecil">Kabar Warga, tanpa akun</span></span>
+          <Ikon nama="lanjut" />
+        </a>
+      </div>
       {galat && <p className="galat" role="alert">{galat}</p>}
     </section>
   );
@@ -80,19 +90,20 @@ function Form() {
     }
   }
 
-  const input = { minHeight: 56, fontSize: 18, padding: "0 12px", borderRadius: 8, border: "2px solid #111827", width: "100%" } as const;
   return (
+    <>
+    <Kepala judul="Masuk CALDERA" kanan={<Kenti pose="senang" ukuran={84} />} />
     <main className="halaman">
-      <h1>Masuk dasbor CALDERA</h1>
       <p className="kecil" style={{ margin: 0 }}>Untuk BPBD, admin desa, dan relawan. Kepala dusun dan warga masuk lewat tautan, bukan di sini.</p>
       <MasukDemo />
       <form onSubmit={masuk} className="kartu tumpuk">
-        <label className="tumpuk">Email<input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} style={input} /></label>
-        <label className="tumpuk">Sandi<input type="password" autoComplete="current-password" required value={sandi} onChange={(e) => setSandi(e.target.value)} style={input} /></label>
+        <label className="tumpuk">Email<input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className="isian" /></label>
+        <label className="tumpuk">Sandi<input type="password" autoComplete="current-password" required value={sandi} onChange={(e) => setSandi(e.target.value)} className="isian" /></label>
         {galat && <p className="galat" role="alert">{galat}</p>}
         <TombolBesar type="submit" disabled={sedang}>{sedang ? "Memeriksa…" : "Masuk"}</TombolBesar>
       </form>
     </main>
+    </>
   );
 }
 

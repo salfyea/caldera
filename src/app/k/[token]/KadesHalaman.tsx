@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Atribusi } from "@/components/Atribusi";
-import { BannerSimulasi } from "@/components/BannerSimulasi";
+import { Ikon } from "@/components/Ikon";
+import { Kenti, Kepala } from "@/components/Merek";
 import { KartuBantuanTiba } from "@/components/KartuBantuanTiba";
 import { KartuStatusSaya } from "@/components/KartuStatusSaya";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
@@ -35,15 +36,72 @@ export function KadesHalaman({ token }: { token: string }) {
 
   return (
     <>
-      <BannerSimulasi simulasi={k?.status === "SIMULASI"} tanggalAsliData={undefined} />
+      <Kepala atas="Kepala dusun" judul={data.dusun.nama} />
       <main className="halaman">
-        <header>
-          <p className="kecil" style={{ margin: 0 }}>Kepala dusun</p>
-          <h1>{data.dusun.nama}</h1>
-        </header>
         <PenandaLuring waktu={disimpanPukul} />
         <PanduanTigaLangkah peran="kades" />
-        <Link className="tombol kedua" href={`/k/${token}/notifikasi`}>Kabar & notifikasi HP</Link>
+
+        {!k ? (
+          <section className="tumpuk tengah" style={{ paddingTop: 16 }}>
+            <Kenti pose="tidur" ukuran={170} className="ayun" alt="Kenti, maskot CALDERA, sedang tidur" />
+            <h2 style={{ fontSize: 26 }}>Belum ada kabar baru.</h2>
+            <p style={{ margin: 0 }}>Simpan halaman ini di layar utama supaya mudah dibuka saat ada kabar.</p>
+          </section>
+        ) : (
+          <>
+            <KartuStatusSaya status={k.tandaSaya} masuk={data.atribusi.waktuData} kode={k.kode} />
+            <KotakTeksResmi teks={k.teksResmi} sha256={k.sha256} />
+            <Atribusi atribusi={data.atribusi} />
+            {galat && <p className="galat" role="alert">{galat}</p>}
+
+            <section className="tumpuk" aria-label="Tanda terima">
+              {k.tandaSaya === "BELUM" ? (
+                <>
+                  <TombolBesar disabled={status === "luring"} ikon={<Ikon nama="centang" ukuran={24} tebal={2.600} />} onClick={() => tekan("DITERIMA")}>
+                    Saya sudah terima
+                  </TombolBesar>
+                  <TombolBesar disabled ikon={<Ikon nama="seru" />}>Sudah saya umumkan</TombolBesar>
+                  <p className="kecil" style={{ margin: 0, textAlign: "center" }}>Tombol kedua terbuka setelah Anda menekan <b>Saya sudah terima</b>.</p>
+                </>
+              ) : (
+                <>
+                  <div className="tombol selesai"><Ikon nama="centang" ukuran={22} tebal={2.600} />Sudah terima</div>
+                  {k.tandaSaya === "DITERIMA" ? (
+                    <TombolBesar disabled={status === "luring"} ikon={<Ikon nama="toa" ukuran={24} />} onClick={() => tekan("DIUMUMKAN")}>Sudah saya umumkan</TombolBesar>
+                  ) : (
+                    <div className="tombol selesai umum"><Ikon nama="centang2" ukuran={24} />Sudah saya umumkan</div>
+                  )}
+                </>
+              )}
+              <p className="catatan">
+                <Ikon nama="pesan" />
+                <span>Tidak ada kuota internet? Balas SMS <b className="kode">YA {k.kode}</b>, lalu <b className="kode">SUDAH {k.kode}</b>.</span>
+              </p>
+            </section>
+
+            <section className="tumpuk">
+              <p className="label">Setelah menerima, lakukan ini</p>
+              <nav className="daftar" aria-label="Menu kepala dusun">
+                <Link className="baris" href={`/k/${token}/toa`}>
+                  <span className="ubin"><Ikon nama="toa" ukuran={24} /></span>
+                  <span><b>Buka Naskah Toa</b><span className="kecil">Huruf besar untuk dibacakan</span></span>
+                  <Ikon nama="lanjut" />
+                </Link>
+                <button type="button" className="baris" onClick={() => setBagikan((b) => !b)} aria-expanded={bagikan}>
+                  <span className="ubin"><Ikon nama="bagikan" ukuran={24} /></span>
+                  <span><b>Bagikan ke grup WhatsApp</b><span className="kecil">Teks resmi utuh, siap dikirim</span></span>
+                  <Ikon nama="lanjut" />
+                </button>
+                <Link className="baris" href={`/k/${token}/isian`}>
+                  <span className="ubin"><Ikon nama="rumah" ukuran={24} /></span>
+                  <span><b>Warga tanpa HP</b><span className="kecil">Catat rumah yang Anda beri tahu langsung</span></span>
+                  <Ikon nama="lanjut" />
+                </Link>
+              </nav>
+              {bagikan && <TombolBagikanWa teks={k.teksBagikanWa} />}
+            </section>
+          </>
+        )}
 
         {data.dropping.filter((d) => !d.tiba).map((d) => (
           <KartuBantuanTiba
@@ -52,51 +110,7 @@ export function KadesHalaman({ token }: { token: string }) {
             endpoint={`/api/kades/${encodeURIComponent(token)}/dropping/${encodeURIComponent(d.id)}/konfirmasi`}
           />
         ))}
-
-        {!k ? (
-          <section className="kartu tumpuk">
-            <strong>Belum ada kabar baru.</strong>
-            <span>Simpan halaman ini di layar utama.</span>
-          </section>
-        ) : (
-          <>
-            <KotakTeksResmi teks={k.teksResmi} />
-            <Atribusi atribusi={data.atribusi} />
-            <KartuStatusSaya status={k.tandaSaya} />
-            {galat && <p className="galat" role="alert">{galat}</p>}
-
-            <div className="tumpuk">
-              <TombolBesar
-                varian={k.tandaSaya === "BELUM" ? "utama" : "kedua"}
-                disabled={k.tandaSaya !== "BELUM" || status === "luring"}
-                ikon="✓"
-                onClick={() => tekan("DITERIMA")}
-              >
-                Saya sudah terima
-              </TombolBesar>
-              <TombolBesar
-                varian={k.tandaSaya === "DITERIMA" ? "utama" : "kedua"}
-                disabled={k.tandaSaya === "BELUM" || k.tandaSaya === "DIUMUMKAN" || status === "luring"}
-                ikon="✓✓"
-                onClick={() => tekan("DIUMUMKAN")}
-              >
-                Sudah saya umumkan
-              </TombolBesar>
-              {k.tandaSaya === "BELUM" && (
-                <p className="kecil" style={{ margin: 0 }}>Tekan “Saya sudah terima” dulu.</p>
-              )}
-            </div>
-
-            <nav className="tumpuk" aria-label="Menu kepala dusun">
-              <Link className="tombol kedua" href={`/k/${token}/toa`}>Buka Naskah Toa</Link>
-              <TombolBesar varian="kedua" onClick={() => setBagikan((b) => !b)} aria-expanded={bagikan}>
-                Bagikan ke grup WhatsApp
-              </TombolBesar>
-              {bagikan && <TombolBagikanWa teks={k.teksBagikanWa} />}
-              <Link className="tombol kedua" href={`/k/${token}/isian`}>Warga tanpa HP</Link>
-            </nav>
-          </>
-        )}
+        <Link className="tombol kedua" href={`/k/${token}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>
       </main>
     </>
   );

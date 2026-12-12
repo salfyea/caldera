@@ -611,7 +611,7 @@ caldera/
 │  │  ├─ k/[token]/         # halaman kepala dusun (R4/R5): kabar, toa, bagikan, isian
 │  │  ├─ w/[kodeDusun]/     # Kabar Warga (R8), publik
 │  │  └─ api/**             # kontrak B5
-│  ├─ components/           # Atribusi, BannerSimulasi, PetaLeaflet, TombolBesar, ...
+│  ├─ components/           # Atribusi, Merek, Ikon, PetaLeaflet, TombolBesar, ...
 │  ├─ lib/
 │  │  ├─ magma/             # SERVER ONLY: client.ts, quota.ts, cache.ts, kejadian.ts
 │  │  ├─ sms/               # gateway.ts (kirim), parse.ts (YA/SUDAH), format.ts
@@ -887,7 +887,7 @@ Tambahkan ke `.env.example`: `SMS_GATEWAY_URL=http://10.8.0.2:8080` (contoh alam
 - Semua route handler: `cekPeran()` → validasi Zod → logika → `catatAudit()` untuk perubahan → jawaban. Endpoint publik: batas laju per IP.
 - Modul `src/lib/magma/**` diberi `import "server-only"`.
 - Semua waktu disimpan UTC, ditampilkan WIB dengan zona ("10.01 WIB").
-- Komponen `<Atribusi />` dan `<BannerSimulasi />` wajib di setiap layar yang memuat data MAGMA.
+- Komponen `<Atribusi />` wajib di setiap layar yang memuat data MAGMA. **(Revisi 12 Des, keputusan Salf)** Tidak ada pita SIMULASI; saat `simulasi=true`, atribusi diawali "Replay data historis {tanggalAsliData}".
 - Huruf minimal 16 px di HP, tombol utama tinggi ≥ 56 px, ikon + teks (bukan warna saja).
 - Git: cabang `nama/T-xx-singkat` (mis. `salwa/T-12-naskah-toa`), PR kecil per tugas, judul `T-xx: ...`, minimal satu orang lain mengecek kriteria penerimaan sebelum merge. Pesan commit menyebut ID tugas.
 - Setiap PR mengisi: tugas, kriteria penerimaan yang diuji (centang), tangkapan layar (untuk UI), dependensi baru + lisensi, asisten AI yang dipakai (untuk `docs/AI.md`).
@@ -2310,6 +2310,12 @@ Beban Salwa menjadi sekitar 20,25 jam Wajib. Kalau terlalu padat, T-19 (layar pa
 **Pola alur yang dipakai di semua layar HP:** satu layar = satu tindakan utama (tombol hitam penuh). Tindakan kedua berupa tombol putih bergaris. Tombol yang belum boleh ditekan (mis. "Sudah saya umumkan" sebelum "Saya sudah terima") tampil redup, bukan disembunyikan, supaya kepala dusun tahu urutannya.
 
 ## T2. Design tokens
+
+> **Revisi 12 Des (desain "Kertas Kawung", sudah diterapkan).** Tabel dan aturan di T2 serta baris `BannerSimulasi` di T3, T4, dan prompt tugas lama **tidak berlaku lagi**. Acuan yang berlaku adalah `src/app/globals.css`:
+> - Warna hangat (kertas, kopi, krem) untuk merek. Warna dingin (abu, biru muda, biru tua, ungu) **hanya** untuk status tanda terima. Tetap tanpa hijau, kuning, oranye, atau merah.
+> - Huruf Young Serif, Plus Jakarta Sans, dan JetBrains Mono di-host sendiri (`public/fonts/`, lisensi OFL).
+> - Maskot Kenti (`public/kenti/`) tidak pernah menggambarkan status gunung.
+> - Tidak ada pita SIMULASI; asal data ditulis di awal atribusi ("Replay data historis 19 Nov 2025"). Storyboard video di Q perlu disesuaikan.
 
 Gaya: netral dan tegas (hitam di atas putih), supaya warna hanya dipakai untuk status tanda terima. Tidak ada warna merek yang bisa tertukar dengan warna status gunung.
 

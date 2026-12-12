@@ -31,17 +31,17 @@ export default function Page() {
       {pesan && <p className="kartu" role="status">{pesan}</p>}
       {tautan && <p className="kartu" style={{ overflowWrap: "anywhere" }}><strong>Tautan undangan (berlaku 7 hari, hanya tampil sekali):</strong><br />{tautan}</p>}
       <section className="kartu tumpuk" aria-labelledby="dusun">
-        <h2 id="dusun" style={{ margin: 0, fontSize: 20 }}>Dusun dan kontak</h2>
+        <h2 id="dusun">Dusun dan kontak</h2>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", minWidth: 640, borderCollapse: "collapse" }}>
             <thead><tr><th align="left">Dusun</th><th align="left">Kontak</th><th align="left">Uji SMS</th><th></th></tr></thead>
             <tbody>
               {d.data?.dusun.map((x) => (
-                <tr key={x.kode} style={{ borderTop: "1px solid #d1d5db", verticalAlign: "top" }}>
+                <tr key={x.kode} style={{ verticalAlign: "top" }}>
                   <td><strong>{x.nama}</strong><div className="kecil">{x.jumlahRumah} rumah</div></td>
-                  <td>{x.kontak.map((k) => <div key={k.id}>{k.peran} · {k.nama} · {k.nomor} <button type="button" onClick={() => undang(k.id)} style={{ minHeight: 44, border: "1px solid #111827", background: "#fff", borderRadius: 8 }}>Buat undangan</button></div>)}</td>
-                  <td>{x.kontak.filter((k) => k.peran !== "R6").map((k) => <div key={k.id}><span className="badge" style={k.lulusUji ? { background: "#1E3A8A", color: "#fff" } : { background: "#EDE9FE", color: "#5B21B6", borderColor: "#5B21B6" }}>{k.lulusUji ? "✓ Lulus" : "! Belum lulus"}</span></div>)}</td>
-                  <td><TombolBesar style={{ minHeight: 48, fontSize: 16 }} onClick={() => uji(x.kode)}>Kirim SMS uji</TombolBesar></td>
+                  <td>{x.kontak.map((k) => <div key={k.id}>{k.peran} · {k.nama} · {k.nomor} <button type="button" onClick={() => undang(k.id)} className="tombol kedua kecil-t" style={{ display: "inline-flex", margin: "0 0 6px 8px" }}>Buat undangan</button></div>)}</td>
+                  <td>{x.kontak.filter((k) => k.peran !== "R6").map((k) => <div key={k.id}><span className="badge" style={k.lulusUji ? { background: "var(--st-umum)", color: "#fff" } : { background: "var(--st-diam-lembut)", color: "var(--st-diam-tua)" }}>{k.lulusUji ? "✓ Lulus" : "! Belum lulus"}</span></div>)}</td>
+                  <td><TombolBesar className="kecil-t" onClick={() => uji(x.kode)}>Kirim SMS uji</TombolBesar></td>
                 </tr>
               ))}
             </tbody>
@@ -50,7 +50,7 @@ export default function Page() {
         {d.galat && <p className="galat">{d.galat.pesan}</p>}
       </section>
       <section className="tumpuk" aria-labelledby="bantuan">
-        <h2 id="bantuan" style={{ margin: 0, fontSize: 20 }}>Bantuan menunggu konfirmasi</h2>
+        <h2 id="bantuan">Bantuan menunggu konfirmasi</h2>
         {b.data?.dropping.filter((x) => !x.tiba).length === 0 && <p className="kartu">Tidak ada.</p>}
         {b.data?.dropping.filter((x) => !x.tiba).map((x) => (
           <div key={x.id} className="tumpuk"><strong>{x.dusunNama}</strong><KartuBantuanTiba dropping={x} endpoint={`/api/dropping/${x.id}/konfirmasi`} /></div>

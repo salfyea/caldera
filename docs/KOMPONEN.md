@@ -16,6 +16,13 @@ Runtime (dicek dari metadata paket npm, 12 Des 2026; verifikasi ulang di T-36).
 
 Dev: TypeScript (Apache-2.0), Prisma CLI (Apache-2.0), tsx (MIT), Vitest (MIT).
 
+Aset yang ikut dalam repo (ditambahkan 12 Des 2026):
+
+| Nama | Lokasi | Sumber | Lisensi |
+|---|---|---|---|
+| Young Serif, Plus Jakarta Sans, JetBrains Mono | `public/fonts/` | Google Fonts | SIL OFL 1.1 (`public/fonts/LISENSI.txt`) |
+| Maskot Kenti, motif kawung, ikon garis | `public/kenti/`, `public/pola/`, `src/components/Ikon.tsx` | Buatan untuk CALDERA (kanvas desain tim, dibantu AI; lihat `docs/AI.md`) | Milik tim CALDERA |
+
 Sumber data dan alat eksternal:
 
 | Nama | Pemakaian | Sumber | Ketentuan |

@@ -32,6 +32,7 @@ export const Atribusi = z.object({
   keterangan: z.string(),
   segar: z.boolean(),
   simulasi: z.boolean(),
+  tanggalAsliData: z.string().optional(),
 });
 export type AtribusiT = z.infer<typeof Atribusi>;
 

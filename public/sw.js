@@ -3,7 +3,7 @@
 // - /api/warga/* dan /api/kades/* (GET): stale-while-revalidate (kabar terakhir tetap terbuka)
 // - halaman /w/* dan /k/*: network-first, cadangan dari cache
 // POST tidak pernah di-cache.
-const VERSI = "caldera-v3";
+const VERSI = "caldera-v4";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
@@ -26,7 +26,7 @@ self.addEventListener("fetch", (e) => {
   if (location.hostname === "localhost" && url.pathname.startsWith("/_next/")) return;
   if (url.pathname.endsWith("/notifikasi") || url.pathname.endsWith("/preferensi") || url.pathname.startsWith("/api/push/")) return;
 
-  if (url.pathname.startsWith("/_next/static/") || url.pathname === "/manifest.webmanifest") {
+  if (/^\/(fonts|kenti|pola)\//.test(url.pathname) || url.pathname.startsWith("/_next/static/") || url.pathname === "/manifest.webmanifest") {
     e.respondWith(caches.match(req).then((c) => c || fetch(req).then((r) => simpan(req, r))));
     return;
   }
