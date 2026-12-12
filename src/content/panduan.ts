@@ -3,8 +3,8 @@ export type Kartu = { judul: string; teks: string; gambar?: string };
 
 export const PANDUAN: Record<"kades" | "warga", Kartu[]> = {
   kades: [
-    { judul: "1. Terima kabar", teks: "Kabar resmi masuk lewat SMS. Buka tautan di dalamnya." },
-    { judul: "2. Tekan tombol atau balas SMS", teks: "Tekan “Saya sudah terima”, atau balas SMS: YA lalu kode. Setelah diumumkan, tekan “Sudah saya umumkan” atau balas SUDAH." },
+    { judul: "1. Terima kabar", teks: "Kabar resmi masuk lewat notifikasi aplikasi. Ketuk notifikasinya." },
+    { judul: "2. Tekan tombol", teks: "Tekan “Saya sudah terima”. Setelah diumumkan, tekan “Sudah saya umumkan”." },
     { judul: "3. Bagikan ke grup", teks: "Tekan “Bagikan ke grup WhatsApp” supaya warga membaca kabar resmi." },
   ],
   warga: [

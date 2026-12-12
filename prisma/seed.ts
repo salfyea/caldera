@@ -13,14 +13,17 @@ async function main() {
   for (const r of dusun) {
     await db.dusun.upsert({
       where: { kode: r.kode },
-      create: { kode: r.kode, nama: r.nama, lat: +r.lat, lng: +r.lng, jumlahRumah: +r.jumlah_rumah, labelKrb: r.label_krb.startsWith("<") ? null : r.label_krb, diAreaCap: r.di_area_cap === "true", urutanKirim: +r.urutan_kirim, desaId: r.desa_id },
-      update: { nama: r.nama, desaId: r.desa_id },
+      create: { kode: r.kode, nama: r.nama, lat: +r.lat, lng: +r.lng, jumlahRumah: +r.jumlah_rumah, labelKrb: r.label_krb || null, diAreaCap: r.di_area_cap === "true", urutanKirim: +r.urutan_kirim, desaId: r.desa_id },
+      update: { nama: r.nama, desaId: r.desa_id, lat: +r.lat, lng: +r.lng, jumlahRumah: +r.jumlah_rumah, diAreaCap: r.di_area_cap === "true", urutanKirim: +r.urutan_kirim },
     });
   }
-  if ((await db.kontak.count()) === 0) {
-    for (const r of parseCsv(fs.readFileSync("data/sintetis/kontak.csv", "utf-8"))) {
-      await db.kontak.create({ data: { dusunKode: r.dusun_kode, peran: r.peran as "R4", nama: r.nama, nomor: r.nomor, urutan: +r.urutan } });
-    }
+  const kontak = parseCsv(fs.readFileSync("data/sintetis/kontak.csv", "utf-8"));
+  const baru = (await db.kontak.count()) === 0;
+  for (const r of kontak) {
+    const kunci = { dusunKode: r.dusun_kode, peran: r.peran as "R4", urutan: +r.urutan };
+    if (baru) await db.kontak.create({ data: { ...kunci, nama: r.nama, nomor: r.nomor } });
+    // Basis data lama: hanya nama contoh yang diperbarui. Nomor (mis. HP uji tim) dibiarkan.
+    else await db.kontak.updateMany({ where: { ...kunci, nama: { endsWith: "(fiktif)" } }, data: { nama: r.nama } });
   }
   const sandi = process.env.SEED_SANDI ?? randomBytes(9).toString("base64url");
   const akun = [

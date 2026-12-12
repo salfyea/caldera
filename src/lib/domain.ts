@@ -33,7 +33,11 @@ export function teksBagikan(k: { status: string; teksResmi: string; dibuatPada: 
   return `${awal}[CALDERA] ${k.teksResmi}\nSumber: MAGMA Indonesia, PVMBG. CALDERA bukan kanal peringatan resmi PVMBG.\n${tautan}`;
 }
 
-export const atribusiKejadian = (k: { status: string; dibuatPada: Date; tanggalAsliData?: string | null }) => bangunAtribusi({ waktuData: k.dibuatPada, simulasi: k.status === "SIMULASI", tanggalAsliData: k.tanggalAsliData });
+export const atribusiKejadian = (k: { status: string; dibuatPada: Date; tanggalAsliData?: string | null; sumber?: string }) => {
+  const a = bangunAtribusi({ waktuData: k.dibuatPada, simulasi: k.status === "SIMULASI", tanggalAsliData: k.tanggalAsliData });
+  // Tanpa arsip VAR, teks replay berasal dari siaran pers ESDM, bukan dari API MAGMA.
+  return k.sumber?.startsWith("simulasi-rilis:") ? { ...a, sumber: "Siaran pers Kementerian ESDM (PVMBG)" } : a;
+};
 
 export async function droppingDusun(dusunKode: string) {
   const baris = await db.dropping.findMany({ where: { dusunKode }, orderBy: { waktu: "desc" }, take: 20 });

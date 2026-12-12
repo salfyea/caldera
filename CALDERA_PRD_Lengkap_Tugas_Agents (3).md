@@ -2530,7 +2530,7 @@ Salf berpendapat dokumentasi API boleh dibaca (termasuk oleh coding agent) dan y
 | 1 | SMS ke HP nyata + webhook (`SMS_MODE=gateway`) | Alifian | Belum pernah diuji dengan gateway asli |
 | 1 | Uji dari ujung ke ujung di HP Android (T-30) | Gian | Belum dicoba tangan: **Sudah saya umumkan**, Bagikan WhatsApp, isian tanpa HP, kartu bantuan |
 | 1 | Video, README final, checklist A13 (T-33..T-35, T-38) | Ridho, Alifian | Naskah video Q3/Q5 sudah disesuaikan (tanpa Naskah Toa); cek juga sebutan pita SIMULASI |
-| 2 | Koordinat dusun asli | Gian | Sekarang berderet lurus, nama di peta saling menutupi |
+| 2 | Cek titik dusun di lapangan | Gian | Sekarang dari permukiman OSM sekitar Sumberwuluh dengan nama fiktif; `ruas.geojson` dan opsi titik masih di lokasi contoh lama |
 | 2 | Colab (T-21), `data/gis/opsi_titik_*.json`, `ruas.geojson` | Gian | Angka dan geometri masih contoh. Kalau tidak sempat, jangan tampilkan di video |
 | 2 | Teks `data/simulasi/semeru-2025-11-19.json` | Gian | Masih placeholder; terpakai bila `MAGMA_OFFLINE_SNAPSHOT` kosong |
 | 2 | Teks panduan 3 langkah (`src/content/panduan.ts`) | Ridho | Teks sementara; gambar memakai maskot Kenti |
