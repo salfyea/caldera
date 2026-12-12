@@ -77,7 +77,7 @@ export default function Page() {
       aksi={
         <>
           <TombolBesar varian="kedua" className="kecil-t" ikon={<Ikon nama="putar" ukuran={18} />} onClick={() => aksi(() => kirim("/api/simulasi/putar", { skenarioId: "semeru-2025-11-19" }), "Simulasi diputar.")}>Putar simulasi</TombolBesar>
-          {aktif && <TombolBesar className="kecil-t" ikon={<Ikon nama="kirim" ukuran={18} />} onClick={() => aksi(() => kirim(`/api/kejadian/${aktif.id}/kirim`, {}), "SMS dijadwalkan sesuai urutan kirim.")}>Kirim SMS ke dusun</TombolBesar>}
+          {aktif && <TombolBesar className="kecil-t" ikon={<Ikon nama="kirim" ukuran={18} />} onClick={() => aksi(() => kirim(`/api/kejadian/${aktif.id}/kirim`, {}), "Kabar dijadwalkan sesuai urutan kirim.")}>Kirim kabar ke dusun</TombolBesar>}
         </>
       }
     >
@@ -150,11 +150,11 @@ export default function Page() {
 
       {sms.data?.mode !== "gateway" && aktif && (
         <section className="kartu tumpuk" aria-labelledby="smsbox">
-          <h2 id="smsbox">Kotak SMS simulasi</h2>
+          <h2 id="smsbox">SMS cadangan (simulasi)</h2>
           <p className="kecil" style={{ margin: 0 }}>
             Mode simulasi: SMS tidak keluar ke HP. Ini isi SMS yang akan diterima kepala dusun dan relawan. Tombol balasan meniru kepala dusun membalas lewat jalur yang sama dengan SMS asli.
           </p>
-          {sms.data?.sms.length === 0 && <p style={{ margin: 0 }}>Belum ada SMS. Tekan “Kirim SMS ke dusun”.</p>}
+          {sms.data?.sms.length === 0 && <p style={{ margin: 0 }}>Belum ada SMS. Tekan “Kirim kabar ke dusun”.</p>}
           {sms.data?.sms.map((m, i) => (
             <details key={i} className="kartu">
               <summary><strong>{m.dusunKode}</strong> · ke {m.ke} · {jamWib(m.waktu)}</summary>

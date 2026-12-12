@@ -94,7 +94,7 @@ function Form() {
     <>
     <Kepala judul="Masuk CALDERA" kanan={<Kenti pose="senang" ukuran={84} />} />
     <main className="halaman">
-      <p className="kecil" style={{ margin: 0 }}>Untuk BPBD, admin desa, dan relawan. Kepala dusun dan warga masuk lewat tautan, bukan di sini.</p>
+      <p className="kecil" style={{ margin: 0 }}>Untuk BPBD, admin desa, dan relawan. Kepala dusun masuk lewat tautan. Warga <a href="/mulai">mulai di sini</a>.</p>
       <MasukDemo />
       <form onSubmit={masuk} className="kartu tumpuk">
         <label className="tumpuk">Email<input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className="isian" /></label>
