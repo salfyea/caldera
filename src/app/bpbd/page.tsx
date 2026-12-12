@@ -7,6 +7,7 @@ import { Atribusi } from "@/components/Atribusi";
 import { Dasbor } from "@/components/Dasbor";
 import { Ikon } from "@/components/Ikon";
 import { Kenti } from "@/components/Merek";
+import { RincianDusun } from "@/components/RincianDusun";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { LegendaPetaDiam, PenandaStatusTandaTerima, TAMPIL_STATUS } from "@/components/PenandaStatusTandaTerima";
 import { namaPendek, PetaDiam } from "@/components/PetaDiam";
@@ -41,6 +42,7 @@ export default function Page() {
   const status = useData<Status>("/api/status");
   const sms = useData<{ mode: string; sms: { waktu: string; dusunKode: string | null; ke: string; teks: string }[] }>(aktif ? `/api/sms/simulasi?kejadianId=${aktif.id}` : null, 5);
   const [pesan, setPesan] = useState<string | null>(null);
+  const [pilih, setPilih] = useState<string | null>(null);
 
   const f = peta.data?.features.map((x) => x.properties) ?? [];
   const hitung = (s: string) => f.filter((x) => x.status === s).length;
@@ -128,7 +130,7 @@ export default function Page() {
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
         <div className="tumpuk" style={{ flex: "999 1 480px", minWidth: 0 }}>
-          <PetaDiam data={peta.data} tinggi={420} />
+          <PetaDiam data={peta.data} tinggi={420} onPilih={setPilih} />
           <LegendaPetaDiam />
           {peta.data && <Atribusi atribusi={peta.data.atribusi} />}
         </div>
@@ -139,7 +141,7 @@ export default function Page() {
             {diam.map((x) => (
               <div key={x.kode} style={{ display: "grid", gap: 6, paddingTop: 10, borderTop: "1px solid var(--garis)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                  <strong>{x.nama}</strong>
+                  <button type="button" className="tautan" onClick={() => setPilih(x.kode)}>{x.nama}</button>
                   <PenandaStatusTandaTerima status="DIAM" />
                 </div>
                 <span className="kecil">{teksZonaKrb(x.labelKrb)}</span>
@@ -154,10 +156,12 @@ export default function Page() {
               <h2 id="papan">Papan dusun</h2>
               <ul className="papan">
                 {[...f].sort((a, b) => a.urutanKirim - b.urutanKirim).map((x) => (
-                  <li key={x.kode} className="ubin-dusun" style={{ borderLeftColor: TAMPIL_STATUS[x.status].latar }}>
+                  <li key={x.kode}>
+                    <button type="button" className="ubin-dusun" style={{ borderLeftColor: TAMPIL_STATUS[x.status].latar }} onClick={() => setPilih(x.kode)} aria-label={`Rincian ${x.nama}: ${TAMPIL_STATUS[x.status].label}`}>
                     <b>{namaPendek(x.nama)}</b>
                     <span><span aria-hidden="true">{TAMPIL_STATUS[x.status].ikon} </span>{TAMPIL_STATUS[x.status].label}</span>
                     <span>{x.jumlahRumah} rumah · {typeof x.bacaWarga === "number" ? x.bacaWarga : "<5"} HP baca</span>
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -227,6 +231,17 @@ export default function Page() {
           </details>
         </section>
       )}
+
+      {(() => {
+        const d = f.find((x) => x.kode === pilih);
+        return d && (
+          <RincianDusun
+            d={d} lini={detail.data?.lini ?? []} kini={kini} kejadian={detail.data?.kode} simulasi={detail.data?.status === "SIMULASI"}
+            onPetugas={() => aksi(() => kirim(`/api/kejadian/${aktif!.id}/dusun/${d.kode}/petugas-dikirim`), `Petugas dikirim ke ${d.nama}.`)}
+            onTutup={() => setPilih(null)}
+          />
+        );
+      })()}
 
       <section className="kartu tumpuk" aria-labelledby="lini">
         <h2 id="lini">Lini waktu {detail.data?.kode}</h2>

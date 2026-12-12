@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import type { z } from "zod";
-import { teksZonaKrb } from "@/lib/krb";
 import type { PetaDiamRes } from "@/lib/schema";
 import { TAMPIL_STATUS } from "./PenandaStatusTandaTerima";
 
@@ -13,7 +12,9 @@ export const namaPendek = (s: string) => s.replace(/\s*\(fiktif\)/i, "").replace
 const aman = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** Leaflet langsung. Warna = status tanda terima; ikon dan nama dusun ikut tampil di penanda. */
-export function PetaDiam({ data, tinggi = 520 }: { data: Peta | null; tinggi?: number }) {
+export function PetaDiam({ data, tinggi = 520, onPilih }: { data: Peta | null; tinggi?: number; onPilih?: (kode: string) => void }) {
+  const pilih = useRef(onPilih);
+  pilih.current = onPilih;
   const el = useRef<HTMLDivElement>(null);
   const peta = useRef<import("leaflet").Map | null>(null);
   const lapis = useRef<import("leaflet").LayerGroup | null>(null);
@@ -53,7 +54,7 @@ export function PetaDiam({ data, tinggi = 520 }: { data: Peta | null; tinggi?: n
         const nama = aman(namaPendek(f.properties.nama));
         const html = `<div class="pin"><b class="${f.properties.status === "DIAM" ? "diam" : ""}" style="background:${t.gradasi};color:${t.warna}">${t.ikon}</b><small>${nama}</small></div>`;
         L.marker([lat, lng], { title: `${f.properties.nama}: ${t.label}`, icon: L.divIcon({ className: "", iconSize: [0, 0], html }) })
-          .bindPopup(`<strong>${aman(f.properties.nama)}</strong><br>${t.label}<br>${aman(teksZonaKrb(f.properties.labelKrb))}`)
+          .on("click", () => pilih.current?.(f.properties.kode))
           .addTo(lapis.current);
       }
       // Atur zoom sekali per kumpulan titik supaya geseran petugas tidak hilang tiap pembaruan.
