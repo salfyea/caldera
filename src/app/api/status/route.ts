@@ -2,19 +2,20 @@ import { cekPeran } from "@/lib/auth/akses";
 import { bangunAtribusi } from "@/lib/atribusi";
 import { api, GalatServer, ok } from "@/lib/http";
 import { bacaCache } from "@/lib/magma/cache";
-import { ekstrakStatus } from "@/lib/magma/ekstrak";
+import { bacaVarTerbaru } from "@/lib/magma/var";
 
-/** SAAT-13: status resmi + VAR terakhir dari cache, apa adanya. */
+/** SAAT-13: rekomendasi VAR utuh dari cache, tanpa menyusun ulang teks resmi. */
 export const GET = api(async (req) => {
   await cekPeran(req, ["R1", "R2", "R3", "R6"]);
-  const st = await bacaCache("statusDate");
+  const st = await bacaCache("var");
   const gunung = process.env.MAGMA_GUNUNG_DEMO || "Semeru";
-  const ts = st && ekstrakStatus(st.data, gunung);
-  if (!st || !ts) throw new GalatServer("TIDAK_ADA", "Belum ada data status resmi di cache");
+  const laporan = st && bacaVarTerbaru(st.data, process.env.MAGMA_KODE_GUNUNG || "SMR");
+  if (!st || !laporan) throw new GalatServer("TIDAK_ADA", "Laporan VAR resmi belum tersedia di cache");
   return ok({
     gunung: { kode: process.env.MAGMA_KODE_GUNUNG ?? "SMR", nama: gunung },
-    status: { teksResmi: ts.teks, berlakuSejak: st.diambilPada.toISOString() },
-    varTerakhir: { teksResmi: "", rekomendasiResmi: "", periode: "" }, // VAR kata per kata: belum dipetakan
+    status: { teksResmi: "", berlakuSejak: laporan.tanggal, levelAktivitas: laporan.levelAktivitas },
+    varTerakhir: { teksResmi: "", rekomendasiResmi: laporan.rekomendasiResmi, periode: laporan.periodeLaporan ?? "", nomorLaporan: laporan.nomorLaporan, tanggal: laporan.tanggal },
+    tautanSumber: laporan.tautanSumber,
     atribusi: bangunAtribusi({ waktuData: st.diambilPada, simulasi: false, segarSampai: st.segarSampai }),
   });
 });

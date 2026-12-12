@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash, randomInt } from "node:crypto";
 import { db } from "../db";
+import { catatAudit } from "../audit";
 
 const ALFABET = "ACDEFGHJKMNPQRTUVWXY"; // tanpa huruf mirip O/0, I/1
 
@@ -16,6 +17,7 @@ export async function buatKejadian(o: {
   teksResmi: string;
   idSumber: string;
   status: "ACTUAL" | "EXERCISE" | "SIMULASI";
+  teksResmiUtuh?: boolean;
   tanggalAsliData?: string;
 }) {
   const kunciAntiGanda = sha256Teks(`${o.status}|${o.sumber}|${o.idSumber}`);
@@ -24,9 +26,10 @@ export async function buatKejadian(o: {
   for (let i = 0; i < 20; i++) {
     try {
       const kejadian = await db.kejadian.create({
-        data: { kode: kodePendek(), sumber: o.sumber, teksResmi: o.teksResmi, sha256: sha256Teks(o.teksResmi), status: o.status, tanggalAsliData: o.tanggalAsliData, kunciAntiGanda },
+        data: { kode: kodePendek(), sumber: o.sumber, teksResmi: o.teksResmi, teksResmiUtuh: o.teksResmiUtuh ?? o.status !== "ACTUAL", sha256: sha256Teks(o.teksResmi), status: o.status, tanggalAsliData: o.tanggalAsliData, kunciAntiGanda },
       });
       await db.lini.create({ data: { kejadianId: kejadian.id, jenis: "KEJADIAN_DIBENTUK", keterangan: o.sumber } });
+      await catatAudit({ siapa: "sistem", tindakan: "KEJADIAN_DIBENTUK", objek: `${kejadian.id}/${o.status}/${o.sumber}` });
       return { kejadian, baru: true };
     } catch (e) {
       const sudah = await db.kejadian.findUnique({ where: { kunciAntiGanda } });

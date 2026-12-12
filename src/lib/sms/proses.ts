@@ -1,10 +1,11 @@
 import "server-only";
-import { samarkanNomor } from "../audit";
+import { catatAudit, samarkanNomor } from "../audit";
 import { buatUndangan } from "../auth/undangan";
 import { db } from "../db";
 import { formatSmsKejadian, formatSmsUji } from "./format";
 import { kirimSms, normalisasiNomor } from "./gateway";
 import { parseBalasan } from "./parse";
+import { GalatServer } from "../http";
 
 const dasarUrl = () => (process.env.PUBLIC_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
@@ -19,17 +20,24 @@ export async function prosesBalasan(p: { sender: string; message: string; receiv
   if (!b) return catatTakDikenal("isi tidak dikenali");
 
   let kejadian = b.kode ? await db.kejadian.findUnique({ where: { kode: b.kode } }) : null;
-  if (!kejadian && !b.kode) {
-    const terbaru = await db.lini.findMany({ where: { dusunKode: kontak.dusunKode, jenis: "SMS_TERKIRIM" }, orderBy: { waktu: "desc" }, take: 1 });
-    if (terbaru[0]?.kejadianId) kejadian = await db.kejadian.findUnique({ where: { id: terbaru[0].kejadianId } });
+  if (!b.kode) {
+    const kiriman = await db.lini.findMany({
+      where: { kontakId: kontak.id, jenis: { in: ["SMS_TERKIRIM", "SMS_CADANGAN_TERKIRIM"] }, waktu: { gte: new Date(Date.now() - 24 * 3600_000) } },
+      orderBy: { waktu: "desc" }, take: 20,
+    });
+    const ids = [...new Set(kiriman.map((x) => x.kejadianId).filter((x): x is string => !!x))];
+    if (ids.length === 1) kejadian = await db.kejadian.findUnique({ where: { id: ids[0] } });
   }
   if (!kejadian) return catatTakDikenal("kode kejadian tidak ketemu");
+  const kiriman = await db.lini.findFirst({ where: { kejadianId: kejadian.id, kontakId: kontak.id, jenis: { in: ["SMS_TERKIRIM", "SMS_CADANGAN_TERKIRIM"] } } });
+  if (!kiriman) return catatTakDikenal("kontak belum menerima pesan kejadian ini");
 
   // Balasan YA untuk pesan uji dalam 5 menit -> lulus uji (PRA-04)
   if (kejadian.status === "EXERCISE") {
     if (b.jenis === "DITERIMA" && Date.now() - kejadian.dibuatPada.getTime() <= 5 * 60_000) {
       await db.kontak.update({ where: { id: kontak.id }, data: { lulusUji: true } });
       await db.lini.create({ data: { kejadianId: kejadian.id, jenis: "UJI_LULUS", dusunKode: kontak.dusunKode } });
+      await catatAudit({ siapa: `kontak:${kontak.id}`, tindakan: "UJI_LULUS", objek: kejadian.id });
     }
     return;
   }
@@ -48,26 +56,31 @@ export async function catatTanda(kejadianId: string, dusunKode: string, kontakId
     if (ada) continue;
     await db.tandaTerima.create({ data: { kejadianId, dusunKode, kontakId, jenis: j, jalur } });
     await db.lini.create({ data: { kejadianId, jenis: j, dusunKode, keterangan: jalur } });
+    await catatAudit({ siapa: `kontak:${kontakId}`, tindakan: `TANDA_${j}`, objek: `${kejadianId}/${dusunKode}` });
   }
 }
 
 /** Urutan kirim: dusun di area CAP dulu, lalu urutanKirim. Kirim ke kepala dusun (R4) dan relawan (R6). */
 export async function kirimKejadian(kejadianId: string, dusunKodes?: string[]) {
   const k = await db.kejadian.findUniqueOrThrow({ where: { id: kejadianId } });
+  if (k.status === "ACTUAL" && !k.teksResmiUtuh) throw new GalatServer("DILARANG", "Teks resmi utuh belum tersedia; SMS kejadian ditahan");
   const semua = await db.dusun.findMany({ where: dusunKodes?.length ? { kode: { in: dusunKodes } } : {} });
   semua.sort((a, b) => Number(b.diAreaCap) - Number(a.diAreaCap) || a.urutanKirim - b.urutanKirim);
   let terjadwal = 0;
   for (const d of semua) {
-    const sudah = await db.lini.findFirst({ where: { kejadianId, dusunKode: d.kode, jenis: "SMS_TERKIRIM" } });
-    if (sudah) continue;
     const kontak = await db.kontak.findMany({ where: { dusunKode: d.kode, peran: { in: ["R4", "R6"] } } });
+    let terkirimDusun = false;
     for (const c of kontak) {
+      const sudah = await db.lini.findFirst({ where: { kejadianId, kontakId: c.id, jenis: "SMS_TERKIRIM" } });
+      if (sudah) continue;
       const token = await buatUndangan(c.id);
       const teks = formatSmsKejadian({ kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` });
       await kirimSms([c.nomor], teks, { kejadianId, dusunKode: d.kode });
-      await db.lini.create({ data: { kejadianId, jenis: "SMS_TERKIRIM", dusunKode: d.kode, keterangan: c.peran } });
+      await db.lini.create({ data: { kejadianId, kontakId: c.id, jenis: "SMS_TERKIRIM", dusunKode: d.kode, keterangan: c.peran } });
+      await catatAudit({ siapa: "sistem", tindakan: "SMS_TERKIRIM", objek: `${kejadianId}/${d.kode}/${c.id}` });
+      terkirimDusun = true;
     }
-    if (kontak.length) terjadwal++;
+    if (terkirimDusun) terjadwal++;
   }
   return terjadwal;
 }
@@ -80,7 +93,7 @@ export async function kirimUji(dusunKodes: string[], buatKejadianFn: () => Promi
     const kontak = await db.kontak.findMany({ where: { dusunKode: kode, peran: { in: ["R4", "R5"] } } });
     for (const c of kontak) {
       await kirimSms([c.nomor], formatSmsUji(k.kode), { kejadianId: k.id, dusunKode: kode });
-      await db.lini.create({ data: { kejadianId: k.id, jenis: "SMS_TERKIRIM", dusunKode: kode, keterangan: `UJI ${c.peran}` } });
+      await db.lini.create({ data: { kejadianId: k.id, kontakId: c.id, jenis: "SMS_TERKIRIM", dusunKode: kode, keterangan: `UJI ${c.peran}` } });
       terkirim++;
     }
   }
@@ -91,7 +104,11 @@ export async function eskalasiSms(dusunKode: string, kejadianId: string) {
   const k = await db.kejadian.findUniqueOrThrow({ where: { id: kejadianId } });
   const cadangan = await db.kontak.findMany({ where: { dusunKode, peran: "R5" } });
   for (const c of cadangan) {
+    const sudah = await db.lini.findFirst({ where: { kejadianId, kontakId: c.id, jenis: "SMS_CADANGAN_TERKIRIM" } });
+    if (sudah) continue;
     const token = await buatUndangan(c.id);
     await kirimSms([c.nomor], formatSmsKejadian({ kode: k.kode, teksResmi: k.teksResmi, waktuData: k.dibuatPada, status: k.status, tautan: `${dasarUrl()}/k/${token}` }), { kejadianId, dusunKode });
+    await db.lini.create({ data: { kejadianId, kontakId: c.id, jenis: "SMS_CADANGAN_TERKIRIM", dusunKode, keterangan: c.peran } });
+    await catatAudit({ siapa: "sistem", tindakan: "SMS_CADANGAN_TERKIRIM", objek: `${kejadianId}/${dusunKode}/${c.id}` });
   }
 }

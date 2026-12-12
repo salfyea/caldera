@@ -3,7 +3,7 @@ import { prosesEskalasi } from "./eskalasi";
 import { db } from "./db";
 import { buatKejadian } from "./magma/kejadian";
 import { terkirimSimulasi } from "./sms/gateway";
-import { kirimKejadian, prosesBalasan } from "./sms/proses";
+import { eskalasiSms, kirimKejadian, kirimUji, prosesBalasan } from "./sms/proses";
 import { parseBalasan } from "./sms/parse";
 import { formatSmsKejadian } from "./sms/format";
 import { buatUndangan, validasiToken } from "./auth/undangan";
@@ -85,8 +85,29 @@ describe("rantai SMS + eskalasi", () => {
 
   it("uji: balasan YA dalam 5 menit meluluskan kontak", async () => {
     const { kejadian } = await buatKejadian({ sumber: "uji", teksResmi: "uji", idSumber: "u", status: "EXERCISE" });
+    await kirimUji(["DSN01"], async () => kejadian);
     await prosesBalasan({ sender: "+628000000011", message: `YA ${kejadian.kode}` });
     expect((await db.kontak.findFirstOrThrow({ where: { nomor: "+628000000011" } })).lulusUji).toBe(true);
+  });
+
+  it("menolak kode dari kontak yang belum mendapat SMS; cadangan baru boleh setelah eskalasi", async () => {
+    const { kejadian } = await buatKejadian({ sumber: "simulasi", teksResmi: TEKS, idSumber: "hak", status: "SIMULASI" });
+    await kirimKejadian(kejadian.id, ["DSN01"]);
+    await prosesBalasan({ sender: "+628000000021", message: `YA ${kejadian.kode}` });
+    await prosesBalasan({ sender: "+628010000011", message: `YA ${kejadian.kode}` });
+    expect(await db.tandaTerima.count()).toBe(0);
+    await eskalasiSms("DSN01", kejadian.id);
+    await prosesBalasan({ sender: "+628010000011", message: `YA ${kejadian.kode}` });
+    expect(await db.tandaTerima.count()).toBe(1);
+  });
+
+  it("mengulang kiriman hanya untuk kontak yang belum terkirim", async () => {
+    const { kejadian } = await buatKejadian({ sumber: "simulasi", teksResmi: TEKS, idSumber: "ulang", status: "SIMULASI" });
+    expect(await kirimKejadian(kejadian.id, ["DSN01"])).toBe(1);
+    expect(await kirimKejadian(kejadian.id, ["DSN01"])).toBe(0);
+    await db.kontak.create({ data: { dusunKode: "DSN01", peran: "R6", nama: "Relawan", nomor: "+628020000011", urutan: 3 } });
+    expect(await kirimKejadian(kejadian.id, ["DSN01"])).toBe(1);
+    expect(terkirimSimulasi).toHaveLength(2);
   });
 });
 
@@ -126,7 +147,7 @@ import { ekstrakStatus, ekstrakVen } from "./magma/ekstrak";
 describe("pemetaan respons MAGMA v2 (bentuk dari dokumentasi publik, data fiktif)", () => {
   const status = { url: "x", latest: [{ level: 1, status: "Normal", jumlah: 0, daftar_gunungapi: [] }, { level: 4, status: "Awas", jumlah: 1, daftar_gunungapi: [{ name: "Semeru", date: "2025-11-19" }] }] };
   it("status-date: gunung demo ketemu, gunung lain tidak", () => {
-    expect(ekstrakStatus(status, "semeru")).toEqual({ teks: "Semeru: Level 4 (Awas), berlaku sejak 2025-11-19", id: "4|2025-11-19" });
+    expect(ekstrakStatus(status, "semeru")).toEqual({ teks: "Semeru: Level 4 (Awas), berlaku sejak 2025-11-19", id: "4|2025-11-19", teksUtuh: false });
     expect(ekstrakStatus(status, "Merapi")).toBeNull();
     expect(ekstrakStatus({ aneh: 1 }, "Semeru")).toBeNull();
   });
@@ -146,6 +167,7 @@ describe("SMS simulasi tersimpan untuk dasbor", () => {
     const l = await db.lini.findFirstOrThrow({ where: { jenis: "SMS_SIMULASI" } });
     expect(l.keterangan).toContain(TEKS);
     expect(l.keterangan).not.toContain("+628000000011");
+    expect(l.keterangan).not.toContain("http://uji.local/k/");
     expect(l.dusunKode).toBe("DSN01");
   });
 });

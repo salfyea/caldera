@@ -26,7 +26,8 @@ export const kirimSms: KirimFn = async (nomor, teks, meta) => {
   if ((process.env.SMS_MODE ?? "simulasi") !== "gateway") {
     for (const n of daftar) {
       terkirimSimulasi.push({ nomor: n, teks });
-      await db.lini.create({ data: { kejadianId: meta?.kejadianId, dusunKode: meta?.dusunKode, jenis: "SMS_SIMULASI", keterangan: `${samarkanNomor(n)} | ${teks}` } });
+      const tanpaTautanRahasia = teks.replace(/https?:\/\/\S+/g, "[tautan disamarkan]");
+      await db.lini.create({ data: { kejadianId: meta?.kejadianId, dusunKode: meta?.dusunKode, jenis: "SMS_SIMULASI", keterangan: `${samarkanNomor(n)} | ${tanpaTautanRahasia}` } });
       console.log(`[sms simulasi] ke ${samarkanNomor(n)} (${teks.length} karakter)`);
     }
     return;
