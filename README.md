@@ -16,10 +16,11 @@ Status gunung dan rekomendasi resmi sudah diterbitkan. Yang belum terlihat di la
 
 | Peran | Yang dilakukan |
 |---|---|
-| Petugas BPBD | Peta Diam: status tanda terima tiap dusun, urutan kirim, eskalasi menit 3 dan 6, tombol "Petugas dikirim", label zona KRB; status ruas jalan, opsi titik distribusi, dan peta usulan titik bantuan (simulasi) |
+| Petugas BPBD | Peta Diam: status tanda terima tiap dusun, urutan kirim, eskalasi menit 3 dan 6, tombol "Petugas dikirim", label zona KRB; latihan berlabel UJI dengan rapor per dusun; status ruas jalan, opsi titik distribusi, dan peta usulan titik bantuan (simulasi). Ketuk dusun, ruas, atau titik untuk rinciannya |
 | Kepala dusun | Buka tautan, baca teks resmi, tekan "Saya sudah terima" dan "Sudah saya umumkan", bagikan ke WhatsApp, isian warga tanpa HP |
-| Warga | Pilih dusun, pasang di layar utama, nyalakan notifikasi, layar peringatan penuh berisi teks resmi, lihat titik kumpul dan titik ambil |
-| Petugas desa | Lihat dusun dan kontak, uji SMS (simulasi), catat dan konfirmasi bantuan |
+| Warga | Pilih dusun, pasang di layar utama, nyalakan notifikasi, layar peringatan penuh berisi teks resmi, lihat titik kumpul dan titik ambil; menu **Siaga bencana** ([/siaga](https://caldera-tau.vercel.app/siaga)): tas siaga, sebelum/saat/sesudah erupsi, cerita Semeru, kuis |
+| Petugas desa | Lihat dusun dan kontak, impor data dari CSV, uji SMS (simulasi), catat dan konfirmasi bantuan |
+| Tim pencari (prototipe) | Aplikasi Android **CALDERA Cari**: menemukan warga yang belum sampai pos lewat Bluetooth, tanpa sinyal seluler. Belum diuji di HP, lihat [docs/BLUETOOTH.md](docs/BLUETOOTH.md) |
 
 Teks resmi ditampilkan **apa adanya**, dengan sumber dan waktu. Warna di Peta Diam menunjukkan **status tanda terima**, bukan tingkat bahaya. Halaman kepala dusun dan warga tetap bisa dibuka tanpa sinyal setelah pernah dibuka.
 
@@ -37,7 +38,7 @@ Semua panggilan dari server. Token disimpan terenkripsi, login dibatasi 1 kali p
 
 ## Teknologi
 
-Next.js 15 (App Router, TypeScript), Prisma (SQLite di laptop, PostgreSQL di demo), Leaflet dengan OpenStreetMap, Zod, Web Push, service worker, Vitest.
+Next.js 15 (App Router, TypeScript), Prisma (SQLite di laptop, PostgreSQL di demo), Leaflet dengan OpenStreetMap, Zod, Web Push, service worker, Vitest. Aplikasi CALDERA Cari: Kotlin, dibangun oleh GitHub Actions (folder `android/`).
 
 Daftar komponen, versi, sumber, dan lisensi: [docs/KOMPONEN.md](docs/KOMPONEN.md). Hasil `npm audit`: [docs/audit/npm-audit.txt](docs/audit/npm-audit.txt). Keamanan route: [docs/KEAMANAN.md](docs/KEAMANAN.md).
 
@@ -71,6 +72,9 @@ Variabel lain dijelaskan di [.env.example](.env.example). Kredensial MAGMA hanya
 - Notifikasi aplikasi butuh internet. Sudah dicoba di satu HP (13 Des); merek dan jenis HP lain belum.
 - Layar peringatan penuh muncul saat notifikasi diketuk atau saat halaman dusun terbuka. Aplikasi web tidak bisa mengambil alih layar seperti panggilan telepon.
 - SMS, email, dan WhatsApp otomatis masih **simulasi**.
+- **CALDERA Cari** baru lolos kompilasi dan tes unit. Belum diuji di HP; jangkauan Bluetooth belum diukur.
+- Lapisan peta KRB **belum ada** (nama lapisan WMS belum didapat dari panitia). Zona rawan tampil sebagai keterangan per dusun dan per titik.
+- Latihan memakai SMS simulasi; yang sampai sungguhan hanya notifikasi aplikasi dan halaman kepala dusun.
 - Di demo Vercel tidak ada worker: eskalasi dan antrean berjalan saat Peta Diam dibuka, dan teks replay berasal dari siaran pers Kementerian ESDM.
 - Angka titik distribusi adalah simulasi dengan 600 rumah sintetis, bukan data lapangan. Peta usulan belum disetujui siapa pun.
 - Izin sebar ulang data batas desa (BIG) belum diverifikasi.

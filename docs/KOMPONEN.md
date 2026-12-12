@@ -27,6 +27,18 @@ Aset yang ikut dalam repo (ditambahkan 12 Des 2026):
 | Three.js 0.187 (`@types/three` untuk pengembangan) | `src/components/Dunia3D.tsx` | npm `three` | MIT |
 | Maskot Kenti, logo, dan ikon garis | `public/kenti/`, `src/components/Ikon.tsx` | Buatan untuk CALDERA (kanvas desain tim, dibantu AI; lihat `docs/AI.md`) | Milik tim CALDERA |
 
+Aplikasi Android CALDERA Cari (`android/`, tanpa pustaka pihak ketiga di dalam APK selain pustaka standar Kotlin):
+
+| Nama | Versi | Pemakaian | Lisensi |
+|---|---|---|---|
+| Kotlin (kompilator dan pustaka standar) | 2.0.21 | Bahasa aplikasi | Apache-2.0 |
+| Android Gradle Plugin | 8.5.2 | Alat bangun | Apache-2.0 |
+| Gradle | 8.9 | Alat bangun | Apache-2.0 |
+| JUnit | 4.13.2 | Tes, tidak ikut APK | EPL-1.0 |
+| Android SDK | API 34 | Alat bangun di GitHub Actions | Ketentuan Android SDK (Google) |
+| Eclipse Temurin JDK | 17 | Alat bangun di GitHub Actions | GPL-2.0 dengan Classpath Exception |
+| actions/checkout, setup-java, upload-artifact, gradle/actions | v4 | GitHub Actions | MIT |
+
 Sumber data dan alat eksternal:
 
 | Nama | Pemakaian | Sumber | Ketentuan |
@@ -40,3 +52,4 @@ Sumber data dan alat eksternal:
 | Google Open Buildings V3 | Deteksi bangunan untuk peta usulan titik bantuan | sites.research.google/open-buildings | CC BY 4.0 |
 | GEM-15 v1.1 | Kemiringan untuk waktu tempuh | Google | CC BY 4.0; atribusi "This dataset is produced by Google" |
 | Batas desa BIG | Garis batas di peta usulan | Badan Informasi Geospasial | **Izin sebar ulang belum diverifikasi** |
+| Buku Saku Tanggap Tangkas Tangguh Menghadapi Bencana (BNPB, 2017) | Daftar tas siaga dan langkah saat erupsi di `/siaga` | BNPB | Diringkas dengan menyebut sumber; **izin pakai belum ditanyakan** |
