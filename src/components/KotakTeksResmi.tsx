@@ -1,9 +1,12 @@
+import { Ikon } from "./Ikon";
+
 /** Teks resmi PVMBG tampil apa adanya (pre-wrap, tanpa sanitasi kata, HTML tampil sebagai teks). */
-export function KotakTeksResmi({ teks }: { teks: string }) {
+export function KotakTeksResmi({ teks, sha256 }: { teks: string; sha256?: string }) {
   return (
-    <section className="kotak-resmi" aria-label="Teks resmi PVMBG">
-      <h2>Teks resmi PVMBG (tidak diubah)</h2>
-      <div className="isi">{teks}</div>
+    <section className="resmi" aria-label="Teks resmi PVMBG (tidak diubah)">
+      <span className="resmi-tab"><Ikon nama="dokumen" ukuran={14} tebal={2.400} />Teks resmi PVMBG (tidak diubah)</span>
+      <p className="resmi-isi">{teks}</p>
+      {sha256 && <div className="resmi-kaki"><span>Kode keutuhan <span className="kode">{sha256.slice(0, 8)}</span></span></div>}
     </section>
   );
 }

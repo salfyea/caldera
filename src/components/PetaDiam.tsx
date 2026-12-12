@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import type { z } from "zod";
 import type { PetaDiamRes } from "@/lib/schema";
@@ -8,11 +8,15 @@ import { TAMPIL_STATUS } from "./PenandaStatusTandaTerima";
 
 type Peta = z.infer<typeof PetaDiamRes>;
 
-/** Leaflet langsung. Warna = status tanda terima; label teks ikut di tooltip. */
-export function PetaDiam({ data, tinggi = 420 }: { data: Peta | null; tinggi?: number }) {
+const aman = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** Leaflet langsung. Warna = status tanda terima; ikon dan nama dusun ikut tampil di penanda. */
+export function PetaDiam({ data, tinggi = 520 }: { data: Peta | null; tinggi?: number }) {
   const el = useRef<HTMLDivElement>(null);
   const peta = useRef<import("leaflet").Map | null>(null);
   const lapis = useRef<import("leaflet").LayerGroup | null>(null);
+  const [siap, setSiap] = useState(false);
+  const pas = useRef("");
 
   useEffect(() => {
     let hidup = true;
@@ -23,12 +27,14 @@ export function PetaDiam({ data, tinggi = 420 }: { data: Peta | null; tinggi?: n
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(m);
       lapis.current = L.layerGroup().addTo(m);
       peta.current = m;
+      setSiap(true);
       setTimeout(() => m.invalidateSize(), 0);
     })();
     return () => {
       hidup = false;
       peta.current?.remove();
       peta.current = null;
+      pas.current = "";
     };
   }, []);
 
@@ -42,14 +48,18 @@ export function PetaDiam({ data, tinggi = 420 }: { data: Peta | null; tinggi?: n
         const [lng, lat] = f.geometry.coordinates;
         const t = TAMPIL_STATUS[f.properties.status];
         pts.push([lat, lng]);
-        L.circleMarker([lat, lng], { radius: 14, color: "#111827", weight: 2, fillColor: t.latar, fillOpacity: 0.95 })
-          .bindTooltip(`${t.ikon} ${f.properties.nama}: ${t.label}`, { permanent: false })
-          .addTo(lapis.current);
-        L.marker([lat, lng], { interactive: false, icon: L.divIcon({ className: "", html: `<div style="font:700 13px Inter,system-ui;color:${t.warna};text-align:center;width:28px;margin:-9px 0 0 -14px">${t.ikon}</div>` }) }).addTo(lapis.current);
+        const nama = aman(f.properties.nama.replace(/\s*\(fiktif\)/i, "").replace(/^Dusun\s+/i, ""));
+        const html = `<div class="pin"><b class="${f.properties.status === "DIAM" ? "diam" : ""}" style="background:${t.latar};color:${t.warna}">${t.ikon}</b><small>${nama}</small></div>`;
+        L.marker([lat, lng], { title: `${f.properties.nama}: ${t.label}`, icon: L.divIcon({ className: "", iconSize: [0, 0], html }) }).addTo(lapis.current);
       }
-      if (pts.length) peta.current.fitBounds(pts, { padding: [30, 30], maxZoom: 13 });
+      // Atur zoom sekali per kumpulan titik supaya geseran petugas tidak hilang tiap pembaruan.
+      const kunci = pts.join();
+      if (pts.length && kunci !== pas.current) {
+        pas.current = kunci;
+        peta.current.fitBounds(pts, { padding: [40, 40], maxZoom: 14 });
+      }
     })();
-  }, [data]);
+  }, [data, siap]);
 
-  return <div ref={el} style={{ height: tinggi, borderRadius: 12, border: "1px solid #d1d5db" }} role="application" aria-label="Peta Diam: status tanda terima tiap dusun" />;
+  return <div ref={el} className="peta" style={{ height: tinggi }} role="application" aria-label="Peta Diam: status tanda terima tiap dusun" />;
 }

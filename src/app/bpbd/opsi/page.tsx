@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import type { z } from "zod";
-import { BannerSimulasi } from "@/components/BannerSimulasi";
 import { Dasbor } from "@/components/Dasbor";
 import type { OpsiTitikRes } from "@/lib/schema";
 import { useData } from "@/lib/useData";
@@ -21,7 +20,7 @@ export default function Page() {
 
   return (
     <Dasbor judul="Logistik bantuan: perbandingan opsi titik">
-      <BannerSimulasi simulasi />
+      <p className="catatan">Angka pada halaman ini data contoh (sintetis), belum hasil analisis jalan.</p>
       <div role="tablist" aria-label="Skenario penutupan" style={{ display: "flex", gap: 12 }}>
         {["S1", "S2"].map((s) => (
           <button key={s} role="tab" aria-selected={sk === s} className={`tombol ${sk === s ? "utama" : "kedua"}`} style={{ width: "auto" }} onClick={() => setSk(s)}>Skenario penutupan {s}</button>
@@ -32,11 +31,11 @@ export default function Page() {
           <p className="kecil" style={{ margin: 0 }}>Total paket sama untuk semua opsi: {d.totalPaket}. {d.atribusiOsm}</p>
           <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
             {d.opsi.map((o) => (
-              <article key={o.id} className="kartu tumpuk" style={o.id === kecil ? { borderColor: "#1E3A8A", borderWidth: 3 } : undefined}>
+              <article key={o.id} className="kartu tumpuk" style={o.id === kecil ? { borderColor: "var(--kopi)", borderWidth: 3 } : undefined}>
                 <strong style={{ fontSize: 20 }}>Opsi {o.id}</strong>
                 {o.id === kecil && <span className="badge">Paling kecil kekurangannya (skenario terburuk)</span>}
                 <div className="kecil">Warga belum terlayani</div>
-                <div style={{ fontSize: 40, fontWeight: 800 }}>{o.wargaBelumTerlayani}</div>
+                <div className="angka-tampil" style={{ fontSize: 44 }}>{o.wargaBelumTerlayani}</div>
                 <div className="kecil">Pada skenario terburuk: {worst(o.id)} · Terlayani: {o.wargaTerlayani}</div>
                 <ul style={{ margin: 0, paddingLeft: 18 }}>{o.titik.map((t) => <li key={t.id}>{t.id}: {t.paket} paket</li>)}</ul>
                 <table style={{ width: "100%", fontSize: 14 }}>

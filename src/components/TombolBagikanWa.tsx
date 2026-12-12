@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Ikon } from "./Ikon";
 import { TombolBesar } from "./TombolBesar";
 
 const BATAS_URL = 2000;
@@ -27,7 +28,7 @@ export function TombolBagikanWa({ teks, label = "Bagikan ke grup WhatsApp" }: { 
       <div className="pratinjau">{teks}</div>
       {terlaluPanjang ? (
         <>
-          <TombolBesar onClick={salin} ikon="⧉">
+          <TombolBesar onClick={salin} ikon={<Ikon nama="dokumen" />}>
             {tersalin ? "Teks sudah disalin" : "Salin teks"}
           </TombolBesar>
           <a className="tombol kedua" href="https://wa.me/" target="_blank" rel="noopener noreferrer">

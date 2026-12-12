@@ -34,7 +34,7 @@ export function PreferensiNotifikasi({ endpoint }: { endpoint: string }) {
       <h2 style={{ margin: 0, fontSize: 20 }}>Pilihan kanal</h2>
       <label className="tumpuk">
         Email opsional
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nama@email.com" style={{ minHeight: 56, fontSize: 18, padding: "0 12px", borderRadius: 8, border: "2px solid var(--c-tinta)", width: "100%" }} />
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nama@email.com" className="isian" />
       </label>
       <label style={{ display: "flex", alignItems: "center", gap: 12, minHeight: 48 }}>
         <input type="checkbox" checked={wa} onChange={(e) => setWa(e.target.checked)} style={{ width: 24, height: 24 }} />

@@ -2,6 +2,7 @@
 
 import { KATEGORI_BANTUAN, LABEL_KATEGORI, type KategoriBantuanKode } from "@/lib/schema";
 import { IKON_KATEGORI } from "./ChipKategori";
+import { Ikon } from "./Ikon";
 
 export type IsiBantuan = Partial<Record<KategoriBantuanKode, { jumlah: number; keterangan: string }>>;
 
@@ -22,16 +23,16 @@ export function PilihKategoriBantuan({ nilai, onUbah }: { nilai: IsiBantuan; onU
         const v = nilai[k];
         const id = `kat-${k}`;
         return (
-          <div key={k} className="kartu tumpuk" style={v ? { borderColor: "#111827", borderWidth: 2 } : undefined}>
+          <div key={k} className="kartu tumpuk" style={v ? { borderColor: "var(--kopi)", borderWidth: 2 } : undefined}>
             <label htmlFor={id} style={{ display: "flex", gap: 12, alignItems: "center", minHeight: 44, fontWeight: 700 }}>
               <input
                 id={id}
                 type="checkbox"
-                style={{ width: 28, height: 28 }}
+                style={{ width: 28, height: 28, accentColor: "var(--kopi)" }}
                 checked={!!v}
                 onChange={(e) => ubah(k, e.target.checked ? { jumlah: 1, keterangan: "" } : undefined)}
               />
-              <span aria-hidden="true">{IKON_KATEGORI[k]}</span>
+              <span className="ubin"><Ikon nama={IKON_KATEGORI[k]} ukuran={24} /></span>
               {LABEL_KATEGORI[k]}
             </label>
             {v && (
@@ -55,7 +56,7 @@ export function PilihKategoriBantuan({ nilai, onUbah }: { nilai: IsiBantuan; onU
                     maxLength={50}
                     value={v.keterangan}
                     onChange={(e) => ubah(k, { ...v, keterangan: e.target.value })}
-                    style={{ minHeight: 48, fontSize: 16, padding: "0 12px", borderRadius: 8, border: "2px solid #111827" }}
+                    className="isian"
                   />
                 )}
               </>

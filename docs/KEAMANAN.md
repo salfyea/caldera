@@ -5,6 +5,7 @@ Semua route memakai `api()` (format galat B5) dan memeriksa peran di server. Cek
 | Route | Peran / akses | Validasi | Batas laju |
 |---|---|---|---|
 | POST /api/auth/login | publik | Zod email+sandi | 5/menit per IP+email |
+| GET/POST /api/auth/demo | publik, **hanya bila `LOGIN_DEMO=1`** dan semua kanal pesan masih simulasi; hanya akun sintetis | Zod peran | POST 20/menit per IP |
 | POST /api/auth/logout, GET /api/auth/saya | sesi | - | - |
 | GET /api/status | R1,R2,R3,R6 | - | - |
 | GET /api/var | R1,R2 | Zod kode gunung, tanggal, rentang maks 31 hari, halaman; respons disimpan di cache 30 menit | rem kuota MAGMA |

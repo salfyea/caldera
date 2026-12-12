@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { IsianAngka } from "@/components/IsianAngka";
+import { Kepala } from "@/components/Merek";
 import { LayarStatus } from "@/components/StatusMuat";
 import { useKades } from "@/lib/useKades";
 import { jamWib } from "@/lib/waktu";
@@ -20,11 +21,9 @@ export function IsianHalaman({ token }: { token: string }) {
   const waktu = tersimpan ?? data.isianManual?.waktu ?? null;
 
   return (
+    <>
+    <Kepala atas={data.dusun.nama} judul="Warga tanpa HP" />
     <main className="halaman">
-      <header>
-        <p className="kecil" style={{ margin: 0 }}>{data.dusun.nama}</p>
-        <h1>Warga tanpa HP</h1>
-      </header>
       {!k ? (
         <p className="kartu">Belum ada kabar baru, belum ada yang perlu dicatat.</p>
       ) : (
@@ -40,10 +39,11 @@ export function IsianHalaman({ token }: { token: string }) {
               if (w) setTersimpan(w);
             }}
           />
-          {waktu && <p role="status"><strong>Tersimpan pukul {jamWib(waktu)}</strong></p>}
+          {waktu && <p role="status" className="catatan"><strong>Tersimpan pukul {jamWib(waktu)}</strong></p>}
         </>
       )}
       <Link className="tombol kedua" href={`/k/${token}`}>Kembali</Link>
     </main>
+    </>
   );
 }

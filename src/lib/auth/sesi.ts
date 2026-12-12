@@ -2,6 +2,14 @@
 export const NAMA_COOKIE = "caldera_sesi";
 export const UMUR_SESI_DETIK = 8 * 3600;
 
+export const opsiCookieSesi = () => ({
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax" as const,
+  path: "/",
+  maxAge: UMUR_SESI_DETIK,
+});
+
 export type IsiSesi = { id: string; peran: string; nama: string; exp: number };
 
 const enc = new TextEncoder();

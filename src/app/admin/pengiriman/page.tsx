@@ -52,7 +52,7 @@ export default function Page() {
               </thead>
               <tbody>
                 {daftar.map((p) => (
-                  <tr key={p.id} style={{ borderTop: "1px solid var(--c-garis)", verticalAlign: "top" }}>
+                  <tr key={p.id} style={{ verticalAlign: "top" }}>
                     <td style={{ padding: "12px 8px 12px 0", overflowWrap: "anywhere" }}>
                       <strong>{p.notifikasi?.judul ?? "Kabar"}</strong>
                       <div className="kecil">{p.notifikasi?.tahap === "CADANGAN" ? "Kontak cadangan" : "Pengiriman awal"}</div>

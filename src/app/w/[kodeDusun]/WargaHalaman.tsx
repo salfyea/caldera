@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Atribusi } from "@/components/Atribusi";
-import { BannerSimulasi } from "@/components/BannerSimulasi";
+import { Ikon } from "@/components/Ikon";
+import { Kenti, Kepala } from "@/components/Merek";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { PanduanTigaLangkah } from "@/components/PanduanTigaLangkah";
 import { PenandaLuring } from "@/components/StatusMuat";
@@ -24,7 +25,8 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
 
   if (privasi) {
     return (
-      <main className="halaman">
+      <main className="halaman tengah" style={{ paddingTop: 32 }}>
+        <Kenti pose="melambai" ukuran={200} className="naik-anim" alt="Kenti melambai" />
         <h1>Sebelum mulai</h1>
         <p className="kartu">
           Halaman ini tidak meminta nama, nomor HP, atau lokasi Anda. Kami hanya menghitung berapa HP yang sudah membaca.
@@ -35,7 +37,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
             setPrivasi(false);
           }}
         >
-          Saya mengerti
+          Saya mengerti, tampilkan kabar
         </TombolBesar>
       </main>
     );
@@ -64,26 +66,21 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
 
   return (
     <>
-      <BannerSimulasi simulasi={data.atribusi.simulasi} />
+      <Kepala atas="Kabar Warga" judul={data.dusun.nama} />
       <main className="halaman">
-        <header>
-          <p className="kecil" style={{ margin: 0 }}>Kabar Warga</p>
-          <h1>{data.dusun.nama}</h1>
-        </header>
         <PenandaLuring waktu={disimpan} />
         <PanduanTigaLangkah peran="warga" />
-        <Link className="tombol kedua" href={`/w/${kodeDusun}/notifikasi`}>Kabar & notifikasi HP</Link>
 
         {!kabar ? (
-          <p className="kartu">Belum ada kabar baru.</p>
+          <div className="tumpuk tengah"><Kenti pose="tidur" ukuran={160} className="ayun" alt="Kenti, maskot CALDERA, sedang tidur" /><h2>Belum ada kabar baru.</h2></div>
         ) : (
           <>
-            <KotakTeksResmi teks={kabar.teksResmi} />
+            <KotakTeksResmi teks={kabar.teksResmi} sha256={kabar.sha256} />
             <Atribusi atribusi={data.atribusi} />
             {galat && <p className="galat" role="alert">{galat}</p>}
             <div className="tumpuk">
               <TombolBesar
-                ikon={sudah.BACA ? "✓" : undefined}
+                ikon={<Ikon nama="centang" ukuran={24} />}
                 disabled={sudah.BACA || status === "luring"}
                 onClick={() => tekan("BACA")}
               >
@@ -92,7 +89,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
               {sudah.BACA && (
                 <TombolBesar
                   varian="kedua"
-                  ikon={sudah.DI_TITIK_KUMPUL ? "✓" : undefined}
+                  ikon={<Ikon nama="pin" />}
                   disabled={sudah.DI_TITIK_KUMPUL || status === "luring"}
                   onClick={() => tekan("DI_TITIK_KUMPUL")}
                 >
@@ -104,7 +101,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
         )}
 
         <section className="tumpuk" aria-labelledby="judul-kumpul">
-          <h2 id="judul-kumpul" style={{ margin: 0, fontSize: 20 }}>Titik kumpul yang ditetapkan BPBD</h2>
+          <h2 id="judul-kumpul">Titik kumpul yang ditetapkan BPBD</h2>
           {data.titikKumpul.length === 0 ? (
             <p className="kartu">Belum ada titik kumpul yang ditetapkan BPBD.</p>
           ) : (
@@ -117,6 +114,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
         </section>
 
         <TitikAmbil titik={data.titikAmbil} />
+        <Link className="tombol kedua" href={`/w/${kodeDusun}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>
       </main>
     </>
   );

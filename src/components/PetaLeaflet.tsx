@@ -59,10 +59,10 @@ export function PetaLeaflet({
       penanda.current = null;
       if (titik) {
         m.setView([titik.lat, titik.lng], Math.max(m.getZoom(), 16));
-        penanda.current = L.circleMarker([titik.lat, titik.lng], { radius: 10, color: "#111827", fillColor: "#111827", fillOpacity: 0.8 }).addTo(m);
+        penanda.current = L.circleMarker([titik.lat, titik.lng], { radius: 10, color: "#3D2B1F", fillColor: "#3D2B1F", fillOpacity: 0.8 }).addTo(m);
       }
     })();
   }, [titik]);
 
-  return <div ref={el} style={{ height: tinggi, borderRadius: 12, border: "1px solid #d1d5db" }} role="application" aria-label="Peta, ketuk untuk memilih titik" />;
+  return <div ref={el} className="peta" style={{ height: tinggi }} role="application" aria-label="Peta, ketuk untuk memilih titik" />;
 }

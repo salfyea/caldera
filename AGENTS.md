@@ -48,7 +48,7 @@ caldera/
 │  │  ├─ k/[token]/         # halaman kepala dusun (R4/R5): kabar, toa, bagikan, isian
 │  │  ├─ w/[kodeDusun]/     # Kabar Warga (R8), publik
 │  │  └─ api/**             # kontrak B5
-│  ├─ components/           # Atribusi, BannerSimulasi, PetaLeaflet, TombolBesar, ...
+│  ├─ components/           # Atribusi, Merek, Ikon, PetaLeaflet, TombolBesar, ...
 │  ├─ lib/
 │  │  ├─ magma/             # SERVER ONLY: client.ts, quota.ts, cache.ts, kejadian.ts
 │  │  ├─ sms/               # gateway.ts (kirim), parse.ts (YA/SUDAH), format.ts
@@ -324,7 +324,7 @@ Tambahkan ke `.env.example`: `SMS_GATEWAY_URL=http://10.8.0.2:8080` (contoh alam
 - Semua route handler: `cekPeran()` → validasi Zod → logika → `catatAudit()` untuk perubahan → jawaban. Endpoint publik: batas laju per IP.
 - Modul `src/lib/magma/**` diberi `import "server-only"`.
 - Semua waktu disimpan UTC, ditampilkan WIB dengan zona ("10.01 WIB").
-- Komponen `<Atribusi />` dan `<BannerSimulasi />` wajib di setiap layar yang memuat data MAGMA.
+- Komponen `<Atribusi />` wajib di setiap layar yang memuat data MAGMA. **(Revisi 12 Des, keputusan Salf)** Tidak ada pita SIMULASI; saat `simulasi=true`, atribusi diawali "Replay data historis {tanggalAsliData}".
 - Huruf minimal 16 px di HP, tombol utama tinggi ≥ 56 px, ikon + teks (bukan warna saja).
 - Git: cabang `nama/T-xx-singkat` (mis. `salwa/T-12-naskah-toa`), PR kecil per tugas, judul `T-xx: ...`, minimal satu orang lain mengecek kriteria penerimaan sebelum merge. Pesan commit menyebut ID tugas.
 - Setiap PR mengisi: tugas, kriteria penerimaan yang diuji (centang), tangkapan layar (untuk UI), dependensi baru + lisensi, asisten AI yang dipakai (untuk `docs/AI.md`).
