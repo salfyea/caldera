@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "vercel-build": "node scripts/vercel-build.mjs",
     "start": "next start",
     "worker": "tsx --env-file=.env --conditions react-server worker/index.ts",
     "lint": "tsc --noEmit",

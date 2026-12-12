@@ -30,3 +30,5 @@ Sumber data dan alat eksternal:
 | OpenStreetMap | Ubin peta dan jaringan jalan | openstreetmap.org | ODbL; atribusi © OpenStreetMap contributors |
 | MAGMA Indonesia API | Status, VAR, VEN, CAP | PVMBG, Badan Geologi | Ketentuan lomba dan NDA panitia; token hanya di server |
 | SMS Gateway for Android | Pengiriman SMS dari HP tim (belum diuji nyata) | github.com/capcom6/android-sms-gateway | Apache-2.0 |
+| Vercel | Hosting demo (deploy otomatis dari `main`) | vercel.com | Layanan proprietary; alternatif open source: VPS (PRD P8). Perlu izin panitia |
+| Prisma Postgres | Basis data deployment Vercel (laptop tetap SQLite) | prisma.io/postgres | Layanan terkelola; alternatif open source: PostgreSQL sendiri |

@@ -2571,6 +2571,13 @@ Berkas arsip VAR dan kredensial **tidak ada di git**. Minta ke anggota tim lewat
 
 **Urutan demo:** masuk sebagai Petugas BPBD → Putar simulasi → **Kirim SMS ke dusun** → masuk sebagai Kepala dusun → Saya sudah terima → Sudah saya umumkan → lihat warna di Peta Diam.
 
+## V4b. Deployment Vercel
+
+- `main` otomatis ter-deploy ke https://caldera-tau.vercel.app (`scripts/vercel-build.mjs`: skema disalin menjadi Postgres, `db push`, seed, `next build`).
+- Basis data: Prisma Postgres. Worker tidak ada di Vercel: eskalasi dan antrean berjalan **hanya saat Peta Diam dibuka** (`src/lib/detak.ts`).
+- Arsip VAR tidak ikut ter-deploy, jadi teks simulasi di Vercel adalah placeholder.
+- Belum ada izin tertulis panitia untuk Vercel (layanan proprietary).
+
 ## V5. Jebakan yang sudah ketahuan
 
 - Peta Diam menampilkan kejadian **terbaru**, halaman kepala dusun menampilkan yang **terakhir di-SMS**. Setelah Putar simulasi, selalu tekan Kirim SMS.

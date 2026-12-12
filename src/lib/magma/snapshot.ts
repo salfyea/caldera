@@ -8,7 +8,12 @@ export async function bacaSnapshotVar() {
   const configured = process.env.MAGMA_OFFLINE_SNAPSHOT;
   if (!configured) return null;
   const lokasi = path.resolve(process.cwd(), configured);
-  const info = await stat(lokasi);
+  // Arsip privat tidak ikut ter-deploy ke Vercel; di sana anggap tidak ada, jangan gagal.
+  const info = await stat(lokasi).catch((e: NodeJS.ErrnoException) => {
+    if (process.env.VERCEL && e.code === "ENOENT") return null;
+    throw e;
+  });
+  if (!info) return null;
   if (!info.isFile() || info.size > 5_000_000) throw new Error("Berkas snapshot VAR tidak valid");
   const data: unknown = JSON.parse(await readFile(lokasi, "utf8"));
   // Validasi bentuk dan rekomendasi sebelum diizinkan masuk alur produk.

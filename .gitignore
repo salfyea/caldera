@@ -17,3 +17,5 @@ wireguard/
 
 *.tsbuildinfo
 next-env.d.ts
+.vercel
+prisma/schema.vercel.prisma
