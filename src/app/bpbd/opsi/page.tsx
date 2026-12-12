@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import type { z } from "zod";
 import { Dasbor } from "@/components/Dasbor";
 import { Ikon } from "@/components/Ikon";
 import { PetaDistribusiPreview } from "@/components/PetaDistribusiPreview";
+import { RincianTitik } from "@/components/RincianTitik";
 import type { OpsiTitikRes } from "@/lib/schema";
 import { useData } from "@/lib/useData";
 
@@ -13,6 +15,7 @@ type Opsi = z.infer<typeof OpsiTitikRes>;
 export default function Page() {
   const s1 = useData<Opsi>("/api/opsi-titik?skenario=S1");
   const s2 = useData<Opsi>("/api/opsi-titik?skenario=S2");
+  const [rinci, setRinci] = useState<{ opsi: string; titik: Opsi["opsi"][number]["titik"][number] } | null>(null);
   const d1 = s1.data, d2 = s2.data;
   const kurang = (x: Opsi | null, id: string) => x?.opsi.find((o) => o.id === id)?.wargaBelumTerlayani ?? 0;
   const worst = (id: string) => Math.max(kurang(d1, id), kurang(d2, id));
@@ -44,7 +47,7 @@ export default function Page() {
                   {o.titik.map((t) => (
                     <li key={t.id} className="baris-ikon" style={{ alignItems: "flex-start" }}>
                       <Ikon nama="kotak" ukuran={18} />
-                      <div><strong>{t.nama ?? t.id} · {t.paket} paket</strong><span className="kecil">{t.krb}</span></div>
+                      <div><button type="button" className="tautan" onClick={() => setRinci({ opsi: o.id, titik: t })}>{t.nama ?? t.id} · {t.paket} paket</button><span className="kecil">{t.krb}</span></div>
                     </li>
                   ))}
                 </ul>
@@ -62,6 +65,19 @@ export default function Page() {
         </>
       )}
       <PetaDistribusiPreview />
+      {rinci && (
+        <RincianTitik
+          nama={rinci.titik.nama ?? rinci.titik.id}
+          paket={rinci.titik.paket}
+          onTutup={() => setRinci(null)}
+          baris={[
+            ["Dipakai di", `Opsi ${d2?.opsi.filter((o) => o.titik.some((t) => t.id === rinci.titik.id)).map((o) => o.id).join(", ") || rinci.opsi}`],
+            ["Zona rawan (MAGMA)", rinci.titik.krb ?? "Belum diperiksa"],
+            ["Koordinat", <span key="k" className="kode">{rinci.titik.lat.toFixed(5)}, {rinci.titik.lng.toFixed(5)}</span>],
+            ["Di peta", <a key="p" href={`https://www.openstreetmap.org/?mlat=${rinci.titik.lat}&mlon=${rinci.titik.lng}#map=16/${rinci.titik.lat}/${rinci.titik.lng}`} target="_blank" rel="noopener noreferrer">Buka OpenStreetMap</a>],
+          ]}
+        />
+      )}
     </Dasbor>
   );
 }
