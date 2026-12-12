@@ -1,0 +1,49 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { IsianAngka } from "@/components/IsianAngka";
+import { LayarStatus } from "@/components/StatusMuat";
+import { useKades } from "@/lib/useKades";
+import { jamWib } from "@/lib/waktu";
+
+/** SAAT-10: jumlah rumah tanpa HP yang diberi tahu langsung. Tanpa nama warga. */
+export function IsianHalaman({ token }: { token: string }) {
+  const { data, status, simpanIsian } = useKades(token);
+  const [tersimpan, setTersimpan] = useState<string | null>(null);
+
+  if (!data || status === "memuat" || status === "tidak-berlaku" || status === "galat") {
+    return <LayarStatus status={status === "siap" || status === "luring" ? "memuat" : status} />;
+  }
+
+  const k = data.kejadianAktif;
+  const waktu = tersimpan ?? data.isianManual?.waktu ?? null;
+
+  return (
+    <main className="halaman">
+      <header>
+        <p className="kecil" style={{ margin: 0 }}>{data.dusun.nama}</p>
+        <h1>Warga tanpa HP</h1>
+      </header>
+      {!k ? (
+        <p className="kartu">Belum ada kabar baru, belum ada yang perlu dicatat.</p>
+      ) : (
+        <>
+          <p className="kartu">
+            Jumlah rumah yang sudah Bapak/Ibu beri tahu langsung (tanpa HP).
+          </p>
+          <IsianAngka
+            awal={data.isianManual?.jumlahRumah ?? 0}
+            max={data.dusun.jumlahRumah}
+            onSimpan={async (n) => {
+              const w = await simpanIsian(n);
+              if (w) setTersimpan(w);
+            }}
+          />
+          {waktu && <p role="status"><strong>Tersimpan pukul {jamWib(waktu)}</strong></p>}
+        </>
+      )}
+      <Link className="tombol kedua" href={`/k/${token}`}>Kembali</Link>
+    </main>
+  );
+}
