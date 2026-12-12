@@ -9,6 +9,7 @@ import { Kenti } from "@/components/Merek";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { LegendaPetaDiam, PenandaStatusTandaTerima, TAMPIL_STATUS } from "@/components/PenandaStatusTandaTerima";
 import { PetaDiam } from "@/components/PetaDiam";
+import { teksZonaKrb } from "@/lib/krb";
 import { TombolBesar } from "@/components/TombolBesar";
 import type { PetaDiamRes } from "@/lib/schema";
 import { kirim, useData } from "@/lib/useData";
@@ -125,6 +126,7 @@ export default function Page() {
               <div key={x.kode} style={{ display: "grid", gap: 8, paddingTop: 12, borderTop: "1px solid var(--garis)" }}>
                 <strong>{x.nama}</strong>
                 <PenandaStatusTandaTerima status="DIAM" />
+                <small>{teksZonaKrb(x.labelKrb)}</small>
                 {x.petugasDikirim ? <strong>Petugas dikirim</strong> : (
                   <TombolBesar className="kecil-t" style={{ width: "100%" }} onClick={() => aksi(() => kirim(`/api/kejadian/${aktif!.id}/dusun/${x.kode}/petugas-dikirim`), `Petugas dikirim ke ${x.nama}.`)}>Petugas dikirim</TombolBesar>
                 )}

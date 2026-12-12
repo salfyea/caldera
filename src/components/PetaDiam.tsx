@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import type { z } from "zod";
+import { teksZonaKrb } from "@/lib/krb";
 import type { PetaDiamRes } from "@/lib/schema";
 import { TAMPIL_STATUS } from "./PenandaStatusTandaTerima";
 
@@ -50,7 +51,9 @@ export function PetaDiam({ data, tinggi = 520 }: { data: Peta | null; tinggi?: n
         pts.push([lat, lng]);
         const nama = aman(f.properties.nama.replace(/\s*\(fiktif\)/i, "").replace(/^Dusun\s+/i, ""));
         const html = `<div class="pin"><b class="${f.properties.status === "DIAM" ? "diam" : ""}" style="background:${t.latar};color:${t.warna}">${t.ikon}</b><small>${nama}</small></div>`;
-        L.marker([lat, lng], { title: `${f.properties.nama}: ${t.label}`, icon: L.divIcon({ className: "", iconSize: [0, 0], html }) }).addTo(lapis.current);
+        L.marker([lat, lng], { title: `${f.properties.nama}: ${t.label}`, icon: L.divIcon({ className: "", iconSize: [0, 0], html }) })
+          .bindPopup(`<strong>${aman(f.properties.nama)}</strong><br>${t.label}<br>${aman(teksZonaKrb(f.properties.labelKrb))}`)
+          .addTo(lapis.current);
       }
       // Atur zoom sekali per kumpulan titik supaya geseran petugas tidak hilang tiap pembaruan.
       const kunci = pts.join();

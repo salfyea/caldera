@@ -12,6 +12,7 @@
     "test": "vitest run",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
+    "krb": "tsx --env-file=.env --conditions react-server scripts/isi-krb.ts",
     "seed": "tsx --env-file=.env --conditions react-server prisma/seed.ts"
   },
   "dependencies": {
