@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "./db";
 import { eskalasiSms } from "./sms/proses";
+import { catatAudit } from "./audit";
 
 const menit = (n: string | undefined, d: number) => Number(n ?? d);
 
@@ -26,10 +27,12 @@ export async function prosesEskalasi(sekarang = new Date()) {
         await eskalasiSms(dusunKode, k.id);
         await db.eskalasi.create({ data: { kejadianId: k.id, dusunKode, tahap: 2 } });
         await db.lini.create({ data: { kejadianId: k.id, jenis: "ESKALASI_CADANGAN", dusunKode } });
+        await catatAudit({ siapa: "sistem", tindakan: "ESKALASI_CADANGAN", objek: `${k.id}/${dusunKode}` });
       }
       if (umur >= bpbd && !(await tahap(3))) {
         await db.eskalasi.create({ data: { kejadianId: k.id, dusunKode, tahap: 3 } });
         await db.lini.create({ data: { kejadianId: k.id, jenis: "ESKALASI_BPBD_DIAM", dusunKode } });
+        await catatAudit({ siapa: "sistem", tindakan: "ESKALASI_BPBD_DIAM", objek: `${k.id}/${dusunKode}` });
       }
     }
   }

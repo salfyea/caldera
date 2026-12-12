@@ -14,6 +14,11 @@ export class TerlaluSering extends Error {
   }
 }
 export class LoginDihentikan extends Error {}
+export class LoginMenunggu extends Error {
+  constructor(public tungguDetik: number) {
+    super("Login MAGMA menunggu batas waktu berikutnya");
+  }
+}
 
 // Nama variabel: MAGMA_* (utama); APP_ID, APP_SECRET, SECRET_KEY (huruf besar/kecil) diterima sebagai cadangan.
 const env = () => ({
@@ -30,28 +35,46 @@ export async function login(): Promise<string> {
   if (!e.base || !e.id || !e.rahasia) throw new Error("Kredensial MAGMA belum diisi di .env");
   const baris = await db.tokenMagma.findUnique({ where: { id: 1 } });
   if ((baris?.gagalBeruntun ?? 0) >= 3) throw new LoginDihentikan("Login dihentikan setelah 3 kegagalan; cek panel admin");
+  if (baris?.loginBerikutnya && baris.loginBerikutnya.getTime() > Date.now()) {
+    throw new LoginMenunggu(Math.ceil((baris.loginBerikutnya.getTime() - Date.now()) / 1000));
+  }
   await pakaiKuota(true);
   // Dokumentasi publik: POST /api/login/stakeholder?app_id=...&secret_key=... (query param). Respons: {token, type, days_remaining, expired_at}
   const q = `app_id=${encodeURIComponent(e.id)}&secret_key=${encodeURIComponent(e.rahasia)}`;
   const res = await fetchImpl(`${e.base}/api/login/stakeholder?${q}`, { method: "POST" });
-  if (res.status === 429) throw new TerlaluSering(Number(res.headers.get("Retry-After") ?? 3600));
+  if (res.status === 429) {
+    const tunggu = retryAfter(res.headers.get("Retry-After"), 3600);
+    await db.tokenMagma.upsert({
+      where: { id: 1 },
+      create: { id: 1, tokenEnc: "", iv: "", tag: "", dibuatPada: new Date(), loginBerikutnya: new Date(Date.now() + tunggu * 1000) },
+      update: { loginBerikutnya: new Date(Date.now() + tunggu * 1000) },
+    });
+    throw new TerlaluSering(tunggu);
+  }
   const data = (await res.json().catch(() => null)) as Record<string, unknown> | null;
   const token = pilihToken(data);
   if (!res.ok || !token) {
     await db.tokenMagma.upsert({
       where: { id: 1 },
       create: { id: 1, tokenEnc: "", iv: "", tag: "", dibuatPada: new Date(), gagalBeruntun: 1 },
-      update: { gagalBeruntun: (baris?.gagalBeruntun ?? 0) + 1 },
+      update: { gagalBeruntun: (baris?.gagalBeruntun ?? 0) + 1, tokenEnc: "", iv: "", tag: "" },
     });
     throw new Error(`Login MAGMA gagal (${res.status})`);
   }
   const enc = enkripsi(token);
   await db.tokenMagma.upsert({
     where: { id: 1 },
-    create: { id: 1, ...enc, dibuatPada: new Date(), gagalBeruntun: 0 },
-    update: { ...enc, dibuatPada: new Date(), gagalBeruntun: 0 },
+    create: { id: 1, ...enc, dibuatPada: new Date(), gagalBeruntun: 0, loginBerikutnya: new Date(Date.now() + 3600_000) },
+    update: { ...enc, dibuatPada: new Date(), gagalBeruntun: 0, loginBerikutnya: new Date(Date.now() + 3600_000) },
   });
   return token;
+}
+
+function retryAfter(header: string | null, bawaan: number): number {
+  if (!header) return bawaan;
+  const angka = Number(header);
+  const detik = Number.isFinite(angka) ? angka : (Date.parse(header) - Date.now()) / 1000;
+  return Number.isFinite(detik) ? Math.max(1, Math.min(86_400, Math.ceil(detik))) : bawaan;
 }
 
 function pilihToken(d: Record<string, unknown> | null): string | null {
@@ -68,17 +91,32 @@ export async function getToken(): Promise<string> {
 }
 
 export async function magmaFetch(path: string, o: { penting?: boolean } = {}): Promise<unknown> {
-  await pakaiKuota(!!o.penting);
+  if (!path.startsWith("/") || path.startsWith("//")) throw new Error("Jalur MAGMA tidak valid");
+  const batas = await db.tokenMagma.findUnique({ where: { id: 1 }, select: { apiBerikutnya: true } });
+  if (batas?.apiBerikutnya && batas.apiBerikutnya.getTime() > Date.now()) {
+    throw new TerlaluSering(Math.ceil((batas.apiBerikutnya.getTime() - Date.now()) / 1000));
+  }
   const url = `${env().base}${path.startsWith("/") ? path : "/" + path}`;
   const panggil = async (t: string) => fetchImpl(url, { headers: { Authorization: `Bearer ${t}` } });
-  let res = await panggil(await getToken());
-  if (res.status === 401 || res.status === 403) res = await panggil(await login());
-  if (res.status === 429) throw new TerlaluSering(Number(res.headers.get("Retry-After") ?? 60));
+  const token = await getToken();
+  await pakaiKuota(!!o.penting);
+  let res = await panggil(token);
+  if (res.status === 401 || res.status === 403) {
+    await db.tokenMagma.update({ where: { id: 1 }, data: { tokenEnc: "", iv: "", tag: "" } });
+    const baru = await login();
+    await pakaiKuota(!!o.penting);
+    res = await panggil(baru);
+  }
+  if (res.status === 429) {
+    const tunggu = retryAfter(res.headers.get("Retry-After"), 60);
+    await db.tokenMagma.update({ where: { id: 1 }, data: { apiBerikutnya: new Date(Date.now() + tunggu * 1000) } });
+    throw new TerlaluSering(tunggu);
+  }
   if (!res.ok) throw new Error(`MAGMA ${res.status}`);
   return res.json() as Promise<unknown>;
 }
 
 export async function statusLogin() {
   const b = await db.tokenMagma.findUnique({ where: { id: 1 } });
-  return { adaToken: !!b?.tokenEnc, gagalBeruntun: b?.gagalBeruntun ?? 0, dihentikan: (b?.gagalBeruntun ?? 0) >= 3 };
+  return { adaToken: !!b?.tokenEnc, gagalBeruntun: b?.gagalBeruntun ?? 0, dihentikan: (b?.gagalBeruntun ?? 0) >= 3, loginBerikutnya: b?.loginBerikutnya?.toISOString() ?? null, apiBerikutnya: b?.apiBerikutnya?.toISOString() ?? null };
 }

@@ -16,6 +16,9 @@ export const POST = api(async (req, ctx: { params: Promise<{ token: string }> })
   const { kejadianId, jenis } = Req.parse(await bacaJson(req));
   const k = await db.kejadian.findUnique({ where: { id: kejadianId } });
   if (!k || k.status === "EXERCISE") throw new GalatServer("TIDAK_ADA", "Kejadian tidak ada");
+  const jenisKirim = t.peran === "R5" ? "SMS_CADANGAN_TERKIRIM" : "SMS_TERKIRIM";
+  const sudahDikirim = await db.lini.findFirst({ where: { kejadianId, kontakId: t.kontakId, jenis: jenisKirim } });
+  if (!sudahDikirim) throw new GalatServer("DILARANG", "Kontak belum menerima pesan kejadian ini");
   await catatTanda(kejadianId, t.dusunKode, t.kontakId, jenis, "WEB");
   await catatAudit({ siapa: `kontak:${t.kontakId}`, tindakan: `TANDA_${jenis}`, objek: `${kejadianId}/${t.dusunKode}` });
   return ok({ ok: true, tandaSaya: await tandaDusun(kejadianId, t.dusunKode) });

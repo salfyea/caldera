@@ -3,9 +3,12 @@ import { prosesEskalasi } from "../src/lib/eskalasi";
 import { bacaCache, simpanCache } from "../src/lib/magma/cache";
 import { LoginDihentikan, magmaFetch, TerlaluSering } from "../src/lib/magma/client";
 import { ekstrakStatus, ekstrakVen } from "../src/lib/magma/ekstrak";
+import { bacaVarTerbaru } from "../src/lib/magma/var";
 import { berubah, buatKejadian } from "../src/lib/magma/kejadian";
 import { KuotaHabis } from "../src/lib/magma/quota";
 import { JADWAL_DETIK, JALUR } from "./jadwal";
+import { kirimKejadian } from "../src/lib/sms/proses";
+import { db } from "../src/lib/db";
 
 const TICK_MS = 15_000;
 const tunggu: Record<string, number> = {}; // epoch ms: jangan panggil sebelum ini (Retry-After)
@@ -17,12 +20,25 @@ async function poll(nama: keyof typeof JALUR, interval: number) {
     const baru = await magmaFetch(path, { penting: nama === "statusDate" || nama === "venLatest" });
     const lama = await bacaCache(nama);
     await simpanCache(nama, baru, interval);
+    if (nama === "var" && lama && berubah(lama.data, baru)) {
+      const laporan = bacaVarTerbaru(baru, process.env.MAGMA_KODE_GUNUNG || "SMR");
+      if (!laporan?.rekomendasiResmi) return;
+      const { kejadian, baru: dibuat } = await buatKejadian({
+        sumber: "var", idSumber: laporan.nomorLaporan, teksResmi: laporan.rekomendasiResmi,
+        teksResmiUtuh: true, status: "ACTUAL", tanggalAsliData: laporan.tanggal,
+      });
+      if (dibuat) {
+        console.log("[worker] kejadian baru dari VAR");
+        await kirimKejadian(kejadian.id);
+      }
+    }
     if ((nama === "statusDate" || nama === "venLatest") && lama && berubah(lama.data, baru)) {
       const gunung = process.env.MAGMA_GUNUNG_DEMO || "Semeru";
       const e = nama === "statusDate" ? ekstrakStatus(baru, gunung) : ekstrakVen(baru, gunung);
       if (!e) return; // perubahan bukan untuk gunung demo (atau bentuk tak dikenal): tidak ada kejadian
-      const { baru: dibuat } = await buatKejadian({ sumber: nama, teksResmi: e.teks, idSumber: e.id, status: "ACTUAL" });
-      if (dibuat) console.log(`[worker] kejadian baru dari ${nama}`);
+      // Status/letusan adalah pemicu. Isi pesan diambil dari rekomendasi VAR utuh.
+      await poll("var", JADWAL_DETIK.var);
+      terakhir.var = Date.now();
     }
   } catch (e) {
     if (e instanceof TerlaluSering) tunggu[nama] = Date.now() + e.tungguDetik * 1000;
@@ -40,6 +56,12 @@ async function tick() {
       terakhir[n] = now;
       await poll(n, iv);
     }
+  }
+  // Ulangi kiriman yang terputus bila proses mati di tengah pengiriman.
+  const belumLama = new Date(now - 24 * 3600_000);
+  const aktif = await db.kejadian.findMany({ where: { status: "ACTUAL", teksResmiUtuh: true, dibuatPada: { gte: belumLama } }, select: { id: true } });
+  for (const k of aktif) {
+    await kirimKejadian(k.id).catch((e) => console.error("[worker] sms:", e instanceof Error ? e.message : "galat"));
   }
   await prosesEskalasi().catch((e) => console.error("[worker] eskalasi:", e instanceof Error ? e.message : "galat"));
 }

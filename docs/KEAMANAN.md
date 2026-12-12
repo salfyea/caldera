@@ -7,6 +7,8 @@ Semua route memakai `api()` (format galat B5) dan memeriksa peran di server. Cek
 | POST /api/auth/login | publik | Zod email+sandi | 5/menit per IP+email |
 | POST /api/auth/logout, GET /api/auth/saya | sesi | - | - |
 | GET /api/status | R1,R2,R3,R6 | - | - |
+| GET /api/var | R1,R2 | Zod kode gunung, tanggal, rentang maks 31 hari, halaman; respons disimpan di cache 30 menit | rem kuota MAGMA |
+| GET /api/admin/audit | R1 | Zod jumlah 1–100 dan cursor | - |
 | GET /api/kejadian, /api/kejadian/:id | R1,R2 | - | - |
 | POST /api/simulasi/putar | R1,R2 | Zod regex skenarioId, berkas dari `data/simulasi/` | - |
 | POST /api/kejadian/:id/kirim | R1,R2 | Zod dusun[] | - |

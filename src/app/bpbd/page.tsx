@@ -14,7 +14,7 @@ import { kirim, useData } from "@/lib/useData";
 import { jamWib } from "@/lib/waktu";
 
 type Peta = z.infer<typeof PetaDiamRes>;
-type Status = { status: { teksResmi: string }; varTerakhir: { teksResmi: string }; atribusi: Peta["atribusi"] };
+type Status = { gunung: { nama: string }; status: { teksResmi: string; levelAktivitas: number }; varTerakhir: { rekomendasiResmi: string; nomorLaporan: string; tanggal: string; periode: string }; tautanSumber: string; atribusi: Peta["atribusi"] };
 type Daftar = { kejadian: { id: string; kode: string; status: string; dibuatPada: string }[] };
 type Detail = { lini: { waktu: string; jenis: string; dusun?: string; jalur?: string }[]; teksResmi: string; tanggalAsliData?: string; atribusi: Peta["atribusi"]; kode: string; status: string };
 
@@ -81,11 +81,13 @@ export default function Page() {
             ))}
           </section>
           <section className="tumpuk" aria-labelledby="resmi">
-            <h2 id="resmi" style={{ margin: 0, fontSize: 20 }}>Status resmi</h2>
+            <h2 id="resmi" style={{ margin: 0, fontSize: 20 }}>Rekomendasi resmi VAR</h2>
             {status.data ? (
               <>
-                <KotakTeksResmi teks={status.data.status.teksResmi} />
-                {status.data.varTerakhir.teksResmi && <KotakTeksResmi teks={status.data.varTerakhir.teksResmi} />}
+                <p style={{ margin: 0 }}>{status.data.gunung.nama} · Level {status.data.status.levelAktivitas} · Laporan {status.data.varTerakhir.nomorLaporan} · {status.data.varTerakhir.tanggal}</p>
+                {status.data.varTerakhir.periode && <p style={{ margin: 0 }}>Periode: {status.data.varTerakhir.periode}</p>}
+                <KotakTeksResmi teks={status.data.varTerakhir.rekomendasiResmi} />
+                <a href={status.data.tautanSumber} target="_blank" rel="noopener noreferrer">Periksa laporan di MAGMA Indonesia</a>
                 <Atribusi atribusi={status.data.atribusi} />
               </>
             ) : <p className="kartu">{status.galat?.status === 404 ? "Belum ada data status resmi di cache (worker belum mengambil dari MAGMA)." : status.galat?.pesan ?? "Memuat…"}</p>}

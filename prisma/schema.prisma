@@ -63,6 +63,8 @@ model TokenMagma {
   tag           String
   dibuatPada    DateTime
   gagalBeruntun Int      @default(0)
+  loginBerikutnya DateTime?
+  apiBerikutnya DateTime?
 }
 
 model KuotaHarian {
@@ -76,6 +78,7 @@ model Kejadian {
   kode            String         @unique
   sumber          String
   teksResmi       String
+  teksResmiUtuh   Boolean        @default(false)
   sha256          String
   status          StatusKejadian
   tanggalAsliData String?
@@ -140,6 +143,8 @@ model Eskalasi {
   tahap          Int
   waktu          DateTime @default(now())
   petugasDikirim Boolean  @default(false)
+
+  @@unique([kejadianId, dusunKode, tahap])
 }
 
 // Dihapus setelah 30 hari
@@ -213,5 +218,6 @@ model Lini {
   waktu      DateTime @default(now())
   jenis      String
   dusunKode  String?
+  kontakId   String?
   keterangan String?
 }
