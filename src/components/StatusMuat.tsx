@@ -1,7 +1,7 @@
 import { jamWib } from "@/lib/waktu";
-import { Sapa } from "@/components/Sapa";
 import type { StatusMuat as S } from "@/lib/useKades";
 import { Ikon } from "./Ikon";
+import { LayarMemuat } from "./PemuatKenti";
 import { Kenti } from "./Merek";
 
 /** Layar untuk keadaan non-normal: memuat, tautan tidak berlaku, galat. Tanpa detail teknis. */
@@ -9,12 +9,7 @@ export function LayarStatus({ status }: { status: Exclude<S, "siap" | "luring"> 
   if (status === "memuat") {
     return (
       <main className="halaman" aria-busy="true">
-        <div className="kartu tumpuk">
-          <div className="kerangka" style={{ width: "60%" }} />
-          <div className="kerangka" />
-          <div className="kerangka" style={{ height: 56, borderRadius: 14 }} />
-        </div>
-        <div role="status"><Sapa pose="menunggu">Memuat kabar…</Sapa></div>
+        <LayarMemuat teks="Memuat kabar" />
       </main>
     );
   }

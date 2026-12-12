@@ -17,9 +17,9 @@ export function Kenti({ pose, ukuran = 120, className, alt = "" }: { pose: Pose;
 }
 
 /** Kepala halaman HP (kepala dusun dan warga). */
-export function Kepala({ atas, judul, kanan }: { atas?: string; judul: string; kanan?: React.ReactNode }) {
+export function Kepala({ atas, judul, kanan, lebar = false }: { atas?: string; judul: string; kanan?: React.ReactNode; lebar?: boolean }) {
   return (
-    <header className="kepala">
+    <header className={`kepala${lebar ? " kepala-lebar" : ""}`}>
       <div>
         <div style={{ display: "grid", gap: 4, minWidth: 0 }}>
           <Merek />

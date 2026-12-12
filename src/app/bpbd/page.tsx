@@ -1,7 +1,7 @@
 "use client";
 
 import { Sapa } from "@/components/Sapa";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { z } from "zod";
 import { Atribusi } from "@/components/Atribusi";
 import { Dasbor } from "@/components/Dasbor";
@@ -15,6 +15,9 @@ import { TombolBesar } from "@/components/TombolBesar";
 import type { PetaDiamRes } from "@/lib/schema";
 import { kirim, useData } from "@/lib/useData";
 import { jamWib, tanggalPanjang } from "@/lib/waktu";
+import { beritahu } from "@/lib/beritahu";
+import CallChip, { type CallChipStatus } from "@/components/rb/CallChip";
+import FuseButton from "@/components/rb/FuseButton";
 
 type Peta = z.infer<typeof PetaDiamRes>;
 type Status = { gunung: { nama: string }; status: { teksResmi: string; levelAktivitas: number }; varTerakhir: { rekomendasiResmi: string; nomorLaporan: string; tanggal: string; periode: string }; tautanSumber: string; atribusi: Peta["atribusi"] };
@@ -40,21 +43,36 @@ export default function Page() {
   const detail = useData<Detail>(aktif ? `/api/kejadian/${aktif.id}` : null, 5);
   const status = useData<Status>("/api/status");
   const sms = useData<{ mode: string; sms: { waktu: string; dusunKode: string | null; ke: string; teks: string }[] }>(aktif ? `/api/sms/simulasi?kejadianId=${aktif.id}` : null, 5);
-  const [pesan, setPesan] = useState<string | null>(null);
+  const [chip, setChip] = useState<{ nama: string; arg: string; status: CallChipStatus } | null>(null);
 
   const f = peta.data?.features.map((x) => x.properties) ?? [];
+  // Ubin dusun yang baru menjawab berdenyut sekali (1,3 detik), sama seperti penanda di peta.
+  const statusLalu = useRef<Map<string, string> | null>(null);
+  const masukSampai = useRef(new Map<string, number>());
+  useEffect(() => {
+    if (!peta.data) return;
+    const kini = new Map(peta.data.features.map((x) => [x.properties.kode, x.properties.status as string]));
+    const lalu = statusLalu.current;
+    let ada = false;
+    if (lalu) kini.forEach((s, k) => { if (lalu.get(k) !== s && (s === "DITERIMA" || s === "DIUMUMKAN")) { masukSampai.current.set(k, Date.now() + 1300); ada = true; } });
+    statusLalu.current = kini;
+    if (ada) setKini(Date.now());
+  }, [peta.data]);
   const hitung = (s: string) => f.filter((x) => x.status === s).length;
   const rumah = f.reduce((a, x) => a + x.jumlahRumah, 0);
   const perkiraan = f.reduce((a, x) => a + Math.min(x.jumlahRumah, (typeof x.bacaWarga === "number" ? x.bacaWarga : 0) + x.isianManual), 0);
 
-  async function aksi(fn: () => Promise<unknown>, ok: string) {
-    setPesan(null);
+  // Call Chip (React Bits) memperlihatkan panggilan yang sedang berjalan; Sileo memberi hasil akhirnya.
+  async function aksi(fn: () => Promise<unknown>, ok: string, nama = "aksi", arg = "") {
+    setChip({ nama, arg, status: "running" });
     try {
       await fn();
-      setPesan(ok);
+      setChip({ nama, arg, status: "done" });
+      beritahu.sukses(ok);
       peta.muat(); daftar.muat(); detail.muat();
     } catch (e) {
-      setPesan(e instanceof Error ? e.message : "Gagal");
+      setChip({ nama, arg, status: "error" });
+      beritahu.galat("Belum berhasil", e, "Periksa sambungan, lalu coba lagi.");
     }
   }
 
@@ -90,12 +108,12 @@ export default function Page() {
       atas={atas}
       aksi={
         <>
-          <TombolBesar varian="kedua" className="kecil-t" ikon={<Ikon nama="putar" ukuran={18} />} onClick={() => aksi(() => kirim("/api/simulasi/putar", { skenarioId: "semeru-2025-11-19" }), "Simulasi diputar.")}>Putar simulasi</TombolBesar>
-          {aktif && <TombolBesar className="kecil-t" ikon={<Ikon nama="kirim" ukuran={18} />} onClick={() => aksi(() => kirim(`/api/kejadian/${aktif.id}/kirim`, {}), "Kabar dijadwalkan sesuai urutan kirim.")}>Kirim kabar ke dusun</TombolBesar>}
+          {chip && <CallChip icon="terminal" name={chip.nama} argument={chip.arg} status={chip.status} expectedMs={1500} size={44} radius={22} showTimer surfaceColor="#fffdf9" color="#3d2b1f" progressColor="#8a6649" progressOpacity={0.14} doneColor="#3d2b1f" errorColor="#241c17" style={{ border: "1px solid var(--garis)" }} />}
+          <TombolBesar varian="kedua" className="kecil-t" disabled={chip?.status === "running"} ikon={<Ikon nama="putar" ukuran={18} />} onClick={() => aksi(() => kirim("/api/simulasi/putar", { skenarioId: "semeru-2025-11-19" }), "Simulasi diputar", "putar", "semeru-2025-11-19")}>Putar simulasi</TombolBesar>
+          {aktif && <TombolBesar className="kecil-t" disabled={chip?.status === "running"} ikon={<Ikon nama="kirim" ukuran={18} />} onClick={() => aksi(() => kirim(`/api/kejadian/${aktif.id}/kirim`, {}), "Kabar dijadwalkan sesuai urutan kirim", "kirim", `${f.length || 12} dusun`)}>Kirim kabar ke dusun</TombolBesar>}
         </>
       }
     >
-      {pesan && <p className="kartu" role="status">{pesan}</p>}
       {peta.galat && !peta.data && (
         <div className="kartu tumpuk tengah">
           <Kenti pose={peta.galat.status === 404 ? "tidur" : "maaf"} ukuran={130} />
@@ -144,7 +162,8 @@ export default function Page() {
                 </div>
                 <span className="kecil">{teksZonaKrb(x.labelKrb)}</span>
                 {x.petugasDikirim ? <strong>Petugas dikirim</strong> : (
-                  <TombolBesar className="kecil-t" style={{ width: "100%" }} onClick={() => aksi(() => kirim(`/api/kejadian/${aktif!.id}/dusun/${x.kode}/petugas-dikirim`), `Petugas dikirim ke ${x.nama}.`)}>Petugas dikirim</TombolBesar>
+                  // Fuse Button: 4 detik untuk membatalkan sebelum tercatat di lini waktu dan log audit.
+                  <FuseButton label="Tandai petugas dikirim" doneLabel="Tercatat" undoLabel="Batal" undoWindow={4000} commitOn="fuseEnd" size="md" radius={999} onCommit={() => aksi(() => kirim(`/api/kejadian/${aktif!.id}/dusun/${x.kode}/petugas-dikirim`), `Petugas dikirim ke ${x.nama}`, "petugas", x.kode)} />
                 )}
               </div>
             ))}
@@ -154,7 +173,7 @@ export default function Page() {
               <h2 id="papan">Papan dusun</h2>
               <ul className="papan">
                 {[...f].sort((a, b) => a.urutanKirim - b.urutanKirim).map((x) => (
-                  <li key={x.kode} className="ubin-dusun" style={{ borderLeftColor: TAMPIL_STATUS[x.status].latar }}>
+                  <li key={x.kode} className={`ubin-dusun${(masukSampai.current.get(x.kode) ?? 0) > kini ? " masuk" : ""}`} style={{ borderLeftColor: TAMPIL_STATUS[x.status].latar, ["--c" as string]: TAMPIL_STATUS[x.status].latar }}>
                     <b>{namaPendek(x.nama)}</b>
                     <span><span aria-hidden="true">{TAMPIL_STATUS[x.status].ikon} </span>{TAMPIL_STATUS[x.status].label}</span>
                     <span>{x.jumlahRumah} rumah · {typeof x.bacaWarga === "number" ? x.bacaWarga : "<5"} HP baca</span>
@@ -212,8 +231,8 @@ export default function Page() {
                 {[...new Set(sms.data?.sms.map((m) => m.dusunKode).filter(Boolean))].map((d) => (
                   <span key={d} className="chip">
                     {namaDusun.get(d!) ?? d}
-                    <button type="button" style={{ minHeight: 36 }} onClick={() => aksi(() => kirim("/api/simulasi/balas", { kejadianId: aktif.id, dusunKode: d, jenis: "YA" }), `Balasan YA dari ${d}.`)}>Balas YA</button>
-                    <button type="button" style={{ minHeight: 36 }} onClick={() => aksi(() => kirim("/api/simulasi/balas", { kejadianId: aktif.id, dusunKode: d, jenis: "SUDAH" }), `Balasan SUDAH dari ${d}.`)}>Balas SUDAH</button>
+                    <button type="button" style={{ minHeight: 36 }} onClick={() => aksi(() => kirim("/api/simulasi/balas", { kejadianId: aktif.id, dusunKode: d, jenis: "YA" }), `Balasan YA dari ${namaDusun.get(d!) ?? d}`, "balas", `YA ${d}`)}>Balas YA</button>
+                    <button type="button" style={{ minHeight: 36 }} onClick={() => aksi(() => kirim("/api/simulasi/balas", { kejadianId: aktif.id, dusunKode: d, jenis: "SUDAH" }), `Balasan SUDAH dari ${namaDusun.get(d!) ?? d}`, "balas", `SUDAH ${d}`)}>Balas SUDAH</button>
                   </span>
                 ))}
               </div>

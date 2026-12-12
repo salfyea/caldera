@@ -13,13 +13,13 @@ export default async function Page() {
   const dusun = await db.dusun.findMany({ orderBy: { urutanKirim: "asc" }, select: { kode: true, nama: true } });
   return (
     <>
-      <Kepala atas="Untuk warga" judul="Pilih dusun Anda" kanan={<Kenti pose="melambai" ukuran={84} />} />
-      <main className="halaman tumpuk">
+      <Kepala lebar atas="Untuk warga" judul="Pilih dusun Anda" kanan={<Kenti pose="melambai" ukuran={84} />} />
+      <main className="halaman tumpuk halaman-lebar">
         <LanjutDusun />
         {dusun.length === 0 && <p className="kartu">Belum ada daftar dusun.</p>}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
+        <div className="grid-dusun">
           {dusun.map((d) => (
-            <Link key={d.kode} className="tombol kedua" style={{ justifyContent: "flex-start", padding: "0 12px", fontSize: 14 }} href={`/w/${encodeURIComponent(d.kode)}`}>
+            <Link key={d.kode} href={`/w/${encodeURIComponent(d.kode)}`}>
               <Ikon nama="pin" />{d.nama.replace(/\s*\(fiktif\)/i, "").replace(/^Dusun\s+/i, "")}
             </Link>
           ))}

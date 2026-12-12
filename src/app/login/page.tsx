@@ -5,6 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Ikon } from "@/components/Ikon";
 import { Kenti, Kepala } from "@/components/Merek";
 import { TombolBesar } from "@/components/TombolBesar";
+import LetterGlitch from "@/components/rb/LetterGlitch";
+import StatusMark from "@/components/rb/StatusMark";
+import { beritahu } from "@/lib/beritahu";
 
 const BERANDA: Record<string, string> = { R1: "/admin", R2: "/bpbd", R3: "/desa", R6: "/relawan/dropping" };
 
@@ -36,6 +39,7 @@ function MasukDemo() {
       r.push(j.tujuan ?? BERANDA[peran] ?? "/");
     } catch (er) {
       setGalat(er instanceof Error ? er.message : "Gagal masuk");
+      beritahu.galat("Belum bisa masuk", er);
       setSedang(null);
     }
   }
@@ -48,8 +52,8 @@ function MasukDemo() {
         {PILIHAN_DEMO.map((p) => (
           <button key={p.peran} type="button" className="baris" disabled={sedang !== null} onClick={() => masuk(p.peran)}>
             <span className="ubin"><Ikon nama={p.ikon} ukuran={24} /></span>
-            <span><b>{sedang === p.peran ? "Membuka…" : p.teks}</b><span className="kecil">{p.ket}</span></span>
-            <Ikon nama="lanjut" />
+            <span><b>{p.teks}</b><span className="kecil">{sedang === p.peran ? "Membuka dasbor" : p.ket}</span></span>
+            {sedang === p.peran ? <StatusMark status="running" size={22} /> : <Ikon nama="lanjut" />}
           </button>
         ))}
         <a className="baris" href={`/w/${dusun}`}>
@@ -89,7 +93,10 @@ function Form() {
   }
 
   return (
-    <>
+    <div className="masuk-akar">
+    <div className="masuk-latar" aria-hidden="true">
+      <LetterGlitch lightMode characters="YASUDAH0123456789" glitchColors={["#c9a47e", "#8a6649"]} baseColor="#8a6649" baseOpacity={0.06} density={0.5} glitchAmount={0.12} speed={0.4} fontSize={14} centerFade={0.8} clickEffect="none" interactive={false} intro={false} />
+    </div>
     <Kepala judul="Masuk CALDERA" kanan={<Kenti pose="senang" ukuran={84} />} />
     <main className="halaman">
       <p className="kecil" style={{ margin: 0 }}>Untuk BPBD dan petugas desa. Kepala dusun masuk lewat tautan. Warga <a href="/mulai">mulai di sini</a>.</p>
@@ -101,7 +108,7 @@ function Form() {
         <TombolBesar type="submit" disabled={sedang}>{sedang ? "Memeriksa…" : "Masuk"}</TombolBesar>
       </form>
     </main>
-    </>
+    </div>
   );
 }
 

@@ -28,6 +28,7 @@ const KAMERA: [number[], number[]][] = [
 
 export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: string[]; cadangan: React.ReactNode }) {
   const wadah = useRef<HTMLDivElement>(null);
+  const tip = useRef<HTMLDivElement>(null);
   const terbaru = useRef(adegan);
   terbaru.current = adegan;
   const [gagal, setGagal] = useState(false);
@@ -196,12 +197,48 @@ export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: stri
         gambar.onload = () => kentiTx.set(p, buatCanvas(384, 384, (c) => c.drawImage(gambar, 0, 0, 384, 384)));
         gambar.src = `/kenti/${p}.svg`;
       });
+      // Tanda kembali: saat dusun menjawab, butir berwarna status terbang balik ke posko.
+      const balik: { i: number; t: number; o: InstanceType<typeof T.Mesh> }[] = [];
+      const butirBalik = new T.SphereGeometry(0.13, 14, 12);
+      let denyutPosko = 0, lompatKenti = 0;
+      // Ping saat dusun diklik.
+      const ping = benda(new T.RingGeometry(0.95, 1.08, 48).rotateX(-Math.PI / 2), 0, 0.06, 0, new T.MeshBasicMaterial({ color: "#fff6e6", transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
+      let pingT = 1;
+      // Kursor: paralaks kecil, sorot dusun, klik untuk mendekat.
+      const kursor = new T.Vector2(), sinarPilih = new T.Raycaster();
+      let adaKursor = false, sorotKursor = -1, fokus = -1, fokusSampai = 0, kameraLalu = -1;
+      const halus2 = matchMedia("(pointer: fine)").matches;
+      const kenaDusun = () => {
+        if (!adaKursor) return -1;
+        sinarPilih.setFromCamera(kursor, kamera);
+        const kena = sinarPilih.intersectObjects(titikDusun.flatMap((t) => [t.pil, t.lantai]), false)[0];
+        return kena ? titikDusun.findIndex((t) => t.pil === kena.object || t.lantai === kena.object) : -1;
+      };
+      const gerakKursor = (e: PointerEvent) => {
+        const r = el.getBoundingClientRect();
+        kursor.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        adaKursor = true;
+      };
+      const keluarKursor = () => { adaKursor = false; };
+      const klik = () => {
+        const i = kenaDusun();
+        if (i < 0) return;
+        fokus = fokus === i ? -1 : i;
+        fokusSampai = waktu + 6;
+        ping.position.set(POSISI[i][0], 0.06, POSISI[i][1]);
+        pingT = 0;
+      };
+      el.addEventListener("pointermove", gerakKursor);
+      el.addEventListener("pointerleave", keluarKursor);
+      el.addEventListener("click", klik);
+
       const kenti = new T.Sprite(new T.SpriteMaterial({ transparent: true, opacity: 0 }));
       kenti.position.set(POSKO[0] + 0.1, 2.5, POSKO[1]);
       kenti.scale.set(1.9, 1.9, 1);
       dunia.add(kenti);
 
-      const posKini = new T.Vector3(...(KAMERA[0][0] as [number, number, number]));
+      // Kamera masuk perlahan dari jauh saat halaman terbuka.
+      const posKini = new T.Vector3(...(KAMERA[0][0] as [number, number, number])).multiplyScalar(diam ? 1 : 1.7);
       const lihatKini = new T.Vector3(...(KAMERA[0][1] as [number, number, number]));
       const posTuju = new T.Vector3(), lihatTuju = new T.Vector3();
       let lebar = 0, tinggi = 0, sempit = false;
@@ -227,10 +264,19 @@ export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: stri
         const a = terbaru.current;
         const halus = diam ? 1 : 1 - Math.exp(-dt * 3);
 
+        if (a.kamera !== kameraLalu) { kameraLalu = a.kamera; fokus = -1; }
+        if (fokus >= 0 && waktu > fokusSampai) fokus = -1;
         const [p, l] = KAMERA[a.kamera] ?? KAMERA[0];
-        lihatTuju.set(l[0], l[1], l[2]);
-        posTuju.set(p[0], p[1], p[2]).sub(lihatTuju).multiplyScalar(sempit ? Math.min(1.9, 0.95 / kamera.aspect) : 1).add(lihatTuju);
-        if (!diam && a.kamera === 0) posTuju.x += Math.sin(waktu * 0.25) * 2.5;
+        if (fokus >= 0) {
+          const [fx, fz] = POSISI[fokus];
+          lihatTuju.set(fx, 1.2, fz);
+          posTuju.set(fx + 4.5, 5.5, fz + 8);
+        } else {
+          lihatTuju.set(l[0], l[1], l[2]);
+          posTuju.set(p[0], p[1], p[2]).sub(lihatTuju).multiplyScalar(sempit ? Math.min(1.9, 0.95 / kamera.aspect) : 1).add(lihatTuju);
+        }
+        if (!diam && a.kamera === 0 && fokus < 0) posTuju.x += Math.sin(waktu * 0.25) * 2.5;
+        if (!diam && halus2 && adaKursor) { posTuju.x += kursor.x * 1.4; posTuju.y += kursor.y * 0.7; }
         posKini.lerp(posTuju, halus);
         lihatKini.lerp(lihatTuju, halus);
         kamera.position.copy(posKini);
@@ -239,6 +285,11 @@ export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: stri
         titikDusun.forEach((t, i) => {
           const s = a.status[i];
           if (s !== t.status) {
+            if (!diam && t.status === "BELUM_DIKIRIM" && (s === "DITERIMA" || s === "DIUMUMKAN")) {
+              const o = new T.Mesh(butirBalik, new T.MeshBasicMaterial({ color: HEX[s][0] }));
+              dunia.add(o);
+              balik.push({ i, t: 0, o });
+            }
             t.status = s;
             t.pantul = 1;
             t.pil.material.map = label(i, s);
@@ -247,7 +298,7 @@ export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: stri
             (t.batang.material as InstanceType<typeof T.MeshBasicMaterial>).color.set(c);
           }
           t.pantul = Math.max(0, t.pantul - dt * 2);
-          const sorot = a.sorot.includes(i);
+          const sorot = a.sorot.includes(i) || i === sorotKursor || i === fokus;
           const dasar = (sempit ? 2.3 : 2) * (sorot ? 1.3 : 1) * (1 + t.pantul * 0.35);
           t.pil.scale.set(dasar, dasar * 0.275, 1);
           t.pil.position.y = 2.35 + (diam ? 0 : Math.sin(waktu * 1.6 + i) * 0.07) + (sorot ? 0.35 : 0);
@@ -257,10 +308,43 @@ export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: stri
           if (t.peluru.visible) t.lengkung.getPoint((waktu * 0.45 + i / 12) % 1, t.peluru.position);
         });
 
+        sorotKursor = halus2 ? kenaDusun() : -1;
+        el.style.cursor = sorotKursor >= 0 ? "pointer" : "";
+        const tp = tip.current;
+        if (tp) {
+          const i = sorotKursor >= 0 ? sorotKursor : fokus;
+          if (i >= 0) {
+            const v = titikDusun[i].pil.position.clone().setY(titikDusun[i].pil.position.y + 0.5).project(kamera);
+            tp.style.opacity = "1";
+            tp.style.transform = `translate(${((v.x + 1) / 2) * lebar}px, ${((1 - v.y) / 2) * tinggi}px) translate(-50%, -100%)`;
+            const teks = `${nama[i]} · ${TAMPIL_STATUS[titikDusun[i].status].label}`;
+            if (tp.textContent !== teks) tp.textContent = teks;
+          } else tp.style.opacity = "0";
+        }
+
+        for (let k = balik.length - 1; k >= 0; k--) {
+          const b = balik[k];
+          b.t += dt / 1.3;
+          if (b.t >= 1) {
+            dunia.remove(b.o);
+            (b.o.material as InstanceType<typeof T.Material>).dispose();
+            balik.splice(k, 1);
+            denyutPosko = 1;
+            lompatKenti = 1;
+            continue;
+          }
+          titikDusun[b.i].lengkung.getPoint(1 - (1 - (1 - b.t) ** 2), b.o.position);
+        }
+        denyutPosko = Math.max(0, denyutPosko - dt * 1.6);
+        lompatKenti = Math.max(0, lompatKenti - dt * 2.5);
+        pingT = Math.min(1, pingT + dt * 0.9);
+        ping.scale.setScalar(1 + pingT * 2.6);
+        (ping.material as InstanceType<typeof T.MeshBasicMaterial>).opacity = pingT < 1 ? 0.8 * (1 - pingT) : 0;
+
         cincin.forEach((o) => {
           const f = diam ? o.userData.geser : (waktu * 0.45 + o.userData.geser) % 1;
           o.scale.setScalar(1 + f * 3.5);
-          (o.material as InstanceType<typeof T.MeshBasicMaterial>).opacity = a.kirim ? 0.55 * (1 - f) : 0;
+          (o.material as InstanceType<typeof T.MeshBasicMaterial>).opacity = (a.kirim ? 0.55 * (1 - f) : 0) + denyutPosko * 0.6 * (1 - f);
         });
 
         const tx = kentiTx.get(a.pose);
@@ -269,7 +353,7 @@ export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: stri
           kenti.material.opacity = 1;
           kenti.material.needsUpdate = true;
         }
-        if (!diam) kenti.position.y = 2.5 + Math.abs(Math.sin(waktu * 2)) * 0.12;
+        if (!diam) kenti.position.y = 2.5 + Math.abs(Math.sin(waktu * 2)) * 0.12 + Math.sin(lompatKenti * Math.PI) * 0.6;
 
         penampil.render(dunia, kamera);
         bingkai = terlihat && !document.hidden ? requestAnimationFrame(gambar) : 0;
@@ -289,6 +373,9 @@ export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: stri
         cancelAnimationFrame(bingkai);
         amatUkuran.disconnect();
         amatTampak.disconnect();
+        el.removeEventListener("pointermove", gerakKursor);
+        el.removeEventListener("pointerleave", keluarKursor);
+        el.removeEventListener("click", klik);
         document.removeEventListener("visibilitychange", jalan);
         dunia.traverse((o) => {
           const m = o as InstanceType<typeof T.Mesh>;
@@ -305,5 +392,10 @@ export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: stri
     return () => { batal = true; bereskan(); };
   }, [nama]);
 
-  return <div ref={wadah} className="b-kanvas" aria-hidden="true">{gagal && <div className="b-cadangan">{cadangan}</div>}</div>;
+  return (
+    <div ref={wadah} className="b-kanvas" aria-hidden="true">
+      <div ref={tip} className="b-tip" />
+      {gagal && <div className="b-cadangan">{cadangan}</div>}
+    </div>
+  );
 }

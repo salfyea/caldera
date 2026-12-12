@@ -5,6 +5,7 @@ import type { FeatureCollection } from "geojson";
 import "leaflet/dist/leaflet.css";
 import { teksKrbTitik, type KrbTitik } from "@/lib/krb";
 import { tanggalJamWib } from "@/lib/waktu";
+import RubberSegment from "@/components/rb/RubberSegment";
 
 type Site = { titik_id: string; name: string; paket: number; poi_lat: number; poi_lng: number; krb: KrbTitik | null };
 const krbLengkap = (k: KrbTitik | null) => teksKrbTitik(k) + (k ? ` · diperiksa ${tanggalJamWib(k.diperiksaPada)}` : "");
@@ -75,12 +76,8 @@ export function PetaDistribusiPreview() {
     <h2 id="judul-05d">Peta jangkauan titik bantuan</h2>
     <p className="catatan">SIMULASI · Draf untuk ditinjau petugas. Tidak menyatakan lokasi atau jalan bebas bahaya.</p>
     <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-      <div className="pilihan" role="group" aria-label="Jalan putus (latihan)">
-        {([["S0", "Tanpa jalan putus"], ["S1", "Satu putus"], ["S2", "Dua putus"]] as const).map(([v, l]) => <button key={v} type="button" aria-pressed={s === v} onClick={() => setS(v)}>{l}</button>)}
-      </div>
-      <div className="pilihan" role="group" aria-label="Opsi titik">
-        {["A", "B", "C"].map((x) => <button key={x} type="button" aria-pressed={o === x} onClick={() => setO(x)}>Opsi {x}</button>)}
-      </div>
+      <RubberSegment aria-label="Jalan putus (latihan)" items={[{ value: "S0", label: "Tanpa jalan putus" }, { value: "S1", label: "Satu putus" }, { value: "S2", label: "Dua putus" }]} value={s} onChange={setS} trackColor="#efe4d2" thumbColor="#3d2b1f" textColor="#5f5047" activeTextColor="#fbf1e1" />
+      <RubberSegment aria-label="Opsi titik" items={["A", "B", "C"].map((x) => ({ value: x, label: `Opsi ${x}` }))} value={o} onChange={setO} equalSlots trackColor="#efe4d2" thumbColor="#3d2b1f" textColor="#5f5047" activeTextColor="#fbf1e1" />
       <label className="tautan-kecil"><input type="checkbox" checked={grid} onChange={e => setGrid(e.target.checked)} /> Grid permukiman</label>
     </div>
     {error ? <p role="alert">{error}</p> : !d ? <p role="status">Memuat preview…</p> : <>

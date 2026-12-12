@@ -11,6 +11,9 @@ import { Kenti, Kepala } from "@/components/Merek";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { PanduanTigaLangkah } from "@/components/PanduanTigaLangkah";
 import { PenandaLuring } from "@/components/StatusMuat";
+import { LayarMemuat } from "@/components/PemuatKenti";
+import StatusMark from "@/components/rb/StatusMark";
+import { beritahu } from "@/lib/beritahu";
 import { TitikAmbil } from "@/components/TitikAmbil";
 import { TombolBesar } from "@/components/TombolBesar";
 import { useWarga } from "@/lib/useWarga";
@@ -57,7 +60,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   }
 
   if (status === "memuat" || privasi === null) {
-    return <main className="halaman tengah" style={{ paddingTop: 40 }}><div role="status"><Sapa pose="menunggu" ukuran={120} tengah>Memuat kabar…</Sapa></div></main>;
+    return <main className="halaman"><LayarMemuat teks="Memuat kabar dusun" /></main>;
   }
   if (status === "tidak-ada") {
     return <main className="halaman"><p className="kartu" role="alert"><strong>Dusun tidak ditemukan.</strong> Minta tautan terbaru dari kepala dusun.</p></main>;
@@ -72,6 +75,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
     setGalat(null);
     try {
       await catat(jenis);
+      beritahu.sukses(jenis === "BACA" ? "Tercatat sudah dibaca" : "Tercatat di titik kumpul", "Hanya jumlah yang dihitung, tanpa nama.");
     } catch {
       setGalat("Belum tercatat. Periksa sinyal, lalu tekan lagi.");
     }
@@ -82,58 +86,84 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
       {kabar && layar === kabar.kejadianId && (
         <LayarPeringatan key={kabar.kejadianId} status={kabar.status} teksResmi={kabar.teksResmi} atribusi={data.atribusi} baca={() => catat("BACA")} tutup={() => tutupLayar(kabar.kejadianId)} />
       )}
-      <Kepala atas="Kabar Warga" judul={data.dusun.nama} />
-      <main className="halaman">
-        <PenandaLuring waktu={disimpan} />
-
-        {!kabar ? (
-          <div className="tumpuk tengah"><Kenti pose="tidur" ukuran={150} className="ayun" alt="Kenti, maskot CALDERA, sedang tidur" /><h2>Belum ada kabar baru.</h2></div>
-        ) : (
-          <>
-            <section className="kartu baris-ikon" role="status">
-              <span className="ubin"><Ikon nama={sudah.BACA ? "centang" : "toa"} ukuran={24} /></span>
-              <div>
-                <strong>{sudah.BACA ? "Sudah Anda baca" : "Ada kabar resmi baru"}</strong>
-                <span className="kecil">Masuk {jamWib(data.atribusi.waktuData)}{sudah.DI_TITIK_KUMPUL ? " · Anda sudah di titik kumpul" : ""}</span>
-              </div>
-            </section>
-            <KotakTeksResmi teks={kabar.teksResmi} sha256={kabar.sha256} />
-            <Atribusi atribusi={data.atribusi} />
-          </>
-        )}
-
-        <section className="tumpuk" aria-labelledby="judul-kumpul">
-          <h2 id="judul-kumpul">Titik kumpul yang ditetapkan BPBD</h2>
-          {data.titikKumpul.length === 0 ? (
-            <Sapa pose="menunggu">Belum ada titik kumpul yang ditetapkan BPBD.</Sapa>
+      <Kepala lebar atas="Kabar Warga" judul={data.dusun.nama} kanan={
+        <div className="kepala-desktop-saja" style={{ alignItems: "center", gap: 16 }}>
+          <Link className="tautan-kecil" href="/mulai?pilih=1">Ganti dusun</Link>
+          <Kenti pose={!kabar ? "tidur" : sudah.BACA ? "tanda-terima" : "toa"} ukuran={64} />
+        </div>
+      } />
+      <main className="halaman-peran">
+        <div className="kolom-utama">
+          {disimpan && <div className="urut" style={{ order: 0 }}><PenandaLuring waktu={disimpan} /></div>}
+          {!kabar ? (
+            <div className="urut tengah" style={{ order: 2 }}>
+              <Kenti pose="tidur" ukuran={150} alt="Kenti, maskot CALDERA, sedang tidur" />
+              <h2>Belum ada kabar baru</h2>
+              <p className="kecil" style={{ margin: 0 }}>Halaman ini akan menampilkan teks resmi PVMBG begitu ada kabar untuk dusun Anda.</p>
+            </div>
           ) : (
-            data.titikKumpul.map((t) => (
-              <article key={t.nama} className="kartu baris-ikon">
-                <span className="ubin"><Ikon nama="pin" ukuran={24} /></span>
-                <div>
-                  <strong>{t.nama}</strong>
-                  <a className="tautan-kecil" href={`https://www.openstreetmap.org/?mlat=${t.lat}&mlon=${t.lng}#map=17/${t.lat}/${t.lng}`} target="_blank" rel="noopener noreferrer">Buka di peta</a>
-                </div>
-              </article>
-            ))
+            <div className="urut" style={{ order: 2 }}>
+              <KotakTeksResmi teks={kabar.teksResmi} sha256={kabar.sha256} />
+              <Atribusi atribusi={data.atribusi} />
+            </div>
           )}
-        </section>
 
-        <TitikAmbil titik={data.titikAmbil} />
-        <Link className="tombol kedua" href={`/w/${kodeDusun}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>
-        <PanduanTigaLangkah peran="warga" otomatis={!kabar} />
-        <Link className="tautan-kecil" href="/mulai?pilih=1" style={{ justifyContent: "center" }}>Ganti dusun</Link>
-
-        {kabar && !(sudah.BACA && sudah.DI_TITIK_KUMPUL) && (
-          <div className="bilah-aksi">
-            {galat && <p className="galat" role="alert">{galat}</p>}
-            {!sudah.BACA ? (
-              <TombolBesar ikon={<Ikon nama="centang" ukuran={22} />} disabled={status === "luring"} onClick={() => tekan("BACA")}>Saya sudah baca</TombolBesar>
+          <section className="urut" style={{ order: 4 }} aria-labelledby="judul-kumpul">
+            <h2 id="judul-kumpul" className="judul-kolom">Titik kumpul</h2>
+            {data.titikKumpul.length === 0 ? (
+              <Sapa pose="menunggu">Belum ada titik kumpul yang ditetapkan BPBD.</Sapa>
             ) : (
-              <TombolBesar ikon={<Ikon nama="pin" />} disabled={status === "luring"} onClick={() => tekan("DI_TITIK_KUMPUL")}>Saya sudah di titik kumpul</TombolBesar>
+              data.titikKumpul.map((t) => (
+                <article key={t.nama} className="kartu baris-ikon">
+                  <span className="ubin"><Ikon nama="pin" ukuran={24} /></span>
+                  <div>
+                    <strong>{t.nama}</strong>
+                    <a className="tautan-kecil" href={`https://www.openstreetmap.org/?mlat=${t.lat}&mlon=${t.lng}#map=17/${t.lat}/${t.lng}`} target="_blank" rel="noopener noreferrer">Buka di peta</a>
+                  </div>
+                </article>
+              ))
             )}
+          </section>
+
+          <div className="urut" style={{ order: 5 }}><TitikAmbil titik={data.titikAmbil} /></div>
+        </div>
+
+        <aside className="kolom-samping" aria-label="Status dan tindakan">
+          {kabar && (
+            <section className="urut kartu" style={{ order: 1 }} role="status">
+              <div className="baris-ikon">
+                <span className="ubin"><Ikon nama={sudah.BACA ? "centang" : "toa"} ukuran={24} /></span>
+                <div>
+                  <strong>{sudah.BACA ? "Sudah Anda baca" : "Ada kabar resmi baru"}</strong>
+                  <span className="kecil">Masuk {jamWib(data.atribusi.waktuData)}</span>
+                </div>
+              </div>
+              <ol className="jejak-tanda" aria-label="Langkah Anda">
+                <li><StatusMark status={sudah.BACA ? "done" : "running"} size={22} strokeWidth={2.2} label="Baca teks resmi" fontSize={15} strike={false} /></li>
+                <li><StatusMark status={sudah.DI_TITIK_KUMPUL ? "done" : sudah.BACA ? "running" : "pending"} size={22} strokeWidth={2.2} label="Sampai di titik kumpul" fontSize={15} strike={false} /></li>
+              </ol>
+            </section>
+          )}
+
+          {kabar && !(sudah.BACA && sudah.DI_TITIK_KUMPUL) && (
+            <div className="urut urut-bilah" style={{ order: 99 }}>
+              <div className="bilah-aksi">
+                {galat && <p className="galat" role="alert">{galat}</p>}
+                {!sudah.BACA ? (
+                  <TombolBesar ikon={<Ikon nama="centang" ukuran={22} />} disabled={status === "luring"} onClick={() => tekan("BACA")}>Saya sudah baca</TombolBesar>
+                ) : (
+                  <TombolBesar ikon={<Ikon nama="pin" />} disabled={status === "luring"} onClick={() => tekan("DI_TITIK_KUMPUL")}>Saya sudah di titik kumpul</TombolBesar>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div className="urut panduan-desktop" style={{ order: 6 }}>
+            <Link className="tombol kedua" href={`/w/${kodeDusun}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>
+            <PanduanTigaLangkah peran="warga" otomatis={!kabar} />
+            <Link className="tautan-kecil hp-saja" href="/mulai?pilih=1" style={{ justifyContent: "center" }}>Ganti dusun</Link>
           </div>
-        )}
+        </aside>
       </main>
     </>
   );

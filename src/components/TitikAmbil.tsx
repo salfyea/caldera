@@ -14,7 +14,7 @@ const STATUS_DISTRIBUSI = {
 export function TitikAmbil({ titik }: { titik: Warga["titikAmbil"] }) {
   return (
     <section className="tumpuk" aria-labelledby="judul-ambil">
-      <h2 id="judul-ambil">Titik Ambil dan Jadwal</h2>
+      <h2 id="judul-ambil" className="judul-kolom">Titik ambil dan jadwal</h2>
       {titik.length === 0 ? (
         <Sapa pose="bantuan">Belum ada titik ambil yang dikonfirmasi petugas desa.</Sapa>
       ) : (

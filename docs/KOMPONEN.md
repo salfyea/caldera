@@ -15,9 +15,12 @@ Runtime (dicek dari metadata paket npm, 12 Des 2026; verifikasi ulang di T-36).
 | nodemailer | 10.x | npm `nodemailer` | MIT-0 |
 | web-push | 4.x | npm `web-push` | MPL-2.0 |
 | SQLite (via Prisma, di laptop) | - | sqlite.org | Domain publik |
+| motion | 12.x | npm `motion` | MIT |
+| Sileo (notifikasi singkat) | 0.1.6 | npm `sileo` | MIT |
+| matter-js (fisika Folder Float) | 0.20.x | npm `matter-js` | MIT |
 | PostgreSQL (demo daring) | - | postgresql.org | PostgreSQL License |
 
-Dev: TypeScript (Apache-2.0), Prisma CLI (Apache-2.0), tsx (MIT), Vitest (MIT).
+Dev: TypeScript (Apache-2.0), Prisma CLI (Apache-2.0), tsx (MIT), Vitest (MIT), @types/matter-js (MIT).
 
 Aset yang ikut dalam repo (ditambahkan 12 Des 2026):
 
@@ -25,6 +28,7 @@ Aset yang ikut dalam repo (ditambahkan 12 Des 2026):
 |---|---|---|---|
 | Plus Jakarta Sans, JetBrains Mono | `public/fonts/` | Google Fonts | SIL OFL 1.1 (`public/fonts/LISENSI.txt`) |
 | Three.js 0.187 (`@types/three` untuk pengembangan) | `src/components/Dunia3D.tsx` | npm `three` | MIT |
+| React Bits: Status Mark, Rubber Segment, Lattice Loader, Fuse Button, Folder Float, Call Chip, Bell Toggle, Gooey Nav, Letter Glitch | `src/components/rb/` (kode disalin dan disesuaikan: ikon Hugeicons diganti `Ikon`, teks Indonesia, warna token) | reactbits.dev (registry `reactbits.dev/r/*-TS-CSS.json`, 13 Des 2026) | **MIT + Commons Clause**: boleh dipakai di aplikasi, tidak boleh menjual atau menyebarkan ulang komponennya sendiri. **Bukan lisensi OSI.** Perlu keputusan tim apakah sesuai aturan "semua open source" (AGENTS.md B2, B8 no. 6) |
 | Maskot Kenti, logo, dan ikon garis | `public/kenti/`, `src/components/Ikon.tsx` | Buatan untuk CALDERA (kanvas desain tim, dibantu AI; lihat `docs/AI.md`) | Milik tim CALDERA |
 
 Sumber data dan alat eksternal:

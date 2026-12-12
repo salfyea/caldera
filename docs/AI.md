@@ -7,3 +7,5 @@ Codex (OpenAI) dipakai 12 Des 2026 untuk meninjau dan memperbaiki klien MAGMA, a
 Claude Code dipakai 12 Des 2026 untuk menerapkan desain "Kertas Kawung" ke antarmuka (CSS, komponen, ikon). Kanvas desain acuannya juga dibuat dengan bantuan Claude. 13 Des 2026: diganti desain "Tanda Sampai" (`docs/DESAIN.md`), halaman perkenalan, dan halaman `/desain`.
 
 Paket analisis 05F (peta usulan titik bantuan) dari anggota tim diintegrasikan ke aplikasi dengan Claude Code pada 13 Des 2026.
+
+13 Des 2026 (pagi): Claude Code dipakai untuk audit UI (skill "unslop"), menambah komponen React Bits dan notifikasi Sileo, tirai pembuka dengan Kenti, bingkai HP di halaman perkenalan, dan interaksi di diorama Three.js (tanda kembali ke posko, sorot dan klik dusun). Tidak ada kredensial atau isi `.env` yang dibaca.

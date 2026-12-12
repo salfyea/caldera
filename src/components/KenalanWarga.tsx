@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Kenti } from "@/components/Merek";
 import { TombolBesar } from "@/components/TombolBesar";
-import { aktifkanPush } from "@/lib/pushKlien";
+import { SaklarNotifikasi } from "@/components/SaklarNotifikasi";
 
 type AcaraPasang = Event & { prompt: () => Promise<void> };
 
@@ -14,7 +14,6 @@ export function KenalanWarga({ kodeDusun, selesai }: { kodeDusun: string; selesa
   const [terpasang, setTerpasang] = useState(false);
   const [iphone, setIphone] = useState(false);
   const [aktif, setAktif] = useState(false);
-  const [pesan, setPesan] = useState("");
 
   useEffect(() => {
     setTerpasang(window.matchMedia("(display-mode: standalone)").matches);
@@ -32,18 +31,9 @@ export function KenalanWarga({ kodeDusun, selesai }: { kodeDusun: string; selesa
     };
   }, []);
 
-  async function nyalakan() {
-    try {
-      await aktifkanPush(`/api/warga/${encodeURIComponent(kodeDusun)}/push`);
-      setAktif(true);
-      setPesan("Notifikasi aktif di HP ini.");
-    } catch (e) {
-      setPesan(e instanceof Error ? e.message : "Notifikasi gagal dinyalakan.");
-    }
-  }
-
   return (
-    <main className="halaman tengah" style={{ paddingTop: 32 }}>
+    <main className="halaman tengah kenalan" style={{ paddingTop: 32 }}>
+      <div key={langkah} className="kenalan-langkah">
       <p className="kecil" role="status">Langkah {langkah} dari 3</p>
 
       {langkah === 1 && (
@@ -80,11 +70,11 @@ export function KenalanWarga({ kodeDusun, selesai }: { kodeDusun: string; selesa
           <h1>Nyalakan notifikasi</h1>
           <p className="kartu">HP Anda akan berbunyi saat ada kabar baru. Yang disimpan hanya alamat notifikasi HP ini, tanpa nama.</p>
           <p className="kartu">Notifikasi butuh internet. Tetap perhatikan sirene, kentongan, dan arahan petugas.</p>
-          {pesan && <p className="kartu" role="status">{pesan}</p>}
-          {!aktif && <TombolBesar onClick={() => void nyalakan()}>Nyalakan notifikasi</TombolBesar>}
+          <SaklarNotifikasi pushEndpoint={`/api/warga/${encodeURIComponent(kodeDusun)}/push`} saatAktif={() => setAktif(true)} />
           <TombolBesar varian={aktif ? "utama" : "kedua"} onClick={selesai}>{aktif ? "Lihat kabar dusun" : "Nanti saja, lihat kabar"}</TombolBesar>
         </>
       )}
+      </div>
     </main>
   );
 }

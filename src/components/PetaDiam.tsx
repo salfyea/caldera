@@ -19,6 +19,8 @@ export function PetaDiam({ data, tinggi = 520 }: { data: Peta | null; tinggi?: n
   const lapis = useRef<import("leaflet").LayerGroup | null>(null);
   const [siap, setSiap] = useState(false);
   const pas = useRef("");
+  // Status sebelumnya per dusun: penanda yang baru menjawab berdenyut sekali ("tanda masuk").
+  const lalu = useRef<Map<string, string> | null>(null);
 
   useEffect(() => {
     let hidup = true;
@@ -46,12 +48,16 @@ export function PetaDiam({ data, tinggi = 520 }: { data: Peta | null; tinggi?: n
       if (!peta.current || !lapis.current || !data) return;
       lapis.current.clearLayers();
       const pts: [number, number][] = [];
+      const sebelum = lalu.current;
+      lalu.current = new Map(data.features.map((f) => [f.properties.kode, f.properties.status]));
       for (const f of data.features) {
         const [lng, lat] = f.geometry.coordinates;
         const t = TAMPIL_STATUS[f.properties.status];
         pts.push([lat, lng]);
         const nama = aman(namaPendek(f.properties.nama));
-        const html = `<div class="pin"><b class="${f.properties.status === "DIAM" ? "diam" : ""}" style="background:${t.gradasi};color:${t.warna}">${t.ikon}</b><small>${nama}</small></div>`;
+        const s = f.properties.status;
+        const masuk = !!sebelum && sebelum.get(f.properties.kode) !== s && (s === "DITERIMA" || s === "DIUMUMKAN");
+        const html = `<div class="pin"><b class="${s === "DIAM" ? "diam" : ""}${masuk ? " masuk" : ""}" style="background:${t.gradasi};color:${t.warna};--c:${t.latar}">${t.ikon}</b><small>${nama}</small></div>`;
         L.marker([lat, lng], { title: `${f.properties.nama}: ${t.label}`, icon: L.divIcon({ className: "", iconSize: [0, 0], html }) })
           .bindPopup(`<strong>${aman(f.properties.nama)}</strong><br>${t.label}<br>${aman(teksZonaKrb(f.properties.labelKrb))}`)
           .addTo(lapis.current);

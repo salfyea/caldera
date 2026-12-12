@@ -1,10 +1,11 @@
 "use client";
 
 import { Sapa } from "@/components/Sapa";
+import { LayarMemuat } from "@/components/PemuatKenti";
+import { SaklarNotifikasi } from "@/components/SaklarNotifikasi";
 import { useCallback, useEffect, useState } from "react";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { TombolBesar } from "@/components/TombolBesar";
-import { aktifkanPush } from "@/lib/pushKlien";
 import { jamWib } from "@/lib/waktu";
 
 type Item = {
@@ -23,7 +24,6 @@ type Props = {
 
 export function KotakNotifikasi({ endpoint, pushEndpoint, bacaSaja = false }: Props) {
   const [items, setItems] = useState<Item[]>([]);
-  const [pesan, setPesan] = useState("");
   const [galat, setGalat] = useState("");
   const [memuat, setMemuat] = useState(true);
 
@@ -46,15 +46,6 @@ export function KotakNotifikasi({ endpoint, pushEndpoint, bacaSaja = false }: Pr
     const id = setInterval(() => void muat(), 30_000);
     return () => clearInterval(id);
   }, [muat]);
-
-  async function aktifkan() {
-    try {
-      await aktifkanPush(pushEndpoint);
-      setPesan("Notifikasi HP aktif. Periksa juga izin notifikasi di pengaturan HP.");
-    } catch (e) {
-      setPesan(e instanceof Error ? e.message : "Gagal mengaktifkan notifikasi HP.");
-    }
-  }
 
   async function tandaiDibaca(id: string) {
     try {
@@ -89,12 +80,11 @@ export function KotakNotifikasi({ endpoint, pushEndpoint, bacaSaja = false }: Pr
       <div className="kartu tumpuk">
         <h2 style={{ margin: 0, fontSize: 20 }}>Kabar di HP ini</h2>
         <p className="kecil" style={{ margin: 0 }}>Izinkan notifikasi agar kabar baru dapat muncul tanpa membuka halaman ini.</p>
-        <TombolBesar varian="kedua" onClick={aktifkan}>Aktifkan notifikasi HP</TombolBesar>
-        {pesan && <p className="kartu" role="status" style={{ margin: 0 }}>{pesan}</p>}
+        <SaklarNotifikasi pushEndpoint={pushEndpoint} />
       </div>
 
       {galat && <p className="galat" role="alert">{galat}</p>}
-      {memuat && <div role="status"><Sapa pose="menunggu">Memuat kabar…</Sapa></div>}
+      {memuat && <LayarMemuat teks="Memuat kabar" ukuran={96} />}
       {!memuat && !galat && items.length === 0 && <Sapa pose="tidur">Belum ada kabar baru.</Sapa>}
 
       {items.slice(0, 1).map((n) => kartu(n))}
