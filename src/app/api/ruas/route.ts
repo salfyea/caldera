@@ -18,7 +18,7 @@ export const POST = api(async (req) => {
   if (w.getTime() > Date.now() + 60_000) throw new GalatServer("VALIDASI", "waktu tidak boleh di masa depan", "waktu");
   const ruas = muatGeo().features.find((f) => f.id === b.ruasId);
   if (!ruas) throw new GalatServer("TIDAK_ADA", "Ruas tidak ada", "ruasId");
-  const data = { status: b.status, sumber: b.sumber, waktu: w, pengisiId: s.id, geom: ruas.geometry as object };
+  const data = { status: b.status, sumber: b.sumber, waktu: w, pengisiId: s.id, geom: ruas.geometry as object, catatan: b.catatan ?? null };
   await db.ruasJalan.upsert({ where: { id: b.ruasId }, create: { id: b.ruasId, ...data }, update: data });
   await catatAudit({ siapa: s.id, tindakan: `RUAS_${b.status}`, objek: `${b.ruasId} sumber=${b.sumber}`.slice(0, 190) });
   return ok({ ok: true });
@@ -34,7 +34,7 @@ export const GET = api(async (req) => {
     features: tersimpan.map((r) => ({
       type: "Feature",
       geometry: r.geom,
-      properties: { id: r.id, status: r.status, sumber: r.sumber, waktu: r.waktu.toISOString(), pengisi: akun.find((a) => a.id === r.pengisiId)?.nama ?? "-", simulasi: true },
+      properties: { id: r.id, status: r.status, sumber: r.sumber, waktu: r.waktu.toISOString(), catatan: r.catatan, pengisi: akun.find((a) => a.id === r.pengisiId)?.nama ?? "-", simulasi: true },
     })),
     semuaRuas: semua.features.map((f) => ({ type: "Feature", id: f.id, geometry: f.geometry, properties: { nama: f.properties?.nama ?? f.id } })),
   });

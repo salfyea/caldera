@@ -192,6 +192,7 @@ model RuasJalan {
   waktu     DateTime
   pengisiId String
   geom      Json
+  catatan   String?
 }
 
 // jumlahPaket = total semua kategori. Kategori hanya label, bukan inventaris.

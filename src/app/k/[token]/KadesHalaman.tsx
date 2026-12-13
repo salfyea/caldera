@@ -8,6 +8,7 @@ import { Kenti, Kepala } from "@/components/Merek";
 import { KartuBantuanTiba } from "@/components/KartuBantuanTiba";
 import { KartuStatusSaya } from "@/components/KartuStatusSaya";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
+import { LatihanKades } from "@/components/LatihanKades";
 import { LayarStatus, PenandaLuring } from "@/components/StatusMuat";
 import { PanduanTigaLangkah } from "@/components/PanduanTigaLangkah";
 import { TombolBagikanWa } from "@/components/TombolBagikanWa";
@@ -47,6 +48,7 @@ export function KadesHalaman({ token }: { token: string }) {
       <main className="halaman-peran">
         <div className="kolom-utama">
           {disimpanPukul && <div className="urut" style={{ order: 0 }}><PenandaLuring waktu={disimpanPukul} /></div>}
+          <LatihanKades token={token} />
           {!k ? (
             <section className="urut tengah" style={{ order: 2, paddingTop: 16 }}>
               <Kenti pose="tidur" ukuran={170} alt="Kenti, maskot CALDERA, sedang tidur" />

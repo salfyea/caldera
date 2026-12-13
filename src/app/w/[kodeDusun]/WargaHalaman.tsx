@@ -160,6 +160,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
 
           <div className="urut panduan-desktop" style={{ order: 6 }}>
             <Link className="tombol kedua" href={`/w/${kodeDusun}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>
+            <a className="tombol kedua" href="/siaga">Siapkan tas siaga dan pelajari langkahnya</a>
             <PanduanTigaLangkah peran="warga" otomatis={!kabar} />
             <Link className="tautan-kecil hp-saja" href="/mulai?pilih=1" style={{ justifyContent: "center" }}>Ganti dusun</Link>
           </div>

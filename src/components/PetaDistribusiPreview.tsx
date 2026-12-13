@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FeatureCollection } from "geojson";
 import "leaflet/dist/leaflet.css";
+import { RincianTitik } from "@/components/RincianTitik";
 import { teksKrbTitik, type KrbTitik } from "@/lib/krb";
 import { tanggalJamWib } from "@/lib/waktu";
 import RubberSegment from "@/components/rb/RubberSegment";
@@ -16,7 +17,7 @@ type Model = { versi: string; label: string; skenario: string; totalPaket: numbe
 const band = (n: unknown) => n === 10 ? "#1d4ed8" : n === 20 ? "#60a5fa" : "#bfdbfe";
 const angka = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
 
-function Peta({ d, showGrid }: { d: Model; showGrid: boolean }) {
+function Peta({ d, showGrid, onPilih }: { d: Model; showGrid: boolean; onPilih: (p: Site) => void }) {
   const el = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let active = true;
@@ -42,16 +43,12 @@ function Peta({ d, showGrid }: { d: Model; showGrid: boolean }) {
       L.geoJSON(d.layer.gangguan, { style: { color: "#292524", weight: 5, dashArray: "6 5" }, interactive: false }).addTo(m);
       for (const p of d.opsi.sites) {
         const icon = L.divIcon({ className: "caldera-preview-drop", html: '<span aria-hidden="true" style="display:grid;place-items:center;width:34px;height:34px;border:2px solid white;border-radius:9px;background:#3D2B1F;color:white;box-shadow:0 0 0 5px #6d28d933;font-size:20px">📦</span>', iconSize: [34,34], iconAnchor: [17,17] });
-        const popup = document.createElement("div");
-        for (const line of [p.name || p.titik_id, `${p.paket} paket direncanakan`, "Usulan lokasi (SIMULASI)", krbLengkap(p.krb), "Kelayakan, kategori bantuan dan jadwal belum diverifikasi."]) {
-          const row = document.createElement("div"); row.textContent = line; popup.append(row);
-        }
-        L.marker([p.poi_lat, p.poi_lng], { icon, title: p.name || p.titik_id }).bindPopup(popup).addTo(m);
+        L.marker([p.poi_lat, p.poi_lng], { icon, title: p.name || p.titik_id }).on("click", () => onPilih(p)).addTo(m);
       }
       if (batas.getBounds().isValid()) m.fitBounds(batas.getBounds(), { padding: [12,12] });
     })().catch(() => { if (active && el.current) el.current.setAttribute("aria-label", "Peta gagal dimuat; gunakan daftar lokasi di bawah."); });
     return () => { active = false; m?.remove(); };
-  }, [d, showGrid]);
+  }, [d, showGrid, onPilih]);
   return <div ref={el} className="peta" style={{ height: 430, width: "100%" }} role="region" aria-label="Peta usulan distribusi bantuan simulasi" />;
 }
 
@@ -62,6 +59,7 @@ export function PetaDistribusiPreview() {
   const [grid, setGrid] = useState(false);
   const [data, setData] = useState<Model | null>(null);
   const [error, setError] = useState("");
+  const [rinci, setRinci] = useState<Site | null>(null);
   useEffect(() => {
     const c = new AbortController();
     setData(null); setError("");
@@ -83,15 +81,16 @@ export function PetaDistribusiPreview() {
     {error ? <p role="alert">{error}</p> : !d ? <p role="status">Memuat preview…</p> : <>
       <p className="kecil">{d.konteks ? `Kejadian terakhir ${d.konteks.kode} (${d.konteks.status}); ${d.konteks.tanggalAsliData ?? "tanggal sumber belum tersedia"}. ${d.konteks.reviewSumber === "REPLAY_PERLU_TINJAU_PETUGAS" ? "Replay perlu peninjauan petugas." : "Sumber perlu verifikasi."}` : "Belum ada kejadian; preview analisis mandiri."} Bukan rencana yang telah disetujui.</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}><strong>{angka(d.opsi.served_weight / d.totalPaket * 100)}% perkiraan kebutuhan terlayani</strong><span>{angka(d.opsi.unserved_weight)} rumah (perkiraan) belum terlayani</span><span>{d.totalPaket} paket gabungan latihan</span></div>
-      <Peta d={d} showGrid={grid} />
+      <Peta d={d} showGrid={grid} onPilih={setRinci} />
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
         {[10,20,30].map(t => <span key={t} style={{ borderBottom: `4px solid ${band(t)}` }}>{t === 10 ? "0–10" : t === 20 ? ">10–20" : ">20–30"} menit</span>)}
         <span>📦 Usulan titik</span><span>Garis hitam putus-putus: gangguan latihan</span>{grid && <span>Grid 100 m: ungu makin pekat = makin banyak bangunan terjangkau; abu gelap = 0%</span>}
       </div>
       <p className="kecil">Waktu perjalanan satu arah menuju fasilitas melalui jaringan jalan, dengan estimasi kemiringan. Bukan radius lingkaran. Grid menunjukkan jangkauan, bukan jumlah bantuan yang benar-benar diterima. Dihitung dengan cara berbeda dari perbandingan opsi di atas, jadi angkanya tidak sama.</p>
-      <ul>{d.opsi.sites.map(p => <li key={p.titik_id}>{p.name || p.titik_id}: {p.paket} paket direncanakan<br /><span className="kecil">{krbLengkap(p.krb)}</span></li>)}</ul>
+      <ul>{d.opsi.sites.map(p => <li key={p.titik_id}><button type="button" className="tautan" onClick={() => setRinci(p)}>{p.name || p.titik_id}: {p.paket} paket direncanakan</button><br /><span className="kecil">{krbLengkap(p.krb)}</span></li>)}</ul>
       <p className="kecil">Zona KRB titik diambil dari MAGMA Indonesia, PVMBG (Geohazard Location Awareness). Zona di titik fasilitas tidak menilai jalan menuju ke sana.</p>
       <p className="kecil">Sumber: © OpenStreetMap contributors (ODbL); Google Open Buildings V3 dan GEM-15 v1.1 (CC BY 4.0; This dataset is produced by Google); BIG. Verifikasi izin redistribusi sebelum publikasi.</p>
     </>}
+    {rinci && <RincianTitik nama={rinci.name || rinci.titik_id} paket={rinci.paket} onTutup={() => setRinci(null)} baris={[["Zona rawan (MAGMA)", krbLengkap(rinci.krb)], ["Belum diverifikasi", "Kelayakan, kategori bantuan, dan jadwal"]]} />}
   </section>;
 }

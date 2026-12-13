@@ -1,5 +1,6 @@
 "use client";
 
+import { ImporCsv } from "@/components/ImporCsv";
 import { Sapa } from "@/components/Sapa";
 import { useState } from "react";
 import { Dasbor } from "@/components/Dasbor";
@@ -58,6 +59,7 @@ export default function Page() {
           })}
         </div>
         {d.galat && <p className="galat">{d.galat.pesan}</p>}
+        <ImporCsv />
       </section>
       <section className="tumpuk" aria-labelledby="bantuan">
         <h2 id="bantuan">Bantuan menunggu konfirmasi</h2>
