@@ -149,6 +149,7 @@ html:has(.b-akar) { scroll-behavior: smooth; }
 .b-kaki-bawah { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
 .b-kaki-merek { display: grid; gap: 8px; align-content: start; color: var(--kopi); }
 .b-kaki-merek p { margin: 0; max-width: 32ch; }
+.b-kaki-lomba { display: grid; gap: 2px; margin-top: 4px; padding-inline-start: 12px; border-inline-start: 2px solid var(--garis-kuat); }
 .b-kaki-kolom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .b-kaki-kolom div { display: grid; gap: 8px; align-content: start; font-size: 14px; }
 .b-kaki-kolom strong { font-weight: 600; }
