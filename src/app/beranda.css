@@ -99,7 +99,19 @@ html:has(.b-akar) { scroll-behavior: smooth; }
 .hp-tombol-grup .tombol { min-height: 48px; font-size: 14px; padding: 0 12px; }
 
 /* Peran */
-.b-peran { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.b-radar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); border: 1px solid var(--garis); border-radius: 28px; overflow: hidden; background: var(--permukaan); }
+.b-radar-cerita, .b-radar-demo { padding: clamp(24px, 5vw, 56px); display: grid; align-content: center; justify-items: start; gap: 16px; }
+.b-radar-cerita p, .b-radar-hasil { margin: 0; }
+.b-radar-cerita ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 10px; }
+.b-radar-demo { background: #261a14; color: #fff2df; justify-items: center; text-align: center; }
+.b-radar-demo .label { color: #f1cca0; }
+.b-radar-lingkar { position: relative; width: min(100%, 256px); aspect-ratio: 1; border-radius: 50%; border: 1px solid #9c7758; background: repeating-radial-gradient(circle, transparent 0 19%, #9c7758 19.5% 20%, transparent 20.5% 25%); }
+.b-radar-posisi, .b-radar-temuan { position: absolute; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); }
+.b-radar-posisi { top: 50%; left: 50%; background: #e1b385; }
+.b-radar-warga { top: 28%; left: 66%; background: #ea92be; }
+.b-radar-tim { top: 66%; left: 30%; background: #fff2df; }
+.b-radar-hasil { min-height: 3em; }
+.b-peran { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .b-peran-kartu { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 20px; border: 1px solid var(--garis); background: var(--permukaan); transition: border-color .15s ease; }
 .b-peran-kartu:hover { border-color: var(--garis-kuat); }
 .b-peran-atas { display: flex; align-items: center; gap: 12px; }
@@ -145,7 +157,7 @@ html:has(.b-akar) { scroll-behavior: smooth; }
 .b-kaki-catatan { margin: 0; padding-top: 16px; border-top: 1px solid var(--garis); }
 
 @media (max-width: 860px) {
-  .b-peran { grid-template-columns: minmax(0, 1fr); }
+  .b-peran, .b-radar { grid-template-columns: minmax(0, 1fr); }
   .b-coba { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .b-papan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .b-barisan img { width: 56px; height: 56px; }

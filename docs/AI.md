@@ -4,6 +4,8 @@ Claude (Anthropic) dipakai lewat Claude Code untuk menulis kode, tes, dan dokume
 
 Codex (OpenAI) dipakai 12 Des 2026 untuk meninjau dan memperbaiki klien MAGMA, alur SMS/eskalasi, log audit, serta tes dengan respons fiktif. Dokumentasi internal proyek dibaca; kredensial, isi `.env`, dan respons asli API tidak dibaca atau diberikan ke asisten.
 
+Codex juga dipakai 13 Des 2026 untuk meninjau navigasi dasbor, merapikan halaman catat bantuan, dan membuat peragaan radar Bluetooth dengan data contoh di beranda.
+
 Claude Code dipakai 12 Des 2026 untuk menerapkan desain "Kertas Kawung" ke antarmuka (CSS, komponen, ikon). Kanvas desain acuannya juga dibuat dengan bantuan Claude. 13 Des 2026: diganti desain "Tanda Sampai" (`docs/DESAIN.md`), halaman perkenalan, dan halaman `/desain`.
 
 Paket analisis 05F (peta usulan titik bantuan) dari anggota tim diintegrasikan ke aplikasi dengan Claude Code pada 13 Des 2026.

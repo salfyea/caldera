@@ -2,11 +2,10 @@
 
 import StatusMark from "@/components/rb/StatusMark";
 import { beritahu } from "@/lib/beritahu";
-import { useData } from "@/lib/useData";
-import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Dasbor } from "@/components/Dasbor";
 import { Ikon } from "@/components/Ikon";
-import { Kenti, Kepala } from "@/components/Merek";
+import { Kenti } from "@/components/Merek";
 import { PetaLeaflet } from "@/components/PetaLeaflet";
 import { PilihKategoriBantuan, totalPaket, type IsiBantuan } from "@/components/PilihKategoriBantuan";
 import { TombolBesar } from "@/components/TombolBesar";
@@ -21,7 +20,6 @@ const PUSAT = { lat: -8.175, lng: 113.025 };
  * Daftar dusun dari /api/dusun.
  */
 export function DroppingHalaman() {
-  const { data: saya } = useData<{ peran: string }>("/api/auth/saya");
   const [lokasi, setLokasi] = useState<Lokasi | null>(null);
   const [isi, setIsi] = useState<IsiBantuan>({});
   const [dusun, setDusun] = useState("");
@@ -98,67 +96,53 @@ export function DroppingHalaman() {
     }
   }
 
-  // Relawan hanya punya halaman ini; peran lain perlu jalan pulang ke dasbornya.
-  const kembali = saya?.peran === "R3" ? <Link className="tautan-kecil" href="/desa">← Dasbor desa</Link>
-    : saya?.peran === "R2" ? <Link className="tautan-kecil" href="/bpbd">← Peta Diam</Link> : null;
-
-  if (hasil) {
-    return (
-      <>
-        <Kepala atas="Bantuan" judul="Tersimpan" />
-        <main className="halaman tengah">
+  return (
+    <Dasbor judul="Catat bantuan">
+      {hasil ? (
+        <section className="tengah bantuan-tersimpan">
           <Kenti pose="bantuan" ukuran={180} className="naik-anim" />
           <p className="kartu baris-ikon" role="status"><StatusMark status="done" size={28} strokeWidth={2.4} /><span>Bantuan {hasil.total} paket sudah dicatat. Petugas desa akan mengonfirmasi saat bantuan tiba.</span></p>
           <TombolBesar onClick={() => { setHasil(null); setIsi({}); setLokasi(null); }}>Catat bantuan lain</TombolBesar>
-          {kembali}
-        </main>
-      </>
-    );
-  }
-
-  return (
-    <>
-      <Kepala lebar atas="Bantuan" judul="Catat bantuan" kanan={<Kenti pose="bantuan" ukuran={72} />} />
-      <main className="halaman-peran">
-        <div className="kolom-utama">
-        <div className="urut">
-        {kembali}
-        <p className="kecil" style={{ margin: 0 }}>Tidak perlu nama warga. Hanya lokasi, jenis, dan jumlah paket.</p>
-        </div>
-
-        <section className="urut kartu">
-          <strong>1. Lokasi</strong>
-          <TombolBesar onClick={ambilGps} ikon={<Ikon nama="pin" />}>Ambil lokasi saya</TombolBesar>
-          {lokasi?.sumber === "GPS" && <p role="status" style={{ margin: 0 }}>Lokasi diambil (akurasi ±{lokasi.akurasi} m)</p>}
-          <p className="kecil" style={{ margin: 0 }}>Atau ketuk peta untuk menandai titiknya.</p>
-          <PetaLeaflet pusat={PUSAT} titik={lokasi} onPilih={(t) => setLokasi({ ...t, sumber: "PETA" })} tinggi={320} />
-          {lokasi?.sumber === "PETA" && <p role="status" style={{ margin: 0 }}>Titik dipilih di peta</p>}
         </section>
-        </div>
+      ) : (
+        <div className="halaman-peran bantuan-dasbor">
+          <div className="kolom-utama">
+            <p className="kecil" style={{ margin: 0 }}>Catat lokasi, jenis, dan jumlah paket.</p>
 
-        <div className="kolom-samping">
-        <section className="urut">
-          <strong>2. Isi bantuan</strong>
-          <PilihKategoriBantuan nilai={isi} onUbah={setIsi} />
-        </section>
+            <section className="urut kartu">
+              <strong>1. Lokasi</strong>
+              <TombolBesar onClick={ambilGps} ikon={<Ikon nama="pin" />}>Ambil lokasi saya</TombolBesar>
+              {lokasi?.sumber === "GPS" && <p role="status" style={{ margin: 0 }}>Lokasi diambil (akurasi ±{lokasi.akurasi} m)</p>}
+              <p className="kecil" style={{ margin: 0 }}>Atau ketuk peta untuk menandai titiknya.</p>
+              <PetaLeaflet pusat={PUSAT} titik={lokasi} onPilih={(t) => setLokasi({ ...t, sumber: "PETA" })} tinggi={320} />
+              {lokasi?.sumber === "PETA" && <p role="status" style={{ margin: 0 }}>Titik dipilih di peta</p>}
+            </section>
+          </div>
 
-        <section className="urut kartu">
-          <label htmlFor="dusun"><strong>3. Dusun tujuan</strong></label>
-          <select id="dusun" value={dusun} onChange={(e) => setDusun(e.target.value)} className="isian">
-            <option value="">Pilih dusun</option>
-            {daftar.map((d) => (
-              <option key={d.kode} value={d.kode}>{d.nama}</option>
-            ))}
-          </select>
-        </section>
+          <div className="kolom-samping">
+            <section className="urut">
+              <strong>2. Isi bantuan</strong>
+              <PilihKategoriBantuan nilai={isi} onUbah={setIsi} />
+            </section>
 
-        <div className="urut urut-bilah">
-        {galat && <p className="galat" role="alert">{galat}</p>}
-        <TombolBesar onClick={simpan} disabled={sedang} ikon={<Ikon nama="centang" ukuran={24} />}>{sedang ? "Menyimpan…" : "Simpan bantuan"}</TombolBesar>
+            <section className="urut kartu">
+              <label htmlFor="dusun"><strong>3. Dusun tujuan</strong></label>
+              <select id="dusun" value={dusun} onChange={(e) => setDusun(e.target.value)} className="isian">
+                <option value="">Pilih dusun</option>
+                {daftar.map((d) => (
+                  <option key={d.kode} value={d.kode}>{d.nama}</option>
+                ))}
+              </select>
+            </section>
+
+            <div className="urut urut-bilah">
+              {galat && <p className="galat" role="alert">{galat}</p>}
+              <TombolBesar onClick={simpan} disabled={sedang} ikon={<Ikon nama="centang" ukuran={24} />}>{sedang ? "Menyimpan…" : "Simpan bantuan"}</TombolBesar>
+            </div>
+            {PAKAI_MOCK && <p className="kecil">Mode contoh: data tidak dikirim ke server.</p>}
+          </div>
         </div>
-        {PAKAI_MOCK && <p className="kecil">Mode contoh: data tidak dikirim ke server.</p>}
-        </div>
-      </main>
-    </>
+      )}
+    </Dasbor>
   );
 }
