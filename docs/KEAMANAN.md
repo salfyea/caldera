@@ -37,5 +37,5 @@ Halaman `/admin`, `/bpbd`, `/desa`, `/relawan` dijaga `src/middleware.ts` (tanpa
 - Sandi: Argon2id. Sesi: cookie httpOnly, sameSite=lax, secure di produksi, 8 jam, ditandatangani HMAC (`SESSION_SECRET`).
 - Token undangan: 32 byte acak, hanya sha256 di DB, dibandingkan konstan-waktu.
 - Token MAGMA: AES-256-GCM di DB (`TOKEN_ENC_KEY`), tidak pernah dicetak. Klien MAGMA hanya di server (`server-only`).
-- Nomor HP di log disamarkan. Warga: tanpa akun, nama, nomor, atau lokasi.
+- Nomor HP di log disamarkan. Akun warga (untuk absen) menyimpan nama panggilan, nomor HP, dan dusun atas persetujuan; PIN disimpan sebagai hash argon2; warga bisa menghapus akunnya. Lokasi tidak disimpan. Nomor hanya dilihat kepala dusun dan BPBD, dan disamarkan selama masuk demo aktif. Nomor belum diverifikasi dengan OTP.
 - Batas laju di memori (satu proses). Kalau web dijalankan multi-proses, pindahkan ke penyimpanan bersama.

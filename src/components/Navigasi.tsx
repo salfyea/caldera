@@ -12,11 +12,12 @@ const BANTUAN: Menu = ["/relawan/dropping", "Catat bantuan", "kotak"];
 const PETA: Menu = ["/bpbd", "Peta Diam", "peta"];
 const DESA: Menu = ["/desa", "Dasbor desa", "rumah"];
 const KABAR: Menu = ["/notifikasi", "Notifikasi", "lonceng"];
+const ABSEN: Menu = ["/bpbd/absen", "Absen warga", "orang"];
 const LATIHAN: Menu = ["/bpbd/latihan", "Latihan", "jam"];
 const PASCA: Menu[] = [["/bpbd/ruas", "Ruas jalan", "jalan"], ["/bpbd/opsi", "Titik bantuan", "pin"]];
 const MENU: Record<string, [grup: string, isi: Menu[]][]> = {
-  R1: [["Sistem", [["/admin", "Admin", "roda"], ["/admin/pengiriman", "Pengiriman", "kirim"]]], ["Saat kejadian", [PETA]], ["Persiapan", [LATIHAN, DESA, KABAR]]],
-  R2: [["Saat kejadian", [PETA]], ["Persiapan", [LATIHAN]], ["Pasca-bencana", PASCA], ["Lainnya", [KABAR]]],
+  R1: [["Sistem", [["/admin", "Admin", "roda"], ["/admin/pengiriman", "Pengiriman", "kirim"]]], ["Saat kejadian", [PETA, ABSEN]], ["Persiapan", [LATIHAN, DESA, KABAR]]],
+  R2: [["Saat kejadian", [PETA, ABSEN]], ["Persiapan", [LATIHAN]], ["Pasca-bencana", PASCA], ["Lainnya", [KABAR]]],
   R3: [["Persiapan", [DESA]], ["Pasca-bencana", [BANTUAN]], ["Lainnya", [KABAR]]],
   R6: [["Pasca-bencana", [BANTUAN]], ["Lainnya", [KABAR]]],
 };

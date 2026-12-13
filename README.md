@@ -67,6 +67,10 @@ Variabel lain dijelaskan di [.env.example](.env.example). Kredensial MAGMA hanya
 3. Masuk sebagai **Kepala dusun**, tekan **Saya sudah terima**, lalu **Sudah saya umumkan**.
 4. Kembali ke Peta Diam: dusun itu berubah warna. Dusun yang diam naik eskalasi.
 
+## Absen warga
+
+Warga daftar dengan nomor HP dan PIN (teks resmi tetap bisa dibaca tanpa daftar). Kepala dusun, petugas desa, dan BPBD melihat siapa yang belum melapor. Nomor belum diverifikasi OTP; selama masuk demo aktif nomor disamarkan; warga bisa menghapus akunnya.
+
 ## Isi peta
 
 - **Kawasan Rawan Bencana** gunung api (geoportal Kabupaten Malang, cadangan BIG), dengan teks zonanya apa adanya.

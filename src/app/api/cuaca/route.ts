@@ -5,7 +5,7 @@ import { rateLimit } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
 
-const KUNCI = "bmkg/cuaca";
+const KUNCI = "bmkg/cuaca-v2";
 const SEGAR_DETIK = 20 * 60;
 type Isi = { prakiraan: Jam[]; peringatan: Peringatan[] | null };
 

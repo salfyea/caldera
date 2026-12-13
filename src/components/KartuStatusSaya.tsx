@@ -23,11 +23,11 @@ export function KartuStatusSaya({ status, masuk, kode }: { status: TandaSaya; ma
           <span className="kecil">{status === "BELUM" ? <>Masuk {jamWib(masuk)} · Kode <span className="kode">{kode}</span></> : t.teks}</span>
         </div>
       </div>
-      {/* Status Mark (React Bits): langkah berikutnya berputar, yang selesai dicentang. Biru = status tanda terima. */}
+      {/* Status Mark (React Bits): langkah berikutnya berputar, yang selesai dicentang. Warna = status tanda terima. */}
       <ol className="jejak-tanda" aria-label="Jejak tanda terima">
         <li><StatusMark status="done" size={22} strokeWidth={2.2} label="Kabar masuk" fontSize={15} strike={false} /></li>
         <li><StatusMark status={terima ? "done" : "running"} size={22} strokeWidth={2.2} label="Sudah terima" fontSize={15} strike={false} doneColor="#2f6fd0" /></li>
-        <li><StatusMark status={umum ? "done" : terima ? "running" : "pending"} size={22} strokeWidth={2.2} label="Sudah diumumkan" fontSize={15} strike={false} doneColor="#1e3a8a" /></li>
+        <li><StatusMark status={umum ? "done" : terima ? "running" : "pending"} size={22} strokeWidth={2.2} label="Sudah diumumkan" fontSize={15} strike={false} doneColor="#3d2b1f" /></li>
       </ol>
     </section>
   );

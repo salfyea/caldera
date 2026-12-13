@@ -16,7 +16,7 @@ type Model = { versi: string; label: string; skenario: string; totalPaket: numbe
   opsi: { option: string; served_weight: number; unserved_weight: number; reachable_weight: number; sites: Site[] };
   konteks: { kode: string; status: string; tanggalAsliData: string | null; reviewSumber: string } | null;
   layer: { batas: FeatureCollection; jalan: FeatureCollection; jangkauan: FeatureCollection; grid: FeatureCollection; gangguan: FeatureCollection } };
-const band = (n: unknown) => n === 10 ? "#1d4ed8" : n === 20 ? "#60a5fa" : "#bfdbfe";
+const band = (n: unknown) => n === 10 ? "#5a3318" : n === 20 ? "#b0713f" : "#e3b887";
 const angka = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
 
 function Peta({ d, showGrid, onPilih }: { d: Model; showGrid: boolean; onPilih: (p: Site) => void }) {
@@ -29,11 +29,11 @@ function Peta({ d, showGrid, onPilih }: { d: Model; showGrid: boolean; onPilih: 
       if (!active || !el.current) return;
       m = L.map(el.current).setView([-8.185, 113.035], 13);
       void pasangLapisan(L, m);
-      L.geoJSON(d.layer.jalan, { style: { color: "#9ca3af", weight: 1, opacity: 0.6 }, interactive: false }).addTo(m);
+      L.geoJSON(d.layer.jalan, { style: { color: "#a8a096", weight: 1, opacity: 0.6 }, interactive: false }).addTo(m);
       const batas = L.geoJSON(d.layer.batas, { style: { color: "#3D2B1F", weight: 2, fill: false }, interactive: false }).addTo(m);
       if (showGrid) L.geoJSON(d.layer.grid, { style: (f) => {
         const v = Number(f?.properties?.persen_bangunan_terjangkau ?? 0);
-        return { color: "#64748b", weight: 0.3, fillColor: v === 0 ? "#57534e" : "#6d28d9", fillOpacity: v === 0 ? 0.35 : 0.12 + 0.48 * v / 100 };
+        return { color: "#8c7660", weight: 0.3, fillColor: v === 0 ? "#57534e" : "#8a5a2b", fillOpacity: v === 0 ? 0.35 : 0.12 + 0.48 * v / 100 };
       }, onEachFeature: (f, layer) => {
         const p = document.createElement("p");
         p.textContent = `Bangunan terjangkau: ${f.properties?.bangunan_terjangkau}/${f.properties?.bangunan} (${angka(Number(f.properties?.persen_bangunan_terjangkau))}%)`;
@@ -44,7 +44,7 @@ function Peta({ d, showGrid, onPilih }: { d: Model; showGrid: boolean; onPilih: 
       }).addTo(m);
       L.geoJSON(d.layer.gangguan, { style: { color: "#292524", weight: 5, dashArray: "6 5" }, interactive: false }).addTo(m);
       for (const p of d.opsi.sites) {
-        const icon = L.divIcon({ className: "caldera-preview-drop", html: '<span aria-hidden="true" style="display:grid;place-items:center;width:34px;height:34px;border:2px solid white;border-radius:9px;background:#3D2B1F;color:white;box-shadow:0 0 0 5px #6d28d933;font-size:20px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></span>', iconSize: [34,34], iconAnchor: [17,17] });
+        const icon = L.divIcon({ className: "caldera-preview-drop", html: '<span aria-hidden="true" style="display:grid;place-items:center;width:34px;height:34px;border:2px solid white;border-radius:9px;background:#3D2B1F;color:white;box-shadow:0 0 0 5px #8a664933;font-size:20px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></span>', iconSize: [34,34], iconAnchor: [17,17] });
         L.marker([p.poi_lat, p.poi_lng], { icon, title: p.name || p.titik_id }).on("click", () => onPilih(p)).addTo(m);
       }
       if (batas.getBounds().isValid()) m.fitBounds(batas.getBounds(), { padding: [12,12] });
@@ -86,7 +86,7 @@ export function PetaDistribusiPreview() {
       <Peta d={d} showGrid={grid} onPilih={setRinci} />
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
         {[10,20,30].map(t => <span key={t} style={{ borderBottom: `4px solid ${band(t)}` }}>{t === 10 ? "0–10" : t === 20 ? ">10–20" : ">20–30"} menit</span>)}
-        <span><Ikon nama="kotak" ukuran={16} /> Usulan titik</span><span>Garis hitam putus-putus: gangguan latihan</span>{grid && <span>Grid 100 m: ungu makin pekat = makin banyak bangunan terjangkau; abu gelap = 0%</span>}
+        <span><Ikon nama="kotak" ukuran={16} /> Usulan titik</span><span>Garis hitam putus-putus: gangguan latihan</span>{grid && <span>Grid 100 m: coklat makin pekat = makin banyak bangunan terjangkau; abu gelap = 0%</span>}
       </div>
       <ul className="titik-baris">
         {d.opsi.sites.map((p) => (

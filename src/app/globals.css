@@ -1,5 +1,5 @@
 /* CALDERA "Tanda Sampai" (desain system: docs/DESAIN.md, contoh hidup: /desain).
-   Hangat = merek. Dingin (abu, biru muda, biru tua, ungu) = HANYA status tanda terima.
+   Hangat = merek. Abu, coklat muda, coklat tua, dan plum = status tanda terima. Tidak ada biru.
    Tanpa hijau/kuning/oranye/merah. Font di-host sendiri (lisensi OFL: public/fonts/LISENSI.txt). */
 @font-face { font-family: 'JetBrains Mono'; font-weight: 500 700; font-display: swap; src: url('/fonts/jetbrains-mono-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'JetBrains Mono'; font-weight: 500 700; font-display: swap; src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -10,18 +10,18 @@
   --kertas: #f8f3ea; --kertas-2: #f1eadd; --permukaan: #fffdf9; --pasir: #eaddc8;
   --arang: #241c17; --arang-2: #5f5047; --garis: #e7dccb; --garis-kuat: #8c7660;
   --kopi: #3d2b1f; --kopi-tekan: #1e140d; --tanah: #8a6649; --krem: #fbf1e1;
-  --st-belum: #9ca3af; --st-terima: #60a5fa; --st-umum: #1e3a8a; --st-diam: #7c3aed;
-  --st-diam-lembut: #ede9fe; --st-diam-tua: #5b21b6;
+  --st-belum: #a8a096; --st-terima: #c8955f; --st-umum: #3d2b1f; --st-diam: #8e2a5e;
+  --st-diam-lembut: #f8e6ef; --st-diam-tua: #6d1a49;
   /* Gradasi: semua bidang berwarna memakai salah satu dari ini */
   --g-kopi: linear-gradient(155deg, #644734 0%, #3d2b1f 52%, #28190f 100%);
   --g-tanah: linear-gradient(135deg, #b08563, #76533a);
   --g-pasir: linear-gradient(150deg, #f5ebda, #e3d1b4);
   --g-permukaan: linear-gradient(165deg, #fffefc, #fcf6ec);
   --g-halaman: radial-gradient(46rem 34rem at 108% -8%, rgba(205,170,128,.34), transparent 62%), radial-gradient(40rem 34rem at -12% 108%, rgba(176,132,96,.26), transparent 62%), linear-gradient(180deg, #fbf7f0, #f2e8d8);
-  --g-belum: linear-gradient(150deg, #bcc1ca, #939ba7);
-  --g-terima: linear-gradient(150deg, #8cc0fc, #539cf8);
-  --g-umum: linear-gradient(150deg, #2c4fae, #172e70);
-  --g-diam: linear-gradient(150deg, #8c55f1, #6526d6);
+  --g-belum: linear-gradient(150deg, #d3ccc2, #a8a096);
+  --g-terima: linear-gradient(150deg, #e9c99d, #c8955f);
+  --g-umum: linear-gradient(150deg, #5c3f2b, #2b1b10);
+  --g-diam: linear-gradient(150deg, #a83a72, #752052);
   --f-tampil: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --f-isi: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --f-kode: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -71,7 +71,7 @@ h2 { font-size: 17px; line-height: 1.3; }
 /* Teks resmi: map surat dengan tab */
 .resmi { position: relative; margin-top: 30px; background: var(--g-permukaan); border: 2px solid var(--arang); border-radius: 4px var(--r) var(--r) var(--r); padding: 20px 16px 14px; }
 .resmi-tab { position: absolute; left: -2px; top: -30px; display: flex; align-items: center; gap: 6px; height: 30px; max-width: calc(100% + 4px); padding: 0 12px; background: var(--g-kopi); color: var(--krem); border-radius: 10px 10px 0 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; }
-.resmi-isi { margin: 0; font-size: var(--t-isi-besar); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.resmi-isi { margin: 0; font-size: 16px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .resmi-kaki { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--garis); font-size: 12px; color: var(--arang-2); }
 
 /* Atribusi dan peringatan */
@@ -448,7 +448,7 @@ html.tanpa-tirai .tirai { display: none; }
   .halaman-peran .urut { order: 0 !important; }
   .halaman-peran .bilah-aksi { position: static; margin: 0 !important; padding: 16px; border: 1px solid var(--garis); border-radius: var(--r); box-shadow: var(--bayang); }
   .halaman-peran .urut-bilah { position: static; }
-  .halaman-peran .resmi-isi { font-size: 18px; line-height: 1.65; max-width: 68ch; }
+  .halaman-peran .resmi-isi { font-size: 15px; line-height: 1.6; max-width: 72ch; }
   .halaman-peran .judul-kolom { font-size: 20px; }
   .halaman-peran .panduan-desktop .tombol { width: 100%; }
 }
@@ -543,3 +543,26 @@ html.tanpa-tirai .tirai { display: none; }
 .titik-banding li[data-ini="true"] i { background: var(--kopi); }
 .jendela-data.atas-bawah > div { display: grid; gap: 4px; }
 .jendela-data.atas-bawah dd { text-align: left; }
+
+
+/* Absen warga */
+#daftar-absen { scroll-margin-top: 90px; }
+#daftar-absen label { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
+#daftar-absen input:not([type="checkbox"]), .absen-daftar ~ input, input[type="search"] { min-height: 48px; width: 100%; padding: 0 14px; border: 1px solid var(--garis); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; color: var(--arang); }
+#daftar-absen label.absen-setuju { grid-template-columns: 24px 1fr; align-items: start; gap: 10px; font-weight: 500; font-size: 13px; }
+.absen-setuju input { width: 20px; height: 20px; margin: 2px 0 0; }
+.absen-akun { display: flex; justify-content: space-between; gap: 12px; }
+.absen-angka { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.absen-angka button { display: grid; gap: 2px; padding: 10px 6px; border: 0; border-radius: 14px; background: var(--g-pasir); color: var(--arang); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.absen-angka b { font-size: 26px; }
+.absen-angka button[aria-pressed="true"] { background: var(--kopi); color: #fff; }
+.absen-daftar { display: grid; margin: 0; padding: 0; list-style: none; }
+.absen-daftar li { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--garis); }
+.absen-daftar li > div { display: grid; }
+.absen-ikon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px dashed var(--kopi); color: var(--kopi); }
+.absen-daftar li[data-k="baca"] .absen-ikon { border-style: solid; }
+.absen-daftar li[data-k="tiba"] .absen-ikon { border-style: solid; background: var(--kopi); color: #fff; }
+
+/* Tidak ada biru bawaan peramban atau Leaflet */
+:root { accent-color: var(--kopi); }
+.leaflet-container a { color: var(--kopi); }

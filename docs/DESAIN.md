@@ -31,7 +31,7 @@ Warna padat hanya untuk teks, garis tepi, dan bayangan. Status memakai gradasi d
 ## Mengapa coklat
 
 Hijau, kuning, oranye, dan merah sudah dipakai untuk tingkat aktivitas gunung (Normal, Waspada, Siaga, Awas).
-Aplikasi berwarna hijau bisa terbaca sebagai "aman". Biru dan ungu dipakai untuk status tanda terima.
+Aplikasi berwarna hijau bisa terbaca sebagai "aman". Status tanda terima memakai abu, coklat muda, coklat tua, dan plum (ungu kemerahan), selalu dengan ikon dan label. Antarmuka tidak memakai biru.
 Coklat (tanah, desa, gunung) tidak bersaing dengan keduanya.
 
 ## Logo

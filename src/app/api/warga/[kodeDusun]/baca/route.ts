@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { catatLapor, wargaDariCookie } from "@/lib/absen";
 import { db } from "@/lib/db";
 import { api, bacaJson, GalatServer, ipDari, ok } from "@/lib/http";
 import { rateLimit } from "@/lib/rateLimit";
@@ -6,7 +7,7 @@ import { rateLimit } from "@/lib/rateLimit";
 const Req = z.object({ kejadianId: z.string().max(40), jenis: z.enum(["BACA", "DI_TITIK_KUMPUL"]) });
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Idempoten per (perangkat, kejadian, jenis). Tanpa nama, nomor, atau lokasi. */
+/** Idempoten per (perangkat, kejadian, jenis). Bila warga sudah masuk, tercatat juga di absen. Tanpa lokasi. */
 export const POST = api(async (req, ctx: { params: Promise<{ kodeDusun: string }> }) => {
   rateLimit(`baca:${ipDari(req)}`, 30, 60);
   const { kodeDusun } = await ctx.params;
@@ -20,5 +21,7 @@ export const POST = api(async (req, ctx: { params: Promise<{ kodeDusun: string }
     create: { kejadianId, dusunKode: d.kode, tokenPerangkat: perangkat, jenis },
     update: {},
   });
+  const w = await wargaDariCookie(req);
+  if (w) await catatLapor(w.id, k.id, jenis);
   return ok({ ok: true });
 });

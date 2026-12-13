@@ -6,7 +6,9 @@ export const RSS_PERINGATAN = "https://www.bmkg.go.id/alerts/nowcast/id/rss.xml"
 /** Kecamatan di Lumajang yang berada di sekitar Semeru dan aliran sungainya. */
 const SEKITAR = ["Candipuro", "Pronojiwo", "Pasrujambe", "Pasirian", "Tempeh", "Senduro"];
 
-export type Jam = { jam: string; tanggal: string; cuaca: string; suhu: number; lembap: number };
+export type Jam = { jam: string; tanggal: string; cuaca: string; suhu: number; lembap: number; angin: string; kecepatan: number };
+
+const ARAH: Record<string, string> = { N: "utara", NE: "timur laut", E: "timur", SE: "tenggara", S: "selatan", SW: "barat daya", W: "barat", NW: "barat laut" };
 export type Peringatan = { judul: string; isi: string; sampai: string; kecamatan: string[] };
 
 const parser = new XMLParser({ removeNSPrefix: true, parseTagValue: false, trimValues: true });
@@ -21,7 +23,7 @@ export function bacaPrakiraan(json: unknown, kini = Date.now()): Jam[] {
   return (hari.flat() as Record<string, unknown>[])
     .filter((x) => Date.parse(teks(x.datetime)) > kini - 3 * 3_600_000 && typeof x.weather_desc === "string")
     .slice(0, 4)
-    .map((x) => ({ jam: teks(x.local_datetime).slice(11, 16).replace(":", "."), tanggal: teks(x.local_datetime).slice(0, 10), cuaca: teks(x.weather_desc), suhu: Number(x.t), lembap: Number(x.hu) }));
+    .map((x) => ({ jam: teks(x.local_datetime).slice(11, 16).replace(":", "."), tanggal: teks(x.local_datetime).slice(0, 10), cuaca: teks(x.weather_desc), suhu: Number(x.t), lembap: Number(x.hu), angin: ARAH[teks(x.wd_to)] ?? "", kecepatan: Number(x.ws) || 0 }));
 }
 
 /** Tautan pesan CAP untuk provinsi ini; hanya alamat resmi BMKG yang diterima. */
