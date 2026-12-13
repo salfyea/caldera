@@ -75,6 +75,45 @@ Seluruh data bertoken diakses dari server. Token disimpan terenkripsi, login dib
 
 Setiap PR menjalankan pemeriksaan tipe, tes, dan build. Situs diterbitkan otomatis dari `main`, sedangkan APK dibangun melalui GitHub Actions.
 
+## Kesesuaian dengan kriteria penilaian
+
+| Kriteria | Jawaban CALDERA |
+|---|---|
+| Relevansi dan dampak (25%) | Menutup celah antara kabar resmi yang terbit dan kabar yang benar-benar diterima tiap dusun, termasuk warga tanpa ponsel |
+| Inovasi (20%) | Tanda terima per dusun (Peta Diam), eskalasi menit ke-3 dan ke-6, opsi lokasi posko dari jaringan jalan, dan prototipe pencarian lewat Bluetooth |
+| Pemanfaatan API MAGMA (20%) | Tingkat aktivitas, VEN, VAR, CAP, dan Geohazard Location Awareness, diakses dengan cache dan pembatasan kuota |
+| Fungsi dan kualitas teknis (20%) | Hak akses diperiksa di server, teks resmi tidak dapat diubah, token terenkripsi, serta tes otomatis di setiap PR |
+| Keberlanjutan (15%) | Memanfaatkan ponsel, WhatsApp, dan pengeras suara desa; sumber terbuka sebagai komponen utama; rencana pilot di [docs/PILOT.md](docs/PILOT.md) |
+
+## Arsitektur
+
+```mermaid
+flowchart LR
+  M[MAGMA Indonesia] --> S[Server Next.js]
+  B[BMKG dan peta KRB] --> S
+  S --> D[(PostgreSQL)]
+  S --> P[Petugas BPBD: Peta Diam]
+  S --> K[Kepala dusun]
+  S --> W[Warga: PWA dan Android]
+  K --> W
+```
+
+## Tampilan aplikasi
+
+Seluruh nama dan data pada tangkapan layar bersifat fiktif.
+
+**Warga**
+
+![Tampilan warga](docs/gambar/warga.jpg)
+
+**Petugas BPBD**
+
+![Tampilan BPBD](docs/gambar/bpbd.jpg)
+
+**Petugas desa dan kepala dusun**
+
+![Tampilan desa dan kepala dusun](docs/gambar/desa-kadus.jpg)
+
 ## Instalasi
 
 Diperlukan Node.js 22 atau yang lebih baru.
