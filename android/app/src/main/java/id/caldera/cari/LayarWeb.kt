@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -19,7 +20,7 @@ import android.webkit.WebViewClient
 class LayarWeb(
     private val layar: Activity,
     private val tabAktif: () -> String,
-    private val dusunDibuka: (Int) -> Unit,
+    private val alamatDibuka: (String) -> Unit,
     private val bukaRadar: () -> Unit,
     private val adaKabar: (String) -> Unit,
     private val terjebak: () -> Unit,
@@ -28,6 +29,7 @@ class LayarWeb(
 ) {
     val tampilan = WebView(layar)
     private var izinTertunda: Pair<String, GeolocationPermissions.Callback>? = null
+    private var berkasTertunda: ValueCallback<Array<Uri>>? = null
 
     /** Dipanggil halaman web. Hanya dilayani bila halaman yang tampil memang milik CALDERA. */
     inner class Jembatan {
@@ -66,8 +68,12 @@ class LayarWeb(
             }
 
             override fun onPageFinished(view: WebView, url: String) {
-                Tautan.dusunHalaman(url)?.let(dusunDibuka)
                 pakaiTab()
+            }
+
+            // Juga terpanggil saat halaman berpindah tanpa dimuat ulang (mis. sesudah masuk).
+            override fun doUpdateVisitedHistory(view: WebView, url: String, isReload: Boolean) {
+                alamatDibuka(url)
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
@@ -75,6 +81,13 @@ class LayarWeb(
             }
         }
         tampilan.webChromeClient = object : WebChromeClient() {
+            // Untuk unggah CSV di dasbor desa.
+            override fun onShowFileChooser(view: WebView, hasil: ValueCallback<Array<Uri>>, atur: FileChooserParams): Boolean {
+                berkasTertunda?.onReceiveValue(null)
+                berkasTertunda = hasil
+                return runCatching { layar.startActivityForResult(atur.createIntent(), PILIH_BERKAS) }.isSuccess.also { if (!it) berkasTertunda = null }
+            }
+
             override fun onGeolocationPermissionsShowPrompt(origin: String, callback: GeolocationPermissions.Callback) {
                 if (!Tautan.milikKita(origin)) {
                     callback.invoke(origin, false, false)
@@ -93,8 +106,15 @@ class LayarWeb(
         izinTertunda = null
     }
 
+    fun berkasDipilih(kode: Int, data: Intent?) {
+        berkasTertunda?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(kode, data))
+        berkasTertunda = null
+    }
+
     /** Menu bawah hanya mengganti bagian yang terlihat; halaman tidak dimuat ulang. */
     fun pakaiTab() {
+        // Pembagian per menu hanya untuk halaman warga; halaman petugas tampil utuh.
+        if (Tautan.dusunHalaman(tampilan.url ?: "") == null) return
         val tab = tabAktif()
         tampilan.evaluateJavascript("document.documentElement.dataset.app='1';document.documentElement.dataset.tab='$tab';window.scrollTo(0,0)", null)
     }
@@ -106,5 +126,6 @@ class LayarWeb(
 
     companion object {
         const val IZIN_LOKASI_WEB = 2
+        const val PILIH_BERKAS = 3
     }
 }

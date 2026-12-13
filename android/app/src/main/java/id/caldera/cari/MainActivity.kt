@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
 import android.bluetooth.BluetoothAdapter
+import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -24,6 +25,7 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.webkit.CookieManager
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -46,6 +48,8 @@ class MainActivity : Activity(), SensorEventListener {
     private lateinit var putus: View
     private val menu = mutableMapOf<String, LinearLayout>()
     private val simpanan by lazy { getSharedPreferences("caldera", MODE_PRIVATE) }
+    private lateinit var bawah: LinearLayout
+    private val petugas get() = simpanan.getString("peran", null) == "petugas"
 
     private val detak = object : Runnable {
         override fun run() {
@@ -60,11 +64,11 @@ class MainActivity : Activity(), SensorEventListener {
         super.onCreate(saved)
         susunRangka()
         val dusun = simpanan.getInt("dusun", 0)
-        if (dusun == 0) {
-            pilihDusun(wajib = true)
-        } else {
-            Keadaan.dusun = dusun
-            web.tampilan.loadUrl(Tautan.halamanDusun(dusun))
+        Keadaan.dusun = dusun
+        when {
+            petugas -> muatTugas()
+            dusun == 0 -> pilihPeran(wajib = true)
+            else -> web.tampilan.loadUrl(Tautan.halamanDusun(dusun))
         }
         bukaLayarAwal(intent)
     }
@@ -116,10 +120,7 @@ class MainActivity : Activity(), SensorEventListener {
         web = LayarWeb(
             this,
             tabAktif = { tab },
-            dusunDibuka = {
-                Keadaan.dusun = it
-                simpanan.edit().putInt("dusun", it).apply()
-            },
+            alamatDibuka = ::ingatAlamat,
             bukaRadar = { pilihTab("radar") },
             adaKabar = ::tawarkanSinyal,
             terjebak = ::tawarkanBantuan,
@@ -145,17 +146,31 @@ class MainActivity : Activity(), SensorEventListener {
         tengah.addView(isiRadar)
         akar.addView(tengah, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
 
-        val bawah = LinearLayout(this).apply {
+        bawah = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding(dp(6), dp(6), dp(6), dp(6))
             setBackgroundColor(Color.parseColor("#2B1D14"))
         }
-        for ((kunci, label, ikon) in listOf(
-            Triple("kabar", "Kabar", R.drawable.nav_kabar),
-            Triple("evakuasi", "Evakuasi", R.drawable.nav_evakuasi),
-            Triple("tolong", "Tolong", R.drawable.nav_tolong),
-            Triple("radar", "Radar", R.drawable.nav_radar),
-        )) {
+        akar.addView(bawah)
+        setContentView(akar)
+        susunMenu()
+    }
+
+    /** Warga: empat menu. Petugas: halaman tugas dan radar. */
+    private fun susunMenu() {
+        bawah.removeAllViews()
+        menu.clear()
+        val daftar = if (petugas) {
+            listOf(Triple("kabar", "Tugas", R.drawable.nav_kabar), Triple("radar", "Radar", R.drawable.nav_radar))
+        } else {
+            listOf(
+                Triple("kabar", "Kabar", R.drawable.nav_kabar),
+                Triple("evakuasi", "Evakuasi", R.drawable.nav_evakuasi),
+                Triple("tolong", "Tolong", R.drawable.nav_tolong),
+                Triple("radar", "Radar", R.drawable.nav_radar),
+            )
+        }
+        for ((kunci, label, ikon) in daftar) {
             val butir = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
@@ -175,9 +190,74 @@ class MainActivity : Activity(), SensorEventListener {
             menu[kunci] = butir
             bawah.addView(butir, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         }
-        akar.addView(bawah)
-        setContentView(akar)
-        pilihTab(tab)
+        pilihTab(if (tab in menu) tab else "kabar")
+    }
+
+    // ---------- peran ----------
+
+    private fun pilihPeran(wajib: Boolean) {
+        AlertDialog.Builder(this)
+            .setTitle("Kamu siapa?")
+            .setItems(arrayOf("Saya warga", "Saya petugas (kepala dusun, relawan, desa)")) { _, i ->
+                if (i == 0) {
+                    simpanan.edit().putString("peran", "warga").apply()
+                    susunMenu()
+                    pilihDusun(wajib = true)
+                } else {
+                    simpanan.edit().putString("peran", "petugas").apply()
+                    susunMenu()
+                    muatTugas()
+                    pilihTab("kabar")
+                }
+                if (Keadaan.peran == Peran.MATI) beranda()
+            }
+            .setCancelable(!wajib)
+            .show()
+    }
+
+    private fun muatTugas() {
+        putus.visibility = View.GONE
+        web.tampilan.loadUrl(simpanan.getString("tugas", null) ?: Tautan.MASUK_PETUGAS)
+    }
+
+    private fun ingatAlamat(alamat: String) {
+        val dusun = Tautan.dusunHalaman(alamat)
+        if (dusun != null && !petugas) {
+            Keadaan.dusun = dusun
+            simpanan.edit().putInt("dusun", dusun).apply()
+        }
+        if (petugas && Tautan.halamanTugas(alamat)) simpanan.edit().putString("tugas", alamat).apply()
+    }
+
+    /** Kepala dusun menerima tautan lewat pesan; ditempel di sini supaya terbuka di dalam aplikasi. */
+    private fun tempelTautan() {
+        val papan = getSystemService(ClipboardManager::class.java).primaryClip
+        val isian = EditText(this).apply {
+            hint = "https://caldera-tau.vercel.app/k/..."
+            setText(papan?.getItemAt(0)?.coerceToText(this@MainActivity)?.toString()?.let(Tautan::cariTautan) ?: "")
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Tempel tautan tugas")
+            .setView(isian)
+            .setPositiveButton("Buka") { _, _ ->
+                val tautan = Tautan.cariTautan(isian.text.toString())
+                if (tautan == null) {
+                    AlertDialog.Builder(this).setMessage("Itu bukan tautan CALDERA.").setPositiveButton("Mengerti", null).show()
+                } else {
+                    simpanan.edit().putString("tugas", tautan).apply()
+                    muatTugas()
+                    pilihTab("kabar")
+                }
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
+    @Deprecated("Cukup untuk memilih berkas CSV")
+    override fun onActivityResult(kodeMinta: Int, kodeHasil: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(kodeMinta, kodeHasil, data)
+        if (kodeMinta == LayarWeb.PILIH_BERKAS) web.berkasDipilih(kodeHasil, data)
     }
 
     private fun pilihTab(kunci: String) {
@@ -291,13 +371,23 @@ class MainActivity : Activity(), SensorEventListener {
         val isi = layar("beranda")
         isi.addView(teks("Radar Bluetooth", 28f, tebal = true))
         isi.addView(teks("Saling menemukan walau tanpa sinyal seluler. Nyalakan bila kamu belum sampai pos atau terjebak."))
-        isi.addView(tombol("Pancarkan sinyal saya", utama = true) { layarSiap() })
-        isi.addView(tombol("Cari orang di sekitar (radar)") {
+        val pancar = tombol("Pancarkan sinyal saya", utama = !petugas) { layarSiap() }
+        val cari = tombol("Cari orang di sekitar (radar)", utama = petugas) {
             minta {
                 mulai(Peran.TIM)
                 layarTim()
             }
-        })
+        }
+        for (v in if (petugas) listOf(cari, pancar) else listOf(pancar, cari)) isi.addView(v)
+        if (petugas) {
+            isi.addView(tombol("Tempel tautan tugas") { tempelTautan() })
+            isi.addView(tombol("Halaman masuk petugas") {
+                simpanan.edit().remove("tugas").apply()
+                muatTugas()
+                pilihTab("kabar")
+            })
+        }
+        isi.addView(tombol("Ganti peran (warga atau petugas)") { pilihPeran(wajib = false) })
         isi.addView(teks("Prototipe. Jangkauannya hanya HP yang berdekatan dan memasang aplikasi ini. Bukan pengganti petugas, HT, atau kanal peringatan resmi.", 14f, redup = true))
     }
 

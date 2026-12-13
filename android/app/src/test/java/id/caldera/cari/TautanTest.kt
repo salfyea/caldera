@@ -31,4 +31,13 @@ class TautanTest {
         assertNull(Tautan.dusunHalaman("https://caldera-tau.vercel.app/siaga"))
         assertEquals("https://caldera-tau.vercel.app/w/DSN03", Tautan.halamanDusun(3))
     }
+
+    @Test
+    fun tautanPetugasDikenali() {
+        assertTrue(Tautan.halamanTugas("https://caldera-tau.vercel.app/k/abc123"))
+        assertTrue(Tautan.halamanTugas("https://caldera-tau.vercel.app/desa"))
+        assertFalse(Tautan.halamanTugas("https://caldera-tau.vercel.app/w/DSN01"))
+        assertEquals("https://caldera-tau.vercel.app/k/abc123", Tautan.cariTautan("Tautan tugas: https://caldera-tau.vercel.app/k/abc123 (rahasia)"))
+        assertNull(Tautan.cariTautan("https://contoh.id/k/abc123"))
+    }
 }

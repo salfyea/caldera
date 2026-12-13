@@ -591,16 +591,16 @@ html.tanpa-tirai .tirai { display: none; }
 /* Di dalam APK warga: satu bagian per menu bawah */
 .ganti-dusun, .hanya-app { display: none !important; }
 html[data-app] .ganti-dusun, html[data-app] .hanya-app { display: inline-flex !important; justify-content: center; }
-html[data-app] .halaman-peran .urut:not([data-b]) { display: none !important; }
-html[data-app][data-tab="kabar"] .halaman-peran .urut:not([data-b~="kabar"]),
-html[data-app][data-tab="evakuasi"] .halaman-peran .urut:not([data-b~="evakuasi"]),
-html[data-app][data-tab="tolong"] .halaman-peran .urut:not([data-b~="tolong"]) { display: none !important; }
+html[data-app] .halaman-peran[data-warga] .urut:not([data-b]) { display: none !important; }
+html[data-app][data-tab="kabar"] .halaman-peran[data-warga] .urut:not([data-b~="kabar"]),
+html[data-app][data-tab="evakuasi"] .halaman-peran[data-warga] .urut:not([data-b~="evakuasi"]),
+html[data-app][data-tab="tolong"] .halaman-peran[data-warga] .urut:not([data-b~="tolong"]) { display: none !important; }
 
 /* Pratinjau aplikasi warga di laptop */
-html[data-app][data-tab="radar"] .halaman-peran .urut:not([data-b~="radar"]) { display: none !important; }
+html[data-app][data-tab="radar"] .halaman-peran[data-warga] .urut:not([data-b~="radar"]) { display: none !important; }
 html[data-pratinjau] .hanya-app { display: none !important; }
 html[data-pratinjau] body { padding-bottom: 84px; }
-html[data-pratinjau] .halaman-peran .urut-bilah { bottom: 74px; }
+html[data-pratinjau] .halaman-peran[data-warga] .urut-bilah { bottom: 74px; }
 .menu-app { position: fixed; inset: auto 0 0 0; z-index: 900; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; background: var(--kopi-tekan); }
 .menu-app button { display: grid; justify-items: center; gap: 2px; min-height: 60px; padding: 8px 0; border: 0; border-radius: 18px; background: none; color: #e9d9c0; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .menu-app button[aria-current="page"] { background: #f1e2c8; color: var(--kopi-tekan); }
