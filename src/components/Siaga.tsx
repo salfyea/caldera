@@ -157,7 +157,7 @@ function Kuis() {
 
 const BAGIAN = [
   { label: "Tas siaga", href: "#tas" },
-  { label: "Saat erupsi", href: "#erupsi" },
+  { label: "Panduan erupsi", href: "#erupsi" },
   { label: "Cerita Semeru", href: "#cerita" },
   { label: "Kuis", href: "#kuis" },
   { label: "Cari warga", href: "#cari" },
@@ -166,7 +166,7 @@ const BAGIAN = [
 export function Siaga() {
   return (
     <>
-      <NavPil tautan={BAGIAN} diSiaga />
+      <NavPil tautan={BAGIAN} />
       <main className="siaga">
         <header className="siaga-kepala">
           <Kenti pose="waspada" ukuran={120} />

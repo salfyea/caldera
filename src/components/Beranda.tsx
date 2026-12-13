@@ -95,7 +95,7 @@ function Cerita() {
             <p className="b-lead">Kepala dusun memberi tahu BPBD saat menerima dan mengumumkan kabar resmi. Lewat <b>Peta Diam</b>, BPBD bisa melihat dusun mana yang masih perlu dihubungi.</p>
             <div className="b-aksi">
               <a className="tombol utama" href="#coba"><Ikon nama="putar" />Coba simulasi</a>
-              <a className="tombol kedua" href="#radar">Radar Bluetooth</a>
+              <a className="tombol kedua" href="#radar">Lihat demo radar</a>
             </div>
           </div>
         </header>
@@ -239,7 +239,7 @@ function RadarOffline() {
             <li><strong>Beri tanda kepada orang sekitar.</strong> Pilih “Saya butuh bantuan” atau “Saya sudah sampai”. Ponsel lain juga bisa meneruskan tanda bahwa ada kabar resmi.</li>
             <li><strong>Perkirakan arah sinyal.</strong> Gunakan radar untuk mencari ponsel lain. Untuk rute ke titik kumpul, buka peta saat masih terhubung ke internet agar data jalan tersimpan di ponsel.</li>
           </ul>
-          <Link className="tombol utama" href="/cari">Lihat cara memasang aplikasi</Link>
+          <Link className="tombol utama" href="/cari#pasang">Lihat cara memasang aplikasi</Link>
           <p className="kecil">Jangkauan radar masih perlu diukur. Versi 0.6 juga masih menunggu pengujian ulang dengan dua ponsel.</p>
         </div>
         <div className="b-radar-demo">
@@ -353,8 +353,8 @@ function Kaki() {
 const TAUTAN = [
   { label: "Beranda", href: "#atas" },
   { label: "Cara kerja", href: "#cara-kerja" },
-  { label: "Coba", href: "#coba" },
-  { label: "Radar", href: "#radar" },
+  { label: "Peta Diam", href: "#coba" },
+  { label: "Demo radar", href: "#radar" },
   { label: "Peran", href: "#peran" },
   { label: "Tanya", href: "#tanya" },
 ];
