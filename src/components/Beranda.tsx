@@ -240,7 +240,7 @@ function RadarOffline() {
             <li><strong>Perkirakan arah sinyal.</strong> Gunakan radar untuk mencari ponsel lain. Untuk rute ke titik kumpul, buka peta saat masih terhubung ke internet agar data jalan tersimpan di ponsel.</li>
           </ul>
           <Link className="tombol utama" href="/cari#pasang">Lihat cara memasang aplikasi</Link>
-          <p className="kecil">Jangkauan radar masih perlu diukur. Versi 0.6 juga masih menunggu pengujian ulang dengan dua ponsel.</p>
+          <p className="kecil">Jangkauan radar masih perlu diukur. Versi 0.7 juga masih menunggu pengujian ulang dengan dua ponsel.</p>
         </div>
         <div className="b-radar-demo">
           <p className="label">Peragaan radar · data contoh</p>

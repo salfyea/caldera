@@ -113,12 +113,10 @@ class MainActivity : Activity(), SensorEventListener {
     // ---------- menu bawah ----------
 
     private fun susunRangka() {
-        val akar = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
+        val akar = FrameLayout(this).apply {
             fitsSystemWindows = true
             setBackgroundColor(Color.parseColor("#FBF6EE"))
         }
-        val tengah = FrameLayout(this)
         isiWeb = FrameLayout(this)
         isiRadar = FrameLayout(this)
         web = LayarWeb(
@@ -146,16 +144,28 @@ class MainActivity : Activity(), SensorEventListener {
             })
         }
         isiWeb.addView(putus)
-        tengah.addView(isiWeb)
-        tengah.addView(isiRadar)
-        akar.addView(tengah, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+        akar.addView(isiWeb)
+        akar.addView(isiRadar)
 
         bawah = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding(dp(6), dp(6), dp(6), dp(6))
-            setBackgroundColor(Color.parseColor("#2B1D14"))
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#2B1D14"))
+                cornerRadius = dp(36).toFloat()
+            }
+            elevation = dp(8).toFloat()
+            isClickable = true
         }
-        akar.addView(bawah)
+        akar.addView(bawah, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM).apply {
+            setMargins(dp(12), 0, dp(12), dp(12))
+        })
+        // Ikuti tinggi menu sebenarnya, termasuk saat ukuran huruf diperbesar.
+        bawah.addOnLayoutChangeListener { _, _, atas, _, akhir, _, _, _, _ ->
+            val ruang = akhir - atas + dp(24)
+            isiWeb.setPadding(0, 0, 0, ruang)
+            isiRadar.getChildAt(0)?.setPadding(0, 0, 0, ruang)
+        }
         setContentView(akar)
         susunMenu()
     }
@@ -164,6 +174,11 @@ class MainActivity : Activity(), SensorEventListener {
     private fun susunMenu() {
         bawah.removeAllViews()
         menu.clear()
+        val lebarMaks = if (petugas) 280 else 440
+        val tepi = dp(maxOf(12, (resources.configuration.screenWidthDp - lebarMaks) / 2))
+        val letak = bawah.layoutParams as FrameLayout.LayoutParams
+        letak.setMargins(tepi, 0, tepi, dp(12))
+        bawah.layoutParams = letak
         val daftar = if (petugas) {
             listOf(Triple("kabar", "Tugas", R.drawable.nav_kabar), Triple("radar", "Radar", R.drawable.nav_radar))
         } else {
@@ -178,7 +193,8 @@ class MainActivity : Activity(), SensorEventListener {
             val butir = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                minimumHeight = dp(60)
+                minimumHeight = dp(56)
+                setPadding(0, dp(4), 0, dp(4))
                 contentDescription = label
                 isClickable = true
                 isFocusable = true
@@ -186,13 +202,14 @@ class MainActivity : Activity(), SensorEventListener {
                 addView(ImageView(this@MainActivity).apply { setImageResource(ikon) }, LinearLayout.LayoutParams(dp(24), dp(24)))
                 addView(TextView(this@MainActivity).apply {
                     text = label
-                    textSize = 13f
+                    textSize = 16f
                     gravity = Gravity.CENTER
                     setTypeface(typeface, android.graphics.Typeface.BOLD)
                 })
             }
             menu[kunci] = butir
-            bawah.addView(butir, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            val bobot = if (kunci == "evakuasi") 1.2f else 1f
+            bawah.addView(butir, LinearLayout.LayoutParams(0, MATCH_PARENT, bobot))
         }
         pilihTab(if (tab in menu) tab else "kabar")
     }
@@ -272,10 +289,11 @@ class MainActivity : Activity(), SensorEventListener {
         if (!radarDibuka) web.pakaiTab()
         for ((k, butir) in menu) {
             val aktif = k == kunci
+            butir.isSelected = aktif
             val warna = Color.parseColor(if (aktif) "#2B1D14" else "#E9D9C0")
             butir.background = if (aktif) GradientDrawable().apply {
                 setColor(Color.parseColor("#F1E2C8"))
-                cornerRadius = dp(18).toFloat()
+                cornerRadius = dp(28).toFloat()
             } else null
             (butir.getChildAt(0) as ImageView).setColorFilter(warna)
             (butir.getChildAt(1) as TextView).setTextColor(warna)
@@ -658,6 +676,8 @@ class MainActivity : Activity(), SensorEventListener {
             setPadding(dp(20), dp(32), dp(20), dp(32))
         }
         val gulung = ScrollView(this)
+        gulung.clipToPadding = false
+        gulung.setPadding(0, 0, 0, bawah.height + dp(24))
         gulung.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(Color.parseColor("#FBF6EE"), Color.parseColor("#EFE2CE")))
         gulung.addView(isi)
         isiRadar.removeAllViews()

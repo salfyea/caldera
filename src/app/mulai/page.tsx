@@ -2,8 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Ikon } from "@/components/Ikon";
 import { LanjutDusun } from "@/components/LanjutDusun";
-import { MenuWarga } from "@/components/NavPil";
-import "../beranda.css";
 import { Kenti, Kepala } from "@/components/Merek";
 import { db } from "@/lib/db";
 
@@ -28,7 +26,6 @@ export default async function Page() {
         </div>
         {dusun.length > 0 && <p className="kecil tengah">Nama dusun di demo ini fiktif.</p>}
       </main>
-      <MenuWarga />
     </>
   );
 }
