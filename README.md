@@ -7,49 +7,126 @@ Confirmed Alerts, Learning, Dusun-level Evacuation, Relay, and Access</p>
 
 <p align="center"><a href="https://caldera-tau.vercel.app">Coba demo</a> · <a href="https://caldera-tau.vercel.app/mulai">Mulai sebagai warga</a> · <a href="https://caldera-tau.vercel.app/siaga">Fitur edukasi</a> · <a href="https://caldera-tau.vercel.app/cari">Unduh aplikasi Android</a></p>
 
-CALDERA adalah aplikasi mitigasi gunung api yang menghubungkan rekomendasi resmi PVMBG dengan setiap dusun. Aplikasi ini membantu petugas mengetahui dusun mana yang sudah menerima kabar, mana yang belum merespons, dan di mana bantuan paling dibutuhkan.
+CALDERA adalah aplikasi mitigasi gunung api yang menghubungkan rekomendasi resmi PVMBG dengan setiap dusun. Petugas mengetahui dusun mana yang sudah menerima kabar dan mana yang belum merespons. Warga tetap dapat **mencari jalan evakuasi tanpa sinyal**, dan aplikasi Android-nya membantu **tim pencari menemukan warga lewat Bluetooth**.
 
 Dibuat oleh tim **Boboiboy Magma Mahu Tampil** untuk MAGMA API Hack 2026. Rancangan pilot: Desa Sumberwuluh, Kabupaten Lumajang, dengan simulasi berdasarkan peristiwa Semeru 19 November 2025.
 
 > Repo ini privat dan terikat NDA. Nama dusun, orang, dan nomor di dalam demo adalah data sintetis. CALDERA **bukan** kanal peringatan resmi PVMBG.
 
+## Keunggulan
+
+| | |
+|---|---|
+| **Tanda terima per dusun** | Peta Diam menunjukkan dusun yang sudah menerima, sudah mengumumkan, dan yang belum merespons |
+| **Evakuasi luring** | Rute jalan kaki ke titik kumpul dihitung di ponsel dan tetap berfungsi tanpa sinyal |
+| **Bluetooth** | Radar tim pencari, tombol SOS, dan penerusan tanda peringatan antarponsel (prototipe Android) |
+| **Teks resmi utuh** | Rekomendasi PVMBG tampil tanpa diubah, lengkap dengan sumber dan waktu |
+| **Edukasi kesiapsiagaan** | Tas siaga, panduan sebelum, saat, dan sesudah erupsi, cerita Semeru, serta kuis |
+| **Opsi lokasi posko** | Perbandingan titik bantuan berdasarkan jaringan jalan saat ada jalan terputus |
+| **Menjangkau yang tanpa ponsel** | Kepala dusun mencatat rumah yang diberi tahu langsung |
+
 ## Daftar isi
 
-[Masalah](#masalah) · [Solusi](#solusi) · [Fitur](#fitur) · [API MAGMA](#pemanfaatan-api-magma) · [Teknologi](#teknologi) · [Instalasi](#instalasi) · [Alur demo](#alur-demo) · [Batasan](#batasan-saat-ini) · [Dokumen](#dokumen)
+[Masalah dan solusi](#masalah-dan-solusi) · [Alur warga](#alur-warga) · [Bluetooth](#bluetooth) · [Evakuasi luring](#evakuasi-luring) · [Petugas](#untuk-petugas) · [API MAGMA](#pemanfaatan-api-magma) · [Teknologi](#teknologi) · [Kriteria](#kesesuaian-dengan-kriteria-penilaian) · [Instalasi](#instalasi) · [Batasan](#batasan-saat-ini)
 
-## Masalah
+## Masalah dan solusi
 
-Tingkat aktivitas gunung api dan rekomendasi resmi sudah diterbitkan. Namun, petugas belum tentu mengetahui apakah kabar tersebut sudah sampai ke seluruh warga, siapa yang sudah mengumumkannya, dan dusun mana yang perlu segera dihubungi atau didatangi.
+Tingkat aktivitas gunung api dan rekomendasi resmi sudah diterbitkan. Namun, petugas belum tentu mengetahui apakah kabar tersebut sudah sampai ke seluruh warga, siapa yang sudah mengumumkannya, dan dusun mana yang perlu segera didatangi.
 
-## Solusi
+```mermaid
+flowchart LR
+  A[1. Kirim<br/>BPBD] --> B[2. Terima<br/>Kepala dusun] --> C[3. Umumkan<br/>ke warga] --> D[4. Pantau<br/>Peta Diam] --> E[5. Datangi<br/>yang diam]
+```
 
-1. **Kirim.** Petugas BPBD meneruskan kabar resmi ke seluruh dusun dengan satu tombol.
-2. **Terima.** Kepala dusun membaca teks resmi dan mengonfirmasi penerimaannya.
-3. **Umumkan.** Kepala dusun mengumumkan kabar kepada warga, termasuk yang tidak memiliki ponsel.
-4. **Pantau.** Peta Diam menampilkan respons setiap dusun. Kontak cadangan dihubungi pada menit ke-3, dan dusun yang belum merespons ditandai pada menit ke-6.
-5. **Datangi.** Petugas dikirim ke dusun yang belum merespons, lalu bantuan disalurkan sesuai prioritas.
+Kontak cadangan dihubungi pada menit ke-3, dan dusun yang belum merespons ditandai pada menit ke-6.
 
-Teks resmi selalu ditampilkan utuh beserta sumber dan waktunya. Warna pada Peta Diam menunjukkan status tanda terima, bukan tingkat bahaya.
+## Alur warga
 
-## Fitur
+Warga cukup membuka satu tautan, [/mulai](https://caldera-tau.vercel.app/mulai). Membaca kabar **tidak perlu mendaftar**.
 
-| Pengguna | Fitur utama |
+```mermaid
+flowchart TD
+  A([Buka tautan /mulai]) --> B[Pilih dusun]
+  B --> C[Perkenalan 3 langkah<br/>dan nyalakan notifikasi]
+  C --> D[Halaman Kabar Warga]
+  D -->|Ada kabar resmi| E[Layar peringatan<br/>berisi teks resmi]
+  E --> F[Tekan Saya sudah baca]
+  F --> G[Evakuasi:<br/>lihat rute ke titik kumpul]
+  G --> H{Bisa sampai?}
+  H -->|Ya| I[Tandai sampai di titik kumpul]
+  H -->|Tidak| J[Minta tolong, telepon 112,<br/>atau nyalakan sinyal Bluetooth]
+```
+
+| Waktu | Yang dilakukan warga |
 |---|---|
-| Warga | Kabar resmi per dusun, notifikasi, layar peringatan penuh, rute ke titik kumpul, permintaan pertolongan, dan absen |
-| Kepala dusun | Konfirmasi penerimaan, pengumuman melalui pengeras suara atau WhatsApp, dan pendataan rumah tanpa ponsel |
-| Petugas BPBD | Peta Diam, eskalasi, latihan beserta rapor per dusun, kondisi ruas jalan, dan opsi lokasi posko |
-| Petugas desa dan relawan | Pengelolaan kontak, impor CSV, serta pencatatan dan konfirmasi bantuan |
-| Tim pencari | Prototipe Android untuk membantu menemukan warga melalui Bluetooth tanpa sinyal seluler |
+| **Sebelum** | Pilih dusun, nyalakan notifikasi, siapkan tas siaga, ikuti kuis |
+| **Saat** | Baca teks resmi, ikuti rute, laporkan sudah sampai, atau minta tolong |
+| **Sesudah** | Lihat titik ambil bantuan beserta jadwalnya |
 
-**Edukasi kesiapsiagaan.** Menu [Siaga bencana](https://caldera-tau.vercel.app/siaga) memuat daftar tas siaga, panduan sebelum, saat, dan sesudah erupsi, cerita Semeru, serta kuis. Tujuannya agar warga siap, paham, dan tetap tenang.
+Melapor sudah sampai dan meminta pertolongan lewat aplikasi memerlukan pendaftaran dengan nomor ponsel dan PIN. Telepon darurat 112 dapat dipakai tanpa mendaftar, dan warga dapat menghapus akunnya sendiri.
 
-**Opsi lokasi posko.** Petugas membandingkan tiga opsi titik bantuan pada dua skenario jalan terputus. Perhitungannya berdasarkan jaringan jalan OpenStreetMap dan sebaran permukiman, saat ini dengan 600 rumah sintetis.
+<table>
+<tr>
+<td align="center" valign="top"><img src="docs/gambar/warga-pilih-dusun.jpg" width="200" alt="1. Pilih dusun" /><br /><sub>1. Pilih dusun</sub></td>
+<td align="center" valign="top"><img src="docs/gambar/warga-peringatan.jpg" width="200" alt="2. Layar peringatan" /><br /><sub>2. Layar peringatan</sub></td>
+<td align="center" valign="top"><img src="docs/gambar/warga-rute.jpg" width="200" alt="3. Rute evakuasi" /><br /><sub>3. Rute evakuasi</sub></td>
+<td align="center" valign="top"><img src="docs/gambar/warga-tolong.jpg" width="200" alt="4. Minta tolong" /><br /><sub>4. Minta tolong</sub></td>
+</tr>
+</table>
 
-**Rute ke titik kumpul.** Jalan kaki terpendek dihitung di ponsel dan melewati ruas yang tidak ditutup petugas. Setelah halaman dibuka sekali, fitur ini tetap berfungsi tanpa sinyal. Hasilnya adalah hitungan jarak, bukan penilaian keamanan jalan.
+## Bluetooth
 
-**Peta.** Peta memuat Kawasan Rawan Bencana, area pesan CAP PVMBG, posisi gunung, serta cuaca dan peringatan dini BMKG. Setiap lapisan dapat dinyalakan atau dimatikan. Zona dan tingkat aktivitas berasal dari sumber resmi; CALDERA tidak menghitungnya sendiri.
+Aplikasi Android **CALDERA** memakai Bluetooth saat jaringan seluler tidak tersedia.
 
-**Absen warga.** Warga dapat mendaftar dengan nomor ponsel dan PIN, lalu melaporkan kondisinya. Kabar resmi tetap dapat dibaca tanpa mendaftar, dan warga dapat menghapus akunnya sendiri.
+| Fitur | Cara kerja |
+|---|---|
+| **Radar tim pencari** | Menampilkan warga yang belum sampai atau butuh bantuan, beserta dusun serta perkiraan jarak dan arah |
+| **SOS** | Satu tombol. Ponsel di sekitar menerima pemberitahuan dan meneruskannya hingga 3 lompatan |
+| **Teruskan kabar** | Meneruskan *tanda* adanya peringatan hingga 5 lompatan selama 2 jam; ponsel penerima bergetar dan berbunyi |
+| **Mode siaga** | Mendengarkan dan meneruskan tanpa memancarkan lokasi |
+
+Sinyal tidak menyala sendiri, hanya setelah warga menekan tombol. Yang dipancarkan adalah ID acak, dusun, status, lokasi, dan waktu, tanpa nama atau nomor ponsel. Tanda peringatan tidak memuat teks resmi dan selalu ditampilkan sebagai belum terverifikasi. Rinciannya ada di [docs/BLUETOOTH.md](docs/BLUETOOTH.md).
+
+<p align="center"><img src="docs/gambar/bluetooth-radar.jpg" width="230" alt="Gambaran layar radar tim pencari" /><br /><sub>Gambaran layar mode tim (prototipe)</sub></p>
+
+## Evakuasi luring
+
+- Jalan kaki terpendek ke titik kumpul dihitung di ponsel dari jaringan jalan OpenStreetMap.
+- Setelah halaman dibuka satu kali, halaman warga, kepala dusun, dan siaga bencana tetap dapat dibuka tanpa sinyal.
+- Ruas jalan yang ditutup petugas dilewati dalam perhitungan.
+- Kabar yang tersimpan diberi keterangan waktu, sehingga tidak terlihat seperti kabar baru.
+
+Hasilnya adalah hitungan jarak, bukan penilaian keamanan jalan.
+
+## Edukasi dan kepala dusun
+
+<table>
+<tr>
+<td align="center" valign="top"><img src="docs/gambar/warga-siaga.jpg" width="220" alt="Siaga bencana" /><br /><sub>Siaga bencana</sub></td>
+<td align="center" valign="top"><img src="docs/gambar/kadus.jpg" width="220" alt="Kepala dusun: terima dan umumkan" /><br /><sub>Kepala dusun: terima dan umumkan</sub></td>
+</tr>
+</table>
+
+## Untuk petugas
+
+| Peran | Fitur |
+|---|---|
+| Petugas BPBD | Peta Diam, eskalasi, latihan beserta rapor per dusun, kondisi ruas jalan, opsi lokasi posko, statistik, dan absen warga |
+| Kepala dusun | Konfirmasi penerimaan, pengumuman lewat pengeras suara atau WhatsApp, dan pendataan rumah tanpa ponsel |
+| Petugas desa dan relawan | Kontak, impor CSV, serta pencatatan dan konfirmasi bantuan |
+
+<table>
+<tr>
+<td align="center"><img src="docs/gambar/bpbd-peta-diam.jpg" width="420" alt="Peta Diam" /><br /><sub>Peta Diam</sub></td>
+<td align="center"><img src="docs/gambar/bpbd-titik-bantuan.jpg" width="420" alt="Opsi lokasi posko" /><br /><sub>Opsi lokasi posko</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/gambar/bpbd-statistik.jpg" width="420" alt="Statistik dan prioritas" /><br /><sub>Statistik dan prioritas bantuan</sub></td>
+<td align="center"><img src="docs/gambar/desa-dasbor.jpg" width="420" alt="Dasbor desa" /><br /><sub>Dasbor desa</sub></td>
+</tr>
+</table>
+
+Warna pada Peta Diam menunjukkan status tanda terima, bukan tingkat bahaya. Zona dan tingkat aktivitas berasal dari sumber resmi. Peta memuat Kawasan Rawan Bencana, area pesan CAP PVMBG, posisi gunung, serta cuaca dan peringatan dini BMKG. Seluruh data pada tangkapan layar bersifat fiktif.
 
 ## Pemanfaatan API MAGMA
 
@@ -97,22 +174,6 @@ flowchart LR
   S --> W[Warga: PWA dan Android]
   K --> W
 ```
-
-## Tampilan aplikasi
-
-Seluruh nama dan data pada tangkapan layar bersifat fiktif.
-
-**Warga**
-
-![Tampilan warga](docs/gambar/warga.jpg)
-
-**Petugas BPBD**
-
-![Tampilan BPBD](docs/gambar/bpbd.jpg)
-
-**Petugas desa dan kepala dusun**
-
-![Tampilan desa dan kepala dusun](docs/gambar/desa-kadus.jpg)
 
 ## Instalasi
 
