@@ -121,7 +121,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
           <Kenti pose={!kabar ? "tidur" : sudah.BACA ? "tanda-terima" : "toa"} ukuran={64} />
         </div>
       } />
-      <main className="halaman-peran">
+      <main className="halaman-peran" data-warga="">
         <div className="kolom-utama">
           {disimpan && <div className="urut" data-b="kabar evakuasi tolong" style={{ order: 0 }}><PenandaLuring waktu={disimpan} /></div>}
           {!kabar ? (

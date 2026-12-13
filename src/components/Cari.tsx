@@ -82,7 +82,7 @@ export function Cari() {
           <ol className="siaga-langkah">
             <li>{BERKAS_APK ? "Tekan tombol unduh di bawah." : "Minta berkas pemasang (APK) ke petugas desa atau kepala dusun."}</li>
             <li>Buka berkasnya, lalu izinkan pemasangan saat HP bertanya.</li>
-            <li>Buka aplikasi CALDERA, pilih dusun, lalu izinkan Lokasi dan Bluetooth saat diminta.</li>
+            <li>Buka aplikasi CALDERA, pilih Warga atau Petugas, lalu izinkan Lokasi dan Bluetooth saat diminta.</li>
             <li>Coba sekali bersama keluarga, lalu matikan sinyalnya.</li>
           </ol>
           {BERKAS_APK && <a className="tombol utama" href={BERKAS_APK} download>Unduh aplikasi CALDERA (APK, 0,9 MB)</a>}

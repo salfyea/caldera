@@ -26,5 +26,18 @@ object Tautan {
         return kode.groupValues[1].toInt().takeIf { it in 1..12 }
     }
 
+    /** Halaman tugas petugas: tautan kepala dusun, dasbor desa, atau catat bantuan. */
+    fun halamanTugas(alamat: String): Boolean {
+        if (!milikKita(alamat)) return false
+        val jalur = URI(alamat).path ?: return false
+        return jalur.startsWith("/k/") || jalur == "/desa" || jalur.startsWith("/relawan/")
+    }
+
+    /** Tautan CALDERA di dalam teks tempelan, misalnya pesan WhatsApp. */
+    fun cariTautan(teks: String): String? =
+        Regex("https://" + Regex.escape(SITUS) + "/\\S+").find(teks)?.value?.takeIf(::milikKita)
+
+    const val MASUK_PETUGAS = "$ALAMAT/login"
+
     fun halamanDusun(nomor: Int) = "$ALAMAT/w/DSN%02d".format(nomor)
 }
