@@ -8,4 +8,6 @@ Claude Code dipakai 12 Des 2026 untuk menerapkan desain "Kertas Kawung" ke antar
 
 Paket analisis 05F (peta usulan titik bantuan) dari anggota tim diintegrasikan ke aplikasi dengan Claude Code pada 13 Des 2026.
 
+13 Des 2026 (pagi): Claude Code dipakai untuk audit UI (skill "unslop"), menambah komponen React Bits dan notifikasi Sileo, tirai pembuka dengan Kenti, bingkai HP di halaman perkenalan, dan interaksi di diorama Three.js (tanda kembali ke posko, sorot dan klik dusun). Tidak ada kredensial atau isi `.env` yang dibaca.
+
 Claude Code dipakai 13 Des 2026 untuk menulis aplikasi Android CALDERA Cari, impor CSV, pop-up rincian, menu Siaga bencana, latihan dan rapor, serta memperbarui dokumentasi.

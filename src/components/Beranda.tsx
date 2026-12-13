@@ -1,14 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { NavPublik } from "@/components/NavPublik";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { BingkaiHP } from "@/components/BingkaiHP";
 import { Dunia3D } from "@/components/Dunia3D";
 import { Ikon } from "@/components/Ikon";
 import { Kenti, Merek, type Pose } from "@/components/Merek";
+import { NavPil } from "@/components/NavPil";
+import { TiraiPembuka } from "@/components/PemuatKenti";
 import { TAMPIL_STATUS } from "@/components/PenandaStatusTandaTerima";
 import { Sapa } from "@/components/Sapa";
+import FolderFloat from "@/components/rb/FolderFloat";
+import FuseButton from "@/components/rb/FuseButton";
+import LetterGlitch from "@/components/rb/LetterGlitch";
+import StatusMark from "@/components/rb/StatusMark";
 import type { StatusTandaT } from "@/lib/schema";
 
 const DUSUN = ["Kenanga", "Cempaka", "Anggrek", "Melati", "Teratai", "Flamboyan", "Seruni", "Tanjung", "Kamboja", "Soka", "Wijaya Kusuma", "Dahlia"];
@@ -20,7 +26,7 @@ function Papan({ status, sorot = [], kamu }: { status: StatusTandaT[]; sorot?: n
       {DUSUN.map((n, i) => {
         const t = TAMPIL_STATUS[status[i]];
         return (
-          <li key={n} style={{ background: t.gradasi, color: t.warna }} className={sorot.includes(i) || kamu === i ? "b-sorot" : undefined}>
+          <li key={n} style={{ background: t.gradasi, color: t.warna }} className={sorot.includes(i) || kamu === i ? "b-sorot" : undefined} data-status={status[i]}>
             <b aria-hidden="true">{t.ikon}</b>
             <span>{n}{kamu === i ? " (kamu)" : ""}</span>
             <span className="b-sr">: {t.label}</span>
@@ -35,7 +41,7 @@ type Babak = { menit: string; judul: string; teks: string; pose: Pose; status: s
 
 const BABAK: Babak[] = [
   { menit: "0", judul: "Kabar resmi masuk", teks: "Teks dari PVMBG diteruskan utuh ke kepala dusun dan warga. Tidak diringkas, tidak ditambah, tidak diterjemahkan.", pose: "toa", status: "bbbbbbbbbbbb", kamera: 2, kirim: true },
-  { menit: "1", judul: "Kepala dusun menekan “Saya sudah terima”", teks: "Satu tombol besar di HP. Di layar BPBD, dusunnya langsung berubah jadi biru muda.", pose: "tanda-terima", status: "tttbtbttbbbb", kamera: 3, kirim: true },
+  { menit: "1", judul: "Kepala dusun menekan “Saya sudah terima”", teks: "Satu tombol besar di HP. Tandanya terbang balik ke posko, dan dusunnya berubah biru muda di layar BPBD.", pose: "tanda-terima", status: "tttbtbttbbbb", kamera: 3, kirim: true },
   { menit: "2", judul: "Diumumkan, lalu warga membaca", teks: "Selesai mengumumkan, kepala dusun menekan tombol kedua. Warga yang menyalakan notifikasi bisa membuka layar penuh berisi teks resmi.", pose: "melambai", status: "uuutubuuttbb", kamera: 4 },
   { menit: "3", judul: "Belum menjawab? Cadangan dihubungi", teks: "Tidak perlu ada yang mengingat-ingat. Dusun yang belum menjawab otomatis dialihkan ke kontak cadangan.", pose: "menunggu", status: "uuuuuuuuutbb", kamera: 5, sorot: [10, 11] },
   { menit: "6", judul: "Masih diam? Petugas yang datang", teks: "Dusunnya berubah ungu. BPBD menelepon atau mendatangi. Menit 3 dan 6 adalah angka untuk demo.", pose: "waspada", status: "uuuuuuuuuuud", kamera: 6, sorot: [11] },
@@ -68,25 +74,27 @@ function Cerita() {
       <div className="b-layar">
         <Dunia3D adegan={{ status, kamera: b.kamera, pose: b.pose, kirim: !!b.kirim, sorot: b.sorot ?? [] }} nama={DUSUN} cadangan={<Papan status={status} sorot={b.sorot} />} />
         <div className="b-hud" aria-hidden="true">
-          <div className="b-hud-jam"><small>menit</small><strong>{b.menit}</strong></div>
+          <div className="b-hud-jam"><small>Menit</small><strong>{b.menit}</strong></div>
           <div className="b-hud-isi">
-            <b>{menjawab} / 12 dusun menjawab</b>
-            <div className="b-garis"><span style={{ width: `${(menjawab / 12) * 100}%` }} /></div>
-            <span>○ belum · ✓ diterima · ✓✓ diumumkan · ! diam</span>
+            <b>{menjawab} dari 12 dusun menjawab</b>
+            <div className="b-garis"><span style={{ transform: `scaleX(${menjawab / 12})` }} /></div>
+            <span className="b-hud-legenda">
+              {(Object.keys(TAMPIL_STATUS) as StatusTandaT[]).map((s) => <span key={s}><i style={{ background: TAMPIL_STATUS[s].gradasi }} />{TAMPIL_STATUS[s].label}</span>)}
+            </span>
           </div>
         </div>
-        <p className="b-catatan">Ilustrasi, bukan peta. Nama dusun fiktif.</p>
+        <p className="b-catatan">Ilustrasi, bukan peta. Nama dusun fiktif. Arahkan kursor ke dusun, klik untuk mendekat.</p>
       </div>
 
       <div className="b-lapis">
-        <header className="b-panel" data-i="0">
+        <header id="atas" className="b-panel" data-i="0">
           <div className="b-kartu-3d b-hero">
             <p className="label">Kabar gunung api, sampai ke dusun</p>
-            <h1>Kabar resmi sudah keluar. <em>Sudah sampai?</em></h1>
+            <h1>Kabar resmi sudah keluar. <span>Sudah sampai?</span></h1>
             <p className="b-lead">CALDERA memberi <b>tanda terima</b> pada kabar gunung api. Tiap dusun menjawab, dan BPBD langsung melihat siapa yang masih diam.</p>
             <div className="b-aksi">
               <a className="tombol utama" href="#coba"><Ikon nama="putar" />Coba 15 detik</a>
-              <a className="tombol kedua" href="#masalah">Gulir ceritanya</a>
+              <a className="tombol kedua" href="#masalah">Lihat ceritanya</a>
             </div>
           </div>
         </header>
@@ -155,38 +163,61 @@ function Coba() {
     : ["waspada", "Kabar masuk. Jangan diam, tekan “Saya sudah terima”."];
 
   return (
-    <section id="coba" className="b-seksi">
-      <p className="label">Coba sendiri, 15 detik</p>
-      <h2 className="b-h2">Berani diam? Lihat apa yang terjadi</h2>
-      <div aria-live="polite"><Sapa pose={pesan[0]} ukuran={80}>{pesan[1]}</Sapa></div>
+    <section id="coba" className="b-seksi b-seksi-coba">
+      <div className="b-judul-seksi">
+        <p className="label">Coba sendiri, 15 detik</p>
+        <h2 className="b-h2">Berani diam? Lihat apa yang terjadi</h2>
+      </div>
       <div className="b-coba">
-        <div className="b-hp">
-          <span className="b-hp-poni" />
-          {!mulai ? (
-            <div className="b-hp-isi tengah">
-              <Kenti pose="santai" ukuran={110} />
-              <p>Belum ada kabar.</p>
-              <button type="button" className="tombol utama" onClick={() => setMenit(0)}><Ikon nama="putar" />Putar kabar</button>
-            </div>
-          ) : (
-            <div className="b-hp-isi">
-              <div className="b-hp-kop"><Kenti pose="toa" ukuran={64} /><span className="label" style={{ color: "inherit" }}>Simulasi</span><b>Kabar resmi baru</b></div>
-              <p className="b-hp-teks">[Teks resmi PVMBG tampil utuh di sini]</p>
-              <button type="button" className={`tombol ${terima ? "selesai" : "utama"}`} disabled={terima} onClick={() => setTerima(true)}><Ikon nama="centang" />{terima ? "Sudah terima" : "Saya sudah terima"}</button>
-              <button type="button" className={`tombol ${umum ? "selesai umum" : "utama"}`} disabled={!terima || umum} onClick={() => setUmum(true)}><Ikon nama="centang2" />Sudah saya umumkan</button>
-              <button type="button" className="b-ulang" onClick={ulang}>Ulangi</button>
-            </div>
-          )}
+        <div className="b-coba-hp">
+          <BingkaiHP jam={mulai ? "10.0" + Math.min(9, Math.floor(menit)) : "10.00"} label="Layar kepala dusun (simulasi)">
+            {!mulai ? (
+              <div className="hp-kosong">
+                <Kenti pose="santai" ukuran={104} />
+                <p>Belum ada kabar</p>
+                <button type="button" className="tombol utama" onClick={() => setMenit(0)}><Ikon nama="putar" />Putar kabar</button>
+              </div>
+            ) : (
+              <div className="hp-kades">
+                <div className="hp-kepala">
+                  <Merek ukuran={14} />
+                  <span>Kepala dusun · Melati</span>
+                </div>
+                <div className="hp-jejak">
+                  <StatusMark status="done" size={18} label="Kabar masuk" fontSize={13} strike={false} />
+                  <StatusMark status={terima ? "done" : menit >= 6 ? "failed" : "running"} size={18} label="Sudah terima" fontSize={13} strike={false} doneColor="#2f6fd0" />
+                  <StatusMark status={umum ? "done" : terima ? "running" : "pending"} size={18} label="Sudah diumumkan" fontSize={13} strike={false} doneColor="#1e3a8a" />
+                </div>
+                <div className="hp-resmi">
+                  <span className="hp-resmi-tab"><Ikon nama="dokumen" ukuran={14} />Teks resmi PVMBG</span>
+                  <p>[Teks resmi PVMBG tampil utuh di sini]</p>
+                </div>
+                <div className="hp-tombol-grup">
+                  <button type="button" className={`tombol ${terima ? "selesai" : "utama"}`} disabled={terima} onClick={() => setTerima(true)}><Ikon nama="centang" />{terima ? "Sudah terima" : "Saya sudah terima"}</button>
+                  <button type="button" className={`tombol ${umum ? "selesai umum" : "utama"}`} disabled={!terima || umum} onClick={() => setUmum(true)}><Ikon nama="centang2" />Sudah saya umumkan</button>
+                </div>
+              </div>
+            )}
+          </BingkaiHP>
+          <div aria-live="polite" className="b-coba-sapa"><Sapa pose={pesan[0]} ukuran={64}>{pesan[1]}</Sapa></div>
         </div>
-        <div className="kartu b-bpbd">
+
+        <div className="b-bpbd">
           <div className="b-bpbd-atas">
-            <div><span className="label">Layar petugas BPBD</span><strong>{menjawab} / 12 dusun menjawab</strong></div>
-            <span className="b-waktu">menit {mulai ? menit.toFixed(1).replace(".", ",") : "0"}</span>
+            <div>
+              <span className="kecil">Layar petugas BPBD</span>
+              <strong><span className="b-angka">{menjawab}</span> dari 12 dusun menjawab</strong>
+            </div>
+            <span className="b-waktu">menit {mulai ? menit.toFixed(1).replace(".", ",") : "0,0"}</span>
           </div>
           <Papan status={status} kamu={KAMU} />
-          {diam > 0 && (petugas
-            ? <Sapa pose="bantuan" ukuran={56}>Petugas sudah dikirim ke dusun yang diam.</Sapa>
-            : <button type="button" className="tombol kedua" onClick={() => setPetugas(true)}><Ikon nama="seru" />Kirim petugas ({diam} dusun diam)</button>)}
+          <div className="b-bpbd-bawah">
+            {diam > 0 ? (petugas
+              ? <Sapa pose="bantuan" ukuran={48}>Petugas sudah dikirim ke dusun yang diam.</Sapa>
+              : <FuseButton label={`Kirim petugas (${diam} dusun diam)`} doneLabel="Petugas dikirim" undoLabel="Batal" undoWindow={3500} commitOn="fuseEnd" size="md" radius={999} onCommit={() => setPetugas(true)} />)
+              : <span className="kecil">Dusun yang diam sampai menit 6 muncul di sini dengan tombol kirim petugas.</span>}
+            {mulai && <button type="button" className="b-ulang" onClick={ulang}><Ikon nama="ulang" ukuran={16} />Ulangi</button>}
+          </div>
           <p className="kecil" style={{ margin: 0 }}>Simulasi di halaman ini saja, tidak mengirim apa pun. 1 detik = setengah menit.</p>
         </div>
       </div>
@@ -194,10 +225,10 @@ function Coba() {
   );
 }
 
-const PERAN: { pose: Pose; judul: string; isi: string[]; href: string; aksi: string }[] = [
-  { pose: "waspada", judul: "Petugas BPBD", isi: ["Melihat dusun mana yang belum menjawab", "Mengirim petugas ke dusun yang diam", "Menimbang titik bantuan"], href: "/login", aksi: "Coba sebagai petugas" },
-  { pose: "toa", judul: "Kepala dusun", isi: ["Cukup buka tautan, tanpa sandi", "Dua tombol: terima dan umumkan", "Catat warga tanpa HP"], href: "/login", aksi: "Coba sebagai kepala dusun" },
-  { pose: "melambai", judul: "Warga", isi: ["Pilih dusun, tanpa daftar akun", "Teks resmi layar penuh", "Lihat titik kumpul dan titik ambil bantuan"], href: "/mulai", aksi: "Buka halaman warga" },
+const PERAN: { pose: Pose; judul: string; layar: string; isi: string[]; href: string; aksi: string }[] = [
+  { pose: "waspada", judul: "Petugas BPBD", layar: "Peta Diam", isi: ["Melihat dusun mana yang belum menjawab", "Mengirim petugas ke dusun yang diam", "Menimbang titik bantuan"], href: "/login", aksi: "Coba sebagai petugas" },
+  { pose: "toa", judul: "Kepala dusun", layar: "Dua tombol", isi: ["Cukup buka tautan, tanpa sandi", "Terima, lalu umumkan", "Catat warga tanpa HP"], href: "/login", aksi: "Coba sebagai kepala dusun" },
+  { pose: "melambai", judul: "Warga", layar: "Kabar Warga", isi: ["Pilih dusun, tanpa daftar akun", "Teks resmi layar penuh", "Titik kumpul dan titik ambil bantuan"], href: "/mulai", aksi: "Buka halaman warga" },
 ];
 
 const TANYA: [string, string][] = [
@@ -212,54 +243,112 @@ function Tanya() {
   const [buka, setBuka] = useState(0);
   return (
     <section id="tanya" className="b-seksi">
-      <p className="label">Tanya jawab</p>
-      <h2 className="b-h2">Tanya Kenti</h2>
-      <div className="b-tanya">
-        {TANYA.map(([q, a], i) => (
-          <div key={q}>
-            <button type="button" className="b-q" aria-expanded={buka === i} onClick={() => setBuka(buka === i ? -1 : i)}>{q}</button>
-            {buka === i && <div className="b-a naik-anim"><p>{a}</p><Kenti pose={i === 0 ? "maaf" : "senang"} ukuran={56} /></div>}
-          </div>
-        ))}
+      <div className="b-tanya-grid">
+        <div className="b-judul-seksi">
+          <p className="label">Tanya jawab</p>
+          <h2 className="b-h2">Tanya Kenti</h2>
+          <Kenti pose={buka === 0 ? "maaf" : buka < 0 ? "santai" : "senang"} ukuran={140} />
+        </div>
+        <div className="b-tanya">
+          {TANYA.map(([q, a], i) => (
+            <div key={q} className="b-tanya-item" data-buka={buka === i ? "1" : "0"}>
+              <button type="button" className="b-q" aria-expanded={buka === i} onClick={() => setBuka(buka === i ? -1 : i)}>
+                <span>{q}</span><Ikon nama="lanjut" ukuran={18} />
+              </button>
+              {buka === i && <p className="b-a naik-anim">{a}</p>}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
+const MAP_DEMO = [
+  { label: "Petugas BPBD", value: "/login" },
+  { label: "Kepala dusun", value: "/login" },
+  { label: "Petugas desa", value: "/login" },
+  { label: "Warga", value: "/mulai" },
+];
+
+function Kaki() {
+  const r = useRouter();
+  return (
+    <footer className="b-kaki">
+      <section className="b-ajak" aria-labelledby="ajak">
+        <div className="b-ajak-latar" aria-hidden="true">
+          <LetterGlitch lightMode characters="YASUDAH0123456789KQ7M" glitchColors={["#c9a47e", "#8a6649", "#e2c69c"]} baseColor="#8a6649" baseOpacity={0.07} density={0.55} glitchAmount={0.18} speed={0.5} fontSize={15} edgeFade={0.6} centerFade={0.55} clickEffect="none" intro={false} />
+        </div>
+        <div className="b-ajak-teks">
+          <h2 id="ajak" className="b-h2">Sudah paham? Coba sebagai salah satu dari mereka</h2>
+          <p>Buka map demo dan pilih satu peran. Semua orang dan dusun di demo fiktif.</p>
+          <div className="b-aksi">
+            <Link className="tombol utama" href="/login">Coba demo</Link>
+            <Link className="tombol kedua" href="/mulai">Saya warga</Link>
+          </div>
+        </div>
+        <div className="b-ajak-map">
+          <FolderFloat items={MAP_DEMO} label="Map demo" sublabel="4 peran" trigger="click" onSelect={(v) => r.push(v)} folderColor="#5a3f2d" frontColor="#8a6649" paperColor="#fbf1e1" itemColor="#fffdf9" itemTextColor="#241c17" labelColor="#fbf1e1" width={220} height={160} />
+        </div>
+      </section>
+
+      <div className="b-barisan" aria-hidden="true">
+        {(["melambai", "toa", "tanda-terima", "senang", "bantuan"] as const).map((p) => <Kenti key={p} pose={p} ukuran={96} />)}
+      </div>
+      <div className="b-kaki-bawah">
+        <div className="b-kaki-merek">
+          <Merek ukuran={22} />
+          <p className="kecil">Tanda terima untuk kabar gunung api. Dibuat untuk MAGMA API Hack 2026.</p>
+        </div>
+        <nav className="b-kaki-kolom" aria-label="Tautan kaki">
+          <div><strong>Coba</strong><Link href="/login">Masuk demo</Link><Link href="/mulai">Halaman warga</Link><a href="#coba">Simulasi 15 detik</a></div>
+          <div><strong>Pelajari</strong><a href="#cara-kerja">Cara kerja</a><a href="#tanya">Tanya jawab</a><Link href="/desain">Desain system</Link></div>
+          <div><strong>Sumber data</strong><a href="https://magma.esdm.go.id" target="_blank" rel="noopener noreferrer">MAGMA Indonesia, PVMBG</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+        </nav>
+      </div>
+      <p className="b-kaki-catatan kecil">CALDERA bukan kanal peringatan resmi PVMBG. Ikuti arahan petugas dan sumber resmi.</p>
+    </footer>
+  );
+}
+
+const TAUTAN = [
+  { label: "Beranda", href: "#atas" },
+  { label: "Masalah", href: "#masalah" },
+  { label: "Cara kerja", href: "#cara-kerja" },
+  { label: "Coba", href: "#coba" },
+  { label: "Peran", href: "#peran" },
+  { label: "Tanya", href: "#tanya" },
+];
+
 export function Beranda() {
   const r = useRouter();
-  const garis = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     // Aplikasi terpasang di HP warga langsung ke halaman warga, bukan halaman perkenalan.
     if (window.matchMedia("(display-mode: standalone)").matches) r.replace("/mulai");
   }, [r]);
-  useEffect(() => {
-    const gulir = () => {
-      const sisa = document.documentElement.scrollHeight - innerHeight;
-      if (garis.current) garis.current.style.width = `${sisa > 0 ? (scrollY / sisa) * 100 : 0}%`;
-    };
-    gulir();
-    addEventListener("scroll", gulir, { passive: true });
-    return () => removeEventListener("scroll", gulir);
-  }, []);
 
   return (
     <div className="b-akar">
-      <NavPublik maju={garis} />
+      <TiraiPembuka />
+      <NavPil tautan={TAUTAN} />
 
       <Cerita />
       <Coba />
 
-      <section className="b-seksi">
-        <p className="label">Siapa memakai apa</p>
-        <h2 className="b-h2">Tiga orang, tiga layar sederhana</h2>
+      <section id="peran" className="b-seksi">
+        <div className="b-judul-seksi">
+          <p className="label">Siapa memakai apa</p>
+          <h2 className="b-h2">Tiga orang, tiga layar sederhana</h2>
+        </div>
         <div className="b-peran">
           {PERAN.map((p) => (
-            <article key={p.judul} className="kartu">
-              <Kenti pose={p.pose} ukuran={96} />
-              <h3>{p.judul}</h3>
+            <article key={p.judul} className="b-peran-kartu">
+              <div className="b-peran-atas">
+                <Kenti pose={p.pose} ukuran={72} />
+                <div><h3>{p.judul}</h3><span className="kecil">Layar: {p.layar}</span></div>
+              </div>
               <ul>{p.isi.map((x) => <li key={x}><Ikon nama="centang" ukuran={16} />{x}</li>)}</ul>
-              <Link className="tombol kedua kecil-t" href={p.href}>{p.aksi}</Link>
+              <Link className="tautan-kecil" href={p.href}>{p.aksi}<Ikon nama="lanjut" ukuran={16} /></Link>
             </article>
           ))}
         </div>
@@ -267,32 +356,21 @@ export function Beranda() {
 
       <section className="b-seksi">
         <div className="b-batas">
-          <Kenti pose="maaf" ukuran={120} />
+          <Kenti pose="maaf" ukuran={112} />
           <div>
             <h2 className="b-h2">Yang sengaja tidak kami lakukan</h2>
             <ul>
-              <li>Tidak memprediksi letusan dan tidak menafsirkan status gunung.</li>
-              <li>Tidak mengubah teks resmi.</li>
-              <li>Tidak menyebut tempat atau jalan “aman”.</li>
-              <li>Tidak menyimpan nama, nomor, atau lokasi warga.</li>
+              <li>Tidak memprediksi letusan dan tidak menafsirkan status gunung</li>
+              <li>Tidak mengubah teks resmi</li>
+              <li>Tidak menyebut tempat atau jalan “aman”</li>
+              <li>Tidak menyimpan nama, nomor, atau lokasi warga</li>
             </ul>
           </div>
         </div>
       </section>
 
       <Tanya />
-
-      <footer className="b-kaki">
-        <h2 className="b-h2">Sudah paham? Coba langsung.</h2>
-        <div className="b-aksi">
-          <Link className="tombol utama" href="/login">Coba demo</Link>
-          <Link className="tombol kedua" href="/mulai">Saya warga</Link>
-        </div>
-        <div className="b-barisan" aria-hidden="true">
-          {(["melambai", "toa", "tanda-terima", "senang", "bantuan"] as const).map((p) => <Kenti key={p} pose={p} ukuran={110} className="ayun" />)}
-        </div>
-        <p className="kecil">CALDERA · MAGMA API Hack 2026 · bukan kanal peringatan resmi PVMBG · <Link href="/desain">Desain system</Link></p>
-      </footer>
+      <Kaki />
     </div>
   );
 }

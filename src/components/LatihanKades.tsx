@@ -24,7 +24,7 @@ export function LatihanKades({ token }: { token: string }) {
     }
   }
   return (
-    <section className="kartu tumpuk latihan" aria-label="Latihan">
+    <section className="urut kartu tumpuk latihan" style={{ order: 0 }} aria-label="Latihan">
       <strong style={{ fontSize: 20 }}>UJI · Ini latihan, bukan kejadian</strong>
       <Sapa pose="toa" ukuran={56}>{l.tanda === "DIUMUMKAN" ? "Hebat, latihan selesai untuk dusunmu!" : "Jawab seperti saat kejadian sungguhan."}</Sapa>
       {l.tanda === "BELUM" && <TombolBesar onClick={() => tekan("DITERIMA")}>Saya sudah terima (latihan)</TombolBesar>}

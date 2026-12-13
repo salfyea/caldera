@@ -28,6 +28,11 @@ const JALUR = {
   tenda: "M3 19L12 5l9 14zM9 19l3-5 3 5",
   masker: "M6 9l6-2 6 2v5c-2 3-4 4-6 4s-4-1-6-4zM6 10H3v2l3 2M18 10h3v2l-3 2M9 12h6M9 15h6",
   sabun: "M5 12h14v8H5zM9 12V8h4M13 8V5M17 6h.01M19 9h.01",
+  ulang: "M4 9h11a5 5 0 0 1 0 10H9M4 9l4-4M4 9l4 4",
+  segar: "M20 12a8 8 0 1 1-2.3-5.7M20 4v6h-6",
+  menu: "M4 7h16M4 12h16M4 17h16",
+  tutup: "M6 6l12 12M18 6L6 18",
+  map: "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
 } as const;
 
 export type NamaIkon = keyof typeof JALUR;

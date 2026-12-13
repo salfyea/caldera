@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { DaftarServiceWorker } from "@/components/DaftarServiceWorker";
+import { Pemberitahu } from "@/components/Pemberitahu";
 
 export const metadata: Metadata = {
   title: "CALDERA",
@@ -16,10 +17,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
       <body>
         {children}
         <DaftarServiceWorker />
+        <Pemberitahu />
       </body>
     </html>
   );

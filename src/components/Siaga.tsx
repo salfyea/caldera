@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Ikon } from "@/components/Ikon";
 import { Jendela } from "@/components/Jendela";
 import { Kenti } from "@/components/Merek";
-import { NavPublik } from "@/components/NavPublik";
+import { NavPil } from "@/components/NavPil";
 import { Sapa } from "@/components/Sapa";
 import { BARANG, KEJADIAN, KUIS, SUMBER_BNPB, TAHAP } from "@/lib/siaga";
 
@@ -154,10 +154,17 @@ function Kuis() {
   );
 }
 
+const BAGIAN = [
+  { label: "Tas siaga", href: "#tas" },
+  { label: "Saat erupsi", href: "#erupsi" },
+  { label: "Cerita Semeru", href: "#cerita" },
+  { label: "Kuis", href: "#kuis" },
+];
+
 export function Siaga() {
   return (
     <>
-      <NavPublik />
+      <NavPil tautan={BAGIAN} diSiaga />
       <main className="siaga">
         <header className="siaga-kepala">
           <Kenti pose="waspada" ukuran={120} />

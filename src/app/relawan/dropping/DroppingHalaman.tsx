@@ -1,5 +1,7 @@
 "use client";
 
+import StatusMark from "@/components/rb/StatusMark";
+import { beritahu } from "@/lib/beritahu";
 import { useData } from "@/lib/useData";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -87,6 +89,7 @@ export function DroppingHalaman() {
         body: JSON.stringify(cek.data),
       });
       setHasil({ id: r.id, total: r.totalPaket });
+      beritahu.sukses("Bantuan tercatat", `${r.totalPaket} paket menunggu konfirmasi petugas desa.`);
     } catch (e) {
       setGalat(e instanceof GalatApi && e.status === 403 ? "Akun Anda tidak boleh mencatat bantuan." : "Belum tersimpan. Coba lagi.");
     } finally {
@@ -104,7 +107,7 @@ export function DroppingHalaman() {
         <Kepala atas="Bantuan" judul="Tersimpan" />
         <main className="halaman tengah">
           <Kenti pose="bantuan" ukuran={180} className="naik-anim" />
-          <p className="kartu" role="status">Bantuan {hasil.total} paket sudah dicatat. Petugas desa akan mengonfirmasi saat bantuan tiba.</p>
+          <p className="kartu baris-ikon" role="status"><StatusMark status="done" size={28} strokeWidth={2.4} /><span>Bantuan {hasil.total} paket sudah dicatat. Petugas desa akan mengonfirmasi saat bantuan tiba.</span></p>
           <TombolBesar onClick={() => { setHasil(null); setIsi({}); setLokasi(null); }}>Catat bantuan lain</TombolBesar>
           {kembali}
         </main>
@@ -114,12 +117,15 @@ export function DroppingHalaman() {
 
   return (
     <>
-      <Kepala atas="Bantuan" judul="Catat bantuan" kanan={<Kenti pose="bantuan" ukuran={72} />} />
-      <main className="halaman">
+      <Kepala lebar atas="Bantuan" judul="Catat bantuan" kanan={<Kenti pose="bantuan" ukuran={72} />} />
+      <main className="halaman-peran">
+        <div className="kolom-utama">
+        <div className="urut">
         {kembali}
         <p className="kecil" style={{ margin: 0 }}>Tidak perlu nama warga. Hanya lokasi, jenis, dan jumlah paket.</p>
+        </div>
 
-        <section className="kartu tumpuk">
+        <section className="urut kartu">
           <strong>1. Lokasi</strong>
           <TombolBesar onClick={ambilGps} ikon={<Ikon nama="pin" />}>Ambil lokasi saya</TombolBesar>
           {lokasi?.sumber === "GPS" && <p role="status" style={{ margin: 0 }}>Lokasi diambil (akurasi ±{lokasi.akurasi} m)</p>}
@@ -127,13 +133,15 @@ export function DroppingHalaman() {
           <PetaLeaflet pusat={PUSAT} titik={lokasi} onPilih={(t) => setLokasi({ ...t, sumber: "PETA" })} tinggi={320} />
           {lokasi?.sumber === "PETA" && <p role="status" style={{ margin: 0 }}>Titik dipilih di peta</p>}
         </section>
+        </div>
 
-        <section className="tumpuk">
+        <div className="kolom-samping">
+        <section className="urut">
           <strong>2. Isi bantuan</strong>
           <PilihKategoriBantuan nilai={isi} onUbah={setIsi} />
         </section>
 
-        <section className="kartu tumpuk">
+        <section className="urut kartu">
           <label htmlFor="dusun"><strong>3. Dusun tujuan</strong></label>
           <select id="dusun" value={dusun} onChange={(e) => setDusun(e.target.value)} className="isian">
             <option value="">Pilih dusun</option>
@@ -143,9 +151,12 @@ export function DroppingHalaman() {
           </select>
         </section>
 
+        <div className="urut urut-bilah">
         {galat && <p className="galat" role="alert">{galat}</p>}
         <TombolBesar onClick={simpan} disabled={sedang} ikon={<Ikon nama="centang" ukuran={24} />}>{sedang ? "Menyimpan…" : "Simpan bantuan"}</TombolBesar>
+        </div>
         {PAKAI_MOCK && <p className="kecil">Mode contoh: data tidak dikirim ke server.</p>}
+        </div>
       </main>
     </>
   );

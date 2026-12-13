@@ -6,6 +6,8 @@ import { Dasbor } from "@/components/Dasbor";
 import { RincianRuas, type IsiRuas } from "@/components/RincianRuas";
 import { TombolBesar } from "@/components/TombolBesar";
 import { kirim, useData } from "@/lib/useData";
+import { beritahu } from "@/lib/beritahu";
+import RubberSegment from "@/components/rb/RubberSegment";
 import { jamWib } from "@/lib/waktu";
 
 type Geo = { semuaRuas: { id: string; properties?: { nama?: string }; geometry: { coordinates: [number, number][] } }[]; features: { geometry: { coordinates: [number, number][] }; properties: IsiRuas & { id: string } }[] };
@@ -19,7 +21,6 @@ export default function Page() {
   const [sumber, setSumber] = useState("");
   const [waktu, setWaktu] = useState("");
   const [catatan, setCatatan] = useState("");
-  const [pesan, setPesan] = useState<string | null>(null);
   const [rinci, setRinci] = useState<string | null>(null);
   const terbuka = data?.semuaRuas.find((r) => r.id === rinci);
   const namaRuas = (r: Geo["semuaRuas"][number]) => (r.properties?.nama ?? r.id).replace(/\s*\(geometri OpenStreetMap\)/i, "");
@@ -51,14 +52,13 @@ export default function Page() {
 
   async function simpan(e: React.FormEvent) {
     e.preventDefault();
-    setPesan(null);
     try {
       await kirim("/api/ruas", { ruasId: pilih, status, sumber, waktu: new Date(waktu).toISOString(), ...(catatan ? { catatan } : {}) });
-      setPesan("Tersimpan dan tercatat di log audit.");
+      beritahu.sukses("Status ruas tersimpan", "Tercatat di log audit.");
       setPilih(null);
       muat();
     } catch (er) {
-      setPesan(er instanceof Error ? er.message : "Gagal");
+      beritahu.galat("Status ruas belum tersimpan", er);
     }
   }
     return (
@@ -79,11 +79,12 @@ export default function Page() {
               );
             })}
           </div>
-          <label className="tumpuk">Status<select value={status} onChange={(e) => setStatus(e.target.value as "TUTUP" | "BUKA")} className="isian"><option value="TUTUP">Tutup</option><option value="BUKA">Buka</option></select></label>
+          <div className="tumpuk"><span id="label-status">Status</span>
+            <RubberSegment aria-label="Status ruas" items={[{ value: "TUTUP", label: "Tutup" }, { value: "BUKA", label: "Buka" }]} value={status} onChange={(v) => setStatus(v as "TUTUP" | "BUKA")} size="lg" equalSlots trackColor="#efe4d2" thumbColor="#3d2b1f" textColor="#5f5047" activeTextColor="#fbf1e1" />
+          </div>
           <label className="tumpuk">Sumber (wajib)<input required minLength={3} maxLength={100} value={sumber} onChange={(e) => setSumber(e.target.value)} className="isian" /></label>
           <label className="tumpuk">Waktu (wajib)<input required type="datetime-local" value={waktu} onChange={(e) => setWaktu(e.target.value)} className="isian" /></label>
           <label className="tumpuk">Catatan<input maxLength={200} value={catatan} onChange={(e) => setCatatan(e.target.value)} className="isian" /></label>
-          {pesan && <p className="kartu" role="status">{pesan}</p>}
           <TombolBesar type="submit" disabled={!pilih}>Simpan status ruas</TombolBesar>
         </form>
       </div>

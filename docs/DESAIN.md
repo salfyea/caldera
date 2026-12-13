@@ -40,7 +40,8 @@ Coklat (tanah, desa, gunung) tidak bersaing dengan keduanya.
 
 ## Huruf
 
-Plus Jakarta Sans (judul 800 dengan jarak huruf -0,02em; isi 16 px, 400–700). JetBrains Mono untuk jam, kode, angka.
+Plus Jakarta Sans (judul 700, jarak huruf rapat hanya untuk judul besar; isi 16 px, 400–600). JetBrains Mono untuk jam, kode, angka (`tabular-nums`).
+Label kecil memakai huruf kalimat, bukan HURUF BESAR berjarak lebar (revisi 13 Des).
 
 ## Bentuk
 
@@ -56,6 +57,29 @@ Kartu radius 16 px, panel besar 26 px, tombol pil. Huruf isi minimal 16 px, tomb
 
 `Dasbor` (sidebar kaca yang bisa diciutkan; di HP jadi satu baris), `Sapa` (Kenti + balon kata), `Kenti`,
 `Ikon`, `TombolBesar`, `KotakTeksResmi`, `PenandaStatusTandaTerima`, `LayarPeringatan`.
+
+## Komponen gerak (13 Des)
+
+| Komponen | Sumber | Dipakai di |
+|---|---|---|
+| Status Mark | React Bits | Jejak tanda terima kepala dusun, langkah warga, HP simulasi, tombol demo saat membuka |
+| Rubber Segment | React Bits | Status ruas (Tutup/Buka), skenario dan opsi titik bantuan |
+| Fuse Button | React Bits | "Tandai petugas dikirim" (4 detik untuk batal), simulasi di halaman perkenalan |
+| Call Chip | React Bits | Aksi Peta Diam yang memanggil server (putar, kirim, balas) |
+| Bell Toggle | React Bits | Menyalakan notifikasi HP (`SaklarNotifikasi`) |
+| Lattice Loader | React Bits | Pil Kenti saat memuat |
+| Folder Float | React Bits | Map demo di kaki halaman perkenalan |
+| Gooey Nav | React Bits | Navigasi pil halaman perkenalan (`NavPil`) |
+| Letter Glitch | React Bits | Latar tipis di ajakan kaki halaman dan halaman masuk (huruf YA/SUDAH dan angka) |
+| Sileo | npm `sileo` | Semua hasil tindakan (`src/lib/beritahu.ts`); warna dipetakan ke palet kopi |
+
+Warna bawaan komponen (abu Zinc, hijau, merah, kuning) sudah diganti token CALDERA. Hijau, kuning, oranye, dan merah tetap dilarang.
+
+## Pemuat
+
+- **Tirai pembuka** (`TiraiPembuka`, hanya di `/`, sekali per sesi): 12 lajur kain kopi terangkat satu per satu (12 dusun), Kenti di tengah bisa diketuk.
+- **Layar memuat** (`LayarMemuat`): Kenti bergerak mengikuti jari/kursor dan melompat saat diketuk. Tanpa jeda buatan.
+- Halaman warga dan kepala dusun **tidak pernah** ditahan tirai: kabar harus secepatnya terbaca.
 
 ## Kenti
 

@@ -1,5 +1,5 @@
 import { jamWib } from "@/lib/waktu";
-import { Ikon } from "./Ikon";
+import StatusMark from "./rb/StatusMark";
 import { Kenti } from "./Merek";
 
 export type TandaSaya = "BELUM" | "DITERIMA" | "DIUMUMKAN";
@@ -23,10 +23,11 @@ export function KartuStatusSaya({ status, masuk, kode }: { status: TandaSaya; ma
           <span className="kecil">{status === "BELUM" ? <>Masuk {jamWib(masuk)} · Kode <span className="kode">{kode}</span></> : t.teks}</span>
         </div>
       </div>
-      <ol className="jejak" aria-label="Jejak tanda terima">
-        <li className="masuk"><span className="titik"><Ikon nama="pesan" ukuran={18} /></span><span>Kabar masuk</span></li>
-        <li className={terima ? "terima" : ""}><span className="titik">{terima && <Ikon nama="centang" tebal={3} />}</span><span>Sudah terima</span></li>
-        <li className={umum ? "umum" : ""}><span className="titik">{umum && <Ikon nama="centang2" ukuran={22} tebal={2.600} />}</span><span>Sudah diumumkan</span></li>
+      {/* Status Mark (React Bits): langkah berikutnya berputar, yang selesai dicentang. Biru = status tanda terima. */}
+      <ol className="jejak-tanda" aria-label="Jejak tanda terima">
+        <li><StatusMark status="done" size={22} strokeWidth={2.2} label="Kabar masuk" fontSize={15} strike={false} /></li>
+        <li><StatusMark status={terima ? "done" : "running"} size={22} strokeWidth={2.2} label="Sudah terima" fontSize={15} strike={false} doneColor="#2f6fd0" /></li>
+        <li><StatusMark status={umum ? "done" : terima ? "running" : "pending"} size={22} strokeWidth={2.2} label="Sudah diumumkan" fontSize={15} strike={false} doneColor="#1e3a8a" /></li>
       </ol>
     </section>
   );

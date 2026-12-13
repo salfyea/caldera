@@ -5,6 +5,7 @@ import { Dasbor } from "@/components/Dasbor";
 import { Ikon } from "@/components/Ikon";
 import { Sapa } from "@/components/Sapa";
 import { TombolBesar } from "@/components/TombolBesar";
+import { beritahu } from "@/lib/beritahu";
 import { namaPendek } from "@/components/PetaDiam";
 import { lamanya } from "@/lib/rincianDusun";
 import { kirim, useData } from "@/lib/useData";
@@ -19,19 +20,18 @@ const banding = (s: number | null) => (s === null ? "—" : s === 0 ? "sama" : `
 
 export default function Page() {
   const d = useData<Res>("/api/latihan", 5);
-  const [pesan, setPesan] = useState<string | null>(null);
   const [pilih, setPilih] = useState(0);
   const r = d.data?.rapor[pilih] ?? d.data?.rapor[0];
 
   async function aksi(a: "mulai" | "selesai") {
-    setPesan(null);
     try {
       const h = await kirim<{ terkirim: number }>("/api/latihan", { aksi: a });
-      setPesan(a === "mulai" ? `Latihan dimulai: ${h.terkirim} kepala dusun dikirimi kabar berlabel UJI (SMS simulasi dan notifikasi aplikasi).` : "Latihan diakhiri.");
+      if (a === "mulai") beritahu.sukses("Latihan dimulai", `${h.terkirim} kepala dusun dikirimi kabar berlabel UJI (SMS simulasi dan notifikasi aplikasi).`);
+      else beritahu.sukses("Latihan diakhiri");
       setPilih(0);
       d.muat();
     } catch (e) {
-      setPesan(e instanceof Error ? e.message : "Gagal");
+      beritahu.galat("Belum berhasil", e);
     }
   }
 
@@ -44,7 +44,6 @@ export default function Page() {
         ? <TombolBesar varian="kedua" className="kecil-t" onClick={() => aksi("selesai")}>Akhiri latihan</TombolBesar>
         : <TombolBesar className="kecil-t" ikon={<Ikon nama="kirim" ukuran={18} />} onClick={() => aksi("mulai")}>Mulai latihan</TombolBesar>}
     >
-      {pesan && <p className="kartu" role="status">{pesan}</p>}
       {d.galat && !d.data && <p className="galat">{d.galat.pesan}</p>}
       {d.data && d.data.rapor.length === 0 && <Sapa pose="santai">Belum pernah latihan. Tekan “Mulai latihan”.</Sapa>}
       {d.data && d.data.rapor.length > 1 && (

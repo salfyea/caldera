@@ -2,17 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { TombolBesar } from "@/components/TombolBesar";
+import { beritahu } from "@/lib/beritahu";
 
 export function PreferensiNotifikasi({ endpoint }: { endpoint: string }) {
   const [email, setEmail] = useState("");
   const [wa, setWa] = useState(false);
-  const [pesan, setPesan] = useState("");
 
   useEffect(() => {
     fetch(endpoint)
       .then((res) => { if (!res.ok) throw new Error(); return res.json(); })
       .then((data) => { setEmail(data.email || ""); setWa(!!data.waOptIn); })
-      .catch(() => setPesan("Pilihan kanal belum bisa dimuat."));
+      .catch(() => beritahu.galat("Pilihan kanal belum bisa dimuat"));
   }, [endpoint]);
 
   async function simpan() {
@@ -23,9 +23,9 @@ export function PreferensiNotifikasi({ endpoint }: { endpoint: string }) {
         body: JSON.stringify({ email, waOptIn: wa }),
       });
       if (!res.ok) throw new Error();
-      setPesan("Pilihan kanal tersimpan.");
+      beritahu.sukses("Pilihan kanal tersimpan");
     } catch {
-      setPesan("Belum tersimpan. Periksa email dan sinyal, lalu coba lagi.");
+      beritahu.galat("Belum tersimpan", undefined, "Periksa email dan sinyal, lalu coba lagi.");
     }
   }
 
@@ -42,7 +42,6 @@ export function PreferensiNotifikasi({ endpoint }: { endpoint: string }) {
       </label>
       <p className="kecil" style={{ margin: 0 }}>Notifikasi aplikasi adalah jalur utama. SMS dan WhatsApp otomatis belum aktif.</p>
       <TombolBesar onClick={() => void simpan()}>Simpan pilihan</TombolBesar>
-      {pesan && <p className="kartu" role="status" style={{ margin: 0 }}>{pesan}</p>}
     </section>
   );
 }

@@ -7,6 +7,7 @@ import { Dasbor } from "@/components/Dasbor";
 import { KartuBantuanTiba, type DroppingKartu } from "@/components/KartuBantuanTiba";
 import { TombolBesar } from "@/components/TombolBesar";
 import { kirim, useData } from "@/lib/useData";
+import { beritahu } from "@/lib/beritahu";
 
 type Desa = { dusun: { kode: string; nama: string; jumlahRumah: number; kontak: { id: string; peran: string; nama: string; nomor: string; lulusUji: boolean }[] }[] };
 type Drop = { dropping: (DroppingKartu & { dusunNama: string })[] };
@@ -16,23 +17,21 @@ const PERAN: Record<string, string> = { R4: "Kepala dusun", R5: "Cadangan", R6: 
 export default function Page() {
   const d = useData<Desa>("/api/desa/dusun", 10);
   const b = useData<Drop>("/api/dropping", 10);
-  const [pesan, setPesan] = useState<string | null>(null);
   const [tautan, setTautan] = useState<string | null>(null);
 
   async function uji(kode: string) {
-    setPesan(null);
-    try {
-      const r = await kirim<{ terkirim: number }>("/api/uji/sms", { dusun: [kode] });
-      setPesan(`SMS uji disimulasikan ke ${r.terkirim} kontak (tidak keluar ke HP).`);
-    } catch (e) { setPesan(e instanceof Error ? e.message : "Gagal"); }
+    await beritahu.janji(kirim<{ terkirim: number }>("/api/uji/sms", { dusun: [kode] }), {
+      memuat: "Mengirim SMS uji (simulasi)",
+      sukses: (r) => `SMS uji disimulasikan ke ${r.terkirim} kontak`,
+      galat: "SMS uji belum terkirim",
+    }).then(() => d.muat()).catch(() => {});
   }
   async function undang(id: string) {
-    try { setTautan((await kirim<{ tautan: string }>("/api/undangan", { kontakId: id })).tautan); } catch (e) { setPesan(e instanceof Error ? e.message : "Gagal"); }
+    try { setTautan((await kirim<{ tautan: string }>("/api/undangan", { kontakId: id })).tautan); beritahu.sukses("Tautan undangan dibuat", "Salin sekarang, tautan hanya tampil sekali."); } catch (e) { beritahu.galat("Tautan belum dibuat", e); }
   }
 
   return (
     <Dasbor judul="Dasbor desa" pose="melambai" sapa="Pastikan tiap dusun punya kepala dusun dan cadangan yang bisa dihubungi.">
-      {pesan && <p className="kartu" role="status">{pesan}</p>}
       {tautan && <p className="kartu" style={{ overflowWrap: "anywhere" }}><strong>Tautan undangan (berlaku 7 hari, hanya tampil sekali):</strong><br />{tautan}</p>}
       <section className="tumpuk" aria-labelledby="dusun">
         <h2 id="dusun">Dusun dan kontak</h2>
