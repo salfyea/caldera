@@ -4,7 +4,7 @@ import java.nio.ByteBuffer
 import java.util.zip.CRC32
 
 /**
- * Gethok tular: tanda "ada kabar resmi" yang diteruskan antar-HP lewat Bluetooth.
+ * Teruskan kabar: tanda "ada kabar resmi" yang diteruskan antar-HP lewat Bluetooth.
  * Hanya tanda, tanpa teks: teks resmi tidak boleh dipotong. Siaran Bluetooth tidak bisa dibuktikan asli,
  * jadi penerima selalu diberi tahu bahwa ini belum terverifikasi.
  *
