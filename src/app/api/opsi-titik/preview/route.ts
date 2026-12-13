@@ -3,6 +3,7 @@ import path from "node:path";
 import { cekPeran } from "@/lib/auth/akses";
 import { api, GalatServer, ok } from "@/lib/http";
 import { db } from "@/lib/db";
+import { namaTitik } from "@/lib/namaTitik";
 import { ambilKrbTitik } from "@/lib/krbTitik";
 
 // Reference preview 05D only. No new polling, approval or dropping writes.
@@ -30,7 +31,9 @@ export const GET = api(async (req) => {
   const replay = latest?.status === "SIMULASI" && /^simulasi(-rilis)?:semeru-2025-11-19$/.test(latest.sumber ?? "") && latest.tanggalAsliData === "2025-11-19";
   const fixtureReviewed = Boolean(replay && latest?.teksResmiUtuh && latest.teksResmi.trim() && !latest.teksResmi.includes("<TEKS RESMI CONTOH"));
   const krb = await ambilKrbTitik();
-  const denganKrb = { ...opsi, sites: opsi.sites.map((t: { titik_id: string }) => ({ ...t, krb: krb.get(t.titik_id) ?? null })) };
+  const dusun = await db.dusun.findMany({ select: { nama: true, lat: true, lng: true } });
+  const denganKrb = { ...opsi, sites: opsi.sites.map((t: { titik_id: string; name: string; poi_lat: number; poi_lng: number }) =>
+    ({ ...t, name: namaTitik(t.name, t.poi_lat, t.poi_lng, dusun), krb: krb.get(t.titik_id) ?? null })) };
   return ok({
     versi: "05D_EXPERIMENTAL", label: "SIMULASI", satuan: model.unit, thresholdMinutes: model.threshold_minutes,
     totalPaket: model.stock_total, skenario: s, opsi: denganKrb, layer: { batas, jalan, jangkauan, grid, gangguan },

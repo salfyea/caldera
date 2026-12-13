@@ -2,8 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { cekPeran } from "@/lib/auth/akses";
 import { kandidatFasilitas } from "@/lib/fasilitas";
+import { db } from "@/lib/db";
 import { api, GalatServer, ok } from "@/lib/http";
 import { teksKrbTitik } from "@/lib/krb";
+import { namaTitik } from "@/lib/namaTitik";
 import { ambilKrbTitik } from "@/lib/krbTitik";
 import { OpsiTitikRes } from "@/lib/schema";
 
@@ -16,7 +18,8 @@ export const GET = api(async (req) => {
   if (!fs.existsSync(berkas)) throw new GalatServer("TIDAK_ADA", "Skenario tidak ada");
   const hasil = OpsiTitikRes.parse(JSON.parse(fs.readFileSync(berkas, "utf-8")));
   const nama = new Map(kandidatFasilitas().map((f) => [f.id, f.nama]));
+  const dusun = await db.dusun.findMany({ select: { nama: true, lat: true, lng: true } });
   const krb = await ambilKrbTitik();
-  for (const o of hasil.opsi) o.titik = o.titik.map((t) => ({ ...t, nama: nama.get(t.id), krb: teksKrbTitik(krb.get(t.id)) }));
+  for (const o of hasil.opsi) o.titik = o.titik.map((t) => ({ ...t, nama: namaTitik(nama.get(t.id), t.lat, t.lng, dusun), krb: teksKrbTitik(krb.get(t.id)) }));
   return ok(hasil);
 });
