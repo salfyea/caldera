@@ -8,6 +8,8 @@ Codex juga dipakai 13 Des 2026 untuk meninjau navigasi dasbor, merapikan halaman
 
 Codex menyunting bahasa Indonesia pada beranda dan merapikan identitas karya peserta di footer.
 
+Codex membantu menyusun ulang menu warga dan menguji tautan, tampilan seluler, serta navigasi dengan papan ketik.
+
 Codex menata logo Kementerian ESDM dan Universitas Indonesia di footer beranda serta memeriksa transparansi kedua berkas PNG.
 
 Codex menyunting pembuka beranda, menambahkan nama tim, dan mengekspor ikon CALDERA dari SVG asli ke PNG resolusi tinggi.
