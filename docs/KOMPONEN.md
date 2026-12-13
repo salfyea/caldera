@@ -52,7 +52,7 @@ Sumber data dan alat eksternal:
 | MAGMA Indonesia API | Status, VAR, VEN, CAP | PVMBG, Badan Geologi | Ketentuan lomba dan NDA panitia; token hanya di server |
 | SMS Gateway for Android | Pengiriman SMS cadangan (tidak diaktifkan) | github.com/capcom6/android-sms-gateway | Apache-2.0 |
 | Vercel | Hosting demo (deploy otomatis dari `main`) | vercel.com | Layanan proprietary; alternatif open source: VPS (PRD P8). Perlu izin panitia |
-| Prisma Postgres | Basis data deployment Vercel (laptop tetap SQLite) | prisma.io/postgres | Layanan terkelola; alternatif open source: PostgreSQL sendiri |
+| Neon (PostgreSQL terkelola) | Basis data deployment Vercel (laptop tetap SQLite) | neon.com | Layanan terkelola; alternatif open source: PostgreSQL sendiri |
 | Siaran pers Kementerian ESDM, 19 Nov 2025 | Teks replay bila arsip VAR tidak ada | esdm.go.id | Disalin apa adanya dengan sumber |
 | Google Open Buildings V3 | Deteksi bangunan untuk peta usulan titik bantuan | sites.research.google/open-buildings | CC BY 4.0 |
 | GEM-15 v1.1 | Kemiringan untuk waktu tempuh | Google | CC BY 4.0; atribusi "This dataset is produced by Google" |
