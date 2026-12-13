@@ -22,6 +22,7 @@ export default function HalamanVar() {
     setHasil(null);
     const r = await fetch(`/api/var?code=SMR&start_date=${awal}&end_date=${akhir}`, { cache: "no-store" }).catch(() => null);
     const j = r ? await r.json().catch(() => null) : null;
+    if (r?.status === 404) return setPesan("Laporan VAR belum tersedia di situs ini: server memakai mode arsip dan arsip tim tidak diunggah ke situs publik.");
     if (!r?.ok) return setPesan(j?.error?.pesan ?? "Laporan belum bisa diambil dari MAGMA.");
     setHasil(j);
     setPesan("");
