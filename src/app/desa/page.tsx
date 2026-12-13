@@ -21,8 +21,8 @@ export default function Page() {
 
   async function uji(kode: string) {
     await beritahu.janji(kirim<{ terkirim: number }>("/api/uji/sms", { dusun: [kode] }), {
-      memuat: "Mengirim SMS uji (simulasi)",
-      sukses: (r) => `SMS uji disimulasikan ke ${r.terkirim} kontak`,
+      memuat: "Mengirim SMS uji (contoh)",
+      sukses: (r) => `SMS uji dicatat untuk ${r.terkirim} kontak, tidak keluar ke HP`,
       galat: "SMS uji belum terkirim",
     }).then(() => d.muat()).catch(() => {});
   }
@@ -52,7 +52,7 @@ export default function Page() {
                 ))}
                 <details className="lipat">
                   <summary>Uji SMS: {lulus}/{diuji.length} lulus</summary>
-                  <TombolBesar varian="kedua" className="kecil-t" onClick={() => uji(x.kode)}>Uji SMS (simulasi)</TombolBesar>
+                  <TombolBesar varian="kedua" className="kecil-t" onClick={() => uji(x.kode)}>Uji SMS (contoh)</TombolBesar>
                 </details>
               </article>
             );

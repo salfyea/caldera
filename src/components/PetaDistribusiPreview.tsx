@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FeatureCollection } from "geojson";
 import "leaflet/dist/leaflet.css";
 import { pasangLapisan } from "@/lib/lapisanPeta";
+import { Ikon } from "@/components/Ikon";
 import { RincianTitik } from "@/components/RincianTitik";
 import { teksKrbTitik, type KrbTitik } from "@/lib/krb";
 import { tanggalJamWib } from "@/lib/waktu";
@@ -43,14 +44,14 @@ function Peta({ d, showGrid, onPilih }: { d: Model; showGrid: boolean; onPilih: 
       }).addTo(m);
       L.geoJSON(d.layer.gangguan, { style: { color: "#292524", weight: 5, dashArray: "6 5" }, interactive: false }).addTo(m);
       for (const p of d.opsi.sites) {
-        const icon = L.divIcon({ className: "caldera-preview-drop", html: '<span aria-hidden="true" style="display:grid;place-items:center;width:34px;height:34px;border:2px solid white;border-radius:9px;background:#3D2B1F;color:white;box-shadow:0 0 0 5px #6d28d933;font-size:20px">📦</span>', iconSize: [34,34], iconAnchor: [17,17] });
+        const icon = L.divIcon({ className: "caldera-preview-drop", html: '<span aria-hidden="true" style="display:grid;place-items:center;width:34px;height:34px;border:2px solid white;border-radius:9px;background:#3D2B1F;color:white;box-shadow:0 0 0 5px #6d28d933;font-size:20px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></span>', iconSize: [34,34], iconAnchor: [17,17] });
         L.marker([p.poi_lat, p.poi_lng], { icon, title: p.name || p.titik_id }).on("click", () => onPilih(p)).addTo(m);
       }
       if (batas.getBounds().isValid()) m.fitBounds(batas.getBounds(), { padding: [12,12] });
     })().catch(() => { if (active && el.current) el.current.setAttribute("aria-label", "Peta gagal dimuat; gunakan daftar lokasi di bawah."); });
     return () => { active = false; m?.remove(); };
   }, [d, showGrid, onPilih]);
-  return <div><div ref={el} className="peta" style={{ height: 430, width: "100%" }} role="region" aria-label="Peta usulan distribusi bantuan simulasi" /></div>;
+  return <div><div ref={el} className="peta" style={{ height: 430, width: "100%" }} role="region" aria-label="Peta usulan distribusi bantuan" /></div>;
 }
 
 /** Additive preview; does not write approval or actual dropping. */
@@ -73,7 +74,7 @@ export function PetaDistribusiPreview() {
   const d = data?.skenario === s && data.opsi.option === o ? data : null;
   return <section id="preview-05d" className="kartu tumpuk" aria-labelledby="judul-05d">
     <h2 id="judul-05d">Peta jangkauan titik bantuan</h2>
-    <p className="catatan">SIMULASI · Draf untuk ditinjau petugas. Tidak menyatakan lokasi atau jalan bebas bahaya.</p>
+    <p className="catatan">Draf untuk ditinjau petugas. Tidak menyatakan lokasi atau jalan bebas bahaya.</p>
     <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
       <RubberSegment aria-label="Jalan putus (latihan)" items={[{ value: "S0", label: "Tanpa jalan putus" }, { value: "S1", label: "Satu putus" }, { value: "S2", label: "Dua putus" }]} value={s} onChange={setS} trackColor="#efe4d2" thumbColor="#3d2b1f" textColor="#5f5047" activeTextColor="#fbf1e1" />
       <RubberSegment aria-label="Opsi titik" items={["A", "B", "C"].map((x) => ({ value: x, label: `Opsi ${x}` }))} value={o} onChange={setO} equalSlots trackColor="#efe4d2" thumbColor="#3d2b1f" textColor="#5f5047" activeTextColor="#fbf1e1" />
@@ -85,13 +86,28 @@ export function PetaDistribusiPreview() {
       <Peta d={d} showGrid={grid} onPilih={setRinci} />
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
         {[10,20,30].map(t => <span key={t} style={{ borderBottom: `4px solid ${band(t)}` }}>{t === 10 ? "0–10" : t === 20 ? ">10–20" : ">20–30"} menit</span>)}
-        <span>📦 Usulan titik</span><span>Garis hitam putus-putus: gangguan latihan</span>{grid && <span>Grid 100 m: ungu makin pekat = makin banyak bangunan terjangkau; abu gelap = 0%</span>}
+        <span><Ikon nama="kotak" ukuran={16} /> Usulan titik</span><span>Garis hitam putus-putus: gangguan latihan</span>{grid && <span>Grid 100 m: ungu makin pekat = makin banyak bangunan terjangkau; abu gelap = 0%</span>}
       </div>
-      <p className="kecil">Waktu perjalanan satu arah menuju fasilitas melalui jaringan jalan, dengan estimasi kemiringan. Bukan radius lingkaran. Grid menunjukkan jangkauan, bukan jumlah bantuan yang benar-benar diterima. Dihitung dengan cara berbeda dari perbandingan opsi di atas, jadi angkanya tidak sama.</p>
-      <ul>{d.opsi.sites.map(p => <li key={p.titik_id}><button type="button" className="tautan" onClick={() => setRinci(p)}>{p.name || p.titik_id}: {p.paket} paket direncanakan</button><br /><span className="kecil">{krbLengkap(p.krb)}</span></li>)}</ul>
-      <p className="kecil">Zona KRB titik diambil dari MAGMA Indonesia, PVMBG (Geohazard Location Awareness). Zona di titik fasilitas tidak menilai jalan menuju ke sana.</p>
-      <p className="kecil">Sumber: © OpenStreetMap contributors (ODbL); Google Open Buildings V3 dan GEM-15 v1.1 (CC BY 4.0; This dataset is produced by Google); BIG. Verifikasi izin redistribusi sebelum publikasi.</p>
+      <ul className="titik-baris">
+        {d.opsi.sites.map((p) => (
+          <li key={p.titik_id}>
+            <button type="button" onClick={() => setRinci(p)}>
+              <span className="titik-ikon"><Ikon nama="kotak" ukuran={20} /></span>
+              <span className="titik-nama">{p.name || p.titik_id}</span>
+              <b>{p.paket} paket</b>
+              <i aria-hidden="true"><em style={{ width: `${(p.paket / Math.max(1, ...d.opsi.sites.map((x) => x.paket))) * 100}%` }} /></i>
+              <small>{p.krb ? p.krb.label || "Tidak ada data zona. Bukan berarti aman." : "Zona belum berhasil diperiksa."}</small>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <details className="lipat">
+        <summary>Cara menghitung dan sumber data</summary>
+        <p className="kecil">Waktu perjalanan satu arah menuju fasilitas melalui jaringan jalan, dengan estimasi kemiringan. Bukan radius lingkaran. Grid menunjukkan jangkauan, bukan jumlah bantuan yang benar-benar diterima. Dihitung dengan cara berbeda dari perbandingan opsi di atas, jadi angkanya tidak sama.</p>
+        <p className="kecil">Zona KRB titik diambil dari MAGMA Indonesia, PVMBG (Geohazard Location Awareness). Zona di titik fasilitas tidak menilai jalan menuju ke sana.</p>
+        <p className="kecil">Sumber: © OpenStreetMap contributors (ODbL); Google Open Buildings V3 dan GEM-15 v1.1 (CC BY 4.0; This dataset is produced by Google); BIG.</p>
+      </details>
     </>}
-    {rinci && <RincianTitik nama={rinci.name || rinci.titik_id} paket={rinci.paket} onTutup={() => setRinci(null)} baris={[["Zona rawan (MAGMA)", krbLengkap(rinci.krb)], ["Belum diverifikasi", "Kelayakan, kategori bantuan, dan jadwal"]]} />}
+    {rinci && <RincianTitik nama={rinci.name || rinci.titik_id} paket={rinci.paket} semua={(d?.opsi.sites ?? []).map((t) => ({ nama: t.name || t.titik_id, paket: t.paket }))} onTutup={() => setRinci(null)} baris={[["Zona rawan (MAGMA)", krbLengkap(rinci.krb).replace("Zona KRB (MAGMA): ", "")], ["Belum diverifikasi", "Kelayakan, kategori bantuan, dan jadwal"]]} />}
   </section>;
 }

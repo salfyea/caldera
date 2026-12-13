@@ -42,7 +42,7 @@ export function LayarPeringatan({ status, teksResmi, atribusi, baca, tutup }: Pr
       <div className="layar-bingkai">
         <header className="layar-atas">
           <span className="layar-kenti"><Kenti pose="toa" ukuran={96} /></span>
-          {status !== "ACTUAL" && <p className="layar-label">{status === "SIMULASI" ? "SIMULASI, BUKAN STATUS RESMI" : "UJI COBA"}</p>}
+          {status !== "ACTUAL" && <p className="layar-label">{status === "SIMULASI" ? "LATIHAN, BUKAN STATUS RESMI" : "UJI COBA"}</p>}
           <h1 id="judul-layar">Kabar resmi baru</h1>
         </header>
         <div className="layar-isi">

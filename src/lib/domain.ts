@@ -29,7 +29,7 @@ export async function tandaDusun(kejadianId: string, dusunKode: string): Promise
 }
 
 export function teksBagikan(k: { status: string; teksResmi: string; dibuatPada: Date }, tautan: string) {
-  const awal = k.status === "SIMULASI" ? "SIMULASI, BUKAN STATUS RESMI\n" : "";
+  const awal = k.status === "SIMULASI" ? "LATIHAN, BUKAN STATUS RESMI\n" : "";
   return `${awal}[CALDERA] ${k.teksResmi}\nSumber: MAGMA Indonesia, PVMBG. CALDERA bukan kanal peringatan resmi PVMBG.\n${tautan}`;
 }
 

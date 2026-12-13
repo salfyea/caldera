@@ -500,9 +500,11 @@ html.tanpa-tirai .tirai { display: none; }
 
 /* Cuaca BMKG */
 .cuaca { display: grid; gap: 10px; }
-.cuaca-jam { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-.cuaca-jam li { display: grid; gap: 2px; justify-items: center; text-align: center; padding: 8px 4px; border: 1px solid var(--garis); border-radius: 12px; font-size: 13px; }
-.cuaca-peringatan { display: grid; gap: 4px; padding: 12px; border: 2px solid var(--kopi); border-radius: 14px; background: var(--g-pasir); }
+.cuaca-jam { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 4px 0; list-style: none; }
+.cuaca-jam li { display: grid; gap: 4px; justify-items: center; align-content: start; text-align: center; font-size: 13px; color: var(--kopi); }
+.cuaca-jam b { font-size: 20px; color: var(--arang); }
+.cuaca-jam small { font-size: 12px; line-height: 1.3; color: var(--arang-2); }
+.cuaca-peringatan { display: grid; gap: 4px; padding: 14px; border-radius: 14px; background: var(--g-pasir); }
 .cuaca-peringatan summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 
 /* Panel peta dasar dan legenda */
@@ -523,3 +525,21 @@ html.tanpa-tirai .tirai { display: none; }
 .peta-lapis ul { display: grid; gap: 4px; margin: 0; padding: 0 0 0 24px; list-style: none; font-weight: 600; }
 .peta-lapis li { display: flex; gap: 8px; align-items: center; }
 .peta-lapis i { flex: 0 0 14px; width: 14px; height: 14px; border-radius: 4px; }
+
+/* Titik bantuan: baris berbatang dan grafik perbandingan */
+.titik-baris { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.titik-baris button { display: grid; grid-template-columns: 40px 1fr auto; gap: 2px 12px; width: 100%; padding: 12px; border: 0; border-radius: 16px; background: var(--g-pasir); color: var(--arang); font: inherit; text-align: left; cursor: pointer; }
+.titik-ikon { grid-row: span 3; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--kopi); color: #fff; }
+.titik-nama { font-weight: 800; }
+.titik-baris b { font-size: 18px; }
+.titik-baris i, .titik-baris small { grid-column: 2 / -1; }
+.titik-baris i { display: block; height: 8px; border-radius: 8px; background: rgba(61,43,31,.12); overflow: hidden; }
+.titik-baris em { display: block; height: 100%; border-radius: 8px; background: var(--kopi); }
+.titik-baris small { font-size: 13px; color: var(--arang-2); }
+.titik-banding { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.titik-banding li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; color: var(--arang-2); }
+.titik-banding i { grid-column: 1 / -1; height: 10px; border-radius: 10px; background: #d8c5a8; }
+.titik-banding li[data-ini="true"] { color: var(--arang); font-weight: 800; }
+.titik-banding li[data-ini="true"] i { background: var(--kopi); }
+.jendela-data.atas-bawah > div { display: grid; gap: 4px; }
+.jendela-data.atas-bawah dd { text-align: left; }

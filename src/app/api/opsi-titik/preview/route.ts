@@ -24,7 +24,7 @@ export const GET = api(async (req) => {
     s === "S0" ? Promise.resolve({ type: "FeatureCollection", features: [] }) : read(`ruas_terputus_${s}.geojson`),
   ]);
   const opsi = model.scenarios[s].find((x: { option: string }) => x.option === o);
-  if (!opsi) throw new GalatServer("TIDAK_ADA", "Opsi simulasi tidak tersedia");
+  if (!opsi) throw new GalatServer("TIDAK_ADA", "Opsi tidak tersedia");
   // Use existing event store. Expose metadata only, never protected raw payload.
   const latest = await db.kejadian.findFirst({ where: { status: { not: "EXERCISE" } }, orderBy: { dibuatPada: "desc" } });
   const replay = latest?.status === "SIMULASI" && /^simulasi(-rilis)?:semeru-2025-11-19$/.test(latest.sumber ?? "") && latest.tanggalAsliData === "2025-11-19";

@@ -27,7 +27,7 @@ describe("format SMS", () => {
     const panjang = "A".repeat(2000);
     const s = formatSmsKejadian({ kode: "KQ7M", teksResmi: panjang, waktuData: new Date(), status: "SIMULASI", tautan: "http://x" });
     expect(s).toContain(panjang);
-    expect(s.startsWith("SIMULASI, BUKAN STATUS RESMI")).toBe(true);
+    expect(s.startsWith("LATIHAN, BUKAN STATUS RESMI")).toBe(true);
     expect(s).toContain("CALDERA bukan kanal peringatan resmi PVMBG");
   });
 });

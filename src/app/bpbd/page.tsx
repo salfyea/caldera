@@ -120,7 +120,7 @@ export default function Page() {
       {peta.galat && !peta.data && (
         <div className="kartu tumpuk tengah">
           <Kenti pose={peta.galat.status === 404 ? "tidur" : "maaf"} ukuran={130} />
-          <p style={{ margin: 0 }}>{peta.galat.status === 404 ? "Belum ada kejadian. Putar simulasi untuk mulai." : peta.galat.pesan}</p>
+          <p style={{ margin: 0 }}>{peta.galat.status === 404 ? "Belum ada kejadian. Tekan tombol putar untuk mulai." : peta.galat.pesan}</p>
         </div>
       )}
 
@@ -236,7 +236,7 @@ export default function Page() {
       {sms.data?.mode !== "gateway" && aktif && (
         <section className="kartu" aria-label="SMS cadangan">
           <details className="lipat">
-            <summary><Ikon nama="pesan" />SMS cadangan (simulasi, tidak keluar ke HP){sms.data?.sms.length ? ` · ${sms.data.sms.length}` : ""}</summary>
+            <summary><Ikon nama="pesan" />SMS cadangan (contoh, tidak keluar ke HP){sms.data?.sms.length ? ` · ${sms.data.sms.length}` : ""}</summary>
             <div className="tumpuk">
               {sms.data?.sms.length === 0 && <p className="kecil" style={{ margin: 0 }}>Belum ada SMS. Tekan “Kirim kabar ke dusun”.</p>}
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>

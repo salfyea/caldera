@@ -184,3 +184,12 @@ html:has(.b-akar) { scroll-behavior: smooth; }
   .navpil .navpil-gooey, .navpil .navpil-aksi, .navpil .navpil-siaga { display: none; }
   .navpil .navpil-menu { display: grid; }
 }
+
+/* Teks beranda tanpa kartu: cukup gradasi di belakangnya. */
+.b-kartu-3d { border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.b-panel:has(> .b-kartu-3d) { background: linear-gradient(90deg, rgba(249,242,231,.97) 0, rgba(249,242,231,.93) calc(max(24px, (100% - 1160px) / 2) + 420px), rgba(249,242,231,0) calc(max(24px, (100% - 1160px) / 2) + 700px)); }
+@media (max-width: 719px) {
+  .b-panel:has(> .b-kartu-3d) { background: linear-gradient(0deg, rgba(249,242,231,.97) 0, rgba(249,242,231,.93) 48%, rgba(249,242,231,0) 74%); }
+}
+
+@media (min-width: 720px) { .b-catatan { left: auto; right: 24px; transform: none; text-align: right; max-width: 46%%; } }

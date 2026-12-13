@@ -1,8 +1,12 @@
 "use client";
 
 import type { Jam, Peringatan } from "@/lib/bmkg";
+import { Ikon, type NamaIkon } from "@/components/Ikon";
 import { useData } from "@/lib/useData";
 import { jamWib } from "@/lib/waktu";
+
+/** Ikon hanya hiasan; teks cuaca BMKG tetap ditulis apa adanya di bawahnya. */
+const ikonCuaca = (c: string): NamaIkon => (/petir/i.test(c) ? "petir" : /hujan/i.test(c) ? "hujan" : /kabut|kabur|asap/i.test(c) ? "kabut" : /berawan/i.test(c) ? "awan" : /cerah/i.test(c) ? "cerah" : "awan");
 
 /** Cuaca desa dan peringatan dini dari BMKG. Gagal dimuat = kartu tidak tampil, supaya tidak menampilkan yang usang. */
 export function KartuCuaca({ order }: { order?: number }) {
@@ -22,7 +26,7 @@ export function KartuCuaca({ order }: { order?: number }) {
       {data.peringatan === null && <span className="kecil">Peringatan dini belum bisa diperiksa.</span>}
       <ul className="cuaca-jam">
         {data.prakiraan.map((j) => (
-          <li key={j.tanggal + j.jam}><b>{j.jam}</b><span>{j.cuaca}</span><span>{j.suhu}°C</span></li>
+          <li key={j.tanggal + j.jam}><span>{j.jam}</span><Ikon nama={ikonCuaca(j.cuaca)} ukuran={30} tebal={1.6} /><b>{j.suhu}°</b><small>{j.cuaca}</small></li>
         ))}
       </ul>
       <span className="kecil">Sumber: BMKG (Badan Meteorologi, Klimatologi, dan Geofisika)</span>

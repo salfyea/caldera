@@ -170,7 +170,7 @@ function Coba() {
       </div>
       <div className="b-coba">
         <div className="b-coba-hp">
-          <BingkaiHP jam={mulai ? "10.0" + Math.min(9, Math.floor(menit)) : "10.00"} label="Layar kepala dusun (simulasi)">
+          <BingkaiHP jam={mulai ? "10.0" + Math.min(9, Math.floor(menit)) : "10.00"} label="Layar kepala dusun (contoh)">
             {!mulai ? (
               <div className="hp-kosong">
                 <Kenti pose="santai" ukuran={104} />
@@ -218,7 +218,7 @@ function Coba() {
               : <span className="kecil">Dusun yang diam sampai menit 6 muncul di sini dengan tombol kirim petugas.</span>}
             {mulai && <button type="button" className="b-ulang" onClick={ulang}><Ikon nama="ulang" ukuran={16} />Ulangi</button>}
           </div>
-          <p className="kecil" style={{ margin: 0 }}>Simulasi di halaman ini saja, tidak mengirim apa pun. 1 detik = setengah menit.</p>
+          <p className="kecil" style={{ margin: 0 }}>Hanya peragaan di halaman ini, tidak mengirim apa pun. 1 detik = setengah menit.</p>
         </div>
       </div>
     </section>
@@ -301,7 +301,7 @@ function Kaki() {
           <p className="kecil">Tanda terima untuk kabar gunung api. Dibuat untuk MAGMA API Hack 2026.</p>
         </div>
         <nav className="b-kaki-kolom" aria-label="Tautan kaki">
-          <div><strong>Coba</strong><Link href="/login">Masuk demo</Link><Link href="/mulai">Halaman warga</Link><a href="#coba">Simulasi 15 detik</a></div>
+          <div><strong>Coba</strong><Link href="/login">Masuk demo</Link><Link href="/mulai">Halaman warga</Link><a href="#coba">Coba 15 detik</a></div>
           <div><strong>Pelajari</strong><a href="#cara-kerja">Cara kerja</a><a href="#tanya">Tanya jawab</a><Link href="/desain">Desain system</Link></div>
           <div><strong>Sumber data</strong><a href="https://magma.esdm.go.id" target="_blank" rel="noopener noreferrer">MAGMA Indonesia, PVMBG</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
         </nav>
