@@ -190,7 +190,7 @@ td { padding: 8px 8px 8px 0; border-top: 1px solid var(--garis); }
 /* Peta Leaflet bernuansa kertas */
 .peta { border-radius: 16px; overflow: hidden; border: 1px solid var(--garis); background: #efe3cd; isolation: isolate; }
 .peta .leaflet-tile-pane { filter: sepia(.45) saturate(.65) brightness(1.03); }
-.peta.satelit .leaflet-tile-pane { filter: none; }
+.peta.warna-asli .leaflet-tile-pane { filter: none; }
 .pin { display: grid; justify-items: center; gap: 4px; width: 120px; margin: -14px 0 0 -60px; }
 .pin b { position: relative; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 3px solid var(--permukaan); box-shadow: 0 2px 6px rgba(42,33,28,.35); font-size: 15px; }
 .pin small { background: rgba(255,251,244,.94); border-radius: 6px; padding: 1px 6px; font-size: 11px; font-weight: 700; white-space: nowrap; color: var(--arang); }

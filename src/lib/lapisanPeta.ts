@@ -1,5 +1,6 @@
 import type { ZonaKrb } from "@/lib/krbPeta";
 import type { DataCap } from "@/lib/magma/area";
+import { GOOGLE, PETA_GOOGLE, sesiGoogle } from "@/lib/petaGoogle";
 import { tanggalJamWib } from "@/lib/waktu";
 
 const PETA_KRB = "https://magma.esdm.go.id/v1/gunung-api/peta-kawasan-rawan-bencana";
@@ -24,14 +25,49 @@ function pasangDasar(L: typeof import("leaflet"), peta: import("leaflet").Map) {
   for (const d of PETA_DASAR) daftar[d.nama] = L.tileLayer(d.url, { maxZoom: 19, maxNativeZoom: d.asli, attribution: d.atribusi });
   const awal = daftar[pilihan ?? ""] ? pilihan! : PETA_DASAR[0].nama;
   daftar[awal].addTo(peta);
-  // Saringan warna peta CALDERA tidak dipakai di citra satelit supaya warnanya asli.
-  const tandai = (nama: string) => peta.getContainer().classList.toggle("satelit", nama.startsWith("Citra"));
+  // Saringan warna peta CALDERA tidak dipakai di citra satelit dan peta Google supaya warnanya asli.
+  const tandai = (nama: string) => peta.getContainer().classList.toggle("warna-asli", nama.startsWith("Citra") || nama.includes("Google"));
   tandai(awal);
   peta.on("baselayerchange", (e) => {
     tandai(e.name);
     try { localStorage.setItem(KUNCI_DASAR, e.name); } catch { /* mode privat */ }
   });
   return daftar;
+}
+
+/** Tambah pilihan Google bila kuncinya ada dan diterima. */
+async function pasangGoogle(L: typeof import("leaflet"), peta: import("leaflet").Map, kontrol: import("leaflet").Control.Layers, dasar: Record<string, import("leaflet").TileLayer>, hilang: () => boolean) {
+  const kunci = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
+  if (!kunci) return;
+  for (const g of PETA_GOOGLE) {
+    const sesi = await sesiGoogle(kunci, g.jenis);
+    if (!sesi || hilang()) return;
+    const isian = `session=${encodeURIComponent(sesi)}&key=${encodeURIComponent(kunci)}`;
+    const lapis = L.tileLayer(`${GOOGLE}/v1/2dtiles/{z}/{x}/{y}?${isian}`, { maxZoom: 19, attribution: "Google Maps" });
+    // Hak cipta data berubah menurut wilayah yang dilihat; Google mewajibkan ditampilkan.
+    let hak = "";
+    const perbarui = async () => {
+      const b = peta.getBounds();
+      const r = await ambil<{ copyright?: string }>(`${GOOGLE}/tile/v1/viewport?${isian}&zoom=${peta.getZoom()}&north=${b.getNorth()}&south=${b.getSouth()}&east=${b.getEast()}&west=${b.getWest()}`);
+      if (hilang() || !peta.hasLayer(lapis)) return;
+      if (hak) peta.attributionControl.removeAttribution(hak);
+      hak = r?.copyright ?? "";
+      if (hak) peta.attributionControl.addAttribution(hak);
+    };
+    lapis.on("add", () => { peta.on("moveend", perbarui); void perbarui(); });
+    lapis.on("remove", () => {
+      peta.off("moveend", perbarui);
+      if (hak) peta.attributionControl.removeAttribution(hak);
+      hak = "";
+    });
+    kontrol.addBaseLayer(lapis, g.nama);
+    let pilihan: string | null = null;
+    try { pilihan = localStorage.getItem(KUNCI_DASAR); } catch { /* mode privat */ }
+    if (pilihan === g.nama) {
+      for (const d of Object.values(dasar)) d.remove();
+      lapis.addTo(peta);
+    }
+  }
 }
 
 /** Tombol "cek zona lokasi saya": teks MAGMA ditampilkan apa adanya di titik pengguna. */
@@ -97,7 +133,9 @@ function pasangGunung(L: typeof import("leaflet"), peta: import("leaflet").Map, 
 export async function pasangLapisan(L: typeof import("leaflet"), peta: import("leaflet").Map, { bisaDiklik = true, penandaGunung = true } = {}) {
   let dibuang = false;
   peta.once("unload", () => { dibuang = true; });
-  const kontrol = L.control.layers(pasangDasar(L, peta), undefined, { collapsed: true }).addTo(peta);
+  const dasar = pasangDasar(L, peta);
+  const kontrol = L.control.layers(dasar, undefined, { collapsed: true }).addTo(peta);
+  void pasangGoogle(L, peta, kontrol, dasar, () => dibuang);
   const semua = L.featureGroup();
 
   // Keterangan ditaruh di bawah peta, bukan di atasnya, supaya peta kecil di HP tidak tertutup.

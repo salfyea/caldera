@@ -63,4 +63,4 @@ Sumber data dan alat eksternal:
 | Ubin Rupabumi Indonesia | Pilihan peta dasar | BIG (`geoservices.big.go.id`) | Layanan publik tanpa token; ketentuan pakai belum diverifikasi |
 | Ubin OpenTopoMap | Pilihan peta dasar | OpenTopoMap, data OSM dan SRTM | CC-BY-SA, wajib atribusi |
 | Citra satelit World Imagery | Pilihan peta dasar, hanya diambil bila dipilih | Esri | **Layanan proprietary**, tunduk pada ketentuan Esri, wajib atribusi |
-
+| Google Maps Map Tiles API | Pilihan peta dasar Google, hanya muncul bila kunci diisi | Google | **Layanan proprietary dan berbayar**; tunduk pada ketentuan Google Maps Platform, wajib atribusi |

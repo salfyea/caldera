@@ -72,7 +72,7 @@ Variabel lain dijelaskan di [.env.example](.env.example). Kredensial MAGMA hanya
 - **Kawasan Rawan Bencana** gunung api dari BIG, dengan teks zonanya apa adanya.
 - **Area pesan CAP PVMBG** terbaru, **posisi gunung**, dan **level aktivitas** dari feed publik MAGMA (tanpa token).
 - **Cek zona lokasi saya**: bertanya ke MAGMA (`my-location`); lokasi tidak disimpan.
-- Peta dasar bisa dipilih: OpenStreetMap, Rupabumi Indonesia (BIG), OpenTopoMap, atau citra satelit Esri (layanan proprietary).
+- Peta dasar bisa dipilih: OpenStreetMap, Rupabumi Indonesia (BIG), OpenTopoMap, citra satelit Esri, serta Google bila `NEXT_PUBLIC_GOOGLE_MAPS_KEY` diisi (Esri dan Google layanan proprietary).
 - **Cuaca dan peringatan dini BMKG** tampil di halaman warga, kepala dusun, dan Peta Diam.
 
 CALDERA tidak menghitung zona atau status gunung sendiri.
