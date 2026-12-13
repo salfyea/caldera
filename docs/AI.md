@@ -12,6 +12,8 @@ Codex membantu menyusun ulang menu warga dan menguji tautan, tampilan seluler, s
 
 Codex membantu membuat bilah navigasi mengambang di HP dan menyatukan tampilan peta posko serta pencarian rute di halaman warga.
 
+Codex mengembalikan navigasi web ke atas dan menyesuaikan menu bawah aplikasi Android untuk warga dan petugas.
+
 Codex menata logo Kementerian ESDM dan Universitas Indonesia di footer beranda serta memeriksa transparansi kedua berkas PNG.
 
 Codex menyunting pembuka beranda, menambahkan nama tim, dan mengekspor ikon CALDERA dari SVG asli ke PNG resolusi tinggi.
