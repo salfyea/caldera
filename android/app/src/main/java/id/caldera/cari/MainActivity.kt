@@ -91,6 +91,8 @@ class MainActivity : Activity(), SensorEventListener {
                 val dusun = uri?.let { Tautan.dusun(it.scheme, it.host, it.getQueryParameter("dusun")) }
                 if (dusun == null) {
                     beranda()
+                    // Tautan untuk tim pencari tidak membawa dusun; tetap buka Radar.
+                    if (uri?.scheme == "calderacari") pilihTab("radar")
                 } else {
                     if (dusun > 0) Keadaan.dusun = dusun
                     layarSiap()

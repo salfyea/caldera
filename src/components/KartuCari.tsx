@@ -9,7 +9,7 @@ export function KartuCari({ kodeDusun, adaKabar }: { kodeDusun: string; adaKabar
       <p style={{ margin: 0 }}>
         {adaKabar
           ? "Utamakan tetap pergi ke titik kumpul. Kalau terjebak, nyalakan sinyal Bluetooth supaya tim di dekatmu bisa menemukanmu, walau tanpa sinyal seluler."
-          : "Pasang CALDERA Cari sekarang, supaya saat sinyal hilang tim di dekatmu tetap bisa menemukanmu lewat Bluetooth."}
+          : "Pasang aplikasi CALDERA sekarang, supaya saat sinyal hilang tim di dekatmu tetap bisa menemukanmu lewat Bluetooth."}
       </p>
       {adaKabar && <TombolCari kodeDusun={kodeDusun} />}
       <Link className="tombol kedua" href={`/cari?dusun=${kodeDusun}`}>Cara kerja dan cara pasang</Link>

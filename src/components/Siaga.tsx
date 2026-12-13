@@ -182,7 +182,7 @@ export function Siaga() {
         <section id="cari" className="siaga-seksi">
           <h2>Belum sampai pos? Cari warga lewat Bluetooth</h2>
           <ol className="siaga-langkah">
-            <li>HP warga memancarkan tanda lewat aplikasi CALDERA Cari, walau tanpa sinyal seluler.</li>
+            <li>HP warga memancarkan tanda lewat aplikasi CALDERA, walau tanpa sinyal seluler.</li>
             <li>Tim pencari di dekatnya melihat perkiraan jarak dan arah.</li>
             <li>Sampai di pos, warga menekan “sudah sampai” dan tandanya mati.</li>
           </ol>
