@@ -5,9 +5,10 @@ import { tanggalJamWib } from "@/lib/waktu";
 
 const PETA_KRB = "https://magma.esdm.go.id/v1/gunung-api/peta-kawasan-rawan-bencana";
 const ROMAWI = { 1: "I", 2: "II", 3: "III" } as const;
-// Coklat bertingkat, supaya tidak tertukar dengan warna status tanda terima.
-const ISI = { 1: { fillColor: "#e3b887", fillOpacity: 0.34 }, 2: { fillColor: "#b0713f", fillOpacity: 0.42 }, 3: { fillColor: "#6e3517", fillOpacity: 0.55 } } as const;
-
+// Warna yang lazim di peta KRB PVMBG: III merah, II merah muda, I kuning.
+const ISI = { 1: { fillColor: "#f4d03f", fillOpacity: 0.34 }, 2: { fillColor: "#ef8aa0", fillOpacity: 0.42 }, 3: { fillColor: "#c0392b", fillOpacity: 0.45 } } as const;
+const TEPI = { 1: "#a8860c", 2: "#b84d68", 3: "#7d1f16" } as const;
+export const ZONA_KRB = ([3, 2, 1] as const).map((z) => ({ nama: `KRB ${ROMAWI[z]}`, warna: ISI[z].fillColor }));
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 const PETA_DASAR = [
   { nama: "Jalan (OpenStreetMap)", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", asli: 19, atribusi: "© OpenStreetMap contributors" },
@@ -172,6 +173,8 @@ const ambil = async <T,>(url: string): Promise<T | null> => {
   return r?.ok ? ((await r.json().catch(() => null)) as T | null) : null;
 };
 
+const gayaZona = (f: ZonaKrb) => ({ color: TEPI[f.properties.zona], weight: 1.5, ...ISI[f.properties.zona] });
+
 type Krb = { zona: ZonaKrb[]; sumber: string };
 let krbSimpanan: Promise<Krb | null> | null = null;
 
@@ -251,7 +254,7 @@ export async function pasangLapisan(L: typeof import("leaflet"), peta: import("l
     const lapis = L.geoJSON(krb.zona as never, {
       pane: "krb",
       interactive: bisaDiklik,
-      style: (f) => ({ color: "#6b4226", weight: 1.5, ...ISI[(f as unknown as ZonaKrb).properties.zona] }),
+      style: (f) => gayaZona(f as unknown as ZonaKrb),
       onEachFeature: (f, l) => {
         if (!bisaDiklik) return;
         const { zona, keterangan, terbit } = (f as unknown as ZonaKrb).properties;
@@ -290,4 +293,23 @@ export async function pasangLapisan(L: typeof import("leaflet"), peta: import("l
     adaZona();
   };
   await Promise.all([pasangKrb(), pasangCap()]);
+}
+
+/** Versi terbatas untuk warga: hanya zona KRB dan posisi gunung, tanpa panel lapisan. */
+export async function pasangLapisanRingkas(L: typeof import("leaflet"), peta: import("leaflet").Map) {
+  let dibuang = false;
+  peta.once("unload", () => { dibuang = true; });
+  L.tileLayer(PETA_DASAR[0].url, { maxZoom: 19, attribution: PETA_DASAR[0].atribusi }).addTo(peta);
+  const zona = async () => {
+    const krb = await ambilKrb();
+    if (dibuang || !krb?.zona.length) return;
+    peta.createPane("krb").style.zIndex = "350";
+    L.geoJSON(krb.zona as never, { pane: "krb", interactive: false, style: (f) => gayaZona(f as unknown as ZonaKrb) } as import("leaflet").GeoJSONOptions).addTo(peta);
+    peta.attributionControl.addAttribution(`KRB: ${krb.sumber.split(",")[0]}`);
+  };
+  const gunung = async () => {
+    const cap = await ambil<DataCap>("/api/area-cap");
+    if (!dibuang && cap?.level) pasangGunung(L, peta, cap, null, true);
+  };
+  await Promise.all([zona(), gunung()]);
 }

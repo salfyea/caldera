@@ -11,7 +11,7 @@ const STATUS_DISTRIBUSI = {
 } as const;
 
 /** PASCA-06: hanya titik yang sudah dikonfirmasi petugas desa. Tanpa Google Maps, tanpa kata "aman". */
-export function TitikAmbil({ titik }: { titik: Warga["titikAmbil"] }) {
+export function TitikAmbil({ titik, onLihat }: { titik: Warga["titikAmbil"]; onLihat: (t: { lat: number; lng: number }) => void }) {
   return (
     <section className="tumpuk" aria-labelledby="judul-ambil">
       <h2 id="judul-ambil" className="judul-kolom">Titik ambil dan jadwal</h2>
@@ -33,9 +33,7 @@ export function TitikAmbil({ titik }: { titik: Warga["titikAmbil"] }) {
             </div>
             <div className="tiket-sobek" aria-hidden="true" />
             <div className="tiket-isi">
-            <a className="tombol kedua" href={`https://www.openstreetmap.org/?mlat=${t.lat}&mlon=${t.lng}#map=17/${t.lat}/${t.lng}`} target="_blank" rel="noopener noreferrer">
-              Buka di peta
-            </a>
+            <button type="button" className="tombol kedua" onClick={() => onLihat(t)}>Lihat di peta</button>
             <a className="kecil" href={`geo:${t.lat},${t.lng}`}>Buka di aplikasi peta di HP</a>
             </div>
           </article>
