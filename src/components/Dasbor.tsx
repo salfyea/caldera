@@ -6,7 +6,7 @@ import type { Pose } from "./Merek";
 import { Navigasi } from "./Navigasi";
 import { Sapa } from "./Sapa";
 
-type Saya = { peran: string; nama: string };
+type Saya = { peran: string; nama: string; adaVar?: boolean };
 // Diingat antarhalaman supaya menu tidak berkedip kosong setiap pindah halaman.
 let terakhir: Saya | null = null;
 
@@ -20,7 +20,7 @@ export function Dasbor({ judul, atas, aksi, pose, sapa, children }: { judul: str
   const saya = data ?? ingat;
   return (
     <div className="dasbor">
-      <Navigasi peran={saya?.peran ?? ""} nama={saya?.nama} />
+      <Navigasi peran={saya?.peran ?? ""} nama={saya?.nama} adaVar={saya?.adaVar} />
       <main className="isi-dasbor">
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 12 }}>
           <div style={{ display: "grid", gap: 4 }}>

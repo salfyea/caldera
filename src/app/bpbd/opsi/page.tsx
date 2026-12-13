@@ -67,6 +67,7 @@ export default function Page() {
       <PetaDistribusiPreview />
       {rinci && (
         <RincianTitik
+          di={{ lat: rinci.titik.lat, lng: rinci.titik.lng }}
           nama={rinci.titik.nama ?? rinci.titik.id}
           paket={rinci.titik.paket}
           semua={(d2?.opsi.find((o) => o.id === rinci.opsi)?.titik ?? []).map((t) => ({ nama: t.nama ?? t.id, paket: t.paket }))}
@@ -75,7 +76,6 @@ export default function Page() {
             ["Dipakai di", `Opsi ${d2?.opsi.filter((o) => o.titik.some((t) => t.id === rinci.titik.id)).map((o) => o.id).join(", ") || rinci.opsi}`],
             ["Zona rawan (MAGMA)", rinci.titik.krb ?? "Belum diperiksa"],
             ["Koordinat", <span key="k" className="kode">{rinci.titik.lat.toFixed(5)}, {rinci.titik.lng.toFixed(5)}</span>],
-            ["Di peta", <a key="p" href={`https://www.openstreetmap.org/?mlat=${rinci.titik.lat}&mlon=${rinci.titik.lng}#map=16/${rinci.titik.lat}/${rinci.titik.lng}`} target="_blank" rel="noopener noreferrer">Buka OpenStreetMap</a>],
           ]}
         />
       )}

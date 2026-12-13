@@ -46,7 +46,6 @@ export function AbsenWarga({ url }: { url: string }) {
               </div>
               <div className="absen-tolong-aksi">
                 <button type="button" className="tombol utama kecil-t" onClick={() => setCariJalan(cariJalan === w.id ? null : w.id)}>Cari jalan ke sana</button>
-                <a className="tombol kedua kecil-t" href={`https://www.openstreetmap.org/?mlat=${w.tolong!.lat}&mlon=${w.tolong!.lng}#map=18/${w.tolong!.lat}/${w.tolong!.lng}`} target="_blank" rel="noopener noreferrer">Peta</a>
                 {w.telp && <a className="tombol kedua kecil-t" href={`tel:${w.telp}`}>Telepon</a>}
                 <button type="button" className="tautan" onClick={() => selesai(w.id)}>Sudah ditangani</button>
               </div>

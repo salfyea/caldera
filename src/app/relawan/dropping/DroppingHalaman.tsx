@@ -11,14 +11,14 @@ import { PetaLeaflet } from "@/components/PetaLeaflet";
 import { PilihKategoriBantuan, totalPaket, type IsiBantuan } from "@/components/PilihKategoriBantuan";
 import { TombolBesar } from "@/components/TombolBesar";
 import { ambil, GalatApi, PAKAI_MOCK } from "@/lib/api";
-import { DroppingReq, DroppingRes, PetaDiamRes } from "@/lib/schema";
+import { DroppingReq, DroppingRes } from "@/lib/schema";
 
 type Lokasi = { lat: number; lng: number; sumber: "GPS" | "PETA"; akurasi?: number };
-const PUSAT = { lat: -8.16, lng: 112.92 };
+const PUSAT = { lat: -8.175, lng: 113.025 };
 
 /**
  * PASCA-04. Rute dilindungi login R2/R3/R6 oleh middleware.
- * Daftar dusun: sementara dari mock/peta-diam. Butuh endpoint daftar dusun untuk mode nyata (UBAH KONTRAK).
+ * Daftar dusun dari /api/dusun.
  */
 export function DroppingHalaman() {
   const { data: saya } = useData<{ peran: string }>("/api/auth/saya");
@@ -33,8 +33,9 @@ export function DroppingHalaman() {
   useEffect(() => {
     (async () => {
       try {
-        const p = await ambil("/api/peta-diam/aktif", PetaDiamRes, async () => (await import("@/mocks/peta-diam.json")).default);
-        setDaftar(p.features.map((f) => ({ kode: f.properties.kode, nama: f.properties.nama })));
+        const r = await fetch("/api/dusun");
+        if (!r.ok) throw new Error("gagal");
+        setDaftar(((await r.json()) as { dusun: { kode: string; nama: string }[] }).dusun);
       } catch {
         setDaftar([]);
       }

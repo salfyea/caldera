@@ -108,6 +108,6 @@ export function PetaDistribusiPreview() {
         <p className="kecil">Sumber: © OpenStreetMap contributors (ODbL); Google Open Buildings V3 dan GEM-15 v1.1 (CC BY 4.0; This dataset is produced by Google); BIG.</p>
       </details>
     </>}
-    {rinci && <RincianTitik nama={rinci.name || rinci.titik_id} paket={rinci.paket} semua={(d?.opsi.sites ?? []).map((t) => ({ nama: t.name || t.titik_id, paket: t.paket }))} onTutup={() => setRinci(null)} baris={[["Zona rawan (MAGMA)", krbLengkap(rinci.krb).replace("Zona KRB (MAGMA): ", "")], ["Belum diverifikasi", "Kelayakan, kategori bantuan, dan jadwal"]]} />}
+    {rinci && <RincianTitik di={{ lat: rinci.poi_lat, lng: rinci.poi_lng }} nama={rinci.name || rinci.titik_id} paket={rinci.paket} semua={(d?.opsi.sites ?? []).map((t) => ({ nama: t.name || t.titik_id, paket: t.paket }))} onTutup={() => setRinci(null)} baris={[["Zona rawan (MAGMA)", krbLengkap(rinci.krb).replace("Zona KRB (MAGMA): ", "")], ["Belum diverifikasi", "Kelayakan, kategori bantuan, dan jadwal"]]} />}
   </section>;
 }
