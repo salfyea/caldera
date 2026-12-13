@@ -40,12 +40,12 @@ function Papan({ status, sorot = [], kamu }: { status: StatusTandaT[]; sorot?: n
 type Babak = { menit: string; judul: string; teks: string; pose: Pose; status: string; kamera: number; kirim?: boolean; sorot?: number[] };
 
 const BABAK: Babak[] = [
-  { menit: "0", judul: "Kabar resmi masuk", teks: "Teks dari PVMBG diteruskan utuh ke kepala dusun dan warga. Tidak diringkas, tidak ditambah, tidak diterjemahkan.", pose: "toa", status: "bbbbbbbbbbbb", kamera: 2, kirim: true },
-  { menit: "1", judul: "Kepala dusun menekan “Saya sudah terima”", teks: "Satu tombol besar di HP. Tandanya terbang balik ke posko, dan dusunnya berubah cokelat muda di layar BPBD.", pose: "tanda-terima", status: "tttbtbttbbbb", kamera: 3, kirim: true },
-  { menit: "2", judul: "Diumumkan, lalu warga membaca", teks: "Selesai mengumumkan, kepala dusun menekan tombol kedua. Warga yang menyalakan notifikasi bisa membuka layar penuh berisi teks resmi.", pose: "melambai", status: "uuutubuuttbb", kamera: 4 },
-  { menit: "3", judul: "Belum menjawab? Cadangan dihubungi", teks: "Tidak perlu ada yang mengingat-ingat. Dusun yang belum menjawab otomatis dialihkan ke kontak cadangan.", pose: "menunggu", status: "uuuuuuuuutbb", kamera: 5, sorot: [10, 11] },
-  { menit: "6", judul: "Masih diam? Petugas yang datang", teks: "Dusunnya berubah merah anggur. BPBD menelepon atau mendatangi. Menit 3 dan 6 adalah angka untuk demo.", pose: "waspada", status: "uuuuuuuuuuud", kamera: 6, sorot: [11] },
-  { menit: "∞", judul: "Sesudahnya, bantuan ikut dilacak", teks: "Petugas mencatat bantuan yang diturunkan. Warga melihat titik ambil dan jadwalnya di halaman dusun.", pose: "bantuan", status: "uuuuuuuuuuuu", kamera: 7 },
+  { menit: "0", judul: "Kabar resmi masuk", teks: "Kepala dusun dan warga bisa membaca teks PVMBG secara utuh, lengkap dengan sumber dan waktunya.", pose: "toa", status: "bbbbbbbbbbbb", kamera: 2, kirim: true },
+  { menit: "1", judul: "Kepala dusun mengonfirmasi penerimaan", teks: "Saat kepala dusun menekan “Saya sudah terima”, tanda terimanya muncul di Peta Diam BPBD.", pose: "tanda-terima", status: "tttbtbttbbbb", kamera: 3, kirim: true },
+  { menit: "2", judul: "Kabar diumumkan kepada warga", teks: "Kepala dusun mengumumkan kabar, lalu menekan “Sudah saya umumkan”. Warga bisa membuka pemberitahuan di ponsel untuk membaca teks resminya.", pose: "melambai", status: "uuutubuuttbb", kamera: 4 },
+  { menit: "3", judul: "Kontak cadangan mendapat giliran", teks: "Dalam simulasi ini, kontak cadangan dihubungi jika kepala dusun belum menjawab setelah tiga menit.", pose: "menunggu", status: "uuuuuuuuutbb", kamera: 5, sorot: [10, 11] },
+  { menit: "6", judul: "BPBD melihat dusun yang perlu ditindaklanjuti", teks: "Setelah enam menit dalam simulasi, Peta Diam menandai dusun yang belum menjawab agar petugas tahu siapa yang perlu ditelepon atau didatangi.", pose: "waspada", status: "uuuuuuuuuuud", kamera: 6, sorot: [11] },
+  { menit: "∞", judul: "Warga tahu kapan dan di mana bantuan diambil", teks: "Petugas mencatat bantuan yang tiba. Setelah dikonfirmasi, lokasi dan jadwal pengambilan muncul di halaman dusun.", pose: "bantuan", status: "uuuuuuuuuuuu", kamera: 7 },
 ];
 
 // Panel 0 = pembuka, 1 = masalah, 2 dan seterusnya = BABAK.
@@ -83,18 +83,18 @@ function Cerita() {
             </span>
           </div>
         </div>
-        <p className="b-catatan">Ilustrasi, bukan peta. Nama dusun fiktif. Arahkan kursor ke dusun, klik untuk mendekat.</p>
+        <p className="b-catatan">Ilustrasi dengan nama dusun rekaan. Pilih dusun untuk melihatnya lebih dekat.</p>
       </div>
 
       <div className="b-lapis">
         <header id="atas" className="b-panel" data-i="0">
           <div className="b-kartu-3d b-hero">
-            <p className="label">Kabar gunung api, sampai ke dusun</p>
+            <p className="label">Kabar gunung api hingga ke dusun</p>
             <h1>Kabar resmi sudah keluar. <span>Sudah sampai?</span></h1>
-            <p className="b-lead">CALDERA memberi <b>tanda terima</b> pada kabar gunung api. Tiap dusun menjawab, dan BPBD langsung melihat siapa yang masih diam.</p>
+            <p className="b-lead">Dengan CALDERA, kepala dusun bisa memberi <b>tanda terima</b> saat kabar resmi masuk. BPBD pun tahu dusun mana yang sudah menerima kabar dan mana yang masih perlu dihubungi.</p>
             <div className="b-aksi">
-              <a className="tombol utama" href="#coba"><Ikon nama="putar" />Coba 15 detik</a>
-              <a className="tombol kedua" href="#radar">Lihat radar offline</a>
+              <a className="tombol utama" href="#coba"><Ikon nama="putar" />Coba simulasi</a>
+              <a className="tombol kedua" href="#radar">Lihat radar Bluetooth</a>
             </div>
           </div>
         </header>
@@ -155,18 +155,18 @@ function Coba() {
   const diam = status.filter((s) => s === "DIAM").length;
   const menjawab = status.filter((s) => s === "DITERIMA" || s === "DIUMUMKAN").length;
 
-  const pesan: [Pose, string] = !mulai ? ["melambai", "Ceritanya kamu kepala Dusun Melati. Tekan tombol di HP, lalu jawab secepatnya."]
-    : umum ? ["senang", "Mantap. BPBD tahu kabarnya sudah sampai di dusunmu, dan warga bisa membaca teks resminya."]
-    : terima ? ["toa", "Sudah diterima. Sekarang umumkan lewat pengeras suara atau grup, lalu tekan tombol kedua."]
-    : menit >= 6 ? ["waspada", "Dusunmu merah anggur. Petugas BPBD akan menelepon atau datang."]
-    : menit >= 3 ? ["menunggu", "Lewat menit 3. Kontak cadanganmu sekarang ikut dihubungi."]
-    : ["waspada", "Kabar masuk. Jangan diam, tekan “Saya sudah terima”."];
+  const pesan: [Pose, string] = !mulai ? ["melambai", "Kamu berperan sebagai kepala Dusun Melati. Mulai simulasi, lalu beri tanda terima saat kabar masuk."]
+    : umum ? ["senang", "Pengumuman sudah tercatat. BPBD kini tahu kabar itu sudah kamu sampaikan kepada warga."]
+    : terima ? ["toa", "Tanda terima sudah tercatat. Umumkan kabar kepada warga, lalu tekan “Sudah saya umumkan”."]
+    : menit >= 6 ? ["waspada", "Peta Diam menandai dusunmu sebagai dusun yang perlu dihubungi petugas."]
+    : menit >= 3 ? ["menunggu", "Sudah tiga menit. Dalam simulasi ini, giliran kontak cadangan dihubungi."]
+    : ["waspada", "Kabar sudah masuk. Tekan “Saya sudah terima” agar BPBD tahu kabar itu sampai."];
 
   return (
     <section id="coba" className="b-seksi b-seksi-coba">
       <div className="b-judul-seksi">
-        <p className="label">Coba sendiri, 15 detik</p>
-        <h2 className="b-h2">Berani diam? Lihat apa yang terjadi</h2>
+        <p className="label">Simulasi singkat</p>
+        <h2 className="b-h2">Lihat bagaimana satu jawaban mengubah Peta Diam</h2>
       </div>
       <div className="b-coba">
         <div className="b-coba-hp">
@@ -175,7 +175,7 @@ function Coba() {
               <div className="hp-kosong">
                 <Kenti pose="santai" ukuran={104} />
                 <p>Belum ada kabar</p>
-                <button type="button" className="tombol utama" onClick={() => setMenit(0)}><Ikon nama="putar" />Putar kabar</button>
+                <button type="button" className="tombol utama" onClick={() => setMenit(0)}><Ikon nama="putar" />Mulai simulasi</button>
               </div>
             ) : (
               <div className="hp-kades">
@@ -213,12 +213,12 @@ function Coba() {
           <Papan status={status} kamu={KAMU} />
           <div className="b-bpbd-bawah">
             {diam > 0 ? (petugas
-              ? <Sapa pose="bantuan" ukuran={48}>Petugas sudah dikirim ke dusun yang diam.</Sapa>
+              ? <Sapa pose="bantuan" ukuran={48}>Dalam simulasi, pengiriman petugas sudah tercatat.</Sapa>
               : <FuseButton label={`Kirim petugas (${diam} dusun diam)`} doneLabel="Petugas dikirim" undoLabel="Batal" undoWindow={3500} commitOn="fuseEnd" size="md" radius={999} onCommit={() => setPetugas(true)} />)
-              : <span className="kecil">Dusun yang diam sampai menit 6 muncul di sini dengan tombol kirim petugas.</span>}
+              : <span className="kecil">Jika masih ada dusun yang belum menjawab pada menit keenam, tombol “Kirim petugas” akan muncul di sini.</span>}
             {mulai && <button type="button" className="b-ulang" onClick={ulang}><Ikon nama="ulang" ukuran={16} />Ulangi</button>}
           </div>
-          <p className="kecil" style={{ margin: 0 }}>Hanya peragaan di halaman ini, tidak mengirim apa pun. 1 detik = setengah menit.</p>
+          <p className="kecil" style={{ margin: 0 }}>Simulasi ini hanya berlangsung di halaman ini. Satu detik mewakili 30 detik dalam kejadian.</p>
         </div>
       </div>
     </section>
@@ -233,13 +233,13 @@ function RadarOffline() {
         <div className="b-radar-cerita">
           <p className="label">Prototipe Android</p>
           <h2 id="judul-radar" className="b-h2">Gelap. Sinyal seluler hilang. Ada siapa di dekatmu?</h2>
-          <p>Bayangkan kamu terpisah dari rombongan. Lewat radar Bluetooth, HP warga dan tim pencari yang aktif memancarkan sinyal bisa terlihat di radar HP sekitar.</p>
+          <p>Bayangkan kamu terpisah dari rombongan saat gelap. Radar Bluetooth membantu kamu melihat sinyal dari ponsel warga atau tim pencari yang sedang memancar di sekitar.</p>
           <ul>
-            <li><strong>Kirim tanda singkat.</strong> Pilih “Saya butuh bantuan” atau “Saya sudah sampai”. HP lain juga bisa meneruskan tanda bahwa ada kabar resmi.</li>
-            <li><strong>Lihat arah perkiraan.</strong> Radar membantu mencari HP lain. Untuk melihat rute ke titik kumpul, buka peta lebih dulu saat masih ada internet agar tersimpan di HP.</li>
+            <li><strong>Beri tanda kepada orang sekitar.</strong> Pilih “Saya butuh bantuan” atau “Saya sudah sampai”. Ponsel lain juga bisa meneruskan tanda bahwa ada kabar resmi.</li>
+            <li><strong>Perkirakan arah sinyal.</strong> Gunakan radar untuk mencari ponsel lain. Untuk rute ke titik kumpul, buka peta saat masih terhubung ke internet agar data jalan tersimpan di ponsel.</li>
           </ul>
-          <Link className="tombol utama" href="/cari">Lihat cara pasang APK</Link>
-          <p className="kecil">Fitur Bluetooth versi 0.6 belum diuji ulang di dua HP. Jangkauan belum diukur.</p>
+          <Link className="tombol utama" href="/cari">Lihat cara memasang aplikasi</Link>
+          <p className="kecil">Jangkauan radar masih perlu diukur. Versi 0.6 juga masih menunggu pengujian ulang dengan dua ponsel.</p>
         </div>
         <div className="b-radar-demo">
           <p className="label">Peragaan radar · data contoh</p>
@@ -247,7 +247,7 @@ function RadarOffline() {
             <span className="b-radar-posisi" />
             {mencari && <><span className="b-radar-temuan b-radar-warga" /><span className="b-radar-temuan b-radar-tim" /></>}
           </div>
-          <p className="b-radar-hasil" role="status">{mencari ? "2 sinyal contoh · 1 warga butuh bantuan · 1 tim pencari" : "Belum ada sinyal contoh di radar."}</p>
+          <p className="b-radar-hasil" role="status">{mencari ? "Dua sinyal terdeteksi dalam peragaan: satu warga yang butuh bantuan dan satu tim pencari." : "Tampilkan sinyal untuk melihat cara membaca radar."}</p>
           <button type="button" className="tombol kedua" onClick={() => setMencari(!mencari)}>{mencari ? "Reset peragaan" : "Tampilkan sinyal contoh"}</button>
         </div>
       </div>
@@ -311,15 +311,15 @@ function Kaki() {
           <LetterGlitch lightMode characters="YASUDAH0123456789KQ7M" glitchColors={["#c9a47e", "#8a6649", "#e2c69c"]} baseColor="#8a6649" baseOpacity={0.07} density={0.55} glitchAmount={0.18} speed={0.5} fontSize={15} edgeFade={0.6} centerFade={0.55} clickEffect="none" intro={false} />
         </div>
         <div className="b-ajak-teks">
-          <h2 id="ajak" className="b-h2">Sudah paham? Coba sebagai salah satu dari mereka</h2>
-          <p>Buka map demo dan pilih satu peran. Semua orang dan dusun di demo fiktif.</p>
+          <h2 id="ajak" className="b-h2">Coba CALDERA dari peran yang kamu pilih</h2>
+          <p>Lihat bagaimana kabar diterima, diumumkan, dan ditindaklanjuti. Nama warga dan dusun dalam demo ini rekaan.</p>
           <div className="b-aksi">
             <Link className="tombol utama" href="/login">Coba demo</Link>
             <Link className="tombol kedua" href="/mulai">Saya warga</Link>
           </div>
         </div>
         <div className="b-ajak-map">
-          <FolderFloat items={MAP_DEMO} label="Map demo" sublabel="4 peran" trigger="click" onSelect={(v) => r.push(v)} folderColor="#5a3f2d" frontColor="#8a6649" paperColor="#fbf1e1" itemColor="#fffdf9" itemTextColor="#241c17" labelColor="#fbf1e1" width={220} height={160} />
+          <FolderFloat items={MAP_DEMO} label="Pilih peran" sublabel="4 peran demo" trigger="click" onSelect={(v) => r.push(v)} folderColor="#5a3f2d" frontColor="#8a6649" paperColor="#fbf1e1" itemColor="#fffdf9" itemTextColor="#241c17" labelColor="#fbf1e1" width={220} height={160} />
         </div>
       </section>
 
@@ -329,11 +329,14 @@ function Kaki() {
       <div className="b-kaki-bawah">
         <div className="b-kaki-merek">
           <Merek ukuran={22} />
-          <p className="kecil">Tanda terima untuk kabar gunung api. Dibuat untuk MAGMA API Hack 2026.</p>
+          <div className="b-kaki-lomba">
+            <span className="kecil">Karya peserta</span>
+            <strong>MAGMA API Hack 2026</strong>
+          </div>
         </div>
         <nav className="b-kaki-kolom" aria-label="Tautan kaki">
-          <div><strong>Coba</strong><Link href="/login">Masuk demo</Link><Link href="/mulai">Halaman warga</Link><a href="#coba">Coba 15 detik</a></div>
-          <div><strong>Pelajari</strong><a href="#cara-kerja">Cara kerja</a><a href="#tanya">Tanya jawab</a><Link href="/desain">Desain system</Link></div>
+          <div><strong>Coba</strong><Link href="/login">Masuk ke demo</Link><Link href="/mulai">Halaman warga</Link><a href="#coba">Simulasi Peta Diam</a></div>
+          <div><strong>Pelajari</strong><a href="#cara-kerja">Cara kerja</a><a href="#radar">Radar Bluetooth</a><a href="#tanya">Tanya jawab</a><Link href="/desain">Sistem desain</Link></div>
           <div><strong>Sumber data</strong><a href="https://magma.esdm.go.id" target="_blank" rel="noopener noreferrer">MAGMA Indonesia, PVMBG</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
         </nav>
       </div>
@@ -346,7 +349,7 @@ const TAUTAN = [
   { label: "Beranda", href: "#atas" },
   { label: "Cara kerja", href: "#cara-kerja" },
   { label: "Coba", href: "#coba" },
-  { label: "Radar offline", href: "#radar" },
+  { label: "Radar", href: "#radar" },
   { label: "Peran", href: "#peran" },
   { label: "Tanya", href: "#tanya" },
 ];
@@ -371,7 +374,7 @@ export function Beranda({ adaVideo = false }: { adaVideo?: boolean }) {
         <section id="video" className="b-seksi">
           <div className="b-judul-seksi">
             <p className="label">Video</p>
-            <h2 className="b-h2">Lihat CALDERA dipakai</h2>
+            <h2 className="b-h2">Lihat cara memakai CALDERA</h2>
           </div>
           <video className="b-video" controls playsInline preload="metadata" src="/video/caldera.mp4" />
         </section>
@@ -379,8 +382,7 @@ export function Beranda({ adaVideo = false }: { adaVideo?: boolean }) {
 
       <section id="peran" className="b-seksi">
         <div className="b-judul-seksi">
-          <p className="label">Siapa memakai apa</p>
-          <h2 className="b-h2">Satu kabar, tugas tiap peran</h2>
+          <h2 className="b-h2">Apa yang bisa kamu lakukan di CALDERA?</h2>
         </div>
         <div className="b-peran">
           {PERAN.map((p) => (

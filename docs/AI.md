@@ -6,6 +6,8 @@ Codex (OpenAI) dipakai 12 Des 2026 untuk meninjau dan memperbaiki klien MAGMA, a
 
 Codex juga dipakai 13 Des 2026 untuk meninjau navigasi dasbor, merapikan halaman catat bantuan, dan membuat peragaan radar Bluetooth dengan data contoh di beranda.
 
+Codex menyunting bahasa Indonesia pada beranda dan merapikan identitas karya peserta di footer.
+
 Claude Code dipakai 12 Des 2026 untuk menerapkan desain "Kertas Kawung" ke antarmuka (CSS, komponen, ikon). Kanvas desain acuannya juga dibuat dengan bantuan Claude. 13 Des 2026: diganti desain "Tanda Sampai" (`docs/DESAIN.md`), halaman perkenalan, dan halaman `/desain`.
 
 Paket analisis 05F (peta usulan titik bantuan) dari anggota tim diintegrasikan ke aplikasi dengan Claude Code pada 13 Des 2026.
