@@ -1,4 +1,4 @@
-import type { ZonaKrb } from "@/lib/krbPeta";
+import { bacaKrb, urlKrbMalang, type ZonaKrb } from "@/lib/krbPeta";
 import type { DataCap } from "@/lib/magma/area";
 import { GOOGLE, PETA_GOOGLE, sesiGoogle } from "@/lib/petaGoogle";
 import { tanggalJamWib } from "@/lib/waktu";
@@ -172,6 +172,23 @@ const ambil = async <T,>(url: string): Promise<T | null> => {
   return r?.ok ? ((await r.json().catch(() => null)) as T | null) : null;
 };
 
+type Krb = { zona: ZonaKrb[]; sumber: string };
+let krbSimpanan: Promise<Krb | null> | null = null;
+
+/**
+ * Peta Malang lebih teliti, tapi server di luar negeri tidak selalu bisa menjangkaunya.
+ * Kalau server hanya punya cadangan BIG, peramban mencoba mengambil langsung dari geoportal (CORS dibuka).
+ */
+function ambilKrb() {
+  return (krbSimpanan ??= (async () => {
+    const dariServer = await ambil<Krb>("/api/peta-krb");
+    if (dariServer?.sumber.startsWith("Geoportal")) return dariServer;
+    const r = await fetch(urlKrbMalang("Semeru"), { signal: AbortSignal.timeout(8000) }).catch(() => null);
+    const zona = r?.ok ? bacaKrb(await r.json().catch(() => null)) : [];
+    return zona.length ? { zona, sumber: "Geoportal Kabupaten Malang, skala 1:25.000" } : dariServer;
+  })());
+}
+
 /** Posisi gunung dan level aktivitas dari pesan PVMBG. Teks level apa adanya, warnanya netral. */
 function pasangGunung(L: typeof import("leaflet"), peta: import("leaflet").Map, cap: DataCap, baris: HTMLElement | null, denganPenanda: boolean) {
   const { teks, terbit } = cap.level!;
@@ -227,7 +244,7 @@ export async function pasangLapisan(L: typeof import("leaflet"), peta: import("l
   const adaZona = () => { lihat.hidden = false; };
   // Tiap sumber tampil begitu datang; yang lambat tidak menahan yang lain.
   const pasangKrb = async () => {
-    const krb = await ambil<{ zona: ZonaKrb[]; sumber: string }>("/api/peta-krb");
+    const krb = await ambilKrb();
     if (dibuang || !krb?.zona.length) return;
     const pane = peta.getPane("krb") ?? peta.createPane("krb");
     pane.style.zIndex = "350"; // tetap di bawah garis ruas dan penanda, juga setelah dimatikan-nyalakan
