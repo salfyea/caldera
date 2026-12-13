@@ -2,9 +2,10 @@
 
 import type { ReactNode } from "react";
 import { Jendela } from "@/components/Jendela";
+import { PetaPosko } from "@/components/PetaPosko";
 
 /** Rincian satu usulan titik bantuan; dipakai daftar opsi dan peta usulan. */
-export function RincianTitik({ nama, paket, semua, baris, onTutup }: { nama: string; paket: number; semua: { nama: string; paket: number }[]; baris: [string, ReactNode][]; onTutup: () => void }) {
+export function RincianTitik({ nama, paket, semua, baris, di, onTutup }: { nama: string; di?: { lat: number; lng: number }; paket: number; semua: { nama: string; paket: number }[]; baris: [string, ReactNode][]; onTutup: () => void }) {
   const total = semua.reduce((n, t) => n + t.paket, 0) || paket;
   const terbesar = Math.max(1, ...semua.map((t) => t.paket));
   const bagian = Math.round((paket / total) * 100);
@@ -29,6 +30,7 @@ export function RincianTitik({ nama, paket, semua, baris, onTutup }: { nama: str
           {baris.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
       </div>
+      {di && <PetaPosko fokus={null} titik={[{ nama, lat: di.lat, lng: di.lng, jenis: "ambil" }]} />}
     </Jendela>
   );
 }

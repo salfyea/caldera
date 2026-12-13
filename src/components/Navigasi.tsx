@@ -24,12 +24,13 @@ const MENU: Record<string, [grup: string, isi: Menu[]][]> = {
   R6: [["Pasca-bencana", [BANTUAN]], ["Lainnya", [KABAR]]],
 };
 
-export function Navigasi({ peran, nama }: { peran: string; nama?: string }) {
+export function Navigasi({ peran, nama, adaVar }: { peran: string; nama?: string; adaVar?: boolean }) {
   const r = useRouter();
   const jalur = usePathname();
   const [ciut, setCiut] = useState(false);
   useEffect(() => { setCiut(localStorage.getItem("caldera:menu-ciut") === "1"); }, []);
   const ubah = () => setCiut((c) => { localStorage.setItem("caldera:menu-ciut", c ? "0" : "1"); return !c; });
+  const menu = (MENU[peran] ?? []).map(([grup, isi]) => [grup, isi.filter((m) => m !== VAR || adaVar)] as const);
   const kini = (MENU[peran] ?? []).flatMap(([, isi]) => isi).find(([h]) => h === jalur)?.[1];
 
   return (
@@ -39,7 +40,7 @@ export function Navigasi({ peran, nama }: { peran: string; nama?: string }) {
         <button type="button" className="rel-ciut" onClick={ubah} aria-expanded={!ciut} aria-label={ciut ? "Lebarkan menu" : "Ciutkan menu"}><Ikon nama="lanjut" ukuran={16} /></button>
       </div>
       <nav aria-label="Menu dasbor">
-        {(MENU[peran] ?? []).map(([grup, isi]) => (
+        {menu.map(([grup, isi]) => (
           <div key={grup} style={{ display: "contents" }}>
             <span className="grup">{grup}</span>
             {isi.map(([h, l, i]) => (

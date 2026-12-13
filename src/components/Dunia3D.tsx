@@ -131,7 +131,7 @@ export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: stri
         tx.colorSpace = T.SRGBColorSpace;
         return tx;
       };
-      const HEX: Record<StatusTandaT, [string, string]> = { BELUM_DIKIRIM: ["#bcc1ca", "#939ba7"], DITERIMA: ["#8cc0fc", "#539cf8"], DIUMUMKAN: ["#2c4fae", "#172e70"], DIAM: ["#8c55f1", "#6526d6"] };
+      const HEX: Record<StatusTandaT, [string, string]> = { BELUM_DIKIRIM: ["#cfc8bd", "#a8a096"], DITERIMA: ["#e9c99d", "#c8955f"], DIUMUMKAN: ["#6a4c39", "#3d2b1f"], DIAM: ["#a83a72", "#752052"] };
       const simpanLabel = new Map<string, InstanceType<typeof T.CanvasTexture>>();
       const label = (i: number, s: StatusTandaT) => {
         const kunci = `${i}|${s}`;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
 import { Beranda } from "@/components/Beranda";
 import "./beranda.css";
 
@@ -8,5 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Beranda />;
+  // Bagian video muncul sendiri setelah berkasnya ditaruh di public/video lalu di-deploy.
+  return <Beranda adaVideo={existsSync("public/video/caldera.mp4")} />;
 }

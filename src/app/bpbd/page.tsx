@@ -217,7 +217,7 @@ export default function Page() {
         </section>
       )}
 
-      {status.data ? (
+      {status.data && (
         <section className="kartu" aria-label="Rekomendasi resmi VAR">
           <details className="lipat">
             <summary><Ikon nama="info" />Rekomendasi resmi VAR · {status.data.gunung.nama} Level {status.data.status.levelAktivitas}</summary>
@@ -229,8 +229,6 @@ export default function Page() {
             </div>
           </details>
         </section>
-      ) : (
-        <p className="kecil" style={{ margin: 0 }}>{status.galat?.status === 404 ? "Status terkini dari MAGMA belum tersedia di server ini." : status.galat?.pesan ?? "Memuat status MAGMA…"}</p>
       )}
 
       {sms.data?.mode !== "gateway" && aktif && (

@@ -41,10 +41,10 @@ type Babak = { menit: string; judul: string; teks: string; pose: Pose; status: s
 
 const BABAK: Babak[] = [
   { menit: "0", judul: "Kabar resmi masuk", teks: "Teks dari PVMBG diteruskan utuh ke kepala dusun dan warga. Tidak diringkas, tidak ditambah, tidak diterjemahkan.", pose: "toa", status: "bbbbbbbbbbbb", kamera: 2, kirim: true },
-  { menit: "1", judul: "Kepala dusun menekan “Saya sudah terima”", teks: "Satu tombol besar di HP. Tandanya terbang balik ke posko, dan dusunnya berubah biru muda di layar BPBD.", pose: "tanda-terima", status: "tttbtbttbbbb", kamera: 3, kirim: true },
+  { menit: "1", judul: "Kepala dusun menekan “Saya sudah terima”", teks: "Satu tombol besar di HP. Tandanya terbang balik ke posko, dan dusunnya berubah cokelat muda di layar BPBD.", pose: "tanda-terima", status: "tttbtbttbbbb", kamera: 3, kirim: true },
   { menit: "2", judul: "Diumumkan, lalu warga membaca", teks: "Selesai mengumumkan, kepala dusun menekan tombol kedua. Warga yang menyalakan notifikasi bisa membuka layar penuh berisi teks resmi.", pose: "melambai", status: "uuutubuuttbb", kamera: 4 },
   { menit: "3", judul: "Belum menjawab? Cadangan dihubungi", teks: "Tidak perlu ada yang mengingat-ingat. Dusun yang belum menjawab otomatis dialihkan ke kontak cadangan.", pose: "menunggu", status: "uuuuuuuuutbb", kamera: 5, sorot: [10, 11] },
-  { menit: "6", judul: "Masih diam? Petugas yang datang", teks: "Dusunnya berubah ungu. BPBD menelepon atau mendatangi. Menit 3 dan 6 adalah angka untuk demo.", pose: "waspada", status: "uuuuuuuuuuud", kamera: 6, sorot: [11] },
+  { menit: "6", judul: "Masih diam? Petugas yang datang", teks: "Dusunnya berubah merah anggur. BPBD menelepon atau mendatangi. Menit 3 dan 6 adalah angka untuk demo.", pose: "waspada", status: "uuuuuuuuuuud", kamera: 6, sorot: [11] },
   { menit: "∞", judul: "Sesudahnya, bantuan ikut dilacak", teks: "Petugas mencatat bantuan yang diturunkan. Warga melihat titik ambil dan jadwalnya di halaman dusun.", pose: "bantuan", status: "uuuuuuuuuuuu", kamera: 7 },
 ];
 
@@ -158,7 +158,7 @@ function Coba() {
   const pesan: [Pose, string] = !mulai ? ["melambai", "Ceritanya kamu kepala Dusun Melati. Tekan tombol di HP, lalu jawab secepatnya."]
     : umum ? ["senang", "Mantap. BPBD tahu kabarnya sudah sampai di dusunmu, dan warga bisa membaca teks resminya."]
     : terima ? ["toa", "Sudah diterima. Sekarang umumkan lewat pengeras suara atau grup, lalu tekan tombol kedua."]
-    : menit >= 6 ? ["waspada", "Dusunmu ungu. Petugas BPBD akan menelepon atau datang."]
+    : menit >= 6 ? ["waspada", "Dusunmu merah anggur. Petugas BPBD akan menelepon atau datang."]
     : menit >= 3 ? ["menunggu", "Lewat menit 3. Kontak cadanganmu sekarang ikut dihubungi."]
     : ["waspada", "Kabar masuk. Jangan diam, tekan “Saya sudah terima”."];
 
@@ -185,7 +185,7 @@ function Coba() {
                 </div>
                 <div className="hp-jejak">
                   <StatusMark status="done" size={18} label="Kabar masuk" fontSize={13} strike={false} />
-                  <StatusMark status={terima ? "done" : menit >= 6 ? "failed" : "running"} size={18} label="Sudah terima" fontSize={13} strike={false} doneColor="#2f6fd0" />
+                  <StatusMark status={terima ? "done" : menit >= 6 ? "failed" : "running"} size={18} label="Sudah terima" fontSize={13} strike={false} doneColor="#c8955f" />
                   <StatusMark status={umum ? "done" : terima ? "running" : "pending"} size={18} label="Sudah diumumkan" fontSize={13} strike={false} doneColor="#3d2b1f" />
                 </div>
                 <div className="hp-resmi">
@@ -320,7 +320,7 @@ const TAUTAN = [
   { label: "Tanya", href: "#tanya" },
 ];
 
-export function Beranda() {
+export function Beranda({ adaVideo = false }: { adaVideo?: boolean }) {
   const r = useRouter();
   useEffect(() => {
     // Aplikasi terpasang di HP warga langsung ke halaman warga, bukan halaman perkenalan.
@@ -334,6 +334,16 @@ export function Beranda() {
 
       <Cerita />
       <Coba />
+
+      {adaVideo && (
+        <section id="video" className="b-seksi">
+          <div className="b-judul-seksi">
+            <p className="label">Video</p>
+            <h2 className="b-h2">Lihat CALDERA dipakai</h2>
+          </div>
+          <video className="b-video" controls playsInline preload="metadata" src="/video/caldera.mp4" />
+        </section>
+      )}
 
       <section id="peran" className="b-seksi">
         <div className="b-judul-seksi">

@@ -101,10 +101,10 @@ h2 { font-size: 17px; line-height: 1.3; }
 /* Status tanda terima */
 .st { display: inline-flex; align-items: center; justify-self: start; gap: 6px; min-height: 28px; padding: 2px 10px 2px 4px; border-radius: 999px; font-size: 13px; font-weight: 700; }
 .st-bulat { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; font-size: 11px; font-weight: 800; }
-.st-belum { background: linear-gradient(150deg, #f1f2f4, #dfe1e5); color: var(--arang); } .st-belum .st-bulat { background: var(--g-belum); color: var(--arang); }
-.st-terima { background: linear-gradient(150deg, #e8f2ff, #cfe2fd); color: #0b1f44; } .st-terima .st-bulat { background: var(--g-terima); color: #0b1f44; }
+.st-belum { background: linear-gradient(150deg, #f3efe9, #e4ded4); color: var(--arang); } .st-belum .st-bulat { background: var(--g-belum); color: var(--arang); }
+.st-terima { background: linear-gradient(150deg, #fbf0df, #f1ddbf); color: #2a1a0d; } .st-terima .st-bulat { background: var(--g-terima); color: #2a1a0d; }
 .st-umum { background: var(--g-umum); color: #fff; } .st-umum .st-bulat { background: #fff; color: var(--st-umum); }
-.st-diam { background: linear-gradient(150deg, #f4f0ff, #e5ddfd); color: var(--st-diam-tua); } .st-diam .st-bulat { background: var(--g-diam); color: #fff; }
+.st-diam { background: linear-gradient(150deg, #fbeef4, #f2d8e5); color: var(--st-diam-tua); } .st-diam .st-bulat { background: var(--g-diam); color: #fff; }
 
 /* Jejak 3 langkah */
 .jejak { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; }
@@ -112,7 +112,7 @@ h2 { font-size: 17px; line-height: 1.3; }
 .jejak li { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.25; }
 .jejak .titik { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--g-permukaan); border: 2px dashed var(--garis-kuat); color: var(--arang-2); }
 .jejak .masuk .titik { background: var(--g-kopi); border: 0; color: var(--krem); }
-.jejak .terima .titik { background: var(--g-terima); border: 0; color: #0b1f44; }
+.jejak .terima .titik { background: var(--g-terima); border: 0; color: #2a1a0d; }
 .jejak .umum .titik { background: var(--g-umum); border: 0; color: #fff; }
 
 /* Chip, isian */
@@ -477,11 +477,11 @@ html.tanpa-tirai .tirai { display: none; }
 .cari-tombol { display: grid; place-items: center; min-height: 46px; flex: none; padding: 4px 10px; border: 1px solid var(--garis); border-radius: 14px; background: var(--g-permukaan); font-weight: 700; text-align: center; }
 .cari-tombol.utama { background: var(--g-kopi); color: #fff; border: 0; }
 .cari-pilih { padding: 10px 12px; border: 1px solid var(--garis); border-radius: 12px; }
-.cari-dekat { color: #5b21b6; }
+.cari-dekat { color: #8e2a5e; }
 .cari-radar { width: 180px; align-self: center; flex: none; }
 .cari-radar circle { fill: none; stroke: #c9b59b; stroke-width: 1.5; }
 .cari-radar .saya { fill: #3d2b1f; }
-.cari-radar circle.bantu { fill: #5b21b6; stroke: none; }
+.cari-radar circle.bantu { fill: #8e2a5e; stroke: none; }
 .cari-radar circle.belum { fill: #6b7280; stroke: none; }
 .cari-temuan { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--garis); border-radius: 12px; }
 

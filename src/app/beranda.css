@@ -193,3 +193,5 @@ html:has(.b-akar) { scroll-behavior: smooth; }
 }
 
 @media (min-width: 720px) { .b-catatan { left: auto; right: 24px; transform: none; text-align: right; max-width: 46%%; } }
+
+.b-video { width: 100%; max-width: 900px; margin: 0 auto; display: block; border-radius: 16px; background: #24170e; }
