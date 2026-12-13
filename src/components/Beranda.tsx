@@ -344,7 +344,6 @@ function Kaki() {
 
 const TAUTAN = [
   { label: "Beranda", href: "#atas" },
-  { label: "Masalah", href: "#masalah" },
   { label: "Cara kerja", href: "#cara-kerja" },
   { label: "Coba", href: "#coba" },
   { label: "Radar offline", href: "#radar" },

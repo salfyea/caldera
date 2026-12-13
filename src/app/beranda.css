@@ -103,7 +103,7 @@ html:has(.b-akar) { scroll-behavior: smooth; }
 .b-radar-cerita, .b-radar-demo { padding: clamp(24px, 5vw, 56px); display: grid; align-content: center; justify-items: start; gap: 16px; }
 .b-radar-cerita p, .b-radar-hasil { margin: 0; }
 .b-radar-cerita ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 10px; }
-.b-radar-demo { background: #261a14; color: #fff2df; justify-items: center; text-align: center; }
+.b-radar-demo { background: #261a14; color: #fff2df; justify-items: center; text-align: center; scroll-margin-top: 84px; }
 .b-radar-demo .label { color: #f1cca0; }
 .b-radar-lingkar { position: relative; width: min(100%, 256px); aspect-ratio: 1; border-radius: 50%; border: 1px solid #9c7758; background: repeating-radial-gradient(circle, transparent 0 19%, #9c7758 19.5% 20%, transparent 20.5% 25%); }
 .b-radar-posisi, .b-radar-temuan { position: absolute; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); }
