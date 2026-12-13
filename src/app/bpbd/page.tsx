@@ -263,7 +263,7 @@ export default function Page() {
         const d = f.find((x) => x.kode === pilih);
         return d && (
           <RincianDusun
-            d={d} lini={detail.data?.lini ?? []} kini={kini} kejadian={detail.data?.kode} simulasi={detail.data?.status === "SIMULASI"}
+            d={d} lini={detail.data?.lini ?? []} kini={kini} kejadian={detail.data?.kode} kejadianId={aktif?.id} simulasi={detail.data?.status === "SIMULASI"}
             onPetugas={() => aksi(() => kirim(`/api/kejadian/${aktif!.id}/dusun/${d.kode}/petugas-dikirim`), `Petugas dikirim ke ${d.nama}.`)}
             onTutup={() => setPilih(null)}
           />

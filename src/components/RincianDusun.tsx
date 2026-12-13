@@ -3,6 +3,7 @@
 import { Jendela } from "@/components/Jendela";
 import { PenandaStatusTandaTerima, TAMPIL_STATUS } from "@/components/PenandaStatusTandaTerima";
 import { TombolBesar } from "@/components/TombolBesar";
+import { TombolWaKades } from "@/components/TombolWaKades";
 import { teksZonaKrb } from "@/lib/krb";
 import { lamanya, rincianDusun, type Baris, type StatusDusun } from "@/lib/rincianDusun";
 import { jamWib } from "@/lib/waktu";
@@ -14,8 +15,8 @@ export type DataDusun = {
 
 const BATAS_MS = 6 * 60_000;
 
-export function RincianDusun({ d, lini, kini, kejadian, simulasi, onPetugas, onTutup }: {
-  d: DataDusun; lini: Baris[]; kini: number; kejadian?: string; simulasi: boolean; onPetugas: () => void; onTutup: () => void;
+export function RincianDusun({ d, lini, kini, kejadian, kejadianId, simulasi, onPetugas, onTutup }: {
+  d: DataDusun; lini: Baris[]; kini: number; kejadian?: string; kejadianId?: string; simulasi: boolean; onPetugas: () => void; onTutup: () => void;
 }) {
   const r = rincianDusun({ kode: d.kode, status: d.status, lini, bacaWarga: d.bacaWarga, petugasDikirim: !!d.petugasDikirim, kini });
   const ms = r.jawabMs ?? r.tungguMs;
@@ -63,6 +64,7 @@ export function RincianDusun({ d, lini, kini, kejadian, simulasi, onPetugas, onT
             <p>{r.ringkas}</p>
             {d.perluDidatangi && !d.petugasDikirim && <TombolBesar className="kecil-t" style={{ width: "100%" }} onClick={onPetugas}>Catat: petugas dikirim</TombolBesar>}
           </section>
+          {kejadianId && <TombolWaKades key={d.kode} url={`/api/kejadian/${encodeURIComponent(kejadianId)}/dusun/${encodeURIComponent(d.kode)}/wa`} />}
           <dl className="jendela-data">
             <div><dt>Zona rawan (MAGMA)</dt><dd>{teksZonaKrb(d.labelKrb)}</dd></div>
             <div><dt>Area pesan CAP</dt><dd>{d.diAreaCap ? "Termasuk" : "Tidak tercantum"}</dd></div>
