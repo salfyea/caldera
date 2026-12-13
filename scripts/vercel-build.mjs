@@ -13,7 +13,7 @@ const jalankan = (perintah, env = {}) => execSync(perintah, { stdio: "inherit", 
 jalankan(`npx prisma generate --schema ${skema}`);
 // Hanya deployment produksi yang mengubah basis data.
 if (process.env.VERCEL_ENV === "production") {
-  const langsung = { DATABASE_URL: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL };
+  const langsung = { DATABASE_URL: process.env.NEON_DATABASE_URL_UNPOOLED || process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL };
   jalankan(`npx prisma db push --skip-generate --schema ${skema}`, langsung);
   jalankan("npx tsx --conditions react-server prisma/seed.ts", langsung);
   jalankan("npx tsx --conditions react-server scripts/isi-krb.ts", langsung);

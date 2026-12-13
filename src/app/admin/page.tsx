@@ -6,7 +6,7 @@ import { useData } from "@/lib/useData";
 
 export default function Page() {
   const k = useData<{ jumlah: number; batas: number; modeData: "ARSIP_LOKAL" | "MAGMA_LANGSUNG"; login: { adaToken: boolean; gagalBeruntun: number; dihentikan: boolean; loginBerikutnya: string | null } }>("/api/admin/kuota", 10);
-  const audit = useData<{ log: { id: string; siapa: string; tindakan: string; objek: string; waktu: string }[] }>("/api/admin/audit?ambil=30", 10);
+  const audit = useData<{ log: { id: string; siapa: string; tindakan: string; objek: string; waktu: string }[] }>("/api/admin/audit?ambil=30", 60);
   return (
     <Dasbor judul="Admin sistem">
       <section className="kartu tumpuk">

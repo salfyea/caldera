@@ -13,7 +13,7 @@ const TANPA_TUTUP: [number, number][][] = [];
 
 /** Absen warga terdaftar untuk kabar yang sedang aktif. Yang belum melapor tampil paling dulu. */
 export function AbsenWarga({ url }: { url: string }) {
-  const { data, galat } = useData<Absen>(url, 20);
+  const { data, galat } = useData<Absen>(url, 30);
   const [cari, setCari] = useState("");
   const [saring, setSaring] = useState<Saring>("belum");
   const [cariJalan, setCariJalan] = useState<string | null>(null);

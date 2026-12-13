@@ -10,7 +10,7 @@ type Res = { latihan: { kode: string; tanda: "BELUM" | "DITERIMA" | "DIUMUMKAN" 
 /** Kartu latihan di halaman kepala dusun. Terpisah dari kartu kejadian supaya tidak tertukar. */
 export function LatihanKades({ token }: { token: string }) {
   const url = `/api/kades/${encodeURIComponent(token)}/latihan`;
-  const d = useData<Res>(url, 5);
+  const d = useData<Res>(url, 15);
   const [galat, setGalat] = useState<string | null>(null);
   const l = d.data?.latihan;
   if (!l) return null;

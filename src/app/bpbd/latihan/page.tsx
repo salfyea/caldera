@@ -19,7 +19,7 @@ const lama = (d: number | null) => (d === null ? "belum" : lamanya(d * 1000));
 const banding = (s: number | null) => (s === null ? "-" : s === 0 ? "sama" : `${lamanya(Math.abs(s) * 1000)} ${s < 0 ? "lebih cepat" : "lebih lambat"}`);
 
 export default function Page() {
-  const d = useData<Res>("/api/latihan", 5);
+  const d = useData<Res>("/api/latihan", 15);
   const [pilih, setPilih] = useState(0);
   const r = d.data?.rapor[pilih] ?? d.data?.rapor[0];
 
