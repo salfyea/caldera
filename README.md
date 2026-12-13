@@ -67,13 +67,23 @@ Variabel lain dijelaskan di [.env.example](.env.example). Kredensial MAGMA hanya
 3. Masuk sebagai **Kepala dusun**, tekan **Saya sudah terima**, lalu **Sudah saya umumkan**.
 4. Kembali ke Peta Diam: dusun itu berubah warna. Dusun yang diam naik eskalasi.
 
+## Isi peta
+
+- **Kawasan Rawan Bencana** gunung api dari BIG, dengan teks zonanya apa adanya.
+- **Area pesan CAP PVMBG** terbaru, **posisi gunung**, dan **level aktivitas** dari feed publik MAGMA (tanpa token).
+- **Cek zona lokasi saya**: bertanya ke MAGMA (`my-location`); lokasi tidak disimpan.
+- Peta dasar bisa dipilih: OpenStreetMap, Rupabumi Indonesia (BIG), OpenTopoMap, citra satelit Esri, serta Google bila `NEXT_PUBLIC_GOOGLE_MAPS_KEY` diisi (Esri dan Google layanan proprietary).
+- **Cuaca dan peringatan dini BMKG** tampil di halaman warga, kepala dusun, dan Peta Diam.
+
+CALDERA tidak menghitung zona atau status gunung sendiri.
+
 ## Yang belum, dan batasannya
 
 - Notifikasi aplikasi butuh internet. Sudah dicoba di satu HP (13 Des); merek dan jenis HP lain belum.
 - Layar peringatan penuh muncul saat notifikasi diketuk atau saat halaman dusun terbuka. Aplikasi web tidak bisa mengambil alih layar seperti panggilan telepon.
 - SMS, email, dan WhatsApp otomatis masih **simulasi**.
 - **CALDERA Cari** baru lolos kompilasi dan tes unit. Belum diuji di HP; jangkauan Bluetooth belum diukur.
-- Lapisan peta KRB **belum ada** (nama lapisan WMS belum didapat dari panitia). Zona rawan tampil sebagai keterangan per dusun dan per titik.
+- Lapisan KRB di peta berasal dari BIG (Satu Peta, peta terbit 1996 untuk Semeru), **bukan** WMS MAGMA (nama lapisannya belum didapat dari panitia). Ketentuan pakai layanan BIG belum diverifikasi.
 - Latihan memakai SMS simulasi; yang sampai sungguhan hanya notifikasi aplikasi dan halaman kepala dusun.
 - Di demo Vercel tidak ada worker: eskalasi dan antrean berjalan saat Peta Diam dibuka, dan teks replay berasal dari siaran pers Kementerian ESDM.
 - Angka titik distribusi adalah simulasi dengan 600 rumah sintetis, bukan data lapangan. Peta usulan belum disetujui siapa pun.

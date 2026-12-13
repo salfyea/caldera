@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
+import { pasangLapisan } from "@/lib/lapisanPeta";
 import { Dasbor } from "@/components/Dasbor";
 import { RincianRuas, type IsiRuas } from "@/components/RincianRuas";
 import { TombolBesar } from "@/components/TombolBesar";
@@ -33,7 +34,7 @@ export default function Page() {
       const L = (await import("leaflet")).default;
       if (!hidup || !el.current) return;
       m = L.map(el.current).setView([-8.2, 112.95], 11);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(m);
+      void pasangLapisan(L, m);
       const tutup = new Map(data.features.map((f) => [f.properties.id, f.properties]));
       const semua: [number, number][] = [];
       for (const r of data.semuaRuas) {
@@ -65,7 +66,7 @@ export default function Page() {
     <Dasbor judul="Status ruas jalan" pose="waspada" sapa="Pilih ruas, isi statusnya, dan tulis dari siapa kabarnya.">
       <p className="kecil" style={{ margin: 0 }}>Status jalan selalu diisi petugas dengan sumbernya. CALDERA tidak menutup ruas dari data gunung.</p>
       <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(340px,1fr))" }}>
-        <div ref={el} className="peta" style={{ height: 460 }} role="application" aria-label="Peta ruas jalan, klik ruas untuk melihat rinciannya" />
+        <div><div ref={el} className="peta" style={{ height: 460 }} role="application" aria-label="Peta ruas jalan, klik ruas untuk melihat rinciannya" /></div>
         <form onSubmit={simpan} className="kartu tumpuk">
           <strong>Pilih ruas</strong>
           <div className="tumpuk" style={{ gap: 8 }}>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FeatureCollection } from "geojson";
 import "leaflet/dist/leaflet.css";
+import { pasangLapisan } from "@/lib/lapisanPeta";
 import { RincianTitik } from "@/components/RincianTitik";
 import { teksKrbTitik, type KrbTitik } from "@/lib/krb";
 import { tanggalJamWib } from "@/lib/waktu";
@@ -25,8 +26,8 @@ function Peta({ d, showGrid, onPilih }: { d: Model; showGrid: boolean; onPilih: 
     void (async () => {
       const L = (await import("leaflet")).default;
       if (!active || !el.current) return;
-      m = L.map(el.current, { scrollWheelZoom: false }).setView([-8.185, 113.035], 13);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(m);
+      m = L.map(el.current).setView([-8.185, 113.035], 13);
+      void pasangLapisan(L, m);
       L.geoJSON(d.layer.jalan, { style: { color: "#9ca3af", weight: 1, opacity: 0.6 }, interactive: false }).addTo(m);
       const batas = L.geoJSON(d.layer.batas, { style: { color: "#3D2B1F", weight: 2, fill: false }, interactive: false }).addTo(m);
       if (showGrid) L.geoJSON(d.layer.grid, { style: (f) => {
@@ -49,7 +50,7 @@ function Peta({ d, showGrid, onPilih }: { d: Model; showGrid: boolean; onPilih: 
     })().catch(() => { if (active && el.current) el.current.setAttribute("aria-label", "Peta gagal dimuat; gunakan daftar lokasi di bawah."); });
     return () => { active = false; m?.remove(); };
   }, [d, showGrid, onPilih]);
-  return <div ref={el} className="peta" style={{ height: 430, width: "100%" }} role="region" aria-label="Peta usulan distribusi bantuan simulasi" />;
+  return <div><div ref={el} className="peta" style={{ height: 430, width: "100%" }} role="region" aria-label="Peta usulan distribusi bantuan simulasi" /></div>;
 }
 
 /** Additive preview; does not write approval or actual dropping. */

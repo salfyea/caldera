@@ -8,6 +8,7 @@ import { Dasbor } from "@/components/Dasbor";
 import { Ikon } from "@/components/Ikon";
 import { Kenti } from "@/components/Merek";
 import { RincianDusun } from "@/components/RincianDusun";
+import { KartuCuaca } from "@/components/KartuCuaca";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { LegendaPetaDiam, PenandaStatusTandaTerima, TAMPIL_STATUS } from "@/components/PenandaStatusTandaTerima";
 import { namaPendek, PetaDiam } from "@/components/PetaDiam";
@@ -170,6 +171,7 @@ export default function Page() {
               </div>
             ))}
           </section>
+          <KartuCuaca />
           {f.length > 0 && (
             <section className="tumpuk" aria-labelledby="papan">
               <h2 id="papan">Papan dusun</h2>

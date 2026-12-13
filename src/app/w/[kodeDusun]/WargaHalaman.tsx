@@ -9,6 +9,7 @@ import { KartuCari } from "@/components/KartuCari";
 import { KenalanWarga } from "@/components/KenalanWarga";
 import { LayarPeringatan } from "@/components/LayarPeringatan";
 import { Kenti, Kepala } from "@/components/Merek";
+import { KartuCuaca } from "@/components/KartuCuaca";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { PanduanTigaLangkah } from "@/components/PanduanTigaLangkah";
 import { PenandaLuring } from "@/components/StatusMuat";
@@ -160,6 +161,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
           )}
 
           {!sudah.DI_TITIK_KUMPUL && <KartuCari kodeDusun={kodeDusun} adaKabar={!!kabar} />}
+          <KartuCuaca order={5} />
 
           <div className="urut panduan-desktop" style={{ order: 6 }}>
             <Link className="tombol kedua" href={`/w/${kodeDusun}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>
