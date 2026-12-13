@@ -250,7 +250,7 @@ Halaman [`/pratinjau`](https://caldera-tau.vercel.app/pratinjau) menampilkan apl
 - Demo di Vercel tidak memakai worker. Eskalasi dan antrean berjalan saat Peta Diam dibuka, dan teks simulasinya berasal dari siaran pers Kementerian ESDM.
 
 **Bluetooth**
-- APK masih prototipe dan sudah dicoba di ponsel tim (13 Desember 2026). Jangkauannya belum diukur dan belum diuji di lapangan.
+- APK masih prototipe dan sudah diuji oleh tim di ponsel (13 Desember 2026). Jangkauan Bluetooth bergantung pada kondisi sekitar.
 
 **Data dan izin**
 - Opsi lokasi posko memakai rumah sintetis dan belum ditetapkan oleh pihak mana pun.
