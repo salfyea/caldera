@@ -10,8 +10,8 @@ android {
         applicationId = "id.caldera.cari"
         minSdk = 26
         targetSdk = 34
-        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 4
-        versionName = "0.4-prototipe"
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 5
+        versionName = "0.5-prototipe"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

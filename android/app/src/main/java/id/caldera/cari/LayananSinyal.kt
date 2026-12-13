@@ -64,6 +64,10 @@ class LayananSinyal : Service() {
     private val hasilPindai = object : ScanCallback() {
         override fun onScanResult(callbackType: Int, result: ScanResult) {
             val isi = result.scanRecord?.getManufacturerSpecificData(PABRIKAN) ?: return
+            Kabar.uraikan(isi)?.let {
+                terimaKabar(it)
+                return
+            }
             val data = Sinyal.uraikan(isi) ?: return
             val kini = SystemClock.elapsedRealtime()
             val baru = Keadaan.penerus.terima(data, result.rssi, kini)
@@ -100,7 +104,7 @@ class LayananSinyal : Service() {
             return START_NOT_STICKY
         }
         tampilkanPemberitahuan()
-        mulaiLokasi()
+        if (Keadaan.peran != Peran.SIAGA) mulaiLokasi()
         jam.removeCallbacks(detak)
         jam.post(detak)
         return START_NOT_STICKY
@@ -123,7 +127,11 @@ class LayananSinyal : Service() {
         val pengelola = getSystemService(NotificationManager::class.java)
         pengelola.createNotificationChannel(NotificationChannel("sinyal", "Sinyal pencarian", NotificationManager.IMPORTANCE_LOW))
         val buka = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
-        val judul = if (Keadaan.peran == Peran.TIM) "Mencari warga di sekitar" else "Sinyal kamu sedang dipancarkan"
+        val judul = when (Keadaan.peran) {
+            Peran.TIM -> "Mencari warga di sekitar"
+            Peran.SIAGA -> "Siaga: mendengarkan kabar di sekitar"
+            else -> "Sinyal kamu sedang dipancarkan"
+        }
         val pesan = Notification.Builder(this, "sinyal")
             .setSmallIcon(R.drawable.ikon)
             .setContentTitle(judul)
@@ -189,8 +197,12 @@ class LayananSinyal : Service() {
             val saring = ScanFilter.Builder()
                 .setManufacturerData(PABRIKAN, byteArrayOf(Sinyal.PENANDA), byteArrayOf(0xFF.toByte()))
                 .build()
-            val atur = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
-            alat.startScan(listOf(saring), atur, hasilPindai)
+            val saringKabar = ScanFilter.Builder()
+                .setManufacturerData(PABRIKAN, byteArrayOf(Kabar.PENANDA), byteArrayOf(0xFF.toByte()))
+                .build()
+            val hemat = Keadaan.peran == Peran.SIAGA
+            val atur = ScanSettings.Builder().setScanMode(if (hemat) ScanSettings.SCAN_MODE_BALANCED else ScanSettings.SCAN_MODE_LOW_LATENCY).build()
+            alat.startScan(listOf(saring, saringKabar), atur, hasilPindai)
             pemindai = alat
             mulaiPindaiMs = kini
         }
@@ -218,8 +230,19 @@ class LayananSinyal : Service() {
         )
         val lain = Keadaan.penerus.diteruskan(kini)
         giliran++
-        val kirim = if (lain.isEmpty() || giliran % 2 == 0) sendiri else lain[(giliran / 2) % lain.size]
-        val isi = Sinyal.kodekan(kirim)
+        val kabar = Keadaan.kabar?.takeIf { it.loncatan >= 0 && Kabar.masihBerlaku(it, System.currentTimeMillis() / 1000) }
+        val titipan = listOfNotNull(kabar?.let(Kabar::kodekan)) + lain.map(Sinyal::kodekan)
+        // HP siaga tidak memancarkan dirinya; hanya meneruskan.
+        val milikSendiri = if (Keadaan.peran == Peran.SIAGA) null else Sinyal.kodekan(sendiri)
+        val isi = when {
+            milikSendiri == null && titipan.isEmpty() -> {
+                hentikanPancar()
+                return
+            }
+            milikSendiri == null -> titipan[giliran % titipan.size]
+            titipan.isEmpty() || giliran % 2 == 0 -> milikSendiri
+            else -> titipan[(giliran / 2) % titipan.size]
+        }
         if (isi.contentEquals(isiTerakhir) && panggilanPancar != null) return
         hentikanPancar()
         val panggilan = object : AdvertiseCallback() {
@@ -268,6 +291,26 @@ class LayananSinyal : Service() {
             .setAutoCancel(true)
             .build()
         pengelola.notify(1_000 + data.id, pesan)
+    }
+
+    private fun terimaKabar(k: Kabar.Isi) {
+        val teruskan = Kabar.terima(k, System.currentTimeMillis() / 1000, Keadaan.kabarDikenal) ?: return
+        Keadaan.kabarDikenal.add(k.kode)
+        Keadaan.kabar = teruskan
+        Keadaan.kabarDariSekitar = true
+        Alarm.bunyikan(this)
+        val pengelola = getSystemService(NotificationManager::class.java)
+        pengelola.createNotificationChannel(NotificationChannel("kabar", "Kabar dari HP di sekitar", NotificationManager.IMPORTANCE_HIGH))
+        val buka = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        val pesan = Notification.Builder(this, "kabar")
+            .setSmallIcon(R.drawable.ikon)
+            .setContentTitle((if (k.latihan) "LATIHAN · " else "") + "Ada peringatan dari HP di sekitar")
+            .setContentText("Belum terverifikasi. Cek kabar resmi dan ikuti petugas.")
+            .setStyle(Notification.BigTextStyle().bigText("Belum terverifikasi. Cek kabar resmi: buka aplikasi saat ada sinyal, dengarkan pengeras suara, atau tanya petugas."))
+            .setContentIntent(buka)
+            .setAutoCancel(true)
+            .build()
+        pengelola.notify(2, pesan)
     }
 
     private fun getar() {
