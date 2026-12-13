@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Ikon } from "@/components/Ikon";
+import { aplikasi } from "@/lib/aplikasi";
 import { JENIS_TOLONG, type JenisTolong } from "@/lib/bantuan";
 import { jamWib } from "@/lib/waktu";
 import type { Tujuan } from "./RuteEvakuasi";
@@ -27,6 +28,8 @@ export function MintaTolong({ masuk, demo, darurat, segarkan }: { masuk: boolean
   const [pesan, setPesan] = useState("");
 
   function kirim(jenis: JenisTolong) {
+    // Di APK: tawarkan sinyal Bluetooth lebih dulu, supaya tetap bisa dicari walau kiriman gagal.
+    if (jenis !== "ANGKUT") aplikasi()?.terjebak();
     setPesan("Mencari posisi HP…");
     setSibuk(true);
     const gagal = (p: string) => { setSibuk(false); setPesan(p); };
@@ -75,6 +78,7 @@ export function MintaTolong({ masuk, demo, darurat, segarkan }: { masuk: boolean
         </>
       )}
       {pesan && <span className="galat" role="alert">{pesan}</span>}
+      <button type="button" className="tombol kedua hanya-app" onClick={() => aplikasi()?.terjebak()}>Nyalakan sinyal Bluetooth</button>
       <a className="tombol utama" href="tel:112"><Ikon nama="lonceng" />Telepon darurat 112</a>
     </section>
   );

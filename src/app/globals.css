@@ -587,3 +587,12 @@ html.tanpa-tirai .tirai { display: none; }
 
 .rute, .rute-pilih { grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .rute-pilih select { width: 100%; min-width: 0; }
+
+/* Di dalam APK warga: satu bagian per menu bawah */
+.ganti-dusun, .hanya-app { display: none !important; }
+html[data-app] .ganti-dusun, html[data-app] .hanya-app { display: inline-flex !important; justify-content: center; }
+html[data-app] .halaman-peran .urut:not([data-b]) { display: none !important; }
+html[data-app][data-tab="kabar"] .halaman-peran .urut:not([data-b~="kabar"]),
+html[data-app][data-tab="evakuasi"] .halaman-peran .urut:not([data-b~="evakuasi"]),
+html[data-app][data-tab="tolong"] .halaman-peran .urut:not([data-b~="tolong"]) { display: none !important; }
+

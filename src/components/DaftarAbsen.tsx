@@ -42,7 +42,7 @@ export function DaftarAbsen({ kodeDusun, akun, demo, onAkun }: { kodeDusun: stri
 
   if (akun) {
     return (
-      <section className="urut kartu tumpuk" style={{ order: 3 }} aria-label="Akun absen">
+      <section className="urut kartu tumpuk" data-b="kabar tolong" style={{ order: 3 }} aria-label="Akun absen">
         <div className="baris-ikon">
           <span className="ubin"><Ikon nama="orang" ukuran={24} /></span>
           <div><strong>{akun.nama}</strong><span className="kecil">{akun.nomor} · terdaftar di absen</span></div>
@@ -55,7 +55,7 @@ export function DaftarAbsen({ kodeDusun, akun, demo, onAkun }: { kodeDusun: stri
     );
   }
   return (
-    <section id="daftar-absen" className="urut kartu" style={{ order: 3 }} aria-labelledby="judul-daftar">
+    <section id="daftar-absen" data-b="kabar tolong" className="urut kartu" style={{ order: 3 }} aria-labelledby="judul-daftar">
       <form className="tumpuk" onSubmit={masuk}>
         <h2 id="judul-daftar" className="judul-kolom" style={{ margin: 0 }}>Daftar absen warga</h2>
         <span className="kecil">Supaya kepala dusun tahu siapa yang sudah aman di titik kumpul dan siapa yang perlu dicari.</span>
