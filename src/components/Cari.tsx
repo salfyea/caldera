@@ -85,7 +85,7 @@ export function Cari() {
             <li>Buka aplikasi CALDERA, pilih Warga atau Petugas, lalu izinkan Lokasi dan Bluetooth saat diminta.</li>
             <li>Coba sekali bersama keluarga, lalu matikan sinyalnya.</li>
           </ol>
-          {BERKAS_APK && <a className="tombol utama" href={BERKAS_APK} download>Unduh aplikasi CALDERA (APK, 0,9 MB)</a>}
+          {BERKAS_APK && <a className="tombol utama" href={BERKAS_APK} download>Unduh CALDERA 0.7 (APK, 0,9 MB)</a>}
           {BERKAS_APK && <p className="kecil" style={{ margin: 0 }}>Versi prototipe. HP akan minta izin memasang aplikasi dari peramban; itu wajar karena belum ada di Play Store.</p>}
         </section>
 
