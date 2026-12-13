@@ -10,6 +10,7 @@ type Tautan = { label: string; href: string };
 type Butir = { href: string; ikon: NamaIkon; judul: string; ket: string };
 
 const SIAGA: Butir[] = [
+  { href: "/cari", ikon: "orang", judul: "Cari warga (Bluetooth)", ket: "Kalau belum sampai pos pengungsian" },
   { href: "/siaga#tas", ikon: "kotak", judul: "Tas siaga", ket: "Daftar barang dan dokumen yang dibawa" },
   { href: "/siaga#erupsi", ikon: "seru", judul: "Saat erupsi", ket: "Yang dilakukan sebelum, saat, dan sesudah" },
   { href: "/siaga#cerita", ikon: "peta", judul: "Cerita Semeru", ket: "Kejadian nyata di peta, dengan sumbernya" },

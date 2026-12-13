@@ -466,3 +466,20 @@ html.tanpa-tirai .tirai { display: none; }
 .kenalan-langkah { display: grid; gap: 16px; justify-items: center; width: 100%; animation: muncul .4s cubic-bezier(.2,.8,.2,1) backwards; }
 @media (min-width: 1024px) { .kenalan { max-width: 640px; padding-top: 64px !important; } }
 @media (min-width: 1024px) { .hp-saja { display: none !important; } }
+
+/* CALDERA Cari: gambaran layar aplikasi */
+.cari-deret { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.cari-contoh { display: grid; justify-items: center; gap: 8px; max-width: 100%; }
+.cari-contoh .hp-layar { height: 540px; }
+.cari-layar { display: flex; flex-direction: column; gap: 10px; padding: 8px 18px; font-size: 14px; }
+.cari-layar .besar { font-size: 20px; }
+.cari-tombol { display: grid; place-items: center; min-height: 46px; flex: none; padding: 4px 10px; border: 1px solid var(--garis); border-radius: 14px; background: var(--g-permukaan); font-weight: 700; text-align: center; }
+.cari-tombol.utama { background: var(--g-kopi); color: #fff; border: 0; }
+.cari-pilih { padding: 10px 12px; border: 1px solid var(--garis); border-radius: 12px; }
+.cari-dekat { color: #5b21b6; }
+.cari-radar { width: 180px; align-self: center; flex: none; }
+.cari-radar circle { fill: none; stroke: #c9b59b; stroke-width: 1.5; }
+.cari-radar .saya { fill: #3d2b1f; }
+.cari-radar circle.bantu { fill: #5b21b6; stroke: none; }
+.cari-radar circle.belum { fill: #6b7280; stroke: none; }
+.cari-temuan { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--garis); border-radius: 12px; }
