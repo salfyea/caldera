@@ -39,10 +39,10 @@ const LINI: Record<string, string> = {
 };
 
 export default function Page() {
-  const peta = useData<Peta>("/api/peta-diam/aktif", 5);
-  const daftar = useData<Daftar>("/api/kejadian", 5);
+  const peta = useData<Peta>("/api/peta-diam/aktif", 10);
+  const daftar = useData<Daftar>("/api/kejadian", 30);
   const aktif = daftar.data?.kejadian.find((k) => k.status !== "EXERCISE");
-  const detail = useData<Detail>(aktif ? `/api/kejadian/${aktif.id}` : null, 5);
+  const detail = useData<Detail>(aktif ? `/api/kejadian/${aktif.id}` : null, 15);
   const status = useData<Status>("/api/status");
   const sms = useData<{ mode: string; sms: { waktu: string; dusunKode: string | null; ke: string; teks: string }[] }>(aktif ? `/api/sms/simulasi?kejadianId=${aktif.id}` : null, 5);
   const [pilih, setPilih] = useState<string | null>(null);

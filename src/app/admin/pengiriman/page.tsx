@@ -25,7 +25,7 @@ const LABEL: Record<string, string> = {
 };
 
 export default function Page() {
-  const { data, galat } = useData<{ daftar: Baris[] }>("/api/admin/pengiriman", 10);
+  const { data, galat } = useData<{ daftar: Baris[] }>("/api/admin/pengiriman", 60);
   const daftar = data?.daftar ?? [];
 
   return (

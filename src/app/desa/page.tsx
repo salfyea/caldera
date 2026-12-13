@@ -16,8 +16,8 @@ type Drop = { dropping: (DroppingKartu & { dusunNama: string })[] };
 const PERAN: Record<string, string> = { R4: "Kepala dusun", R5: "Cadangan", R6: "Relawan" };
 
 export default function Page() {
-  const d = useData<Desa>("/api/desa/dusun", 10);
-  const b = useData<Drop>("/api/dropping", 10);
+  const d = useData<Desa>("/api/desa/dusun", 30);
+  const b = useData<Drop>("/api/dropping", 30);
   const [tautan, setTautan] = useState<string | null>(null);
 
   async function uji(kode: string) {

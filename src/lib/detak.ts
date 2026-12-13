@@ -7,11 +7,11 @@ let terakhir = 0;
 const catat = (bagian: string) => (e: unknown) => console.error(`[detak] ${bagian}:`, e instanceof Error ? e.message : "galat");
 
 /**
- * Di Vercel tidak ada worker yang hidup terus. Permintaan Peta Diam (diulang dasbor tiap 5 detik)
- * menjalankan eskalasi dan antrean notifikasi, paling sering tiap 15 detik. Di tempat lain tidak berbuat apa-apa.
+ * Di Vercel tidak ada worker yang hidup terus. Permintaan Peta Diam (diulang dasbor tiap 10 detik selama dipakai)
+ * menjalankan eskalasi dan antrean notifikasi, paling sering tiap 30 detik. Di tempat lain tidak berbuat apa-apa.
  */
 export function detakTanpaWorker() {
-  if (!process.env.VERCEL || Date.now() - terakhir < 15_000) return;
+  if (!process.env.VERCEL || Date.now() - terakhir < 30_000) return;
   terakhir = Date.now();
   after(async () => {
     await prosesEskalasi().catch(catat("eskalasi"));

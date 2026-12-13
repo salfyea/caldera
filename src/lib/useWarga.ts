@@ -32,7 +32,7 @@ export function useWarga(kodeDusun: string) {
 
   const [versi, setVersi] = useState(0);
 
-  // Muat ulang saat ada kabar lewat notifikasi, saat aplikasi dibuka lagi, dan tiap 30 detik selama terlihat.
+  // Muat ulang saat ada kabar lewat notifikasi, saat aplikasi dibuka lagi, dan tiap 60 detik selama terlihat.
   useEffect(() => {
     const muatLagi = () => {
       if (document.visibilityState === "visible") setVersi((v) => v + 1);
@@ -40,7 +40,7 @@ export function useWarga(kodeDusun: string) {
     const dariPekerja = (e: MessageEvent) => {
       if (e.data?.jenis === "KABAR_BARU") setVersi((v) => v + 1);
     };
-    const id = setInterval(muatLagi, 30_000);
+    const id = setInterval(muatLagi, 60_000);
     document.addEventListener("visibilitychange", muatLagi);
     navigator.serviceWorker?.addEventListener("message", dariPekerja);
     return () => {
