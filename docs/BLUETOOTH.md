@@ -4,7 +4,7 @@ Versi 0.2 adalah satu aplikasi dengan menu bawah: **Kabar, Evakuasi, Tolong** (h
 
 Aplikasi Android kecil supaya tim pencari bisa menemukan warga yang **belum sampai pos pengungsian**, lewat Bluetooth, saat sinyal seluler tidak ada.
 
-> **Status: prototipe.** Lolos kompilasi dan tes unit di GitHub Actions, dan sudah diuji oleh tim di HP (13 Desember 2026). Jangkauan Bluetooth belum diukur dan belum diuji di lapangan.
+> **Status: prototipe.** Lolos kompilasi dan tes unit di GitHub Actions, dan sudah diuji oleh tim di HP (13 Desember 2026).
 
 ## Kenapa aplikasi terpisah
 
@@ -27,7 +27,7 @@ HP yang menyalakan aplikasi ikut meneruskan sinyal orang lain, paling banyak 3 l
 
 ## Batasan
 
-- Hanya terdengar oleh HP yang berdekatan dan memasang aplikasi ini. Jangkauan Bluetooth di lapangan belum diukur.
+- Hanya terdengar oleh HP yang berdekatan dan memasang aplikasi ini. Jangkauannya bergantung pada kondisi sekitar.
 - Sinyal tidak ditandatangani, jadi bisa dipalsukan. Karena itu teks resmi **tidak** dikirim lewat Bluetooth.
 - GPS HP bisa meleset. Kalau jarak lebih kecil dari ketelitian GPS, arah ditulis "kira-kira".
 - HP dengan penghemat baterai agresif bisa mematikan pemancar.

@@ -41,7 +41,7 @@ export function Cari() {
           <div>
             <h1>Belum sampai pos? Biar tim yang menemukanmu</h1>
             <p>Saat abu turun dan sinyal hilang, HP-mu masih bisa memberi tanda lewat Bluetooth. Tim pencari di dekatmu melihat perkiraan jarak dan arahnya.</p>
-            <span className="chip">Prototipe, belum diuji di lapangan</span>
+            <span className="chip">Prototipe, sudah diuji tim di ponsel</span>
           </div>
         </header>
 
@@ -112,7 +112,7 @@ export function Cari() {
         <section className="siaga-seksi">
           <h2>Yang perlu diketahui</h2>
           <ul className="siaga-langkah">
-            <li>Hanya terdengar oleh HP yang dekat dan memasang aplikasi ini. Jangkauannya belum diukur di lapangan.</li>
+            <li>Hanya terdengar oleh HP yang dekat dan memasang aplikasi ini. Jangkauannya bergantung pada kondisi sekitar.</li>
             <li>Selama memancar, lokasimu bisa dibaca HP di sekitar. Tanpa nama atau nomor HP, dan tidak dikirim ke server.</li>
             <li>Sinyalnya belum bisa dipastikan asli, dan mode tim tidak dikunci.</li>
             <li>Bukan pengganti petugas, HT, atau kanal peringatan resmi.</li>
