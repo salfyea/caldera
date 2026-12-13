@@ -4,6 +4,7 @@ import { Sapa } from "@/components/Sapa";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Atribusi } from "@/components/Atribusi";
+import { DaftarAbsen, useAkunWarga } from "@/components/DaftarAbsen";
 import { Ikon } from "@/components/Ikon";
 import { KartuCari } from "@/components/KartuCari";
 import { KenalanWarga } from "@/components/KenalanWarga";
@@ -28,6 +29,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   const { data, status, disimpan, sudah, catat } = useWarga(kodeDusun);
   const [privasi, setPrivasi] = useState<boolean | null>(null);
   const [galat, setGalat] = useState<string | null>(null);
+  const { akun, demo, setAkun } = useAkunWarga();
 
   useEffect(() => { localStorage.setItem("caldera:dusun", kodeDusun); }, [kodeDusun]);
   useEffect(() => {
@@ -77,7 +79,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
     setGalat(null);
     try {
       await catat(jenis);
-      beritahu.sukses(jenis === "BACA" ? "Tercatat sudah dibaca" : "Tercatat di titik kumpul", "Hanya jumlah yang dihitung, tanpa nama.");
+      beritahu.sukses(jenis === "BACA" ? "Tercatat sudah dibaca" : "Tercatat di titik kumpul", `Atas nama ${akun?.nama ?? "kamu"} di absen dusun.`);
     } catch {
       setGalat("Belum tercatat. Periksa sinyal, lalu tekan lagi.");
     }
@@ -131,6 +133,8 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
         </div>
 
         <aside className="kolom-samping" aria-label="Status dan tindakan">
+          {akun !== undefined && <DaftarAbsen kodeDusun={kodeDusun} akun={akun} demo={demo} onAkun={setAkun} />}
+
           {kabar && (
             <section className="urut kartu" style={{ order: 1 }} role="status">
               <div className="baris-ikon">
@@ -151,7 +155,9 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
             <div className="urut urut-bilah" style={{ order: 99 }}>
               <div className="bilah-aksi">
                 {galat && <p className="galat" role="alert">{galat}</p>}
-                {!sudah.BACA ? (
+                {!akun ? (
+                  <TombolBesar ikon={<Ikon nama="orang" ukuran={22} />} disabled={status === "luring"} onClick={() => document.getElementById("daftar-absen")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Daftar untuk melapor</TombolBesar>
+                ) : !sudah.BACA ? (
                   <TombolBesar ikon={<Ikon nama="centang" ukuran={22} />} disabled={status === "luring"} onClick={() => tekan("BACA")}>Saya sudah baca</TombolBesar>
                 ) : (
                   <TombolBesar ikon={<Ikon nama="pin" />} disabled={status === "luring"} onClick={() => tekan("DI_TITIK_KUMPUL")}>Saya sudah di titik kumpul</TombolBesar>

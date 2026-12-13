@@ -282,3 +282,23 @@ model LanggananPush {
 
   @@index([penerimaJenis, penerimaId])
 }
+
+// Akun warga untuk absen. Dihapus warga sendiri lewat halaman dusun.
+model Warga {
+  id         String   @id @default(cuid())
+  nama       String
+  nomor      String   @unique
+  hashPin    String
+  dusunKode  String
+  dibuatPada DateTime @default(now())
+}
+
+model LaporWarga {
+  id         String   @id @default(cuid())
+  wargaId    String
+  kejadianId String
+  jenis      String
+  waktu      DateTime @default(now())
+
+  @@unique([kejadianId, wargaId, jenis])
+}

@@ -40,6 +40,13 @@ async function main() {
     fs.mkdirSync("data/privat", { recursive: true });
     fs.writeFileSync("data/privat/akun-seed.txt", `Sandi semua akun demo: ${sandi}\n${akun.map((a) => a[0]).join("\n")}\n`);
   }
+  // Warga fiktif supaya daftar absen demo tidak kosong. PIN "-" tidak bisa dipakai masuk.
+  const warga = ["Bu Sumi", "Pak Darto", "Mbah Karti", "Mas Yudi", "Mbak Rina", "Pak Slamet"];
+  for (const [i, nama] of warga.entries()) {
+    const nomor = `08000000000${i + 1}`;
+    await db.warga.upsert({ where: { nomor }, create: { nama: `${nama} (fiktif)`, nomor, hashPin: "-", dusunKode: "DSN01" }, update: {} });
+  }
+
   console.log(`seed selesai: ${dusun.length} dusun, ${akun.length} akun`);
 }
 

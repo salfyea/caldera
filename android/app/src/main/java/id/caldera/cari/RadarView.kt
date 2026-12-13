@@ -65,7 +65,7 @@ class RadarView(context: Context) : View(context) {
             when (s) {
                 Status.BUTUH_BANTUAN -> "#8B5CF6"
                 Status.BELUM_SAMPAI -> "#38BDF8"
-                Status.SUDAH_SAMPAI -> "#1E3A8A"
+                Status.SUDAH_SAMPAI -> "#3D2B1F"
                 Status.TIM -> "#F5EEE1"
             },
         )

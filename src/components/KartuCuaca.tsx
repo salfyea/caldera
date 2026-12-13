@@ -29,6 +29,9 @@ export function KartuCuaca({ order }: { order?: number }) {
           <li key={j.tanggal + j.jam}><span>{j.jam}</span><Ikon nama={ikonCuaca(j.cuaca)} ukuran={30} tebal={1.6} /><b>{j.suhu}°</b><small>{j.cuaca}</small></li>
         ))}
       </ul>
+      {data.prakiraan[0]?.angin && (
+        <span className="kecil">Angin bertiup ke arah <b>{data.prakiraan[0].angin}</b>, {Math.round(data.prakiraan[0].kecepatan)} km/jam. Abu bisa terbawa ke arah itu.</span>
+      )}
       <span className="kecil">Sumber: BMKG (Badan Meteorologi, Klimatologi, dan Geofisika)</span>
     </section>
   );

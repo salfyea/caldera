@@ -58,7 +58,7 @@ function MasukDemo() {
         ))}
         <a className="baris" href={`/w/${dusun}`}>
           <span className="ubin"><Ikon nama="orang" ukuran={24} /></span>
-          <span><b>Warga</b><span className="kecil">Kabar Warga, tanpa akun</span></span>
+          <span><b>Warga</b><span className="kecil">Kabar Warga dan absen</span></span>
           <Ikon nama="lanjut" />
         </a>
       </div>

@@ -27,8 +27,8 @@ async function kunci() {
   return crypto.subtle.importKey("raw", enc.encode(rahasia), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
 
-export async function buatSesi(s: Omit<IsiSesi, "exp">): Promise<string> {
-  const isi = b64(enc.encode(JSON.stringify({ ...s, exp: Math.floor(Date.now() / 1000) + UMUR_SESI_DETIK })));
+export async function buatSesi(s: Omit<IsiSesi, "exp">, umur = UMUR_SESI_DETIK): Promise<string> {
+  const isi = b64(enc.encode(JSON.stringify({ ...s, exp: Math.floor(Date.now() / 1000) + umur })));
   const ttd = b64(await crypto.subtle.sign("HMAC", await kunci(), enc.encode(isi)));
   return `${isi}.${ttd}`;
 }

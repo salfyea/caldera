@@ -3,6 +3,7 @@
 import { ImporCsv } from "@/components/ImporCsv";
 import { Sapa } from "@/components/Sapa";
 import { useState } from "react";
+import { AbsenWarga } from "@/components/AbsenWarga";
 import { Dasbor } from "@/components/Dasbor";
 import { KartuBantuanTiba, type DroppingKartu } from "@/components/KartuBantuanTiba";
 import { TombolBesar } from "@/components/TombolBesar";
@@ -68,6 +69,7 @@ export default function Page() {
           <div key={x.id} className="tumpuk"><strong>{x.dusunNama}</strong><KartuBantuanTiba dropping={x} endpoint={`/api/dropping/${x.id}/konfirmasi`} /></div>
         ))}
       </section>
+      <AbsenWarga url="/api/absen" />
     </Dasbor>
   );
 }

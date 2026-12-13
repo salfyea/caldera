@@ -186,7 +186,7 @@ function Coba() {
                 <div className="hp-jejak">
                   <StatusMark status="done" size={18} label="Kabar masuk" fontSize={13} strike={false} />
                   <StatusMark status={terima ? "done" : menit >= 6 ? "failed" : "running"} size={18} label="Sudah terima" fontSize={13} strike={false} doneColor="#2f6fd0" />
-                  <StatusMark status={umum ? "done" : terima ? "running" : "pending"} size={18} label="Sudah diumumkan" fontSize={13} strike={false} doneColor="#1e3a8a" />
+                  <StatusMark status={umum ? "done" : terima ? "running" : "pending"} size={18} label="Sudah diumumkan" fontSize={13} strike={false} doneColor="#3d2b1f" />
                 </div>
                 <div className="hp-resmi">
                   <span className="hp-resmi-tab"><Ikon nama="dokumen" ukuran={14} />Teks resmi PVMBG</span>
@@ -351,21 +351,6 @@ export function Beranda() {
               <Link className="tautan-kecil" href={p.href}>{p.aksi}<Ikon nama="lanjut" ukuran={16} /></Link>
             </article>
           ))}
-        </div>
-      </section>
-
-      <section className="b-seksi">
-        <div className="b-batas">
-          <Kenti pose="maaf" ukuran={112} />
-          <div>
-            <h2 className="b-h2">Yang sengaja tidak kami lakukan</h2>
-            <ul>
-              <li>Tidak memprediksi letusan dan tidak menafsirkan status gunung</li>
-              <li>Tidak mengubah teks resmi</li>
-              <li>Tidak menyebut tempat atau jalan “aman”</li>
-              <li>Tidak menyimpan nama, nomor, atau lokasi warga</li>
-            </ul>
-          </div>
         </div>
       </section>
 
