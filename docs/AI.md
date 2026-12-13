@@ -10,6 +10,8 @@ Codex menyunting bahasa Indonesia pada beranda dan merapikan identitas karya pes
 
 Codex membantu menyusun ulang menu warga dan menguji tautan, tampilan seluler, serta navigasi dengan papan ketik.
 
+Codex membantu membuat bilah navigasi mengambang di HP dan menyatukan tampilan peta posko serta pencarian rute di halaman warga.
+
 Codex menata logo Kementerian ESDM dan Universitas Indonesia di footer beranda serta memeriksa transparansi kedua berkas PNG.
 
 Codex menyunting pembuka beranda, menambahkan nama tim, dan mengekspor ikon CALDERA dari SVG asli ke PNG resolusi tinggi.

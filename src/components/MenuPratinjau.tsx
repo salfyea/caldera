@@ -8,7 +8,7 @@ const MENU: [tab: string, label: string, ikon: NamaIkon][] = [
   ["kabar", "Kabar", "lonceng"],
   ["evakuasi", "Evakuasi", "pin"],
   ["tolong", "Tolong", "orang"],
-  ["radar", "Radar", "jam"],
+  ["radar", "Radar", "radar"],
 ];
 
 /** true bila halaman dibuka dengan ?app=1 di peramban biasa (meninjau tampilan APK di laptop). */
