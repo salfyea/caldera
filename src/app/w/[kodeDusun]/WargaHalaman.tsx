@@ -44,6 +44,8 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   }), [kunciRute]);
 
   useEffect(() => { localStorage.setItem("caldera:dusun", kodeDusun); }, [kodeDusun]);
+  // Ambil peta jalan dan pustaka peta sejak awal supaya rute tetap bisa dibuka tanpa sinyal.
+  useEffect(() => { void import("leaflet").catch(() => {}); void fetch("/rute/jalan.json").catch(() => {}); }, []);
   useEffect(() => {
     // Dibuka dari ketukan notifikasi: kabarnya dulu, perkenalan tidak menghalangi.
     const dariNotifikasi = new URLSearchParams(window.location.search).get("dari") === "notifikasi";

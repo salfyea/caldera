@@ -371,7 +371,15 @@ class MainActivity : Activity(), SensorEventListener {
         val isi = layar("beranda")
         isi.addView(teks("Radar Bluetooth", 28f, tebal = true))
         isi.addView(teks("Saling menemukan walau tanpa sinyal seluler. Nyalakan bila kamu belum sampai pos atau terjebak."))
-        val pancar = tombol("Pancarkan sinyal saya", utama = !petugas) { layarSiap() }
+        if (!petugas) {
+            isi.addView(tombol("SOS: saya terjebak", utama = true) { nyalakanSinyal(Status.BUTUH_BANTUAN) }.apply {
+                textSize = 22f
+                minHeight = dp(88)
+                background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Color.parseColor("#A83A72"), Color.parseColor("#752052"))).apply { cornerRadius = dp(28).toFloat() }
+            })
+            isi.addView(teks("Sekali tekan, tanpa internet. HP di sekitar yang menyalakan radar akan diberi tahu dan meneruskannya. Lokasi HP ini ikut terpancar.", 14f, redup = true))
+        }
+        val pancar = tombol("Pancarkan sinyal saya") { layarSiap() }
         val cari = tombol("Cari orang di sekitar (radar)", utama = petugas) {
             minta {
                 mulai(Peran.TIM)

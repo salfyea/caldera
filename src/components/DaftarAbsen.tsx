@@ -73,14 +73,20 @@ export function DaftarAbsen({ kodeDusun, akun, demo, onAkun }: { kodeDusun: stri
   );
 }
 
-/** Akun yang sedang masuk di HP ini. undefined selama diperiksa. */
+const KUNCI_AKUN = "caldera:akun-warga";
+
+/** Akun yang sedang masuk di HP ini. undefined selama diperiksa. Tanpa sinyal, dipakai yang terakhir diketahui. */
 export function useAkunWarga() {
   const [isi, setIsi] = useState<{ akun: AkunWarga | null | undefined; demo: boolean }>({ akun: undefined, demo: false });
+  const simpan = (akun: AkunWarga | null) => (akun ? localStorage.setItem(KUNCI_AKUN, JSON.stringify(akun)) : localStorage.removeItem(KUNCI_AKUN));
   useEffect(() => {
     void fetch("/api/akun-warga", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => setIsi({ akun: j?.akun ?? null, demo: !!j?.demo }))
-      .catch(() => setIsi({ akun: null, demo: false }));
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((j) => { simpan(j.akun); setIsi({ akun: j.akun, demo: !!j.demo }); })
+      .catch(() => {
+        const lama = localStorage.getItem(KUNCI_AKUN);
+        setIsi({ akun: lama ? (JSON.parse(lama) as AkunWarga) : null, demo: false });
+      });
   }, []);
-  return { ...isi, setAkun: (akun: AkunWarga | null) => setIsi((x) => ({ ...x, akun })) };
+  return { ...isi, setAkun: (akun: AkunWarga | null) => { simpan(akun); setIsi((x) => ({ ...x, akun })); } };
 }

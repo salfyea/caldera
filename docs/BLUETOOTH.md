@@ -1,6 +1,6 @@
 # CALDERA untuk warga (APK, prototipe)
 
-Versi 0.2 adalah satu aplikasi dengan menu bawah: **Kabar, Evakuasi, Tolong** (halaman warga dari situs, tersimpan untuk dipakai tanpa sinyal setelah sekali dibuka) dan **Radar** (bagian Bluetooth di bawah ini, asli Android). Sejak 0.3 ada pilihan **Saya petugas** (kepala dusun, relawan, desa): menunya **Tugas** (halaman web petugas; tautan kepala dusun bisa ditempel) dan **Radar**. Sinyal tidak pernah menyala sendiri: saat ada kabar atau saat menekan "Saya terjebak", aplikasi menawarkannya dan warga yang menekan. Notifikasi dorong belum ada di dalam APK.
+Versi 0.2 adalah satu aplikasi dengan menu bawah: **Kabar, Evakuasi, Tolong** (halaman warga dari situs, tersimpan untuk dipakai tanpa sinyal setelah sekali dibuka) dan **Radar** (bagian Bluetooth di bawah ini, asli Android). Sejak 0.3 ada pilihan **Saya petugas** (kepala dusun, relawan, desa): menunya **Tugas** (halaman web petugas; tautan kepala dusun bisa ditempel) dan **Radar**. Versi 0.4: tombol **SOS** sekali tekan di Radar; HP yang sedang memancar atau mencari mendapat pemberitahuan SOS berikut jarak dan arah, dan meneruskannya sampai 3 lompatan. Sinyal tidak pernah menyala sendiri: saat ada kabar atau saat menekan "Saya terjebak", aplikasi menawarkannya dan warga yang menekan. Notifikasi dorong belum ada di dalam APK.
 
 Aplikasi Android kecil supaya tim pencari bisa menemukan warga yang **belum sampai pos pengungsian**, lewat Bluetooth, saat sinyal seluler tidak ada.
 
