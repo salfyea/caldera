@@ -157,6 +157,7 @@ export default function Page() {
           <section className="kartu tumpuk" aria-labelledby="perlu" style={diam.length ? { border: "2px solid var(--st-diam)" } : undefined}>
             <h2 id="perlu">Perlu ditelepon atau didatangi{diam.length ? ` (${diam.length})` : ""}</h2>
             {diam.length === 0 && <Sapa pose="senang" ukuran={56}>Belum ada dusun yang perlu didatangi.</Sapa>}
+            {diam.length > 0 && <div className="daftar-panggil">
             {diam.map((x) => (
               <div key={x.kode} style={{ display: "grid", gap: 6, paddingTop: 10, borderTop: "1px solid var(--garis)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
@@ -170,6 +171,7 @@ export default function Page() {
                 )}
               </div>
             ))}
+            </div>}
           </section>
           <KartuCuaca />
           {f.length > 0 && (

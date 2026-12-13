@@ -631,3 +631,6 @@ html[data-pratinjau] .halaman-peran[data-warga] .urut-bilah { bottom: 74px; }
 .peta-terdampak { height: 420px; border-radius: 16px; }
 .tabel-wilayah { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tabel-wilayah th, .tabel-wilayah td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--garis); vertical-align: top; }
+
+/* Daftar dusun diam digulir sendiri supaya Peta Diam tidak memanjang. */
+.daftar-panggil { display: grid; gap: 10px; max-height: 520px; overflow-y: auto; padding-right: 4px; }

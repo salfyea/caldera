@@ -47,7 +47,8 @@ function panel(L: typeof import("leaflet"), peta: import("leaflet").Map) {
     if (pilih === dasar) for (const img of dasar.isi.querySelectorAll<HTMLImageElement>("img[data-src]")) { img.src = img.dataset.src!; delete img.dataset.src; }
   };
   for (const x of semua) x.tombol.onclick = () => buka(x.isi.hidden ? x : null);
-  buka(peta.getSize().x >= 600 ? lapis : null);
+  // Di peta kecil panel legenda menutupi petanya, jadi dibiarkan tertutup.
+  buka(peta.getSize().x >= 600 && peta.getSize().y >= 400 ? lapis : null);
   const Kontrol = L.Control.extend({ onAdd: () => akar });
   new Kontrol({ position: "topright" }).addTo(peta);
   const kisi = L.DomUtil.create("div", "peta-kisi", dasar.isi);
