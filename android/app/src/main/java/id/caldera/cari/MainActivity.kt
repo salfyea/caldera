@@ -54,7 +54,7 @@ class MainActivity : Activity(), SensorEventListener {
     private val detak = object : Runnable {
         override fun run() {
             // Layanan bisa berhenti sendiri (sesudah "sudah sampai"), jadi layar ikut kembali.
-            if (Keadaan.peran == Peran.MATI && (layarAktif == "warga" || layarAktif == "tim")) beranda()
+            if (Keadaan.peran == Peran.MATI && (layarAktif == "warga" || layarAktif == "tim" || layarAktif == "siaga")) beranda()
             segarkan()
             jam.postDelayed(this, 1_000)
         }
@@ -88,6 +88,10 @@ class MainActivity : Activity(), SensorEventListener {
             }
             Peran.TIM -> {
                 layarTim()
+                pilihTab("radar")
+            }
+            Peran.SIAGA -> {
+                layarSiaga()
                 pilihTab("radar")
             }
             Peran.MATI -> {
@@ -293,16 +297,57 @@ class MainActivity : Activity(), SensorEventListener {
             .show()
     }
 
-    /** Sekali per kabar: ajak menyalakan sinyal. Tidak pernah menyala tanpa ditekan. */
-    private fun tawarkanSinyal(kejadian: String) {
-        if (Keadaan.peran != Peran.MATI || simpanan.getString("kabar", null) == kejadian) return
-        simpanan.edit().putString("kabar", kejadian).apply()
+    /**
+     * Kabar resmi dari situs: HP bergetar sekali per kabar, menyimpan tandanya untuk diteruskan,
+     * lalu mengajak menyalakan Bluetooth. Tidak pernah menyala tanpa ditekan.
+     */
+    private fun tawarkanSinyal(kejadian: String, latihan: Boolean) {
+        val kode = Kabar.kode(kejadian)
+        val kini = System.currentTimeMillis() / 1000
+        val baru = simpanan.getString("kabar", null) != kejadian
+        val pertama = if (baru) kini else simpanan.getLong("kabarDetik", kini)
+        if (baru) simpanan.edit().putString("kabar", kejadian).putLong("kabarDetik", pertama).apply()
+        Keadaan.kabarDikenal.add(kode)
+        Keadaan.kabar = Kabar.Isi(kode, pertama, Kabar.LONCATAN_AWAL, latihan)
+        Keadaan.kabarDariSekitar = false
+        if (!baru) return
+        Alarm.bunyikan(this)
+        if (Keadaan.peran != Peran.MATI) return
         AlertDialog.Builder(this)
-            .setTitle("Ada kabar resmi untuk dusunmu")
-            .setMessage("Nyalakan sinyal Bluetooth sekarang supaya tim di dekatmu bisa menemukanmu bila terjebak? Lokasi HP ini akan bisa dibaca HP di sekitar.")
-            .setPositiveButton("Nyalakan sinyal") { _, _ -> nyalakanSinyal(Status.BELUM_SAMPAI) }
+            .setTitle((if (latihan) "LATIHAN · " else "") + "Ada kabar resmi untuk dusunmu")
+            .setMessage("Nyalakan Bluetooth supaya HP di sekitar yang tidak dapat sinyal ikut diperingatkan. \"Sinyal saya\" juga memancarkan lokasimu supaya bisa dicari bila terjebak.")
+            .setPositiveButton("Sinyal saya") { _, _ -> nyalakanSinyal(Status.BELUM_SAMPAI) }
+            .setNeutralButton("Teruskan saja") { _, _ -> nyalakanSiaga() }
             .setNegativeButton("Nanti", null)
             .show()
+    }
+
+    private fun nyalakanSiaga() = minta {
+        mulai(Peran.SIAGA)
+        layarSiaga()
+        pilihTab("radar")
+    }
+
+    private fun layarSiaga() {
+        val isi = layar("siaga")
+        isi.addView(teks("Mode siaga", 26f, tebal = true))
+        isi.addView(teks("HP ini mendengarkan peringatan dan SOS dari sekitar, lalu meneruskannya. Lokasimu tidak dipancarkan."))
+        val keadaan = teks("", tebal = true)
+        val masalah = teks("", tebal = true)
+        isi.addView(keadaan)
+        isi.addView(masalah)
+        isi.addView(tombol("SOS: saya terjebak", utama = true) { nyalakanSinyal(Status.BUTUH_BANTUAN) })
+        isi.addView(tombol("Matikan") { matikan() })
+        segarkan = {
+            val k = Keadaan.kabar?.takeIf { Kabar.masihBerlaku(it, System.currentTimeMillis() / 1000) }
+            keadaan.text = when {
+                k == null -> "Belum ada peringatan."
+                Keadaan.kabarDariSekitar -> "Ada peringatan dari HP di sekitar. Belum terverifikasi: cek kabar resmi dan ikuti petugas."
+                else -> "Sedang meneruskan tanda kabar resmi ke HP di sekitar."
+            }
+            tampilMasalah(masalah)
+        }
+        segarkan()
     }
 
     private fun tawarkanBantuan() {
@@ -380,6 +425,7 @@ class MainActivity : Activity(), SensorEventListener {
             isi.addView(teks("Sekali tekan, tanpa internet. HP di sekitar yang menyalakan radar akan diberi tahu dan meneruskannya. Lokasi HP ini ikut terpancar.", 14f, redup = true))
         }
         val pancar = tombol("Pancarkan sinyal saya") { layarSiap() }
+        isi.addView(tombol("Mode siaga: dengarkan dan teruskan kabar") { nyalakanSiaga() })
         val cari = tombol("Cari orang di sekitar (radar)", utama = petugas) {
             minta {
                 mulai(Peran.TIM)
