@@ -8,7 +8,9 @@ Codex juga dipakai 13 Des 2026 untuk meninjau navigasi dasbor, merapikan halaman
 
 Codex menyunting bahasa Indonesia pada beranda dan merapikan identitas karya peserta di footer.
 
-Codex menata logo Kementerian ESDM dan Universitas Indonesia di footer beranda.
+Codex menata logo Kementerian ESDM dan Universitas Indonesia di footer beranda serta memeriksa transparansi kedua berkas PNG.
+
+Codex menyunting pembuka beranda, menambahkan nama tim, dan mengekspor ikon CALDERA dari SVG asli ke PNG resolusi tinggi.
 
 Claude Code dipakai 12 Des 2026 untuk menerapkan desain "Kertas Kawung" ke antarmuka (CSS, komponen, ikon). Kanvas desain acuannya juga dibuat dengan bantuan Claude. 13 Des 2026: diganti desain "Tanda Sampai" (`docs/DESAIN.md`), halaman perkenalan, dan halaman `/desain`.
 
