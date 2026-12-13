@@ -302,3 +302,22 @@ model LaporWarga {
 
   @@unique([kejadianId, wargaId, jenis])
 }
+
+// Permintaan tolong warga. Satu per akun; dihapus setelah selesai, diabaikan setelah 24 jam.
+model Darurat {
+  wargaId String   @id
+  jenis   String
+  lat     Float
+  lng     Float
+  akurasi Int
+  waktu   DateTime @default(now())
+}
+
+// Posisi petugas yang sengaja dibagikan ke warga. Diabaikan setelah 30 menit.
+model PosisiPetugas {
+  kontakId  String   @id
+  dusunKode String
+  lat       Float
+  lng       Float
+  waktu     DateTime
+}

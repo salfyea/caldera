@@ -566,3 +566,24 @@ html.tanpa-tirai .tirai { display: none; }
 /* Tidak ada biru bawaan peramban atau Leaflet */
 :root { accent-color: var(--kopi); }
 .leaflet-container a { color: var(--kopi); }
+
+/* Rute evakuasi dan minta tolong */
+.jangkar { scroll-margin-top: 16px; }
+.aksi-cepat { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+.aksi-cepat a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 10px; border-radius: 16px; background: var(--g-kopi); color: var(--krem); font-weight: 700; font-size: 16px; text-decoration: none; }
+.rute-peta { height: 320px; border-radius: 14px; overflow: hidden; background: #efe6d6; z-index: 0; }
+.rute-angka { display: grid; }
+.rute-angka b { font-size: 26px; }
+.rute-angka span { font-size: 14px; color: var(--arang-2); }
+.rute-pilih { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
+.rute-pilih select { min-height: 48px; padding: 0 12px; border: 1px solid var(--garis); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; color: var(--arang); }
+.rute-tombol { display: flex; flex-wrap: wrap; gap: 8px; }
+.tolong-tombol { display: grid; gap: 8px; }
+.tolong-terkirim { margin: 0; border-color: var(--st-diam); background: var(--st-diam-lembut); }
+.absen-tolong { display: grid; gap: 10px; padding: 14px; border: 2px solid var(--st-diam); border-radius: 14px; background: var(--st-diam-lembut); }
+.absen-tolong-baris { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(142,42,94,.25); }
+.absen-tolong-baris > div:first-child { display: grid; }
+.absen-tolong-aksi { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.rute, .rute-pilih { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.rute-pilih select { width: 100%; min-width: 0; }

@@ -173,6 +173,9 @@ export const WargaRes = z.object({
   titikKumpul: z.array(z.object({ nama: z.string(), lat: z.number(), lng: z.number() })),
   titikAmbil: z.array(TitikAmbil),
   atribusi: Atribusi,
+  // Opsional supaya simpanan luring lama tetap terbaca.
+  titikLain: z.array(z.object({ nama: z.string(), lat: z.number(), lng: z.number() })).optional(),
+  ruasTutup: z.array(z.array(z.tuple([z.number(), z.number()]))).optional(),
 });
 
 export const BacaReq = z.object({ kejadianId: z.string(), jenis: z.enum(["BACA", "DI_TITIK_KUMPUL"]) });
