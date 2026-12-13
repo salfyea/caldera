@@ -90,12 +90,12 @@ function Cerita() {
       <div className="b-lapis">
         <header id="atas" className="b-panel" data-i="0">
           <div className="b-kartu-3d b-hero">
-            <p className="label">Kabar gunung api hingga ke dusun</p>
-            <h1>Kabar resmi sudah keluar. <span>Sudah sampai?</span></h1>
-            <p className="b-lead">Dengan CALDERA, kepala dusun bisa memberi <b>tanda terima</b> saat kabar resmi masuk. BPBD pun tahu dusun mana yang sudah menerima kabar dan mana yang masih perlu dihubungi.</p>
+            <p className="label">Informasi gunung api dari PVMBG</p>
+            <h1>Sudahkah kabar <span>sampai ke warga?</span></h1>
+            <p className="b-lead">Kepala dusun memberi tahu BPBD saat menerima dan mengumumkan kabar resmi. Lewat <b>Peta Diam</b>, BPBD bisa melihat dusun mana yang masih perlu dihubungi.</p>
             <div className="b-aksi">
               <a className="tombol utama" href="#coba"><Ikon nama="putar" />Coba simulasi</a>
-              <a className="tombol kedua" href="#radar">Lihat radar Bluetooth</a>
+              <a className="tombol kedua" href="#radar">Radar Bluetooth</a>
             </div>
           </div>
         </header>
@@ -331,11 +331,12 @@ function Kaki() {
         <div className="b-kaki-lomba">
           <div className="b-kaki-merek">
             <Merek ukuran={22} />
-            <p>Karya peserta <strong>MAGMA API Hack 2026</strong></p>
+            <p>Tim <strong>Boboiboy magma mahu tampil</strong></p>
+            <p>Peserta MAGMA API Hack 2026</p>
           </div>
           <div className="b-kaki-logo">
-            <Image src="/kementerian-esdm.jpg" alt="Kementerian ESDM" width={144} height={63} />
-            <Image src="/universitas-indonesia.svg" alt="Universitas Indonesia" width={56} height={80} />
+            <Image src="/kementerian-esdm.png" alt="Kementerian ESDM" width={148} height={60} />
+            <Image src="/universitas-indonesia.png" alt="Universitas Indonesia" width={64} height={64} />
           </div>
         </div>
         <nav className="b-kaki-kolom" aria-label="Tautan di bagian bawah halaman">
