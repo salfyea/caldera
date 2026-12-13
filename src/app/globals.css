@@ -608,3 +608,8 @@ html[data-pratinjau] .halaman-peran[data-warga] .urut-bilah { bottom: 74px; }
 .bingkai-hp > div { max-width: 300px; }
 .bingkai-hp iframe { width: 390px; max-width: 100%; height: min(800px, calc(100vh - 48px)); border: 10px solid var(--kopi-tekan); border-radius: 36px; background: #fff; }
 
+
+.var-saring { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.var-saring label { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
+.var-saring input { min-height: 48px; padding: 0 12px; border: 1px solid var(--garis); border-radius: 12px; font: inherit; font-size: 16px; color: var(--arang); background: #fff; }
+.var-saring .tombol { width: auto; }

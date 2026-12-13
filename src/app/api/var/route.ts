@@ -35,9 +35,14 @@ export const GET = api(async (req) => {
   let cache = await bacaCache(key);
   if (!cache?.segar) {
     const params = new URLSearchParams({ code: q.code, start_date: q.start_date, end_date: q.end_date, page: String(q.page) });
-    const data = await magmaFetch(`/api/v2/volcano/var/filter?${params}`, { penting: false });
-    await simpanCache(key, data, 900);
-    cache = await bacaCache(key);
+    try {
+      const data = await magmaFetch(`/api/v2/volcano/var/filter?${params}`, { penting: false });
+      await simpanCache(key, data, 900);
+      cache = await bacaCache(key);
+    } catch (e) {
+      // MAGMA tidak bisa dihubungi: tampilkan simpanan lama (ditandai belum diperbarui) bila ada.
+      if (!cache) throw e;
+    }
   }
   if (!cache) throw new GalatServer("SERVER", "Cache VAR belum tersedia");
   return ok({ ...bacaHasilVar(cache.data, q.code, { awal: q.start_date, akhir: q.end_date }), atribusi: bangunAtribusi({ waktuData: cache.diambilPada, segarSampai: cache.segarSampai, simulasi: false }) });
