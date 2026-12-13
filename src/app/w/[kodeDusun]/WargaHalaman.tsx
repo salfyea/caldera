@@ -54,13 +54,14 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
 
   // Di dalam APK: menu bawah memilih bagian yang tampil (lihat data-b dan globals.css).
   const idKabar = data?.kabar?.kejadianId;
+  const latihan = !!data?.kabar && data.kabar.status !== "ACTUAL";
   useEffect(() => {
     const app = aplikasi();
     if (!app) return;
     document.documentElement.dataset.app = "1";
     document.documentElement.dataset.tab ??= "kabar";
-    if (idKabar && privasi === false) app.kabar(idKabar);
-  }, [idKabar, privasi]);
+    if (idKabar && privasi === false) app.kabarBaru?.(idKabar, latihan);
+  }, [idKabar, latihan, privasi]);
 
   const pratinjau = usePratinjau();
   const gantiDusun = () => (pratinjau ? window.location.assign("/mulai?pilih=1") : aplikasi()?.gantiDusun());

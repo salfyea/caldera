@@ -22,7 +22,7 @@ class LayarWeb(
     private val tabAktif: () -> String,
     private val alamatDibuka: (String) -> Unit,
     private val bukaRadar: () -> Unit,
-    private val adaKabar: (String) -> Unit,
+    private val adaKabar: (String, Boolean) -> Unit,
     private val terjebak: () -> Unit,
     private val gantiDusun: () -> Unit,
     private val gagalMuat: () -> Unit,
@@ -38,7 +38,7 @@ class LayarWeb(
         }
 
         @JavascriptInterface
-        fun kabar(id: String) = dariKita { adaKabar(id.take(60)) }
+        fun kabarBaru(id: String, latihan: Boolean) = dariKita { adaKabar(id.take(60), latihan) }
 
         @JavascriptInterface
         fun terjebak() = dariKita { this@LayarWeb.terjebak() }
