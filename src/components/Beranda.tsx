@@ -94,7 +94,7 @@ function Cerita() {
             <p className="b-lead">CALDERA memberi <b>tanda terima</b> pada kabar gunung api. Tiap dusun menjawab, dan BPBD langsung melihat siapa yang masih diam.</p>
             <div className="b-aksi">
               <a className="tombol utama" href="#coba"><Ikon nama="putar" />Coba 15 detik</a>
-              <a className="tombol kedua" href="#masalah">Lihat ceritanya</a>
+              <a className="tombol kedua" href="#radar">Lihat radar offline</a>
             </div>
           </div>
         </header>
@@ -225,16 +225,47 @@ function Coba() {
   );
 }
 
+function RadarOffline() {
+  const [mencari, setMencari] = useState(false);
+  return (
+    <section id="radar" className="b-seksi" aria-labelledby="judul-radar">
+      <div className="b-radar">
+        <div className="b-radar-cerita">
+          <p className="label">Prototipe Android</p>
+          <h2 id="judul-radar" className="b-h2">Gelap. Sinyal seluler hilang. Ada siapa di dekatmu?</h2>
+          <p>Bayangkan kamu terpisah dari rombongan. Lewat radar Bluetooth, HP warga dan tim pencari yang aktif memancarkan sinyal bisa terlihat di radar HP sekitar.</p>
+          <ul>
+            <li><strong>Kirim tanda singkat.</strong> Pilih “Saya butuh bantuan” atau “Saya sudah sampai”. HP lain juga bisa meneruskan tanda bahwa ada kabar resmi.</li>
+            <li><strong>Lihat arah perkiraan.</strong> Radar membantu mencari HP lain. Untuk melihat rute ke titik kumpul, buka peta lebih dulu saat masih ada internet agar tersimpan di HP.</li>
+          </ul>
+          <Link className="tombol utama" href="/cari">Lihat cara pasang APK</Link>
+          <p className="kecil">Fitur Bluetooth versi 0.6 belum diuji ulang di dua HP. Jangkauan belum diukur.</p>
+        </div>
+        <div className="b-radar-demo">
+          <p className="label">Peragaan radar · data contoh</p>
+          <div className="b-radar-lingkar" aria-hidden="true">
+            <span className="b-radar-posisi" />
+            {mencari && <><span className="b-radar-temuan b-radar-warga" /><span className="b-radar-temuan b-radar-tim" /></>}
+          </div>
+          <p className="b-radar-hasil" role="status">{mencari ? "2 sinyal contoh · 1 warga butuh bantuan · 1 tim pencari" : "Belum ada sinyal contoh di radar."}</p>
+          <button type="button" className="tombol kedua" onClick={() => setMencari(!mencari)}>{mencari ? "Reset peragaan" : "Tampilkan sinyal contoh"}</button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const PERAN: { pose: Pose; judul: string; layar: string; isi: string[]; href: string; aksi: string }[] = [
   { pose: "waspada", judul: "Petugas BPBD", layar: "Peta Diam", isi: ["Melihat dusun mana yang belum menjawab", "Mengirim petugas ke dusun yang diam", "Menimbang titik bantuan"], href: "/login", aksi: "Coba sebagai petugas" },
   { pose: "toa", judul: "Kepala dusun", layar: "Dua tombol", isi: ["Cukup buka tautan, tanpa sandi", "Terima, lalu umumkan", "Catat warga tanpa HP"], href: "/login", aksi: "Coba sebagai kepala dusun" },
+  { pose: "bantuan", judul: "Pemerintah desa", layar: "Dasbor desa", isi: ["Kelola kontak tiap dusun", "Catat dan konfirmasi bantuan tiba"], href: "/login", aksi: "Coba sebagai petugas desa" },
   { pose: "melambai", judul: "Warga", layar: "Kabar Warga", isi: ["Pilih dusun, tanpa daftar akun", "Teks resmi layar penuh", "Titik kumpul dan titik ambil bantuan"], href: "/mulai", aksi: "Buka halaman warga" },
 ];
 
 const TANYA: [string, string][] = [
   ["Apakah ini pengganti sirene atau peringatan resmi?", "Bukan. CALDERA bukan kanal peringatan resmi PVMBG. Kami meneruskan teks resminya utuh, lalu mencatat siapa yang sudah menerima."],
   ["Kalau warga tidak punya HP?", "Kepala dusun mengumumkannya seperti biasa, lalu mencatat berapa rumah yang sudah diberi tahu langsung."],
-  ["Kalau tidak ada sinyal?", "Halaman yang pernah dibuka tetap bisa dibaca. Kepala dusun bisa mengabari petugas lewat HT atau telepon dengan menyebut kode kabar."],
+  ["Kalau tidak ada sinyal?", "Halaman yang pernah dibuka tetap bisa dibaca dari penyimpanan HP. APK Android punya prototipe radar Bluetooth untuk bertukar tanda bantuan dengan HP di sekitar."],
   ["Kalau warga diam, apakah dianggap sudah evakuasi?", "Tidak. CALDERA hanya mencatat kabar sudah diterima atau dibaca. Ia tidak menilai siapa yang sudah aman."],
   ["Datanya dari mana?", "Status dan teks resmi dari MAGMA Indonesia (PVMBG, Badan Geologi). Demo memutar ulang data Semeru 19 November 2025. Nama dusun dan orang di demo fiktif."],
 ];
@@ -313,9 +344,9 @@ function Kaki() {
 
 const TAUTAN = [
   { label: "Beranda", href: "#atas" },
-  { label: "Masalah", href: "#masalah" },
   { label: "Cara kerja", href: "#cara-kerja" },
   { label: "Coba", href: "#coba" },
+  { label: "Radar offline", href: "#radar" },
   { label: "Peran", href: "#peran" },
   { label: "Tanya", href: "#tanya" },
 ];
@@ -334,6 +365,7 @@ export function Beranda({ adaVideo = false }: { adaVideo?: boolean }) {
 
       <Cerita />
       <Coba />
+      <RadarOffline />
 
       {adaVideo && (
         <section id="video" className="b-seksi">
@@ -348,7 +380,7 @@ export function Beranda({ adaVideo = false }: { adaVideo?: boolean }) {
       <section id="peran" className="b-seksi">
         <div className="b-judul-seksi">
           <p className="label">Siapa memakai apa</p>
-          <h2 className="b-h2">Tiga orang, tiga layar sederhana</h2>
+          <h2 className="b-h2">Satu kabar, tugas tiap peran</h2>
         </div>
         <div className="b-peran">
           {PERAN.map((p) => (

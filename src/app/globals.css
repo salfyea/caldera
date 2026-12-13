@@ -423,6 +423,8 @@ html.tanpa-tirai .tirai { display: none; }
 /* ===== Halaman peran (warga, kepala dusun, relawan): HP satu kolom, desktop dua kolom ===== */
 /* .urut membawa urutan baca di HP (order); di desktop tiap kolom menumpuk sendiri. */
 .halaman-peran { max-width: 560px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.halaman-peran.bantuan-dasbor { max-width: none; margin: 0; padding: 0; }
+.bantuan-tersimpan { display: grid; gap: 16px; }
 .kolom-utama, .kolom-samping { display: contents; }
 .urut { display: grid; gap: 12px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .urut-bilah { position: sticky; bottom: 0; z-index: 600; }

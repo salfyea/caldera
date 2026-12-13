@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { kirim } from "@/lib/useData";
 import { Ikon, type NamaIkon } from "./Ikon";
 import { Kenti, Merek } from "./Merek";
@@ -19,7 +19,7 @@ const LATIHAN: Menu = ["/bpbd/latihan", "Latihan", "jam"];
 const PASCA: Menu[] = [["/bpbd/ruas", "Ruas jalan", "jalan"], ["/bpbd/opsi", "Titik bantuan", "pin"]];
 const MENU: Record<string, [grup: string, isi: Menu[]][]> = {
   R1: [["Sistem", [["/admin", "Admin", "roda"], ["/admin/pengiriman", "Pengiriman", "kirim"]]], ["Saat kejadian", [PETA, STATISTIK, ABSEN, VAR]], ["Persiapan", [LATIHAN, DESA, KABAR]]],
-  R2: [["Saat kejadian", [PETA, STATISTIK, ABSEN, VAR]], ["Persiapan", [LATIHAN]], ["Pasca-bencana", PASCA], ["Lainnya", [KABAR]]],
+  R2: [["Saat kejadian", [PETA, STATISTIK, ABSEN, VAR]], ["Persiapan", [LATIHAN]], ["Pasca-bencana", [...PASCA, BANTUAN]], ["Lainnya", [KABAR]]],
   R3: [["Persiapan", [DESA]], ["Pasca-bencana", [BANTUAN]], ["Lainnya", [KABAR]]],
   R6: [["Pasca-bencana", [BANTUAN]], ["Lainnya", [KABAR]]],
 };
@@ -27,11 +27,22 @@ const MENU: Record<string, [grup: string, isi: Menu[]][]> = {
 export function Navigasi({ peran, nama, adaVar }: { peran: string; nama?: string; adaVar?: boolean }) {
   const r = useRouter();
   const jalur = usePathname();
+  const nav = useRef<HTMLElement>(null);
   const [ciut, setCiut] = useState(false);
   useEffect(() => { setCiut(localStorage.getItem("caldera:menu-ciut") === "1"); }, []);
   const ubah = () => setCiut((c) => { localStorage.setItem("caldera:menu-ciut", c ? "0" : "1"); return !c; });
   const menu = (MENU[peran] ?? []).map(([grup, isi]) => [grup, isi.filter((m) => m !== VAR || adaVar)] as const);
   const kini = (MENU[peran] ?? []).flatMap(([, isi]) => isi).find(([h]) => h === jalur)?.[1];
+  useEffect(() => {
+    const daftar = nav.current;
+    const aktif = daftar?.querySelector('[aria-current="page"]');
+    if (!daftar || !aktif || daftar.scrollWidth <= daftar.clientWidth) return;
+    const menuBox = daftar.getBoundingClientRect();
+    const aktifBox = aktif.getBoundingClientRect();
+    if (aktifBox.left < menuBox.left || aktifBox.right > menuBox.right) {
+      daftar.scrollLeft += aktifBox.left - menuBox.left;
+    }
+  }, [jalur, peran]);
 
   return (
     <aside className="rel" data-ciut={ciut ? "1" : "0"}>
@@ -39,7 +50,7 @@ export function Navigasi({ peran, nama, adaVar }: { peran: string; nama?: string
         <Merek ukuran={24} />
         <button type="button" className="rel-ciut" onClick={ubah} aria-expanded={!ciut} aria-label={ciut ? "Lebarkan menu" : "Ciutkan menu"}><Ikon nama="lanjut" ukuran={16} /></button>
       </div>
-      <nav aria-label="Menu dasbor">
+      <nav ref={nav} aria-label="Menu dasbor">
         {menu.map(([grup, isi]) => (
           <div key={grup} style={{ display: "contents" }}>
             <span className="grup">{grup}</span>
