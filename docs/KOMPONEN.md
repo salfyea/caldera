@@ -48,6 +48,7 @@ Sumber data dan alat eksternal:
 | Nama | Pemakaian | Sumber | Ketentuan |
 |---|---|---|---|
 | OpenStreetMap | Ubin peta, titik permukiman, geometri ruas Gladak Perak | openstreetmap.org | ODbL; atribusi © OpenStreetMap contributors |
+| Jaringan jalan OpenStreetMap (`public/rute/jalan.json`) | Hitung rute jalan kaki di HP | data/gis/05d (turunan OSM) | ODbL; atribusi © OpenStreetMap contributors |
 | MAGMA Indonesia API | Status, VAR, VEN, CAP | PVMBG, Badan Geologi | Ketentuan lomba dan NDA panitia; token hanya di server |
 | SMS Gateway for Android | Pengiriman SMS cadangan (tidak diaktifkan) | github.com/capcom6/android-sms-gateway | Apache-2.0 |
 | Vercel | Hosting demo (deploy otomatis dari `main`) | vercel.com | Layanan proprietary; alternatif open source: VPS (PRD P8). Perlu izin panitia |

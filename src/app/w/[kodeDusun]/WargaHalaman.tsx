@@ -1,10 +1,12 @@
 "use client";
 
 import { Sapa } from "@/components/Sapa";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { Atribusi } from "@/components/Atribusi";
 import { DaftarAbsen, useAkunWarga } from "@/components/DaftarAbsen";
+import { MintaTolong, useBantuan } from "@/components/MintaTolong";
+import { RuteEvakuasi } from "@/components/RuteEvakuasi";
 import { Ikon } from "@/components/Ikon";
 import { KartuCari } from "@/components/KartuCari";
 import { KenalanWarga } from "@/components/KenalanWarga";
@@ -30,6 +32,14 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   const [privasi, setPrivasi] = useState<boolean | null>(null);
   const [galat, setGalat] = useState<string | null>(null);
   const { akun, demo, setAkun } = useAkunWarga();
+  const bantuan = useBantuan(!!akun);
+  // Identitas tetap supaya rute tidak dihitung ulang tiap kali halaman memuat data.
+  const kunciRute = JSON.stringify([data?.titikKumpul, data?.titikLain, data?.ruasTutup, bantuan.petugas]);
+  const rute = useMemo(() => ({
+    tujuan: [...(data?.titikKumpul ?? []), ...(data?.titikLain ?? []), ...bantuan.petugas],
+    tutup: data?.ruasTutup ?? [],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [kunciRute]);
 
   useEffect(() => { localStorage.setItem("caldera:dusun", kodeDusun); }, [kodeDusun]);
   useEffect(() => {
@@ -112,6 +122,12 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
             </div>
           )}
 
+          {rute.tujuan.length > 0 && (
+            <div id="jalan-evakuasi" className="urut jangkar" style={{ order: 3 }}>
+              <RuteEvakuasi judul="Jalan ke titik kumpul" tujuan={rute.tujuan} tutup={rute.tutup} />
+            </div>
+          )}
+
           <section className="urut" style={{ order: 4 }} aria-labelledby="judul-kumpul">
             <h2 id="judul-kumpul" className="judul-kolom">Titik kumpul</h2>
             {data.titikKumpul.length === 0 ? (
@@ -133,6 +149,15 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
         </div>
 
         <aside className="kolom-samping" aria-label="Status dan tindakan">
+          <nav className="urut aksi-cepat" style={{ order: 1 }} aria-label="Aksi cepat">
+            <a href="#jalan-evakuasi"><Ikon nama="pin" />Jalan evakuasi</a>
+            <a href="#minta-tolong"><Ikon nama="lonceng" />Minta tolong</a>
+          </nav>
+
+          <div className="urut jangkar" style={{ order: 3 }}>
+            <MintaTolong masuk={!!akun} demo={demo} darurat={bantuan.darurat} segarkan={bantuan.segarkan} />
+          </div>
+
           {akun !== undefined && <DaftarAbsen kodeDusun={kodeDusun} akun={akun} demo={demo} onAkun={setAkun} />}
 
           {kabar && (

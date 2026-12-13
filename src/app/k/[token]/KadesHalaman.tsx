@@ -9,6 +9,7 @@ import { KartuBantuanTiba } from "@/components/KartuBantuanTiba";
 import { KartuStatusSaya } from "@/components/KartuStatusSaya";
 import { KartuCuaca } from "@/components/KartuCuaca";
 import { AbsenWarga } from "@/components/AbsenWarga";
+import { BagikanPosisi } from "@/components/BagikanPosisi";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { LatihanKades } from "@/components/LatihanKades";
 import { LayarStatus, PenandaLuring } from "@/components/StatusMuat";
@@ -51,6 +52,7 @@ export function KadesHalaman({ token }: { token: string }) {
         <div className="kolom-utama">
           {disimpanPukul && <div className="urut" style={{ order: 0 }}><PenandaLuring waktu={disimpanPukul} /></div>}
           <LatihanKades token={token} />
+          <div className="urut" style={{ order: 5 }}><BagikanPosisi url={`/api/kades/${encodeURIComponent(token)}/posisi`} /></div>
           <div className="urut" style={{ order: 5 }}><AbsenWarga url={`/api/kades/${encodeURIComponent(token)}/absen`} /></div>
           {!k ? (
             <section className="urut tengah" style={{ order: 2, paddingTop: 16 }}>

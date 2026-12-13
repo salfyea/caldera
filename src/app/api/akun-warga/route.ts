@@ -64,7 +64,11 @@ export const DELETE = api(async (req) => {
   if (req.nextUrl.searchParams.get("hapus") === "1") {
     const w = await wargaDariCookie(req);
     if (!w) throw new GalatServer("TIDAK_LOGIN", "Silakan masuk dulu");
-    await db.$transaction([db.laporWarga.deleteMany({ where: { wargaId: w.id } }), db.warga.delete({ where: { id: w.id } })]);
+    await db.$transaction([
+      db.darurat.deleteMany({ where: { wargaId: w.id } }),
+      db.laporWarga.deleteMany({ where: { wargaId: w.id } }),
+      db.warga.delete({ where: { id: w.id } }),
+    ]);
   }
   const res = ok({ ok: true });
   res.cookies.set(COOKIE_WARGA, "", { ...opsiCookieSesi(), maxAge: 0 });

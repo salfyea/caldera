@@ -23,7 +23,12 @@ export const GET = api(async (req, ctx: { params: Promise<{ kodeDusun: string }>
       dikonfirmasiPada: (x.dikonfirmasiPada ?? x.waktu).toISOString(),
     });
   }
+  const semuaDusun = await db.dusun.findMany({ orderBy: { kode: "asc" } });
+  const tutup = await db.ruasJalan.findMany({ where: { status: "TUTUP" } });
   return ok({
+    // Titik kumpul dusun lain dan ruas yang ditutup petugas, untuk hitung rute di HP.
+    titikLain: semuaDusun.filter((x) => x.kode !== d.kode).map((x) => ({ nama: `Balai ${x.nama}`, lat: x.lat, lng: x.lng })),
+    ruasTutup: tutup.map((r) => (r.geom as { coordinates: [number, number][] }).coordinates),
     dusun: { kode: d.kode, nama: d.nama },
     kabar: k && { kejadianId: k.id, status: k.status, teksResmi: k.teksResmi, sha256: k.sha256 },
     // Titik kumpul sintetis: koordinat dusun. Ganti dengan data resmi BPBD.

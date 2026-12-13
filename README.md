@@ -71,6 +71,12 @@ Variabel lain dijelaskan di [.env.example](.env.example). Kredensial MAGMA hanya
 
 Warga daftar dengan nomor HP dan PIN (teks resmi tetap bisa dibaca tanpa daftar). Kepala dusun, petugas desa, dan BPBD melihat siapa yang belum melapor. Nomor belum diverifikasi OTP; selama masuk demo aktif nomor disamarkan; warga bisa menghapus akunnya.
 
+## Jalan evakuasi dan minta tolong
+
+- Jalan kaki terpendek ke titik kumpul dihitung di HP dari jaringan jalan OpenStreetMap (`node scripts/buat-rute.mjs`), tetap jalan tanpa sinyal setelah halaman dibuka sekali. Ruas yang ditutup petugas dilewati. Ini hitungan jarak, bukan penilaian jalan aman.
+- Warga terdaftar bisa mengirim "Saya terjebak / Ada yang terluka / Butuh diantar" beserta posisi. Petugas melihatnya di Absen warga dan bisa dipandu ke sana.
+- Kepala dusun bisa membagikan posisinya 30 menit supaya warga menemukan petugas terdekat.
+
 ## Isi peta
 
 - **Kawasan Rawan Bencana** gunung api (geoportal Kabupaten Malang, cadangan BIG), dengan teks zonanya apa adanya.
