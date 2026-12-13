@@ -144,6 +144,39 @@ Seluruh data bertoken diakses dari server. Token disimpan terenkripsi, login dib
 
 ## Teknologi
 
+<p>
+<img src="https://img.shields.io/badge/Next.js_15-1f1410?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 15" />
+<img src="https://img.shields.io/badge/React_19-3d2b1f?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+<img src="https://img.shields.io/badge/TypeScript-6b4a33?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+<img src="https://img.shields.io/badge/PWA-8a5a36?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA" />
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/Prisma-1f1410?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" />
+<img src="https://img.shields.io/badge/PostgreSQL-3d2b1f?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+<img src="https://img.shields.io/badge/SQLite-6b4a33?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+<img src="https://img.shields.io/badge/Zod-8a5a36?style=for-the-badge&logo=zod&logoColor=white" alt="Zod" />
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/Leaflet-1f1410?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet" />
+<img src="https://img.shields.io/badge/OpenStreetMap-3d2b1f?style=for-the-badge&logo=openstreetmap&logoColor=white" alt="OpenStreetMap" />
+<img src="https://img.shields.io/badge/three.js-6b4a33?style=for-the-badge&logo=threedotjs&logoColor=white" alt="three.js" />
+<img src="https://img.shields.io/badge/Web_Push-8a5a36?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web Push" />
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/Kotlin-1f1410?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+<img src="https://img.shields.io/badge/Android-3d2b1f?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+<img src="https://img.shields.io/badge/Bluetooth_LE-6b4a33?style=for-the-badge&logo=bluetooth&logoColor=white" alt="Bluetooth LE" />
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/Vitest-1f1410?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
+<img src="https://img.shields.io/badge/GitHub_Actions-3d2b1f?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+<img src="https://img.shields.io/badge/Vercel-6b4a33?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+</p>
+
 | Bagian | Teknologi |
 |---|---|
 | Web dan PWA | Next.js 15, React 19, TypeScript, service worker, Web Push |
