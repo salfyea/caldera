@@ -32,19 +32,29 @@ export function ImporCsv() {
   }
 
   return (
-    <details className="lipat kartu">
+    <details className="lipat kartu impor">
       <summary><Ikon nama="info" />Impor data dusun atau kontak (CSV)</summary>
       <div className="tumpuk" style={{ paddingTop: 10 }}>
         <p className="kecil" style={{ margin: 0 }}>Unggah dusun dulu, lalu kontaknya. Kode yang sudah ada akan diperbarui. Jangan memasukkan data warga.</p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          {(["dusun", "kontak"] as const).map((j) => (
-            <a key={j} className="tombol kedua kecil-t" download={`contoh-${j}.csv`} href={`data:text/csv;charset=utf-8,${encodeURIComponent(CONTOH[j])}`}>Contoh {j}</a>
-          ))}
+        <div className="impor-langkah">
+          <section>
+            <h3><span>1</span>Unduh contoh</h3>
+            {(["dusun", "kontak"] as const).map((j) => (
+              <a key={j} className="impor-contoh" download={`contoh-${j}.csv`} href={`data:text/csv;charset=utf-8,${encodeURIComponent(CONTOH[j])}`}>
+                <b>contoh-{j}.csv</b>
+                <span className="kecil">{CONTOH[j].split("\n")[0].replaceAll(",", ", ")}</span>
+              </a>
+            ))}
+          </section>
+          <section>
+            <h3><span>2</span>Unggah berkas</h3>
+            <label className="impor-taruh">
+              <input type="file" accept=".csv,text/csv" disabled={sibuk} onChange={(e) => { void unggah(e.target.files?.[0]); e.target.value = ""; }} />
+              <b>{sibuk ? "Mengunggah…" : "Pilih berkas CSV"}</b>
+              <span className="kecil">atau tarik ke kotak ini, maksimal 100 KB</span>
+            </label>
+          </section>
         </div>
-        <label className="tumpuk" style={{ gap: 6 }}>
-          <b>Pilih berkas CSV</b>
-          <input type="file" accept=".csv,text/csv" disabled={sibuk} onChange={(e) => { void unggah(e.target.files?.[0]); e.target.value = ""; }} style={{ minHeight: 48 }} />
-        </label>
         {galat && <p className="galat" role="alert">{galat}</p>}
         {hasil && (
           <div role="status">
