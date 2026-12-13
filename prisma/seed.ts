@@ -47,6 +47,29 @@ async function main() {
     await db.warga.upsert({ where: { nomor }, create: { nama: `${nama} (fiktif)`, nomor, hashPin: "-", dusunKode: "DSN01" }, update: {} });
   }
 
+  // Contoh titik bantuan: satu sudah terlihat warga, satu menunggu dikonfirmasi petugas desa.
+  const pusat = await db.dusun.findUnique({ where: { kode: "DSN01" } });
+  if (pusat) {
+    const contoh = [
+      { id: "contoh-posko-tiba", nama: "Posko Balai Dusun (contoh)", geser: [0.0012, 0.0025], tiba: true, isi: [["PANGAN", 25], ["AIR_BERSIH", 18]] },
+      { id: "contoh-posko-menunggu", nama: "Posko Lapangan (contoh)", geser: [0.0025, 0.0012], tiba: false, isi: [["SELIMUT_PAKAIAN", 10], ["MASKER", 40]] },
+    ] as const;
+    for (const c of contoh) {
+      await db.dropping.upsert({
+        where: { id: c.id },
+        create: {
+          id: c.id, nama: c.nama, lat: pusat.lat + c.geser[0], lng: pusat.lng + c.geser[1], sumberLokasi: "PETA", dusunKode: pusat.kode, pengisiId: "seed",
+          jumlahPaket: c.isi.reduce((a, [, n]) => a + n, 0), tiba: c.tiba,
+          jadwalAmbil: c.tiba ? "Senin 14 Des, 09.00-12.00 WIB" : null, dikonfirmasiPada: c.tiba ? new Date() : null,
+        },
+        update: {},
+      });
+      for (const [kategori, jumlahPaket] of c.isi) {
+        await db.isiDropping.upsert({ where: { droppingId_kategori: { droppingId: c.id, kategori } }, create: { droppingId: c.id, kategori, jumlahPaket }, update: {} });
+      }
+    }
+  }
+
   console.log(`seed selesai: ${dusun.length} dusun, ${akun.length} akun`);
 }
 
