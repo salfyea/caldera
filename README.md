@@ -71,6 +71,12 @@ Variabel lain dijelaskan di [.env.example](.env.example). Kredensial MAGMA hanya
 
 Warga daftar dengan nomor HP dan PIN (teks resmi tetap bisa dibaca tanpa daftar). Kepala dusun, petugas desa, dan BPBD melihat siapa yang belum melapor. Nomor belum diverifikasi OTP; selama masuk demo aktif nomor disamarkan; warga bisa menghapus akunnya.
 
+## CI/CD
+
+- `.github/workflows/ci.yml`: setiap PR dan push ke `main` menjalankan cek tipe, tes, dan build.
+- `.github/workflows/apk.yml`: perubahan di `android/` diuji dan dibangun jadi APK; di `main` APK diterbitkan ke halaman Releases.
+- Situs dideploy otomatis oleh Vercel dari `main`. Tombol unduh di `/cari` memakai `public/unduh/caldera-cari.apk`, diperbarui lewat PR.
+
 ## Meninjau di laptop
 
 `/pratinjau` menampilkan layar aplikasi warga seukuran HP dengan menu bawah. Radar Bluetooth hanya berjalan di APK.

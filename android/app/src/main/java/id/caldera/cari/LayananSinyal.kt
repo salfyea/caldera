@@ -51,6 +51,7 @@ class LayananSinyal : Service() {
     private var mulaiPindaiMs = 0L
     private var giliran = 0
     private var getarTerakhirMs = 0L
+    private val sosDiberitahu = HashSet<Int>()
 
     private val pendengarLokasi = object : LocationListener {
         override fun onLocationChanged(baru: Location) = pakaiLokasi(baru)
@@ -70,6 +71,11 @@ class LayananSinyal : Service() {
             if (baru && Keadaan.peran == Peran.WARGA && data.status == Status.TIM && kini - getarTerakhirMs > 30_000) {
                 getarTerakhirMs = kini
                 getar()
+            }
+            // SOS dari HP lain (langsung atau diteruskan): beri tahu sekali per pengirim.
+            if (baru && data.status == Status.BUTUH_BANTUAN && sosDiberitahu.add(data.id)) {
+                getar()
+                beritahuSos(data)
             }
         }
 
@@ -240,6 +246,28 @@ class LayananSinyal : Service() {
         panggilanPancar?.let { lama -> runCatching { pemancar?.stopAdvertising(lama) } }
         panggilanPancar = null
         isiTerakhir = null
+    }
+
+    private fun beritahuSos(data: Data) {
+        val pengelola = getSystemService(NotificationManager::class.java)
+        pengelola.createNotificationChannel(NotificationChannel("sos", "SOS di sekitar", NotificationManager.IMPORTANCE_HIGH))
+        val saya = Keadaan.lokasi
+        val lat = data.lat
+        val lng = data.lng
+        val tempat = if (saya != null && lat != null && lng != null) {
+            "${Jarak.teks(Jarak.meter(saya.latitude, saya.longitude, lat, lng))} ke ${Jarak.namaArah(Jarak.arah(saya.latitude, saya.longitude, lat, lng))}"
+        } else {
+            "posisinya belum diketahui"
+        }
+        val buka = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        val pesan = Notification.Builder(this, "sos")
+            .setSmallIcon(R.drawable.ikon)
+            .setContentTitle("SOS: ada yang minta bantuan")
+            .setContentText("${Keadaan.namaDusun(data.dusun)}, $tempat")
+            .setContentIntent(buka)
+            .setAutoCancel(true)
+            .build()
+        pengelola.notify(1_000 + data.id, pesan)
     }
 
     private fun getar() {

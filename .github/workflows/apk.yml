@@ -1,4 +1,4 @@
-name: APK CALDERA Cari
+name: APK CALDERA
 on:
   push:
     paths: ["android/**", ".github/workflows/apk.yml"]
@@ -14,6 +14,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      # Kunci debug disimpan di cache supaya tanda tangan sama antar-build dan APK bisa ditimpa.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: apk-debug-keystore-v1
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
@@ -22,3 +27,23 @@ jobs:
         with:
           name: caldera-cari-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  rilis:
+    needs: bangun
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: caldera-cari-apk
+      - name: Terbitkan APK di halaman Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv app-debug.apk caldera.apk
+          gh release create "apk-${{ github.run_number }}" caldera.apk \
+            --repo "${{ github.repository }}" --target "${{ github.sha }}" \
+            --title "APK CALDERA build ${{ github.run_number }}" \
+            --notes "Build otomatis dari ${{ github.sha }}. Prototipe, tanda tangan debug."

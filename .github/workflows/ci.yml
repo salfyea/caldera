@@ -1,0 +1,29 @@
+name: CI web
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    # Nilai contoh untuk build di CI saja; bukan rahasia dan tidak dipakai di server.
+    env:
+      DATABASE_URL: file:./ci.db
+      SESSION_SECRET: nilai-contoh-khusus-ci-bukan-rahasia-000000
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
