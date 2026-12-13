@@ -69,7 +69,8 @@ Variabel lain dijelaskan di [.env.example](.env.example). Kredensial MAGMA hanya
 
 ## Isi peta
 
-- **Kawasan Rawan Bencana** gunung api dari BIG, dengan teks zonanya apa adanya.
+- **Kawasan Rawan Bencana** gunung api (geoportal Kabupaten Malang, cadangan BIG), dengan teks zonanya apa adanya.
+- **Legenda di peta** dengan centang untuk mematikan tiap lapisan.
 - **Area pesan CAP PVMBG** terbaru, **posisi gunung**, dan **level aktivitas** dari feed publik MAGMA (tanpa token).
 - **Cek zona lokasi saya**: bertanya ke MAGMA (`my-location`); lokasi tidak disimpan.
 - Peta dasar bisa dipilih: OpenStreetMap, Rupabumi Indonesia (BIG), OpenTopoMap, citra satelit Esri, serta Google bila `NEXT_PUBLIC_GOOGLE_MAPS_KEY` diisi (Esri dan Google layanan proprietary).
@@ -82,8 +83,8 @@ CALDERA tidak menghitung zona atau status gunung sendiri.
 - Notifikasi aplikasi butuh internet. Sudah dicoba di satu HP (13 Des); merek dan jenis HP lain belum.
 - Layar peringatan penuh muncul saat notifikasi diketuk atau saat halaman dusun terbuka. Aplikasi web tidak bisa mengambil alih layar seperti panggilan telepon.
 - SMS, email, dan WhatsApp otomatis masih **simulasi**.
-- **CALDERA Cari** baru lolos kompilasi dan tes unit. Belum diuji di HP; jangkauan Bluetooth belum diukur.
-- Lapisan KRB di peta berasal dari BIG (Satu Peta, peta terbit 1996 untuk Semeru), **bukan** WMS MAGMA (nama lapisannya belum didapat dari panitia). Ketentuan pakai layanan BIG belum diverifikasi.
+- **CALDERA Cari** bisa diunduh dari halaman `/cari` (APK prototipe). Sudah dicoba di HP tim (13 Des); jangkauan Bluetooth belum diukur dan belum diuji di lapangan.
+- Lapisan KRB di peta berasal dari geoportal Kabupaten Malang (cadangan: BIG), peta terbit 1996 untuk Semeru, **bukan** WMS MAGMA (nama lapisannya belum didapat dari panitia). Ketentuan pakai kedua layanan belum diverifikasi.
 - Latihan memakai SMS simulasi; yang sampai sungguhan hanya notifikasi aplikasi dan halaman kepala dusun.
 - Di demo Vercel tidak ada worker: eskalasi dan antrean berjalan saat Peta Diam dibuka, dan teks replay berasal dari siaran pers Kementerian ESDM.
 - Angka titik distribusi adalah simulasi dengan 600 rumah sintetis, bukan data lapangan. Peta usulan belum disetujui siapa pun.

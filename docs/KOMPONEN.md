@@ -64,3 +64,4 @@ Sumber data dan alat eksternal:
 | Ubin OpenTopoMap | Pilihan peta dasar | OpenTopoMap, data OSM dan SRTM | CC-BY-SA, wajib atribusi |
 | Citra satelit World Imagery | Pilihan peta dasar, hanya diambil bila dipilih | Esri | **Layanan proprietary**, tunduk pada ketentuan Esri, wajib atribusi |
 | Google Maps Map Tiles API | Pilihan peta dasar Google, hanya muncul bila kunci diisi | Google | **Layanan proprietary dan berbayar**; tunduk pada ketentuan Google Maps Platform, wajib atribusi |
+| Peta KRB skala 1:25.000 (`LETUSANGUNUNGAPI_AR_25K`) | Sumber utama lapisan KRB, diambil lewat server dan disimpan 24 jam; BIG sebagai cadangan | Geoportal Kabupaten Malang (`malangkab.ina-sdi.or.id`, WFS publik) | Layanan tanpa token; **ketentuan pakai belum diverifikasi** |
