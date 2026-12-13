@@ -55,6 +55,10 @@ const PEMBUKA: Babak[] = [
   { menit: "0", judul: "", teks: "", pose: "menunggu", status: "bbbbbbbbbbbb", kamera: 1 },
 ];
 
+function jumlahJawaban(babak: Babak) {
+  return [...babak.status].filter((kode) => KODE[kode] === "DITERIMA" || KODE[kode] === "DIUMUMKAN").length;
+}
+
 function Cerita() {
   const [panel, setPanel] = useState(0);
   const kotak = useRef<HTMLElement>(null);
@@ -63,12 +67,19 @@ function Cerita() {
       (masuk) => masuk.forEach((e) => e.isIntersecting && setPanel(Number((e.target as HTMLElement).dataset.i))),
       { rootMargin: "-50% 0px -49% 0px" },
     );
-    kotak.current?.querySelectorAll("[data-i]").forEach((el) => amati.observe(el));
-    return () => amati.disconnect();
+    const hp = window.matchMedia("(max-width: 860px)");
+    const pasang = () => {
+      amati.disconnect();
+      const babak = hp.matches ? ".b-langkah > [data-i]" : ".b-naskah > [data-i]";
+      kotak.current?.querySelectorAll(`.b-lapis > [data-i], ${babak}`).forEach((el) => amati.observe(el));
+    };
+    pasang();
+    hp.addEventListener("change", pasang);
+    return () => { amati.disconnect(); hp.removeEventListener("change", pasang); };
   }, []);
   const b = panel < 2 ? PEMBUKA[panel] : BABAK[panel - 2];
   const status = [...b.status].map((c) => KODE[c]);
-  const menjawab = status.filter((s) => s === "DITERIMA" || s === "DIUMUMKAN").length;
+  const menjawab = jumlahJawaban(b);
 
   return (
     <section ref={kotak} className="b-dunia" data-panel={panel}>
@@ -114,15 +125,27 @@ function Cerita() {
           </div>
         </section>
 
-        {BABAK.map((x, i) => (
-          <article key={x.judul} id={i === 0 ? "cara-kerja" : undefined} className="b-panel" data-i={i + 2}>
-            <div className="b-kartu-3d">
-              <span className="b-menit">{x.menit === "∞" ? "Sesudahnya" : `Menit ${x.menit}`}</span>
-              <h2 className="b-h2">{x.judul}</h2>
-              <p>{x.teks}</p>
-            </div>
-          </article>
-        ))}
+        <div id="cara-kerja" className="b-alur">
+          <div className="b-naskah">
+            {BABAK.map((x, i) => (
+              <article key={x.judul} className="b-panel" data-i={i + 2} data-aktif={Math.max(panel, 2) === i + 2}>
+                <div className="b-kartu-3d">
+                  <div className="b-ringkas">
+                    <span className="b-menit">{x.menit === "∞" ? "Sesudahnya" : `Menit ${x.menit}`}</span>
+                    <span className="b-jumlah">{jumlahJawaban(x)} dari {DUSUN.length} dusun menjawab</span>
+                  </div>
+                  <div className="b-garis" aria-hidden="true"><span style={{ transform: `scaleX(${jumlahJawaban(x) / DUSUN.length})` }} /></div>
+                  <h2 className="b-h2">{x.judul}</h2>
+                  <p>{x.teks}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          {/* Di HP, penanda ini mengganti babak saat kartu tetap di bawah ilustrasi. */}
+          <div className="b-langkah" aria-hidden="true">
+            {BABAK.map((x, i) => <div key={x.judul} data-i={i + 2} />)}
+          </div>
+        </div>
       </div>
     </section>
   );
