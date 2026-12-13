@@ -159,6 +159,7 @@ const BAGIAN = [
   { label: "Saat erupsi", href: "#erupsi" },
   { label: "Cerita Semeru", href: "#cerita" },
   { label: "Kuis", href: "#kuis" },
+  { label: "Cari warga", href: "#cari" },
 ];
 
 export function Siaga() {
@@ -178,9 +179,14 @@ export function Siaga() {
         <Cerita />
         <Kuis />
         <section id="cari" className="siaga-seksi">
-          <h2>CALDERA Cari (prototipe)</h2>
-          <p style={{ margin: 0 }}>Aplikasi Android terpisah untuk warga yang belum sampai pos: HP memancarkan sinyal Bluetooth berisi lokasi, dan tim pencari di dekatnya melihat jarak serta arahnya. Jalan tanpa sinyal seluler, hanya untuk jarak dekat, dan lokasi tidak dikirim ke server.</p>
-          <p className="kecil">Masih prototipe. Minta berkas pemasangnya ke petugas.</p>
+          <h2>Belum sampai pos? Cari warga lewat Bluetooth</h2>
+          <ol className="siaga-langkah">
+            <li>HP warga memancarkan tanda lewat aplikasi CALDERA Cari, walau tanpa sinyal seluler.</li>
+            <li>Tim pencari di dekatnya melihat perkiraan jarak dan arah.</li>
+            <li>Sampai di pos, warga menekan “sudah sampai” dan tandanya mati.</li>
+          </ol>
+          <Link className="tombol utama" href="/cari">Lihat cara kerja dan cara pasang</Link>
+          <p className="kecil" style={{ margin: 0 }}>Prototipe, aplikasi Android terpisah, hanya untuk jarak dekat.</p>
         </section>
         <p className="kecil" style={{ textAlign: "center" }}>CALDERA bukan kanal peringatan resmi PVMBG. <Link href="/">Kembali ke beranda</Link></p>
       </main>

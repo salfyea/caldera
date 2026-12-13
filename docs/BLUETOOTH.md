@@ -51,3 +51,10 @@ Lakukan di luar ruangan supaya GPS dapat.
 | HP A: "Saya sudah sampai pos" | Di HP B statusnya berubah menjadi sudah sampai |
 
 Catat merek HP dan hasilnya. Penerusan antar-HP baru bisa diuji dengan tiga HP.
+
+## Dari web CALDERA
+
+- Halaman warga (`/w/DSNxx`) punya kartu "Tidak bisa sampai titik kumpul?" dengan tombol **Buka CALDERA Cari** (hanya muncul di Android). Dusunnya sudah terisi di aplikasi.
+- `/cari` berisi cara kerja, cara pasang, dan mode tim. Ada di menu **Siaga bencana**.
+- Tautannya `calderacari://warga?dusun=N`. Membuka tautan hanya memilih layar; sinyal baru menyala kalau tombol di aplikasi ditekan.
+- Tombol unduh APK muncul setelah `BERKAS_APK` di `src/lib/cari.ts` diisi.

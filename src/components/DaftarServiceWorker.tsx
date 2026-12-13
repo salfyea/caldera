@@ -8,13 +8,13 @@ export function DaftarServiceWorker() {
 
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.register("/sw.js?v=7").catch(() => {});
-    if (!/^\/((k|w)\/[^/]+|siaga)$/.test(jalur)) return;
+    navigator.serviceWorker.register("/sw.js?v=8").catch(() => {});
+    if (!/^\/((k|w)\/[^/]+|siaga|cari)$/.test(jalur)) return;
     // Kunjungan pertama belum dilayani service worker, jadi halaman dan asetnya diminta disimpan di sini.
     const id = setTimeout(async () => {
       const reg = await navigator.serviceWorker.ready;
       const aset = performance.getEntriesByType("resource").map((r) => r.name);
-      reg.active?.postMessage({ jenis: "SIMPAN", url: [location.href, "/manifest.webmanifest", ...aset] });
+      reg.active?.postMessage({ jenis: "SIMPAN", url: [location.href, "/manifest.webmanifest", ...(jalur.startsWith("/w/") ? ["/cari"] : []), ...aset] });
     }, 1500);
     return () => clearTimeout(id);
   }, [jalur]);

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Atribusi } from "@/components/Atribusi";
 import { Ikon } from "@/components/Ikon";
+import { KartuCari } from "@/components/KartuCari";
 import { KenalanWarga } from "@/components/KenalanWarga";
 import { LayarPeringatan } from "@/components/LayarPeringatan";
 import { Kenti, Kepala } from "@/components/Merek";
@@ -157,6 +158,8 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
               </div>
             </div>
           )}
+
+          {!sudah.DI_TITIK_KUMPUL && <KartuCari kodeDusun={kodeDusun} adaKabar={!!kabar} />}
 
           <div className="urut panduan-desktop" style={{ order: 6 }}>
             <Link className="tombol kedua" href={`/w/${kodeDusun}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>

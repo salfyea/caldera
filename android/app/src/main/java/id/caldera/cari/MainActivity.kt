@@ -48,10 +48,30 @@ class MainActivity : Activity(), SensorEventListener {
 
     override fun onCreate(saved: Bundle?) {
         super.onCreate(saved)
+        bukaLayarAwal(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        bukaLayarAwal(intent)
+    }
+
+    /** Tautan dari web hanya memilih layar dan dusun. Sinyal tetap baru menyala kalau tombolnya ditekan. */
+    private fun bukaLayarAwal(dari: Intent?) {
         when (Keadaan.peran) {
             Peran.WARGA -> layarWarga()
             Peran.TIM -> layarTim()
-            Peran.MATI -> beranda()
+            Peran.MATI -> {
+                val uri = dari?.data?.takeIf { it.isHierarchical }
+                val dusun = uri?.let { Tautan.dusun(it.scheme, it.host, it.getQueryParameter("dusun")) }
+                if (dusun == null) {
+                    beranda()
+                } else {
+                    Keadaan.dusun = dusun
+                    layarSiap()
+                }
+            }
         }
     }
 
