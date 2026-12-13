@@ -37,27 +37,20 @@ export default function Page() {
       <section className="tumpuk" aria-labelledby="dusun">
         <h2 id="dusun">Dusun dan kontak</h2>
         <div style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))" }}>
-          {d.data?.dusun.map((x) => {
-            const diuji = x.kontak.filter((k) => k.peran !== "R6");
-            const lulus = diuji.filter((k) => k.lulusUji).length;
-            return (
-              <article key={x.kode} className="kartu tumpuk">
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "baseline" }}>
-                  <strong>{x.nama}</strong><span className="kecil">{x.jumlahRumah} rumah</span>
+          {d.data?.dusun.map((x) => (
+            <article key={x.kode} className="kartu tumpuk">
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "baseline" }}>
+                <strong>{x.nama}</strong><span className="kecil">{x.jumlahRumah} rumah</span>
+              </div>
+              {x.kontak.map((k) => (
+                <div key={k.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                  <span style={{ display: "grid", minWidth: 0 }}><b style={{ fontSize: 14 }}>{k.nama}</b><span className="kecil">{PERAN[k.peran] ?? k.peran} · {k.nomor}</span></span>
+                  <button type="button" onClick={() => undang(k.id)} className="tombol kedua kecil-t" style={{ fontSize: 13, minHeight: 40 }}>Undang</button>
                 </div>
-                {x.kontak.map((k) => (
-                  <div key={k.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                    <span style={{ display: "grid", minWidth: 0 }}><b style={{ fontSize: 14 }}>{k.nama}</b><span className="kecil">{PERAN[k.peran] ?? k.peran} · {k.nomor}</span></span>
-                    <button type="button" onClick={() => undang(k.id)} className="tombol kedua kecil-t" style={{ fontSize: 13, minHeight: 40 }}>Undang</button>
-                  </div>
-                ))}
-                <details className="lipat">
-                  <summary>Uji SMS: {lulus}/{diuji.length} lulus</summary>
-                  <TombolBesar varian="kedua" className="kecil-t" onClick={() => uji(x.kode)}>Uji SMS (contoh)</TombolBesar>
-                </details>
-              </article>
-            );
-          })}
+              ))}
+              <TombolBesar varian="kedua" className="kecil-t" onClick={() => uji(x.kode)}>Kirim SMS uji (contoh)</TombolBesar>
+            </article>
+          ))}
         </div>
         {d.galat && <p className="galat">{d.galat.pesan}</p>}
         <ImporCsv />
