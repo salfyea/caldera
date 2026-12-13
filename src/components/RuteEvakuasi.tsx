@@ -107,7 +107,9 @@ export function RuteEvakuasi({ tujuan, tutup, judul, zona = true }: { tujuan: Tu
       L.polyline(rute.garis.map(balik), { color: "#fff", weight: 10 }).addTo(lapis);
       L.polyline(rute.garis.map(balik), { color: "#3d2b1f", weight: 6 }).addTo(lapis);
     }
-    L.circleMarker([t.lat, t.lng], { radius: 10, color: "#fff", weight: 3, fillColor: "#3d2b1f", fillOpacity: 1 }).bindTooltip(t.nama.split(": ").pop()!, { permanent: true, direction: "top", offset: [0, -8] }).addTo(lapis);
+    const namaTujuan = document.createElement("span");
+    namaTujuan.textContent = t.nama.split(": ").pop()!;
+    L.circleMarker([t.lat, t.lng], { radius: 10, color: "#fff", weight: 3, fillColor: "#3d2b1f", fillOpacity: 1 }).bindTooltip(namaTujuan, { permanent: true, direction: "auto" }).addTo(lapis);
     if (posisi) L.circleMarker(balik(posisi), { radius: 8, color: "#3d2b1f", weight: 3, fillColor: "#e9c99d", fillOpacity: 1 }).bindTooltip("Posisimu").addTo(lapis);
     // Geser peta hanya saat rute pertama muncul atau tujuan berganti, bukan tiap GPS bergerak.
     const kunci = `${t.nama}|${asal}|${posisi && asal !== "gps" ? posisi.join() : ""}|${!!rute}`;
@@ -146,7 +148,7 @@ export function RuteEvakuasi({ tujuan, tutup, judul, zona = true }: { tujuan: Tu
             </div>
           )}
           {posisi && graf && !rute && <span className="kecil" role="status">Tidak ada jalan tersambung ke tujuan ini. Ikuti arahan petugas.</span>}
-          <div ref={wadah} className="rute-peta" />
+          <div ref={wadah} className="rute-peta" role="region" aria-label={`Peta rute menuju ${t.nama}`} />
           <div className="rute-tombol">
             <button type="button" className="tombol kedua kecil-t" onClick={dariGps}>Posisi HP</button>
             {tujuan.filter((x) => !x.petugas).length > 1 && <button type="button" className="tombol kedua kecil-t" disabled={!posisi} onClick={() => terdekat(false)}>Titik kumpul terdekat</button>}

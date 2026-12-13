@@ -21,13 +21,17 @@ const SIAGA: Butir[] = [
   { href: "/siaga#kuis", ikon: "centang2", judul: "Kuis singkat" },
 ];
 
-export function NavPil({ tautan }: { tautan: Tautan[] }) {
+const PINTAS = [
+  { href: "/", ikon: "rumah", label: "Beranda", judul: "Beranda" },
+  { href: "/mulai", ikon: "toa", label: "Kabar", judul: "Kabar dusunku" },
+  { href: "/cari", ikon: "radar", label: "Radar", judul: "Radar Bluetooth" },
+] as const;
+
+export function MenuWarga({ tautan }: { tautan?: Tautan[] }) {
   const jalur = usePathname();
-  const [aktif, setAktif] = useState(0);
   const [buka, setBuka] = useState(false);
-  const menu = useRef<HTMLDivElement>(null);
+  const menu = useRef<HTMLElement>(null);
   const pemicu = useRef<HTMLButtonElement>(null);
-  const garis = useRef<HTMLSpanElement>(null);
   const tutup = () => setBuka(false);
 
   useEffect(() => {
@@ -42,6 +46,61 @@ export function NavPil({ tautan }: { tautan: Tautan[] }) {
       document.removeEventListener("focusin", tutupDariLuar);
     };
   }, [buka]);
+
+  const daftar = (butir: Butir[]) => butir.map((b) => (
+    <Link key={b.href} href={b.href} onClick={tutup} className="menu-butir">
+      <Ikon nama={b.ikon} ukuran={20} />
+      <span><b>{b.judul}</b>{b.ket && <small>{b.ket}</small>}</span>
+    </Link>
+  ));
+
+  return (
+    <>
+      {buka && <div className="navpil-latar" aria-hidden="true" />}
+      <nav ref={menu} aria-label="Menu warga" className={tautan ? "navpil-menu" : "navpil-menu navpil-hp"} onKeyDown={(e) => {
+        if (e.key === "Escape" && buka) {
+          tutup();
+          pemicu.current?.focus();
+        }
+      }}>
+        {PINTAS.map((t) => (
+          <Link key={t.href} className="navpil-pintas" aria-label={t.judul}
+            href={t.href === "/" && jalur === "/" ? "#atas" : t.href}
+            aria-current={jalur === t.href ? "page" : undefined} onClick={tutup}>
+            <Ikon nama={t.ikon} ukuran={22} />{t.label}
+          </Link>
+        ))}
+        <button ref={pemicu} type="button" className="navpil-pemicu" data-siaga={jalur === "/siaga"} aria-expanded={buka}
+          aria-controls={buka ? "menu-warga" : undefined} onClick={() => setBuka(!buka)}>
+          <span className="navpil-lebar">Menu warga <Ikon nama="lanjut" ukuran={16} /></span>
+          <span className="navpil-ringkas"><Ikon nama={buka ? "tutup" : "menu"} ukuran={22} />{buka ? "Tutup" : "Menu"}</span>
+        </button>
+        {buka && (
+          <div className="menu-panel" id="menu-warga">
+            <div className="menu-warga">
+              {daftar(WARGA.filter((item) => item.href !== jalur))}
+            </div>
+            <div className="menu-siaga">
+              <strong>Belajar siaga</strong>
+              {daftar(SIAGA)}
+            </div>
+            {tautan && jalur !== "/siaga" && (
+              <div className="menu-halaman">
+                <strong>Di halaman ini</strong>
+                {tautan.filter((t) => t.href !== "#atas").map((t) => <a key={t.href} href={t.href} onClick={tutup}>{t.label}</a>)}
+              </div>
+            )}
+            <Link className="tombol utama" href="/login" onClick={tutup}>Coba demo</Link>
+          </div>
+        )}
+      </nav>
+    </>
+  );
+}
+
+export function NavPil({ tautan }: { tautan: Tautan[] }) {
+  const [aktif, setAktif] = useState(0);
+  const garis = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const bagian = tautan.map((t) => document.querySelector(t.href)).filter(Boolean) as Element[];
@@ -63,13 +122,6 @@ export function NavPil({ tautan }: { tautan: Tautan[] }) {
     return () => { amati.disconnect(); removeEventListener("scroll", gulir); };
   }, [tautan]);
 
-  const daftar = (butir: Butir[]) => butir.map((b) => (
-    <Link key={b.href} href={b.href} onClick={tutup} className="menu-butir">
-      <Ikon nama={b.ikon} ukuran={20} />
-      <span><b>{b.judul}</b>{b.ket && <small>{b.ket}</small>}</span>
-    </Link>
-  ));
-
   return (
     <header className="navpil">
       <Link href="/" className="navpil-logo" aria-label="CALDERA, beranda"><Merek ukuran={22} /></Link>
@@ -85,36 +137,7 @@ export function NavPil({ tautan }: { tautan: Tautan[] }) {
         size="sm"
         frame={false}
       />
-      <div ref={menu} className="navpil-menu" onKeyDown={(e) => {
-        if (e.key === "Escape" && buka) {
-          tutup();
-          pemicu.current?.focus();
-        }
-      }}>
-        <button ref={pemicu} type="button" className="navpil-pemicu" aria-expanded={buka}
-          aria-controls={buka ? "menu-warga" : undefined} onClick={() => setBuka(!buka)}>
-          <span className="navpil-lebar">Menu warga <Ikon nama="lanjut" ukuran={16} /></span>
-          <span className="navpil-ringkas">Menu <Ikon nama={buka ? "tutup" : "menu"} ukuran={18} /></span>
-        </button>
-        {buka && (
-          <nav className="menu-panel" id="menu-warga" aria-label="Menu warga">
-            <div className="menu-warga">
-              {daftar(WARGA.filter((item) => item.href !== jalur))}
-            </div>
-            <div className="menu-siaga">
-              <strong>Belajar siaga</strong>
-              {daftar(SIAGA)}
-            </div>
-            {jalur !== "/siaga" && (
-              <div className="menu-halaman">
-                <strong>Di halaman ini</strong>
-                {tautan.map((t) => <a key={t.href} href={t.href} onClick={tutup}>{t.label}</a>)}
-              </div>
-            )}
-            <Link className="tombol utama" href="/login" onClick={tutup}>Coba demo</Link>
-          </nav>
-        )}
-      </div>
+      <MenuWarga tautan={tautan} />
       <Link className="tombol utama kecil-t navpil-aksi" href="/login">Coba demo</Link>
       <span className="navpil-maju" ref={garis} aria-hidden="true" />
     </header>

@@ -22,6 +22,7 @@ export function PetaPosko({ titik, fokus }: { titik: TitikPeta[]; fokus: Fokus }
   const el = useRef<HTMLDivElement>(null);
   const peta = useRef<import("leaflet").Map | null>(null);
   const penanda = useRef<import("leaflet").LayerGroup | null>(null);
+  const [adaPenanda, setAdaPenanda] = useState(false);
   const [siap, setSiap] = useState(false);
   const kunci = JSON.stringify(titik);
 
@@ -35,7 +36,7 @@ export function PetaPosko({ titik, fokus }: { titik: TitikPeta[]; fokus: Fokus }
       peta.current = m;
       setSiap(true);
       // Di aplikasi, peta dibuat saat tabnya masih tersembunyi; diukur ulang begitu tampil.
-      let lebar = 0;
+      let lebar = el.current.clientWidth;
       pengamat = new ResizeObserver(() => {
         const kini = el.current?.clientWidth ?? 0;
         if (kini === lebar) return;
@@ -47,17 +48,17 @@ export function PetaPosko({ titik, fokus }: { titik: TitikPeta[]; fokus: Fokus }
       pengamat.observe(el.current);
       await pasangLapisanRingkas(L, m);
     })();
-    return () => { hidup = false; pengamat?.disconnect(); peta.current?.remove(); peta.current = null; penanda.current = null; };
+    return () => { hidup = false; pengamat?.disconnect(); peta.current?.remove(); peta.current = null; };
   }, []);
 
   useEffect(() => {
     if (!siap) return;
+    let aktif = true;
     void (async () => {
       const L = (await import("leaflet")).default;
       const m = peta.current;
       const daftar = JSON.parse(kunci) as TitikPeta[];
-      if (!m || !daftar.length) return;
-      penanda.current?.remove();
+      if (!aktif || !m || !daftar.length) return;
       penanda.current = L.featureGroup(daftar.map((t) => {
         // Nama titik dimasukkan sebagai teks, bukan HTML.
         const nama = document.createElement("span");
@@ -65,12 +66,14 @@ export function PetaPosko({ titik, fokus }: { titik: TitikPeta[]; fokus: Fokus }
         return L.circleMarker([t.lat, t.lng], GAYA[t.jenis]).bindTooltip(nama, { direction: "top" });
       })).addTo(m);
       if (el.current?.clientWidth) muatSemua(L, m, penanda.current);
+      setAdaPenanda(true);
     })();
+    return () => { aktif = false; penanda.current?.remove(); penanda.current = null; };
   }, [kunci, siap]);
 
   useEffect(() => {
     const m = peta.current;
-    if (!fokus || !m) return;
+    if (!fokus || !m || !adaPenanda) return;
     el.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     m.setView([fokus.lat, fokus.lng], 16);
     penanda.current?.eachLayer((l) => {
@@ -79,7 +82,7 @@ export function PetaPosko({ titik, fokus }: { titik: TitikPeta[]; fokus: Fokus }
       if (di.lat === fokus.lat && di.lng === fokus.lng) c.openTooltip();
       else c.closeTooltip();
     });
-  }, [fokus]);
+  }, [fokus, adaPenanda]);
 
   return (
     <div className="tumpuk">

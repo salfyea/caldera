@@ -35,7 +35,11 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   const [privasi, setPrivasi] = useState<boolean | null>(null);
   const [galat, setGalat] = useState<string | null>(null);
   const [fokus, setFokus] = useState<Fokus>(null);
-  const lihat = (t: { lat: number; lng: number }) => setFokus({ lat: t.lat, lng: t.lng, ke: Date.now() });
+  const [modeRute, setModeRute] = useState(false);
+  const lihat = (t: { lat: number; lng: number }) => {
+    setModeRute(false);
+    setFokus({ lat: t.lat, lng: t.lng, ke: Date.now() });
+  };
   const { akun, demo, setAkun } = useAkunWarga();
   const bantuan = useBantuan(!!akun);
   // Identitas tetap supaya rute tidak dihitung ulang tiap kali halaman memuat data.
@@ -105,6 +109,9 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   }
 
   const kabar = data.kabar;
+  const adaPosko = data.titikKumpul.length + data.titikAmbil.length > 0;
+  const adaRute = rute.tujuan.length > 0;
+  const tampilRute = adaRute && (modeRute || !adaPosko);
 
   async function tekan(jenis: "BACA" | "DI_TITIK_KUMPUL") {
     setGalat(null);
@@ -143,15 +150,17 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
             </div>
           )}
 
-          {rute.tujuan.length > 0 && (
-            <div id="jalan-evakuasi" className="urut jangkar" data-b="evakuasi" style={{ order: 3 }}>
-              <RuteEvakuasi judul="Jalan ke titik kumpul" tujuan={rute.tujuan} tutup={rute.tutup} />
-            </div>
-          )}
-
-          <section className="urut" data-b="evakuasi" style={{ order: 4 }} aria-labelledby="judul-kumpul">
+          <section id="jalan-evakuasi" className="urut jangkar" data-b="evakuasi" style={{ order: 3 }} aria-labelledby="judul-kumpul">
             <h2 id="judul-kumpul" className="judul-kolom">Titik kumpul dan posko</h2>
-            {data.titikKumpul.length + data.titikAmbil.length > 0 && (
+            {adaPosko && adaRute && (
+              <div className="pilih-peta" role="group" aria-label="Tampilan peta">
+                <button type="button" aria-pressed={!tampilRute} onClick={() => setModeRute(false)}><Ikon nama="peta" />Peta posko</button>
+                <button type="button" aria-pressed={tampilRute} onClick={() => { setFokus(null); setModeRute(true); }}><Ikon nama="jalan" />Cari rute</button>
+              </div>
+            )}
+            {tampilRute ? (
+              <RuteEvakuasi judul="Jalan ke titik kumpul" tujuan={rute.tujuan} tutup={rute.tutup} />
+            ) : adaPosko && (
               <PetaPosko fokus={fokus} titik={[...data.titikKumpul.map((t) => ({ nama: t.nama, lat: t.lat, lng: t.lng, jenis: "kumpul" as const })), ...data.titikAmbil.map((t) => ({ nama: t.nama, lat: t.lat, lng: t.lng, jenis: "ambil" as const }))]} />
             )}
             {data.titikKumpul.length === 0 ? (
@@ -179,12 +188,12 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
             <section className="urut kartu tumpuk" data-b="radar" style={{ order: 1 }}>
               <h2 className="judul-kolom" style={{ margin: 0 }}>Radar Bluetooth</h2>
               <span>Saling menemukan walau tanpa sinyal seluler. Bagian ini hanya ada di APK Android, karena peramban tidak bisa memancarkan Bluetooth.</span>
-              <a className="tombol utama" href="/cari">Cara pasang aplikasi</a>
+              <a className="tombol utama" href="/cari#pasang">Cara pasang aplikasi</a>
             </section>
           )}
 
           <nav className="urut aksi-cepat" style={{ order: 1 }} aria-label="Aksi cepat">
-            <a href="#jalan-evakuasi"><Ikon nama="pin" />Jalan evakuasi</a>
+            <a href="#jalan-evakuasi" onClick={() => { setFokus(null); setModeRute(adaRute); }}><Ikon nama="pin" />{adaRute ? "Jalan evakuasi" : "Titik kumpul"}</a>
             <a href="#minta-tolong"><Ikon nama="lonceng" />Minta tolong</a>
           </nav>
 
