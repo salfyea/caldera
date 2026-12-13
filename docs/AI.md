@@ -14,6 +14,8 @@ Codex membantu membuat bilah navigasi mengambang di HP dan menyatukan tampilan p
 
 Codex mengembalikan navigasi web ke atas dan menyesuaikan menu bawah aplikasi Android untuk warga dan petugas.
 
+Codex membantu meringkas kartu peran di beranda dan menguji susunan satu baris di laptop serta HP.
+
 Codex menata logo Kementerian ESDM dan Universitas Indonesia di footer beranda serta memeriksa transparansi kedua berkas PNG.
 
 Codex menyunting pembuka beranda, menambahkan nama tim, dan mengekspor ikon CALDERA dari SVG asli ke PNG resolusi tinggi.

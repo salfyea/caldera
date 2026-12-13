@@ -256,11 +256,11 @@ function RadarOffline() {
   );
 }
 
-const PERAN: { pose: Pose; judul: string; layar: string; isi: string[]; href: string; aksi: string }[] = [
-  { pose: "waspada", judul: "Petugas BPBD", layar: "Peta Diam", isi: ["Melihat dusun mana yang belum menjawab", "Mengirim petugas ke dusun yang diam", "Menimbang titik bantuan"], href: "/login", aksi: "Coba sebagai petugas" },
-  { pose: "toa", judul: "Kepala dusun", layar: "Dua tombol", isi: ["Cukup buka tautan, tanpa sandi", "Terima, lalu umumkan", "Catat warga tanpa HP"], href: "/login", aksi: "Coba sebagai kepala dusun" },
-  { pose: "bantuan", judul: "Pemerintah desa", layar: "Dasbor desa", isi: ["Kelola kontak tiap dusun", "Catat dan konfirmasi bantuan tiba"], href: "/login", aksi: "Coba sebagai petugas desa" },
-  { pose: "melambai", judul: "Warga", layar: "Kabar Warga", isi: ["Pilih dusun, tanpa daftar akun", "Teks resmi layar penuh", "Titik kumpul dan titik ambil bantuan"], href: "/mulai", aksi: "Buka halaman warga" },
+const PERAN: { pose: Pose; judul: string; isi: string; href: string }[] = [
+  { pose: "waspada", judul: "Petugas BPBD", isi: "Pantau dusun yang belum menjawab di Peta Diam.", href: "/login" },
+  { pose: "toa", judul: "Kepala dusun", isi: "Beri tanda terima dan teruskan kabar ke warga.", href: "/login" },
+  { pose: "bantuan", judul: "Petugas desa", isi: "Kelola kontak dusun dan catat bantuan yang tiba.", href: "/login" },
+  { pose: "melambai", judul: "Warga", isi: "Baca kabar dusun dan lihat lokasi titik kumpul.", href: "/mulai" },
 ];
 
 const TANYA: [string, string][] = [
@@ -385,20 +385,14 @@ export function Beranda({ adaVideo = false }: { adaVideo?: boolean }) {
         </section>
       )}
 
-      <section id="peran" className="b-seksi">
-        <div className="b-judul-seksi">
-          <h2 className="b-h2">Apa yang bisa kamu lakukan di CALDERA?</h2>
-        </div>
+      <section id="peran" className="b-seksi" aria-labelledby="judul-peran">
+        <h2 className="b-h2" id="judul-peran">Pilih peranmu</h2>
         <div className="b-peran">
           {PERAN.map((p) => (
-            <article key={p.judul} className="b-peran-kartu">
-              <div className="b-peran-atas">
-                <Kenti pose={p.pose} ukuran={72} />
-                <div><h3>{p.judul}</h3><span className="kecil">Layar: {p.layar}</span></div>
-              </div>
-              <ul>{p.isi.map((x) => <li key={x}><Ikon nama="centang" ukuran={16} />{x}</li>)}</ul>
-              <Link className="tautan-kecil" href={p.href}>{p.aksi}<Ikon nama="lanjut" ukuran={16} /></Link>
-            </article>
+            <Link className="b-peran-kartu" key={p.judul} href={p.href}>
+              <h3><Kenti pose={p.pose} ukuran={44} />{p.judul}<Ikon nama="lanjut" ukuran={18} /></h3>
+              <p>{p.isi}</p>
+            </Link>
           ))}
         </div>
       </section>

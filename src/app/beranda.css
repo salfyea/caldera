@@ -107,15 +107,22 @@ html:has(.b-akar) { scroll-behavior: smooth; }
 .b-radar-warga { top: 28%; left: 66%; background: #ea92be; }
 .b-radar-tim { top: 66%; left: 30%; background: #fff2df; }
 .b-radar-hasil { min-height: 3em; }
-.b-peran { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.b-peran-kartu { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 20px; border: 1px solid var(--garis); background: var(--permukaan); transition: border-color .15s ease; }
+.b-peran { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(218px, 1fr); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.b-peran-kartu { container-type: inline-size; scroll-snap-align: start; padding: 16px; border-radius: 18px; border: 1px solid var(--garis); background: var(--permukaan); color: var(--arang); text-decoration: none; }
 .b-peran-kartu:hover { border-color: var(--garis-kuat); }
-.b-peran-atas { display: flex; align-items: center; gap: 12px; }
-.b-peran-atas > div { display: grid; gap: 4px; }
-.b-peran ul, .b-batas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.b-peran ul { flex: 1; font-size: 15px; color: var(--arang-2); }
-.b-peran li { display: flex; gap: 8px; align-items: flex-start; }
-.b-peran li svg { flex: none; margin-top: 4px; color: var(--tanah); }
+.b-peran-kartu:focus-visible { outline-offset: -4px; }
+.b-peran-kartu h3 { display: flex; align-items: center; gap: 8px; }
+.b-peran-kartu img { flex: none; }
+.b-peran-kartu svg { margin-left: auto; color: var(--tanah); }
+.b-peran-kartu p { margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: var(--arang-2); }
+@container (max-width: 210px) {
+  .b-peran-kartu h3 { font-size: 16px; gap: 6px; }
+  .b-peran-kartu img { width: 36px; height: 36px; }
+}
+@media (max-width: 959px) {
+  .b-peran { grid-auto-columns: min(82%, 264px); padding-bottom: 8px; }
+}
+.b-batas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .b-batas { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 32px; border-radius: 24px; background: var(--kertas-2); border: 1px solid var(--garis); }
 .b-batas > div { flex: 1 1 320px; }
 .b-batas .b-h2 { margin-top: 0; }
@@ -157,7 +164,7 @@ html:has(.b-akar) { scroll-behavior: smooth; }
 .b-kaki-catatan { margin: 0; padding-top: 16px; border-top: 1px solid var(--garis); }
 
 @media (max-width: 860px) {
-  .b-peran, .b-radar { grid-template-columns: minmax(0, 1fr); }
+  .b-radar { grid-template-columns: minmax(0, 1fr); }
   .b-coba { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .b-papan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .b-barisan img { width: min(14vw, 56px); height: auto; }
