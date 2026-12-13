@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
+import { pasangLapisan } from "@/lib/lapisanPeta";
 
 type Titik = { lat: number; lng: number };
 
@@ -34,11 +35,8 @@ export function PetaLeaflet({
       const L = (await import("leaflet")).default;
       if (!hidup || !el.current || peta.current) return;
       const m = L.map(el.current).setView([pusat.lat, pusat.lng], zoom);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "© OpenStreetMap contributors",
-      }).addTo(m);
       m.on("click", (e) => kembali.current?.({ lat: e.latlng.lat, lng: e.latlng.lng }));
+      void pasangLapisan(L, m, { bisaDiklik: false });
       peta.current = m;
     })();
     return () => {
@@ -64,5 +62,5 @@ export function PetaLeaflet({
     })();
   }, [titik]);
 
-  return <div ref={el} className="peta" style={{ height: tinggi }} role="application" aria-label="Peta, ketuk untuk memilih titik" />;
+  return <div><div ref={el} className="peta" style={{ height: tinggi }} role="application" aria-label="Peta, ketuk untuk memilih titik" /></div>;
 }

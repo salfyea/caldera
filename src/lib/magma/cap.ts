@@ -62,3 +62,43 @@ export async function ambilCap(url: string): Promise<string> {
   if (body.length > 1_000_000) throw new Error("Pesan CAP terlalu besar");
   return body;
 }
+
+export type AreaCap = {
+  terbit: string;
+  polygon: [number, number][][];
+  lingkaran: { lat: number; lng: number; km: number }[];
+  /** Parameter `alert_level` persis seperti di pesan, mis. "Level III (Siaga)". Kosong bila pesan tidak membawanya. */
+  level: string;
+};
+
+const titikSah = ([lat, lng]: number[]) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+
+/** Bentuk area dari pesan CAP resmi, apa adanya. null bila bukan untuk gunung itu atau tidak membawa bentuk. */
+export function bacaAreaCap(xml: string, namaGunung: string): AreaCap | null {
+  if (!xmlAman(xml)) throw new Error("Pesan CAP tidak valid");
+  const a = (parser.parse(xml) as { alert?: Record<string, unknown> }).alert;
+  if (!a || teks(a.status) !== "Actual") return null;
+  const nama = namaGunung.trim().toLowerCase();
+  const polygon: AreaCap["polygon"] = [];
+  const lingkaran: AreaCap["lingkaran"] = [];
+  let level = "";
+  for (const info of daftar(a.info as Record<string, unknown> | Record<string, unknown>[] | undefined).slice(0, 1)) {
+    const isian = daftar(info.parameter as Record<string, unknown> | Record<string, unknown>[] | undefined);
+    for (const area of daftar(info.area as Record<string, unknown> | Record<string, unknown>[] | undefined)) {
+      if (teks(area.areaDesc).split(" (")[0].trim().toLowerCase() !== nama) continue;
+      // CAP 1.2: polygon "lat,lon lat,lon ...", circle "lat,lon radius_km".
+      for (const p of daftar(area.polygon as string | string[] | undefined)) {
+        const titik = teks(p).trim().split(/\s+/).map((s) => s.split(",").map(Number));
+        if (titik.length >= 4 && titik.every(titikSah)) polygon.push(titik.map(([lat, lng]) => [lat, lng]));
+      }
+      for (const c of daftar(area.circle as string | string[] | undefined)) {
+        const [pusat, radius] = teks(c).trim().split(/\s+/);
+        const [lat, lng] = (pusat ?? "").split(",").map(Number);
+        const km = Number(radius);
+        if (titikSah([lat, lng]) && km > 0 && km <= 500) lingkaran.push({ lat, lng, km });
+      }
+      level = teks(isian.find((x) => teks(x.valueName) === "alert_level")?.value);
+    }
+  }
+  return polygon.length || lingkaran.length ? { terbit: teks(a.sent), polygon, lingkaran, level } : null;
+}

@@ -7,6 +7,7 @@ import { Ikon } from "@/components/Ikon";
 import { Kenti, Kepala } from "@/components/Merek";
 import { KartuBantuanTiba } from "@/components/KartuBantuanTiba";
 import { KartuStatusSaya } from "@/components/KartuStatusSaya";
+import { KartuCuaca } from "@/components/KartuCuaca";
 import { KotakTeksResmi } from "@/components/KotakTeksResmi";
 import { LatihanKades } from "@/components/LatihanKades";
 import { LayarStatus, PenandaLuring } from "@/components/StatusMuat";
@@ -120,6 +121,7 @@ export function KadesHalaman({ token }: { token: string }) {
               </div>
             </>
           )}
+          <KartuCuaca order={5} />
           <div className="urut panduan-desktop" style={{ order: 8 }}>
             <Link className="tombol kedua" href={`/k/${token}/notifikasi`}><Ikon nama="lonceng" />Kabar &amp; notifikasi HP</Link>
             <PanduanTigaLangkah peran="kades" otomatis={!k} />

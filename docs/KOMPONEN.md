@@ -57,3 +57,10 @@ Sumber data dan alat eksternal:
 | GEM-15 v1.1 | Kemiringan untuk waktu tempuh | Google | CC BY 4.0; atribusi "This dataset is produced by Google" |
 | Batas desa BIG | Garis batas di peta usulan | Badan Informasi Geospasial | **Izin sebar ulang belum diverifikasi** |
 | Buku Saku Tanggap Tangkas Tangguh Menghadapi Bencana (BNPB, 2017) | Daftar tas siaga dan langkah saat erupsi di `/siaga` | BNPB | Diringkas dengan menyebut sumber; **izin pakai belum ditanyakan** |
+| Peta Kawasan Rawan Bencana Gunung Api (Area) | Lapisan KRB di semua peta, diambil lewat server dan disimpan 24 jam; tidak disalin ke repo | BIG, Satu Peta (`kspservices.big.go.id`, lapisan publik) | Layanan tanpa token; **ketentuan pakai belum diverifikasi** (kolom hak cipta kosong) |
+| Area pesan CAP PVMBG | Garis area di semua peta | Feed CAP publik MAGMA | Data publik PVMBG, ditampilkan apa adanya |
+| Prakiraan cuaca dan peringatan dini BMKG (CAP) | Kartu cuaca di halaman warga, kepala dusun, dan Peta Diam | BMKG (Badan Meteorologi, Klimatologi, dan Geofisika), data terbuka | Wajib mencantumkan BMKG sebagai sumber |
+| Ubin Rupabumi Indonesia | Pilihan peta dasar | BIG (`geoservices.big.go.id`) | Layanan publik tanpa token; ketentuan pakai belum diverifikasi |
+| Ubin OpenTopoMap | Pilihan peta dasar | OpenTopoMap, data OSM dan SRTM | CC-BY-SA, wajib atribusi |
+| Citra satelit World Imagery | Pilihan peta dasar, hanya diambil bila dipilih | Esri | **Layanan proprietary**, tunduk pada ketentuan Esri, wajib atribusi |
+

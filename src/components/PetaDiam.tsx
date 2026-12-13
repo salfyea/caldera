@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
+import { pasangLapisan } from "@/lib/lapisanPeta";
 import type { z } from "zod";
 import type { PetaDiamRes } from "@/lib/schema";
 import { TAMPIL_STATUS } from "./PenandaStatusTandaTerima";
@@ -29,8 +30,8 @@ export function PetaDiam({ data, tinggi = 520, onPilih }: { data: Peta | null; t
       const L = (await import("leaflet")).default;
       if (!hidup || !el.current || peta.current) return;
       const m = L.map(el.current).setView([-8.2, 112.95], 11);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(m);
       lapis.current = L.layerGroup().addTo(m);
+      void pasangLapisan(L, m);
       peta.current = m;
       setSiap(true);
       setTimeout(() => m.invalidateSize(), 0);
@@ -72,5 +73,5 @@ export function PetaDiam({ data, tinggi = 520, onPilih }: { data: Peta | null; t
     })();
   }, [data, siap]);
 
-  return <div ref={el} className="peta" style={{ height: tinggi }} role="application" aria-label="Peta Diam: status tanda terima tiap dusun" />;
+  return <div><div ref={el} className="peta" style={{ height: tinggi }} role="application" aria-label="Peta Diam: status tanda terima tiap dusun" /></div>;
 }

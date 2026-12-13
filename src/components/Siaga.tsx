@@ -7,6 +7,7 @@ import { Ikon } from "@/components/Ikon";
 import { Jendela } from "@/components/Jendela";
 import { Kenti } from "@/components/Merek";
 import { NavPil } from "@/components/NavPil";
+import { pasangLapisan } from "@/lib/lapisanPeta";
 import { Sapa } from "@/components/Sapa";
 import { BARANG, KEJADIAN, KUIS, SUMBER_BNPB, TAHAP } from "@/lib/siaga";
 
@@ -76,7 +77,7 @@ function Cerita() {
       const L = (await import("leaflet")).default;
       if (!hidup || !el.current) return;
       peta = L.map(el.current, { scrollWheelZoom: false }).setView([-8.15, 112.99], 11);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: "© OpenStreetMap contributors" }).addTo(peta);
+      void pasangLapisan(L, peta, { penandaGunung: false });
       const titik: [string, [number, number], string][] = [["Puncak Semeru", [-8.1077, 112.9224], "2025"], ["Desa Sumberwuluh (pilot)", [-8.1836, 113.0389], "2021"]];
       for (const [nama, ll, id] of titik) {
         L.marker(ll, { title: nama, icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="pin"><b style="background:var(--g-kopi);color:#fff">●</b><small>${nama}</small></div>` }) })
@@ -90,8 +91,8 @@ function Cerita() {
   return (
     <section id="cerita" className="siaga-seksi">
       <h2>Cerita Semeru</h2>
-      <p style={{ margin: 0 }}>Ketuk titik di peta atau kartu kejadian. Peta ini tidak menggambar zona bahaya; untuk itu ikuti peta resmi dan petugas.</p>
-      <div ref={el} className="peta" style={{ height: 320 }} role="application" aria-label="Peta lokasi Gunung Semeru dan desa pilot" />
+      <p style={{ margin: 0 }}>Ketuk titik di peta atau kartu kejadian. Arsiran coklat adalah kawasan rawan bencana (peta resmi dari BIG); garis putus-putus adalah area pesan peringatan PVMBG terbaru, bukan keadaan saat kejadian lama di bawah. Ikuti petugas.</p>
+      <div><div ref={el} className="peta" style={{ height: 320 }} role="application" aria-label="Peta lokasi Gunung Semeru dan desa pilot" /></div>
       <div className="siaga-kejadian">
         {KEJADIAN.map((x) => (
           <button key={x.id} type="button" className="kartu" onClick={() => setBuka(x.id)}>
