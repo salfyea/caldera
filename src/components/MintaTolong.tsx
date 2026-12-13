@@ -41,7 +41,7 @@ export function MintaTolong({ masuk, demo, darurat, segarkan }: { masuk: boolean
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ jenis, lat: p.coords.latitude, lng: p.coords.longitude, akurasi: p.coords.accuracy }),
         }).catch(() => null);
-        if (!r?.ok) return gagal("BELUM TERKIRIM. Telepon 112, atau nyalakan CALDERA Cari supaya bisa ditemukan lewat Bluetooth.");
+        if (!r?.ok) return gagal("BELUM TERKIRIM. Telepon 112, atau nyalakan sinyal di aplikasi CALDERA supaya bisa ditemukan lewat Bluetooth.");
         setSibuk(false);
         setPesan("");
         segarkan();

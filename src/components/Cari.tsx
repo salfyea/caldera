@@ -45,13 +45,13 @@ export function Cari() {
           </div>
         </header>
 
-        {minta.belum && <p className="kartu" role="alert"><strong>CALDERA Cari belum terpasang di HP ini.</strong> Ikuti cara pasang di bawah.</p>}
+        {minta.belum && <p className="kartu" role="alert"><strong>Aplikasi CALDERA belum terpasang di HP ini.</strong> Ikuti cara pasang di bawah.</p>}
 
         <section id="warga" className="siaga-seksi">
           <h2>Untuk warga</h2>
           <ol className="siaga-langkah">
             <li>Kalau bisa berjalan, tetap pergi ke titik kumpul.</li>
-            <li>Kalau terjebak atau masih di jalan, buka CALDERA Cari, pilih dusun, lalu pancarkan sinyal.</li>
+            <li>Kalau terjebak atau masih di jalan, buka aplikasi CALDERA, menu Radar, pilih dusun, lalu pancarkan sinyal.</li>
             <li>Kantongi HP. Kalau HP bergetar, tim sudah dekat: bersuara atau tiup peluit.</li>
             <li>Sampai di pos, tekan “Saya sudah sampai pos” supaya tim tidak mencarimu lagi.</li>
           </ol>
@@ -82,10 +82,10 @@ export function Cari() {
           <ol className="siaga-langkah">
             <li>{BERKAS_APK ? "Tekan tombol unduh di bawah." : "Minta berkas pemasang (APK) ke petugas desa atau kepala dusun."}</li>
             <li>Buka berkasnya, lalu izinkan pemasangan saat HP bertanya.</li>
-            <li>Buka CALDERA Cari, izinkan Lokasi dan Bluetooth.</li>
+            <li>Buka aplikasi CALDERA, pilih dusun, lalu izinkan Lokasi dan Bluetooth saat diminta.</li>
             <li>Coba sekali bersama keluarga, lalu matikan sinyalnya.</li>
           </ol>
-          {BERKAS_APK && <a className="tombol utama" href={BERKAS_APK} download>Unduh CALDERA Cari (APK, 0,8 MB)</a>}
+          {BERKAS_APK && <a className="tombol utama" href={BERKAS_APK} download>Unduh aplikasi CALDERA (APK, 0,9 MB)</a>}
           {BERKAS_APK && <p className="kecil" style={{ margin: 0 }}>Versi prototipe. HP akan minta izin memasang aplikasi dari peramban; itu wajar karena belum ada di Play Store.</p>}
         </section>
 

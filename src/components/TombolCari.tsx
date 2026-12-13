@@ -15,14 +15,14 @@ export function TombolCari({ peran = "warga", kodeDusun }: { peran?: "warga" | "
   if (hp.jenis === "android") {
     return (
       <a className="tombol utama" href={tautanAplikasi(peran, hp.asal, kodeDusun)}>
-        <Ikon nama="orang" ukuran={22} />{peran === "tim" ? "Buka aplikasi untuk tim" : "Buka CALDERA Cari"}
+        <Ikon nama="orang" ukuran={22} />{peran === "tim" ? "Buka aplikasi untuk tim" : "Buka aplikasi CALDERA"}
       </a>
     );
   }
   return (
     <p className="catatan">
       <Ikon nama="info" />
-      <span>{hp.jenis === "iphone" ? "CALDERA Cari belum ada untuk iPhone. Kalau belum sampai pos, telepon kepala dusun, tiup peluit, atau nyalakan senter." : "Tombol untuk membuka aplikasi muncul kalau halaman ini dibuka di HP Android."}</span>
+      <span>{hp.jenis === "iphone" ? "Aplikasi CALDERA belum ada untuk iPhone. Kalau belum sampai pos, telepon kepala dusun, tiup peluit, atau nyalakan senter." : "Tombol untuk membuka aplikasi muncul kalau halaman ini dibuka di HP Android."}</span>
     </p>
   );
 }

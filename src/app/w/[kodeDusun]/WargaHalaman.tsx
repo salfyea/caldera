@@ -22,6 +22,7 @@ import { beritahu } from "@/lib/beritahu";
 import { TitikAmbil } from "@/components/TitikAmbil";
 import { TombolBesar } from "@/components/TombolBesar";
 import { aplikasi } from "@/lib/aplikasi";
+import { MenuPratinjau, usePratinjau } from "@/components/MenuPratinjau";
 import { useWarga } from "@/lib/useWarga";
 import { jamWib } from "@/lib/waktu";
 
@@ -58,6 +59,9 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
     document.documentElement.dataset.tab ??= "kabar";
     if (idKabar && privasi === false) app.kabar(idKabar);
   }, [idKabar, privasi]);
+
+  const pratinjau = usePratinjau();
+  const gantiDusun = () => (pratinjau ? window.location.assign("/mulai?pilih=1") : aplikasi()?.gantiDusun());
 
   const [layar, setLayar] = useState<string | null>(null);
   useEffect(() => {
@@ -160,7 +164,15 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
         </div>
 
         <aside className="kolom-samping" aria-label="Status dan tindakan">
-          <button type="button" className="urut tautan ganti-dusun" data-b="kabar" style={{ order: 98 }} onClick={() => aplikasi()?.gantiDusun()}>Ganti dusun</button>
+          <button type="button" className="urut tautan ganti-dusun" data-b="kabar" style={{ order: 98 }} onClick={gantiDusun}>Ganti dusun</button>
+
+          {pratinjau && (
+            <section className="urut kartu tumpuk" data-b="radar" style={{ order: 1 }}>
+              <h2 className="judul-kolom" style={{ margin: 0 }}>Radar Bluetooth</h2>
+              <span>Saling menemukan walau tanpa sinyal seluler. Bagian ini hanya ada di APK Android, karena peramban tidak bisa memancarkan Bluetooth.</span>
+              <a className="tombol utama" href="/cari">Cara pasang aplikasi</a>
+            </section>
+          )}
 
           <nav className="urut aksi-cepat" style={{ order: 1 }} aria-label="Aksi cepat">
             <a href="#jalan-evakuasi"><Ikon nama="pin" />Jalan evakuasi</a>
@@ -215,6 +227,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
           </div>
         </aside>
       </main>
+      {pratinjau && <MenuPratinjau />}
     </>
   );
 }
