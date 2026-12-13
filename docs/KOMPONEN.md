@@ -30,6 +30,8 @@ Aset yang ikut dalam repo (ditambahkan 12 Des 2026):
 | Three.js 0.187 (`@types/three` untuk pengembangan) | `src/components/Dunia3D.tsx` | npm `three` | MIT |
 | React Bits: Status Mark, Rubber Segment, Lattice Loader, Fuse Button, Folder Float, Call Chip, Bell Toggle, Gooey Nav, Letter Glitch | `src/components/rb/` (kode disalin dan disesuaikan: ikon Hugeicons diganti `Ikon`, teks Indonesia, warna token) | reactbits.dev (registry `reactbits.dev/r/*-TS-CSS.json`, 13 Des 2026) | **MIT + Commons Clause**: boleh dipakai di aplikasi, tidak boleh menjual atau menyebarkan ulang komponennya sendiri. **Bukan lisensi OSI.** Perlu keputusan tim apakah sesuai aturan "semua open source" (AGENTS.md B2, B8 no. 6) |
 | Maskot Kenti, logo, dan ikon garis | `public/kenti/`, `src/components/Ikon.tsx` | Buatan untuk CALDERA (kanvas desain tim, dibantu AI; lihat `docs/AI.md`) | Milik tim CALDERA |
+| Logo Kementerian ESDM | `public/kementerian-esdm.jpg` | [Kementerian ESDM](https://www.esdm.go.id/themes/v2/img/logo-esdm.jpg?v=3) | Milik Kementerian ESDM |
+| Logo Universitas Indonesia | `public/universitas-indonesia.svg` | Berkas lokal tim dari ZonaLogo | Milik Universitas Indonesia |
 
 Aplikasi Android CALDERA Cari (`android/`, tanpa pustaka pihak ketiga di dalam APK selain pustaka standar Kotlin):
 
