@@ -245,11 +245,14 @@ export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: stri
       const ukur = () => {
         lebar = el.clientWidth || 1;
         tinggi = el.clientHeight || 1;
-        sempit = lebar < 860;
+        sempit = lebar <= 860;
         penampil.setSize(lebar, tinggi);
         kamera.aspect = lebar / tinggi;
         // Geser pusat pandang supaya diorama tidak tertutup kartu teks (kiri di laptop, bawah di HP).
-        kamera.setViewOffset(lebar, tinggi, sempit ? 0 : -lebar * 0.19, sempit ? tinggi * 0.1 : 0, lebar, tinggi);
+        const mendatar = sempit && kamera.aspect >= 1.5;
+        const geserX = !sempit ? -0.19 : mendatar ? -0.23 : 0;
+        const geserY = !sempit ? 0 : mendatar ? -0.06 : 0.1;
+        kamera.setViewOffset(lebar, tinggi, lebar * geserX, tinggi * geserY, lebar, tinggi);
         kamera.updateProjectionMatrix();
       };
       ukur();
@@ -273,7 +276,8 @@ export function Dunia3D({ adegan, nama, cadangan }: { adegan: Adegan; nama: stri
           posTuju.set(fx + 4.5, 5.5, fz + 8);
         } else {
           lihatTuju.set(l[0], l[1], l[2]);
-          posTuju.set(p[0], p[1], p[2]).sub(lihatTuju).multiplyScalar(sempit ? Math.min(1.9, 0.95 / kamera.aspect) : 1).add(lihatTuju);
+          const jarakHP = a.kamera < 2 ? Math.min(1.9, 0.95 / kamera.aspect) : Math.min(2.6, 1.16 / kamera.aspect);
+          posTuju.set(p[0], p[1], p[2]).sub(lihatTuju).multiplyScalar(sempit ? Math.max(1, jarakHP) : 1).add(lihatTuju);
         }
         if (!diam && a.kamera === 0 && fokus < 0) posTuju.x += Math.sin(waktu * 0.25) * 2.5;
         if (!diam && halus2 && adaKursor) { posTuju.x += kursor.x * 1.4; posTuju.y += kursor.y * 0.7; }
