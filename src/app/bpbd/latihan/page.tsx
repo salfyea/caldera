@@ -9,7 +9,7 @@ import { beritahu } from "@/lib/beritahu";
 import { namaPendek } from "@/components/PetaDiam";
 import { lamanya } from "@/lib/rincianDusun";
 import { kirim, useData } from "@/lib/useData";
-import { jamWib, tanggalPanjang } from "@/lib/waktu";
+import { jamWib, tanggalJamWib } from "@/lib/waktu";
 import type { BarisRapor } from "@/lib/rapor";
 
 type Rapor = { id: string; kode: string; dibuatPada: string; baris: BarisRapor[]; menjawab: number; tengah: number | null };
@@ -49,7 +49,7 @@ export default function Page() {
       {d.data && d.data.rapor.length > 1 && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} role="group" aria-label="Pilih latihan">
           {d.data.rapor.map((x, i) => (
-            <button key={x.id} type="button" className={`tombol kecil-t ${x.id === r?.id ? "utama" : "kedua"}`} onClick={() => setPilih(i)}>{tanggalPanjang(x.dibuatPada)} · {jamWib(x.dibuatPada)}</button>
+            <button key={x.id} type="button" className={`tombol kecil-t ${x.id === r?.id ? "utama" : "kedua"}`} onClick={() => setPilih(i)}>{tanggalJamWib(x.dibuatPada)}</button>
           ))}
         </div>
       )}

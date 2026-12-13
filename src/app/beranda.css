@@ -145,8 +145,6 @@ html:has(.b-akar) { scroll-behavior: smooth; }
 .b-kaki-catatan { margin: 0; padding-top: 16px; border-top: 1px solid var(--garis); }
 
 @media (max-width: 860px) {
-  .navpil-gooey, .navpil-aksi { display: none; }
-  .navpil-menu { display: grid; }
   .b-peran { grid-template-columns: minmax(0, 1fr); }
   .b-coba { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .b-papan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -181,4 +179,8 @@ html:has(.b-akar) { scroll-behavior: smooth; }
 .menu-butir:hover { background: var(--kertas-2); }
 .navpil-lipat { max-height: calc(100dvh - 100px); overflow: auto; }
 .navpil-lipat a.menu-butir { min-height: 56px; }
-@media (max-width: 860px) { .navpil-siaga { display: none; } }
+/* Di bawah 960 px tautan tidak muat satu baris. Selektor bertingkat: GooeyNav.css dimuat belakangan. */
+@media (max-width: 959px) {
+  .navpil .navpil-gooey, .navpil .navpil-aksi, .navpil .navpil-siaga { display: none; }
+  .navpil .navpil-menu { display: grid; }
+}
