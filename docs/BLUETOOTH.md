@@ -1,4 +1,6 @@
-# CALDERA Cari (prototipe)
+# CALDERA untuk warga (APK, prototipe)
+
+Versi 0.2 adalah satu aplikasi dengan menu bawah: **Kabar, Evakuasi, Tolong** (halaman warga dari situs, tersimpan untuk dipakai tanpa sinyal setelah sekali dibuka) dan **Radar** (bagian Bluetooth di bawah ini, asli Android). Sinyal tidak pernah menyala sendiri: saat ada kabar atau saat menekan "Saya terjebak", aplikasi menawarkannya dan warga yang menekan. Notifikasi dorong belum ada di dalam APK.
 
 Aplikasi Android kecil supaya tim pencari bisa menemukan warga yang **belum sampai pos pengungsian**, lewat Bluetooth, saat sinyal seluler tidak ada.
 
@@ -20,7 +22,7 @@ HP yang menyalakan aplikasi ikut meneruskan sinyal orang lain, paling banyak 3 l
 ## Data dan privasi
 
 - Yang dipancarkan: ID acak per sesi, nomor dusun, status, lokasi, waktu, dan akurasi GPS. **Tanpa nama, nomor HP, atau NIK.**
-- Aplikasi **tidak punya izin internet**, jadi tidak ada data yang bisa dikirim ke server.
+- Sinyal Bluetooth **tidak pernah dikirim ke server**. Sejak versi 0.2 aplikasi punya izin internet, hanya untuk halaman warga dari situs CALDERA (kabar, rute, minta tolong). Alamat lain dibuka di luar aplikasi.
 - Tidak ada yang disimpan di HP.
 
 ## Batasan

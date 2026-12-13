@@ -1,0 +1,110 @@
+package id.caldera.cari
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.webkit.GeolocationPermissions
+import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import android.webkit.WebViewClient
+
+/** Halaman warga dari situs CALDERA. Sesudah sekali dibuka, tetap tampil tanpa sinyal. */
+@SuppressLint("SetJavaScriptEnabled")
+class LayarWeb(
+    private val layar: Activity,
+    private val tabAktif: () -> String,
+    private val dusunDibuka: (Int) -> Unit,
+    private val bukaRadar: () -> Unit,
+    private val adaKabar: (String) -> Unit,
+    private val terjebak: () -> Unit,
+    private val gantiDusun: () -> Unit,
+    private val gagalMuat: () -> Unit,
+) {
+    val tampilan = WebView(layar)
+    private var izinTertunda: Pair<String, GeolocationPermissions.Callback>? = null
+
+    /** Dipanggil halaman web. Hanya dilayani bila halaman yang tampil memang milik CALDERA. */
+    inner class Jembatan {
+        private fun dariKita(aksi: () -> Unit) {
+            layar.runOnUiThread { if (Tautan.milikKita(tampilan.url ?: "")) aksi() }
+        }
+
+        @JavascriptInterface
+        fun kabar(id: String) = dariKita { adaKabar(id.take(60)) }
+
+        @JavascriptInterface
+        fun terjebak() = dariKita { this@LayarWeb.terjebak() }
+
+        @JavascriptInterface
+        fun gantiDusun() = dariKita { this@LayarWeb.gantiDusun() }
+    }
+
+    init {
+        tampilan.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            setGeolocationEnabled(true)
+            userAgentString = "$userAgentString CalderaApp"
+        }
+        tampilan.addJavascriptInterface(Jembatan(), "CalderaApp")
+        tampilan.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                val alamat = request.url
+                if (alamat.scheme == "calderacari") {
+                    bukaRadar()
+                    return true
+                }
+                if (Tautan.milikKita(alamat.toString())) return false
+                buka(alamat)
+                return true
+            }
+
+            override fun onPageFinished(view: WebView, url: String) {
+                Tautan.dusunHalaman(url)?.let(dusunDibuka)
+                pakaiTab()
+            }
+
+            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                if (request.isForMainFrame) gagalMuat()
+            }
+        }
+        tampilan.webChromeClient = object : WebChromeClient() {
+            override fun onGeolocationPermissionsShowPrompt(origin: String, callback: GeolocationPermissions.Callback) {
+                if (!Tautan.milikKita(origin)) {
+                    callback.invoke(origin, false, false)
+                } else if (layar.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                    callback.invoke(origin, true, false)
+                } else {
+                    izinTertunda = origin to callback
+                    layar.requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), IZIN_LOKASI_WEB)
+                }
+            }
+        }
+    }
+
+    fun izinLokasiDijawab(diizinkan: Boolean) {
+        izinTertunda?.let { (asal, jawab) -> jawab.invoke(asal, diizinkan, false) }
+        izinTertunda = null
+    }
+
+    /** Menu bawah hanya mengganti bagian yang terlihat; halaman tidak dimuat ulang. */
+    fun pakaiTab() {
+        val tab = tabAktif()
+        tampilan.evaluateJavascript("document.documentElement.dataset.app='1';document.documentElement.dataset.tab='$tab';window.scrollTo(0,0)", null)
+    }
+
+    private fun buka(alamat: Uri) {
+        val aksi = if (alamat.scheme == "tel") Intent.ACTION_DIAL else Intent.ACTION_VIEW
+        runCatching { layar.startActivity(Intent(aksi, alamat)) }
+    }
+
+    companion object {
+        const val IZIN_LOKASI_WEB = 2
+    }
+}

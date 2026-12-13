@@ -21,6 +21,7 @@ import StatusMark from "@/components/rb/StatusMark";
 import { beritahu } from "@/lib/beritahu";
 import { TitikAmbil } from "@/components/TitikAmbil";
 import { TombolBesar } from "@/components/TombolBesar";
+import { aplikasi } from "@/lib/aplikasi";
 import { useWarga } from "@/lib/useWarga";
 import { jamWib } from "@/lib/waktu";
 
@@ -47,6 +48,16 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
     const dariNotifikasi = new URLSearchParams(window.location.search).get("dari") === "notifikasi";
     setPrivasi(!dariNotifikasi && localStorage.getItem(KUNCI_KENALAN) !== "1");
   }, []);
+
+  // Di dalam APK: menu bawah memilih bagian yang tampil (lihat data-b dan globals.css).
+  const idKabar = data?.kabar?.kejadianId;
+  useEffect(() => {
+    const app = aplikasi();
+    if (!app) return;
+    document.documentElement.dataset.app = "1";
+    document.documentElement.dataset.tab ??= "kabar";
+    if (idKabar && privasi === false) app.kabar(idKabar);
+  }, [idKabar, privasi]);
 
   const [layar, setLayar] = useState<string | null>(null);
   useEffect(() => {
@@ -108,27 +119,27 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
       } />
       <main className="halaman-peran">
         <div className="kolom-utama">
-          {disimpan && <div className="urut" style={{ order: 0 }}><PenandaLuring waktu={disimpan} /></div>}
+          {disimpan && <div className="urut" data-b="kabar evakuasi tolong" style={{ order: 0 }}><PenandaLuring waktu={disimpan} /></div>}
           {!kabar ? (
-            <div className="urut tengah" style={{ order: 2 }}>
+            <div className="urut tengah" data-b="kabar" style={{ order: 2 }}>
               <Kenti pose="tidur" ukuran={150} alt="Kenti, maskot CALDERA, sedang tidur" />
               <h2>Belum ada kabar baru</h2>
               <p className="kecil" style={{ margin: 0 }}>Halaman ini akan menampilkan teks resmi PVMBG begitu ada kabar untuk dusun Anda.</p>
             </div>
           ) : (
-            <div className="urut" style={{ order: 2 }}>
+            <div className="urut" data-b="kabar" style={{ order: 2 }}>
               <KotakTeksResmi teks={kabar.teksResmi} sha256={kabar.sha256} />
               <Atribusi atribusi={data.atribusi} />
             </div>
           )}
 
           {rute.tujuan.length > 0 && (
-            <div id="jalan-evakuasi" className="urut jangkar" style={{ order: 3 }}>
+            <div id="jalan-evakuasi" className="urut jangkar" data-b="evakuasi" style={{ order: 3 }}>
               <RuteEvakuasi judul="Jalan ke titik kumpul" tujuan={rute.tujuan} tutup={rute.tutup} />
             </div>
           )}
 
-          <section className="urut" style={{ order: 4 }} aria-labelledby="judul-kumpul">
+          <section className="urut" data-b="evakuasi" style={{ order: 4 }} aria-labelledby="judul-kumpul">
             <h2 id="judul-kumpul" className="judul-kolom">Titik kumpul</h2>
             {data.titikKumpul.length === 0 ? (
               <Sapa pose="menunggu">Belum ada titik kumpul yang ditetapkan BPBD.</Sapa>
@@ -145,23 +156,25 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
             )}
           </section>
 
-          <div className="urut" style={{ order: 5 }}><TitikAmbil titik={data.titikAmbil} /></div>
+          <div className="urut" data-b="evakuasi" style={{ order: 5 }}><TitikAmbil titik={data.titikAmbil} /></div>
         </div>
 
         <aside className="kolom-samping" aria-label="Status dan tindakan">
+          <button type="button" className="urut tautan ganti-dusun" data-b="kabar" style={{ order: 98 }} onClick={() => aplikasi()?.gantiDusun()}>Ganti dusun</button>
+
           <nav className="urut aksi-cepat" style={{ order: 1 }} aria-label="Aksi cepat">
             <a href="#jalan-evakuasi"><Ikon nama="pin" />Jalan evakuasi</a>
             <a href="#minta-tolong"><Ikon nama="lonceng" />Minta tolong</a>
           </nav>
 
-          <div className="urut jangkar" style={{ order: 3 }}>
+          <div className="urut jangkar" data-b="tolong" style={{ order: 3 }}>
             <MintaTolong masuk={!!akun} demo={demo} darurat={bantuan.darurat} segarkan={bantuan.segarkan} />
           </div>
 
           {akun !== undefined && <DaftarAbsen kodeDusun={kodeDusun} akun={akun} demo={demo} onAkun={setAkun} />}
 
           {kabar && (
-            <section className="urut kartu" style={{ order: 1 }} role="status">
+            <section className="urut kartu" data-b="kabar" style={{ order: 1 }} role="status">
               <div className="baris-ikon">
                 <span className="ubin"><Ikon nama={sudah.BACA ? "centang" : "toa"} ukuran={24} /></span>
                 <div>
@@ -177,7 +190,7 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
           )}
 
           {kabar && !(sudah.BACA && sudah.DI_TITIK_KUMPUL) && (
-            <div className="urut urut-bilah" style={{ order: 99 }}>
+            <div className="urut urut-bilah" data-b="kabar" style={{ order: 99 }}>
               <div className="bilah-aksi">
                 {galat && <p className="galat" role="alert">{galat}</p>}
                 {!akun ? (

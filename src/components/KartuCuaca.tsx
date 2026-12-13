@@ -13,7 +13,7 @@ export function KartuCuaca({ order }: { order?: number }) {
   const { data } = useData<{ prakiraan: Jam[]; peringatan: Peringatan[] | null }>("/api/cuaca", 600);
   if (!data || (!data.prakiraan.length && !data.peringatan?.length)) return null;
   return (
-    <section className="urut kartu cuaca" style={{ order }} aria-label="Cuaca dari BMKG">
+    <section data-b="kabar" className="urut kartu cuaca" style={{ order }} aria-label="Cuaca dari BMKG">
       <h2 className="judul-kolom" style={{ margin: 0 }}>Cuaca di Sumberwuluh</h2>
       {data.peringatan?.map((p) => (
         <div key={p.judul + p.sampai} className="cuaca-peringatan" role="alert">

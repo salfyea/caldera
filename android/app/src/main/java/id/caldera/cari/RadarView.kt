@@ -38,7 +38,7 @@ class RadarView(context: Context) : View(context) {
         for (i in 1..3) c.drawCircle(x, y, r * i / 3, kuas)
 
         val saya = lokasi
-        val bertitik = if (saya == null) emptyList() else temuan.filter { it.data.status != Status.TIM && it.data.lat != null }
+        val bertitik = if (saya == null) emptyList() else temuan.filter { it.data.lat != null }
             .map { Triple(it, Jarak.meter(saya.latitude, saya.longitude, it.data.lat!!, it.data.lng!!), Jarak.arah(saya.latitude, saya.longitude, it.data.lat, it.data.lng!!)) }
         val jangkau = max(50.0, bertitik.maxOfOrNull { it.second } ?: 0.0)
 
@@ -60,13 +60,13 @@ class RadarView(context: Context) : View(context) {
     }
 
     companion object {
-        // Sengaja warna dingin: hijau, kuning, dan merah dipakai untuk status gunung.
+        // Hijau, kuning, dan merah dipakai untuk status gunung, jadi tidak dipakai di sini.
         fun warna(s: Status) = Color.parseColor(
             when (s) {
-                Status.BUTUH_BANTUAN -> "#8B5CF6"
-                Status.BELUM_SAMPAI -> "#38BDF8"
-                Status.SUDAH_SAMPAI -> "#3D2B1F"
-                Status.TIM -> "#F5EEE1"
+                Status.BUTUH_BANTUAN -> "#C2447F"
+                Status.BELUM_SAMPAI -> "#E9C99D"
+                Status.SUDAH_SAMPAI -> "#8C7660"
+                Status.TIM -> "#FFFFFF"
             },
         )
     }

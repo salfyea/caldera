@@ -1,7 +1,6 @@
 package id.caldera.cari
 
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
+import org.junit.Assert.*
 import org.junit.Test
 
 class TautanTest {
@@ -16,5 +15,20 @@ class TautanTest {
     fun tautanLainDiabaikan() {
         assertNull(Tautan.dusun("calderacari", "tim", null))
         assertNull(Tautan.dusun("https", "warga", "1"))
+    }
+
+    @Test
+    fun hanyaSitusSendiriYangDibukaDiAplikasi() {
+        assertTrue(Tautan.milikKita("https://caldera-tau.vercel.app/w/DSN01"))
+        assertFalse(Tautan.milikKita("http://caldera-tau.vercel.app/w/DSN01"))
+        assertFalse(Tautan.milikKita("https://caldera-tau.vercel.app.contoh.id/w/DSN01"))
+        assertFalse(Tautan.milikKita("tel:112"))
+    }
+
+    @Test
+    fun dusunDibacaDariAlamatHalaman() {
+        assertEquals(7, Tautan.dusunHalaman("https://caldera-tau.vercel.app/w/DSN07?k=abc"))
+        assertNull(Tautan.dusunHalaman("https://caldera-tau.vercel.app/siaga"))
+        assertEquals("https://caldera-tau.vercel.app/w/DSN03", Tautan.halamanDusun(3))
     }
 }

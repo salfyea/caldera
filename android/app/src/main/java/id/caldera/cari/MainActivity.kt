@@ -21,8 +21,11 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.webkit.CookieManager
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Spinner
@@ -36,6 +39,13 @@ class MainActivity : Activity(), SensorEventListener {
     private var radar: RadarView? = null
     private var hadap = 0.0
     private var layarAktif = ""
+    private var tab = "kabar"
+    private lateinit var web: LayarWeb
+    private lateinit var isiWeb: FrameLayout
+    private lateinit var isiRadar: FrameLayout
+    private lateinit var putus: View
+    private val menu = mutableMapOf<String, LinearLayout>()
+    private val simpanan by lazy { getSharedPreferences("caldera", MODE_PRIVATE) }
 
     private val detak = object : Runnable {
         override fun run() {
@@ -48,6 +58,14 @@ class MainActivity : Activity(), SensorEventListener {
 
     override fun onCreate(saved: Bundle?) {
         super.onCreate(saved)
+        susunRangka()
+        val dusun = simpanan.getInt("dusun", 0)
+        if (dusun == 0) {
+            pilihDusun(wajib = true)
+        } else {
+            Keadaan.dusun = dusun
+            web.tampilan.loadUrl(Tautan.halamanDusun(dusun))
+        }
         bukaLayarAwal(intent)
     }
 
@@ -60,18 +78,180 @@ class MainActivity : Activity(), SensorEventListener {
     /** Tautan dari web hanya memilih layar dan dusun. Sinyal tetap baru menyala kalau tombolnya ditekan. */
     private fun bukaLayarAwal(dari: Intent?) {
         when (Keadaan.peran) {
-            Peran.WARGA -> layarWarga()
-            Peran.TIM -> layarTim()
+            Peran.WARGA -> {
+                layarWarga()
+                pilihTab("radar")
+            }
+            Peran.TIM -> {
+                layarTim()
+                pilihTab("radar")
+            }
             Peran.MATI -> {
                 val uri = dari?.data?.takeIf { it.isHierarchical }
                 val dusun = uri?.let { Tautan.dusun(it.scheme, it.host, it.getQueryParameter("dusun")) }
                 if (dusun == null) {
                     beranda()
                 } else {
-                    Keadaan.dusun = dusun
+                    if (dusun > 0) Keadaan.dusun = dusun
                     layarSiap()
+                    pilihTab("radar")
                 }
             }
+        }
+    }
+
+    // ---------- menu bawah ----------
+
+    private fun susunRangka() {
+        val akar = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            fitsSystemWindows = true
+            setBackgroundColor(Color.parseColor("#FBF6EE"))
+        }
+        val tengah = FrameLayout(this)
+        isiWeb = FrameLayout(this)
+        isiRadar = FrameLayout(this)
+        web = LayarWeb(
+            this,
+            tabAktif = { tab },
+            dusunDibuka = {
+                Keadaan.dusun = it
+                simpanan.edit().putInt("dusun", it).apply()
+            },
+            bukaRadar = { pilihTab("radar") },
+            adaKabar = ::tawarkanSinyal,
+            terjebak = ::tawarkanBantuan,
+            gantiDusun = { pilihDusun(wajib = false) },
+            gagalMuat = { putus.visibility = View.VISIBLE },
+        )
+        isiWeb.addView(web.tampilan)
+        putus = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dp(24), dp(24), dp(24), dp(24))
+            setBackgroundColor(Color.parseColor("#FBF6EE"))
+            visibility = View.GONE
+            addView(teks("Belum bisa memuat kabar", 22f, tebal = true))
+            addView(teks("Buka sekali saat ada sinyal supaya tersimpan di HP. Radar Bluetooth tetap bisa dipakai sekarang."))
+            addView(tombol("Coba lagi", utama = true) {
+                putus.visibility = View.GONE
+                web.tampilan.reload()
+            })
+        }
+        isiWeb.addView(putus)
+        tengah.addView(isiWeb)
+        tengah.addView(isiRadar)
+        akar.addView(tengah, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+
+        val bawah = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(dp(6), dp(6), dp(6), dp(6))
+            setBackgroundColor(Color.parseColor("#2B1D14"))
+        }
+        for ((kunci, label, ikon) in listOf(
+            Triple("kabar", "Kabar", R.drawable.nav_kabar),
+            Triple("evakuasi", "Evakuasi", R.drawable.nav_evakuasi),
+            Triple("tolong", "Tolong", R.drawable.nav_tolong),
+            Triple("radar", "Radar", R.drawable.nav_radar),
+        )) {
+            val butir = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER
+                minimumHeight = dp(60)
+                contentDescription = label
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { pilihTab(kunci) }
+                addView(ImageView(this@MainActivity).apply { setImageResource(ikon) }, LinearLayout.LayoutParams(dp(24), dp(24)))
+                addView(TextView(this@MainActivity).apply {
+                    text = label
+                    textSize = 13f
+                    gravity = Gravity.CENTER
+                    setTypeface(typeface, android.graphics.Typeface.BOLD)
+                })
+            }
+            menu[kunci] = butir
+            bawah.addView(butir, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        }
+        akar.addView(bawah)
+        setContentView(akar)
+        pilihTab(tab)
+    }
+
+    private fun pilihTab(kunci: String) {
+        tab = kunci
+        val radarDibuka = kunci == "radar"
+        isiRadar.visibility = if (radarDibuka) View.VISIBLE else View.GONE
+        isiWeb.visibility = if (radarDibuka) View.GONE else View.VISIBLE
+        if (!radarDibuka) web.pakaiTab()
+        for ((k, butir) in menu) {
+            val aktif = k == kunci
+            val warna = Color.parseColor(if (aktif) "#2B1D14" else "#E9D9C0")
+            butir.background = if (aktif) GradientDrawable().apply {
+                setColor(Color.parseColor("#F1E2C8"))
+                cornerRadius = dp(18).toFloat()
+            } else null
+            (butir.getChildAt(0) as ImageView).setColorFilter(warna)
+            (butir.getChildAt(1) as TextView).setTextColor(warna)
+        }
+    }
+
+    private fun pilihDusun(wajib: Boolean) {
+        AlertDialog.Builder(this)
+            .setTitle("Kamu dari dusun mana?")
+            .setItems(Keadaan.DUSUN.drop(1).map { "Dusun $it" }.toTypedArray()) { _, i ->
+                val nomor = i + 1
+                Keadaan.dusun = nomor
+                simpanan.edit().putInt("dusun", nomor).apply()
+                putus.visibility = View.GONE
+                web.tampilan.loadUrl(Tautan.halamanDusun(nomor))
+                if (tab == "radar" && Keadaan.peran == Peran.MATI) beranda()
+            }
+            .setCancelable(!wajib)
+            .show()
+    }
+
+    /** Sekali per kabar: ajak menyalakan sinyal. Tidak pernah menyala tanpa ditekan. */
+    private fun tawarkanSinyal(kejadian: String) {
+        if (Keadaan.peran != Peran.MATI || simpanan.getString("kabar", null) == kejadian) return
+        simpanan.edit().putString("kabar", kejadian).apply()
+        AlertDialog.Builder(this)
+            .setTitle("Ada kabar resmi untuk dusunmu")
+            .setMessage("Nyalakan sinyal Bluetooth sekarang supaya tim di dekatmu bisa menemukanmu bila terjebak? Lokasi HP ini akan bisa dibaca HP di sekitar.")
+            .setPositiveButton("Nyalakan sinyal") { _, _ -> nyalakanSinyal(Status.BELUM_SAMPAI) }
+            .setNegativeButton("Nanti", null)
+            .show()
+    }
+
+    private fun tawarkanBantuan() {
+        if (Keadaan.peran == Peran.WARGA) {
+            Keadaan.status = Status.BUTUH_BANTUAN
+            pilihTab("radar")
+            segarkan()
+            return
+        }
+        AlertDialog.Builder(this)
+            .setMessage("Nyalakan sinyal Bluetooth supaya tim di dekatmu bisa menemukanmu, walau tanpa sinyal seluler? Lokasi HP ini akan bisa dibaca HP di sekitar.")
+            .setPositiveButton("Nyalakan sinyal") { _, _ -> nyalakanSinyal(Status.BUTUH_BANTUAN) }
+            .setNegativeButton("Tidak", null)
+            .show()
+    }
+
+    private fun nyalakanSinyal(status: Status) = minta {
+        mulai(Peran.WARGA, status)
+        layarWarga()
+        pilihTab("radar")
+    }
+
+    @Deprecated("Cukup untuk mundur di halaman web")
+    override fun onBackPressed() {
+        if (tab == "radar") {
+            pilihTab("kabar")
+        } else if (web.tampilan.canGoBack()) {
+            web.tampilan.goBack()
+        } else {
+            @Suppress("DEPRECATION")
+            super.onBackPressed()
         }
     }
 
@@ -85,6 +265,7 @@ class MainActivity : Activity(), SensorEventListener {
     override fun onPause() {
         getSystemService(SensorManager::class.java).unregisterListener(this)
         jam.removeCallbacks(detak)
+        CookieManager.getInstance().flush()
         super.onPause()
     }
 
@@ -106,10 +287,10 @@ class MainActivity : Activity(), SensorEventListener {
 
     private fun beranda() {
         val isi = layar("beranda")
-        isi.addView(teks("CALDERA Cari", 30f, tebal = true))
-        isi.addView(teks("Membantu tim menemukan warga yang belum sampai pos pengungsian, lewat Bluetooth, tanpa sinyal seluler."))
-        isi.addView(tombol("Saya warga, belum sampai pos", utama = true) { layarSiap() })
-        isi.addView(tombol("Saya tim pencari") {
+        isi.addView(teks("Radar Bluetooth", 28f, tebal = true))
+        isi.addView(teks("Saling menemukan walau tanpa sinyal seluler. Nyalakan bila kamu belum sampai pos atau terjebak."))
+        isi.addView(tombol("Pancarkan sinyal saya", utama = true) { layarSiap() })
+        isi.addView(tombol("Cari orang di sekitar (radar)") {
             minta {
                 mulai(Peran.TIM)
                 layarTim()
@@ -158,7 +339,10 @@ class MainActivity : Activity(), SensorEventListener {
                 .setNegativeButton("Belum", null)
                 .show()
         }
-        for (v in listOf(judul, ket, masalah, tim, sampai, bantuan, tombol("Matikan sinyal") { matikan() })) isi.addView(v)
+        val gambar = RadarView(this)
+        radar = gambar
+        val sekitar = teks("", 14f, redup = true)
+        for (v in listOf(judul, ket, masalah, tim, gambar, sekitar, sampai, bantuan, tombol("Matikan sinyal") { matikan() })) isi.addView(v)
         segarkan = {
             val selesai = Keadaan.status == Status.SUDAH_SAMPAI
             judul.text = when (Keadaan.status) {
@@ -174,9 +358,14 @@ class MainActivity : Activity(), SensorEventListener {
             }
             val dekat = temuan().filter { it.data.status == Status.TIM }
             tim.text = if (dekat.isEmpty()) "" else "Ada tim pencari di dekatmu${jarakKe(dekat.first())}. Bersuaralah atau bunyikan peluit."
-            tim.setTextColor(Color.parseColor("#5B21B6"))
+            tim.setTextColor(Color.parseColor("#6D1A49"))
             tim.visibility = if (dekat.isEmpty()) View.GONE else View.VISIBLE
             tampilMasalah(masalah)
+            val semua = temuan()
+            gambar.lokasi = Keadaan.lokasi
+            gambar.temuan = semua
+            gambar.invalidate()
+            sekitar.text = if (semua.isEmpty()) "Radar: belum ada HP lain di sekitar." else "Radar: ${semua.size} HP di sekitar. Titik putih tim pencari."
             bantuan.text = if (Keadaan.status == Status.BUTUH_BANTUAN) "Batalkan minta bantuan" else "Saya butuh bantuan"
             bantuan.visibility = if (selesai) View.GONE else View.VISIBLE
             sampai.visibility = if (selesai) View.GONE else View.VISIBLE
@@ -295,6 +484,10 @@ class MainActivity : Activity(), SensorEventListener {
     }
 
     override fun onRequestPermissionsResult(kode: Int, izin: Array<out String>, hasil: IntArray) {
+        if (kode == LayarWeb.IZIN_LOKASI_WEB) {
+            web.izinLokasiDijawab(hasil.any { it == PackageManager.PERMISSION_GRANTED })
+            return
+        }
         // Izin pemberitahuan boleh ditolak; yang lain wajib.
         val ditolak = izin.indices.any { hasil.getOrNull(it) != PackageManager.PERMISSION_GRANTED && izin[it] != Manifest.permission.POST_NOTIFICATIONS }
         if (ditolak || izin.isEmpty()) {
@@ -320,9 +513,9 @@ class MainActivity : Activity(), SensorEventListener {
         }
         val gulung = ScrollView(this)
         gulung.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(Color.parseColor("#FBF6EE"), Color.parseColor("#EFE2CE")))
-        gulung.fitsSystemWindows = true
         gulung.addView(isi)
-        setContentView(gulung)
+        isiRadar.removeAllViews()
+        isiRadar.addView(gulung)
         return isi
     }
 
