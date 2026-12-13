@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -327,14 +328,17 @@ function Kaki() {
         {(["melambai", "toa", "tanda-terima", "senang", "bantuan"] as const).map((p) => <Kenti key={p} pose={p} ukuran={96} />)}
       </div>
       <div className="b-kaki-bawah">
-        <div className="b-kaki-merek">
-          <Merek ukuran={22} />
-          <div className="b-kaki-lomba">
-            <span className="kecil">Karya peserta</span>
-            <strong>MAGMA API Hack 2026</strong>
+        <div className="b-kaki-lomba">
+          <div className="b-kaki-merek">
+            <Merek ukuran={22} />
+            <p>Karya peserta <strong>MAGMA API Hack 2026</strong></p>
+          </div>
+          <div className="b-kaki-logo">
+            <Image src="/kementerian-esdm.jpg" alt="Kementerian ESDM" width={144} height={63} />
+            <Image src="/universitas-indonesia.svg" alt="Universitas Indonesia" width={56} height={80} />
           </div>
         </div>
-        <nav className="b-kaki-kolom" aria-label="Tautan kaki">
+        <nav className="b-kaki-kolom" aria-label="Tautan di bagian bawah halaman">
           <div><strong>Coba</strong><Link href="/login">Masuk ke demo</Link><Link href="/mulai">Halaman warga</Link><a href="#coba">Simulasi Peta Diam</a></div>
           <div><strong>Pelajari</strong><a href="#cara-kerja">Cara kerja</a><a href="#radar">Radar Bluetooth</a><a href="#tanya">Tanya jawab</a><Link href="/desain">Sistem desain</Link></div>
           <div><strong>Sumber data</strong><a href="https://magma.esdm.go.id" target="_blank" rel="noopener noreferrer">MAGMA Indonesia, PVMBG</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>

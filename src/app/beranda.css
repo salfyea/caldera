@@ -145,13 +145,16 @@ html:has(.b-akar) { scroll-behavior: smooth; }
 .b-ajak-teks .b-h2 { margin: 0; }
 .b-ajak-teks p { margin: 0; color: var(--arang-2); }
 .b-ajak-map { display: grid; place-items: center; min-height: 280px; }
-.b-barisan { display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; gap: 8px; padding-bottom: 0; border-bottom: 4px solid var(--kopi); }
-.b-kaki-bawah { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
-.b-kaki-merek { display: grid; gap: 8px; align-content: start; color: var(--kopi); }
-.b-kaki-merek p { margin: 0; max-width: 32ch; }
-.b-kaki-lomba { display: grid; gap: 2px; margin-top: 4px; padding-inline-start: 12px; border-inline-start: 2px solid var(--garis-kuat); }
-.b-kaki-kolom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.b-kaki-kolom div { display: grid; gap: 8px; align-content: start; font-size: 14px; }
+.b-barisan { display: flex; justify-content: center; align-items: flex-end; gap: 8px; border-bottom: 2px solid var(--kopi); }
+.b-kaki-bawah { display: grid; gap: 32px; }
+.b-kaki-lomba { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.b-kaki-merek { display: grid; gap: 8px; color: var(--kopi); }
+.b-kaki-merek p { margin: 0; }
+.b-kaki-logo { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 12px 24px; background: white; border: 1px solid var(--garis); border-radius: 16px; }
+.b-kaki-logo img { display: block; height: auto; }
+.b-kaki-logo img + img { padding-inline-start: 20px; border-inline-start: 1px solid var(--garis); box-sizing: content-box; }
+.b-kaki-kolom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 24px; border-top: 1px solid var(--garis); }
+.b-kaki-kolom div { display: grid; gap: 10px; align-content: start; font-size: 16px; }
 .b-kaki-kolom strong { font-weight: 600; }
 .b-kaki-kolom a { color: var(--arang-2); text-decoration: none; }
 .b-kaki-kolom a:hover { color: var(--kopi); text-decoration: underline; }
@@ -161,7 +164,7 @@ html:has(.b-akar) { scroll-behavior: smooth; }
   .b-peran, .b-radar { grid-template-columns: minmax(0, 1fr); }
   .b-coba { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .b-papan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .b-barisan img { width: 56px; height: 56px; }
+  .b-barisan img { width: min(14vw, 56px); height: auto; }
   .b-panel { align-items: flex-end; padding: 80px 12px 24px; }
   .b-kartu-3d { padding: 16px 20px; width: 100%; }
   .b-kartu-3d p { font-size: 15px; margin-bottom: 8px; }
@@ -179,7 +182,15 @@ html:has(.b-akar) { scroll-behavior: smooth; }
   .b-tanya-grid .b-judul-seksi { position: static; }
   .b-tanya-grid .b-judul-seksi img { display: none; }
   .b-ajak { grid-template-columns: minmax(0, 1fr); padding: 28px 20px; }
-  .b-kaki-bawah, .b-kaki-kolom { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 719px) {
+  .b-kaki, .b-kaki-bawah { gap: 24px; }
+  .b-kaki-lomba { flex-direction: column; text-align: center; }
+  .b-kaki-merek { justify-items: center; }
+  .b-kaki-logo { gap: 14px; padding: 10px 16px; }
+  .b-kaki-logo img + img { padding-inline-start: 14px; }
+  .b-kaki-kolom { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .b-kaki-kolom div:last-child { grid-column: 1 / -1; }
 }
 
 /* Menu Siaga di navbar */
