@@ -19,7 +19,7 @@ const LABEL: Record<string, string> = {
   PENDING: "Menunggu proses",
   SENDING: "Sedang dikirim",
   SENT: "Diterima gateway",
-  SIMULATED: "Simulasi",
+  SIMULATED: "Contoh",
   WAITING: "Menunggu layanan",
   FAILED: "Gagal",
 };
@@ -33,7 +33,7 @@ export default function Page() {
       <section className="kartu tumpuk" aria-labelledby="judul-pengiriman">
         <h2 id="judul-pengiriman" style={{ margin: 0, fontSize: 20 }}>Status tiap kanal</h2>
         <p className="kecil" style={{ margin: 0 }}>
-          “Simulasi” berarti tidak ada pesan keluar. “Menunggu layanan” berarti perangkat belum berlangganan atau gateway belum diatur.
+          “Contoh” berarti tidak ada pesan keluar. “Menunggu layanan” berarti perangkat belum berlangganan atau gateway belum diatur.
         </p>
         {galat && <p className="galat" role="alert">{galat.pesan}</p>}
         {!data && !galat && <p role="status">Memuat pengiriman…</p>}
@@ -62,11 +62,11 @@ export default function Page() {
                       <span className="badge">{LABEL[p.status] ?? p.status}</span>
                       {p.kodeGalat && <div className="kecil">{p.kodeGalat}</div>}
                     </td>
-                    <td style={{ padding: "12px 8px" }}>{p.dikirimPada ? jamWib(p.dikirimPada) : "—"}</td>
+                    <td style={{ padding: "12px 8px" }}>{p.dikirimPada ? jamWib(p.dikirimPada) : "-"}</td>
                     <td style={{ padding: "12px 0 12px 8px" }}>
                       {p.whatsappManual && p.kanal === "SMS" ? (
                         <a className="chip" href={p.whatsappManual} target="_blank" rel="noopener noreferrer">Buka WhatsApp</a>
-                      ) : "—"}
+                      ) : "-"}
                     </td>
                   </tr>
                 ))}

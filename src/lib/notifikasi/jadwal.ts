@@ -6,7 +6,7 @@ type Penerima = { jenis: "AKUN" | "KONTAK"; id: string; tahap: "AWAL" | "CADANGA
 async function buat(kejadianId: string, penerima: Penerima) {
   const k = await db.kejadian.findUniqueOrThrow({ where: { id: kejadianId } });
   if (k.status === "ACTUAL" && !k.teksResmiUtuh) return null;
-  const judul = `${k.status === "SIMULASI" ? "SIMULASI, BUKAN STATUS RESMI — " : k.status === "EXERCISE" ? "UJI (LATIHAN) — " : ""}${penerima.tahap === "CADANGAN" ? "Eskalasi — " : ""}Kabar CALDERA ${k.kode}`;
+  const judul = `${k.status === "SIMULASI" ? "LATIHAN, BUKAN STATUS RESMI: " : k.status === "EXERCISE" ? "UJI (LATIHAN): " : ""}${penerima.tahap === "CADANGAN" ? "Eskalasi: " : ""}Kabar CALDERA ${k.kode}`;
   const n = await db.notifikasi.upsert({
     where: { kejadianId_penerimaJenis_penerimaId_tahap: { kejadianId, penerimaJenis: penerima.jenis, penerimaId: penerima.id, tahap: penerima.tahap } },
     create: { kejadianId, penerimaJenis: penerima.jenis, penerimaId: penerima.id, tahap: penerima.tahap, judul, teks: k.teksResmi },
@@ -47,7 +47,7 @@ export async function jadwalkanDusun(kejadianId: string) {
   for (const d of dusun) {
     const n = await db.notifikasi.upsert({
       where: { kejadianId_penerimaJenis_penerimaId_tahap: { kejadianId, penerimaJenis: "DUSUN", penerimaId: d.kode, tahap: "AWAL" } },
-      create: { kejadianId, penerimaJenis: "DUSUN", penerimaId: d.kode, tahap: "AWAL", judul: `${k.status === "SIMULASI" ? "SIMULASI, BUKAN STATUS RESMI — " : ""}Kabar CALDERA ${k.kode}`, teks: k.teksResmi }, update: {},
+      create: { kejadianId, penerimaJenis: "DUSUN", penerimaId: d.kode, tahap: "AWAL", judul: `${k.status === "SIMULASI" ? "LATIHAN, BUKAN STATUS RESMI: " : ""}Kabar CALDERA ${k.kode}`, teks: k.teksResmi }, update: {},
     });
     await db.pengirimanNotifikasi.upsert({ where: { notifikasiId_kanal: { notifikasiId: n.id, kanal: "PUSH" } }, create: { notifikasiId: n.id, kanal: "PUSH" }, update: {} });
   }

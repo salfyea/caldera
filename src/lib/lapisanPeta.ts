@@ -17,26 +17,96 @@ const PETA_DASAR = [
 ];
 const KUNCI_DASAR = "caldera-peta-dasar";
 
-/** Peta dasar pilihan terakhir diingat di peramban ini. */
-function pasangDasar(L: typeof import("leaflet"), peta: import("leaflet").Map) {
-  let pilihan: string | null = null;
-  try { pilihan = localStorage.getItem(KUNCI_DASAR); } catch { /* mode privat */ }
-  const daftar: Record<string, import("leaflet").TileLayer> = {};
-  for (const d of PETA_DASAR) daftar[d.nama] = L.tileLayer(d.url, { maxZoom: 19, maxNativeZoom: d.asli, attribution: d.atribusi });
-  const awal = daftar[pilihan ?? ""] ? pilihan! : PETA_DASAR[0].nama;
-  daftar[awal].addTo(peta);
-  // Saringan warna peta CALDERA tidak dipakai di citra satelit dan peta Google supaya warnanya asli.
-  const tandai = (nama: string) => peta.getContainer().classList.toggle("warna-asli", nama.startsWith("Citra") || nama.includes("Google"));
-  tandai(awal);
-  peta.on("baselayerchange", (e) => {
-    tandai(e.name);
-    try { localStorage.setItem(KUNCI_DASAR, e.name); } catch { /* mode privat */ }
-  });
-  return daftar;
+type Legenda = { gaya: string; teks: string };
+
+/** Tombol "Peta dasar" dan "Layer & legenda" beserta panelnya. Legenda langsung terbuka di peta yang lebar. */
+function panel(L: typeof import("leaflet"), peta: import("leaflet").Map) {
+  const akar = L.DomUtil.create("div", "peta-panel");
+  L.DomEvent.disableClickPropagation(akar);
+  L.DomEvent.disableScrollPropagation(akar);
+  const baris = L.DomUtil.create("div", "peta-tombol", akar);
+  const buat = (judul: string) => {
+    const tombol = L.DomUtil.create("button", "", baris);
+    tombol.type = "button";
+    tombol.textContent = judul;
+    const isi = L.DomUtil.create("div", "peta-isi", akar);
+    isi.hidden = true;
+    L.DomUtil.create("strong", "", isi).textContent = judul;
+    return { tombol, isi };
+  };
+  const dasar = buat("Peta dasar");
+  const lapis = buat("Layer & legenda");
+  const semua = [dasar, lapis];
+  const buka = (pilih: typeof dasar | null) => {
+    for (const x of semua) {
+      x.isi.hidden = x !== pilih;
+      x.isi.style.maxHeight = `${Math.max(120, peta.getSize().y - 80)}px`;
+      x.tombol.setAttribute("aria-expanded", String(x === pilih));
+    }
+    if (pilih === dasar) for (const img of dasar.isi.querySelectorAll<HTMLImageElement>("img[data-src]")) { img.src = img.dataset.src!; delete img.dataset.src; }
+  };
+  for (const x of semua) x.tombol.onclick = () => buka(x.isi.hidden ? x : null);
+  buka(peta.getSize().x >= 600 ? lapis : null);
+  const Kontrol = L.Control.extend({ onAdd: () => akar });
+  new Kontrol({ position: "topright" }).addTo(peta);
+  const kisi = L.DomUtil.create("div", "peta-kisi", dasar.isi);
+  const daftar = L.DomUtil.create("div", "peta-daftar", lapis.isi);
+
+  /** Satu lapisan: kotak centang untuk menyala-matikan, diikuti keterangan warnanya. */
+  const tambahLapis = (judul: string, isi: import("leaflet").Layer, legenda: Legenda[]) => {
+    const butir = L.DomUtil.create("div", "peta-lapis", daftar);
+    const label = L.DomUtil.create("label", "", butir);
+    const centang = L.DomUtil.create("input", "", label);
+    centang.type = "checkbox";
+    centang.checked = true;
+    centang.onchange = () => (centang.checked ? isi.addTo(peta) : isi.remove());
+    L.DomUtil.create("span", "", label).textContent = judul;
+    const ul = L.DomUtil.create("ul", "", butir);
+    for (const l of legenda) {
+      const li = L.DomUtil.create("li", "", ul);
+      L.DomUtil.create("i", "", li).style.cssText = l.gaya;
+      L.DomUtil.create("span", "", li).textContent = l.teks;
+    }
+  };
+  return { kisi, tambahLapis };
+}
+
+/** Peta dasar sebagai kartu bergambar; pilihan terakhir diingat di peramban ini. */
+function pasangDasar(L: typeof import("leaflet"), peta: import("leaflet").Map, kisi: HTMLElement) {
+  let aktif: import("leaflet").TileLayer | null = null;
+  let tersimpan: string | null = null;
+  try { tersimpan = localStorage.getItem(KUNCI_DASAR); } catch { /* mode privat */ }
+  const radio = `dasar-${Math.random().toString(36).slice(2)}`;
+
+  const tambah = (nama: string, lapis: import("leaflet").TileLayer, url: string) => {
+    const kartu = L.DomUtil.create("label", "peta-kartu", kisi);
+    const img = L.DomUtil.create("img", "", kartu);
+    img.alt = "";
+    // Satu ubin di sekitar desa pilot sebagai contoh tampilan; dimuat saat panel dibuka.
+    img.dataset.src = url.replace("{s}", "a").replace("{z}", "12").replace("{x}", "3334").replace("{y}", "2141");
+    const pilih = L.DomUtil.create("input", "", kartu);
+    pilih.type = "radio";
+    pilih.name = radio;
+    L.DomUtil.create("span", "", kartu).textContent = nama;
+    const pakai = () => {
+      aktif?.remove();
+      aktif = lapis.addTo(peta);
+      pilih.checked = true;
+      // Saringan warna peta CALDERA tidak dipakai di citra satelit dan peta Google supaya warnanya asli.
+      peta.getContainer().classList.toggle("warna-asli", nama.startsWith("Citra") || nama.includes("Google"));
+    };
+    pilih.onchange = () => {
+      pakai();
+      try { localStorage.setItem(KUNCI_DASAR, nama); } catch { /* mode privat */ }
+    };
+    if (nama === tersimpan || (!aktif && nama === PETA_DASAR[0].nama)) pakai();
+  };
+  for (const d of PETA_DASAR) tambah(d.nama, L.tileLayer(d.url, { maxZoom: 19, maxNativeZoom: d.asli, attribution: d.atribusi }), d.url);
+  return tambah;
 }
 
 /** Tambah pilihan Google bila kuncinya ada dan diterima. */
-async function pasangGoogle(L: typeof import("leaflet"), peta: import("leaflet").Map, kontrol: import("leaflet").Control.Layers, dasar: Record<string, import("leaflet").TileLayer>, hilang: () => boolean) {
+async function pasangGoogle(L: typeof import("leaflet"), peta: import("leaflet").Map, tambah: (nama: string, lapis: import("leaflet").TileLayer, url: string) => void, hilang: () => boolean) {
   const kunci = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
   if (!kunci) return;
   for (const g of PETA_GOOGLE) {
@@ -60,13 +130,7 @@ async function pasangGoogle(L: typeof import("leaflet"), peta: import("leaflet")
       if (hak) peta.attributionControl.removeAttribution(hak);
       hak = "";
     });
-    kontrol.addBaseLayer(lapis, g.nama);
-    let pilihan: string | null = null;
-    try { pilihan = localStorage.getItem(KUNCI_DASAR); } catch { /* mode privat */ }
-    if (pilihan === g.nama) {
-      for (const d of Object.values(dasar)) d.remove();
-      lapis.addTo(peta);
-    }
+    tambah(g.nama, lapis, `${GOOGLE}/v1/2dtiles/{z}/{x}/{y}?${isian}`);
   }
 }
 
@@ -124,6 +188,7 @@ function pasangGunung(L: typeof import("leaflet"), peta: import("leaflet").Map, 
   const penanda = L.marker([cap.puncak.lat, cap.puncak.lng], { icon, zIndexOffset: 1000, title: `Gunung Semeru, ${teks}` }).bindPopup(isi).addTo(peta);
   const label = penanda.getElement()?.querySelector("small");
   if (label) label.textContent = `Semeru · ${teks}`;
+  return penanda;
 }
 
 /**
@@ -133,9 +198,8 @@ function pasangGunung(L: typeof import("leaflet"), peta: import("leaflet").Map, 
 export async function pasangLapisan(L: typeof import("leaflet"), peta: import("leaflet").Map, { bisaDiklik = true, penandaGunung = true } = {}) {
   let dibuang = false;
   peta.once("unload", () => { dibuang = true; });
-  const dasar = pasangDasar(L, peta);
-  const kontrol = L.control.layers(dasar, undefined, { collapsed: true }).addTo(peta);
-  void pasangGoogle(L, peta, kontrol, dasar, () => dibuang);
+  const { kisi, tambahLapis } = panel(L, peta);
+  void pasangGoogle(L, peta, pasangDasar(L, peta, kisi), () => dibuang);
   const semua = L.featureGroup();
 
   // Keterangan ditaruh di bawah peta, bukan di atasnya, supaya peta kecil di HP tidak tertutup.
@@ -163,7 +227,7 @@ export async function pasangLapisan(L: typeof import("leaflet"), peta: import("l
   const adaZona = () => { lihat.hidden = false; };
   // Tiap sumber tampil begitu datang; yang lambat tidak menahan yang lain.
   const pasangKrb = async () => {
-    const krb = await ambil<{ zona: ZonaKrb[] }>("/api/peta-krb");
+    const krb = await ambil<{ zona: ZonaKrb[]; sumber: string }>("/api/peta-krb");
     if (dibuang || !krb?.zona.length) return;
     const pane = peta.getPane("krb") ?? peta.createPane("krb");
     pane.style.zIndex = "350"; // tetap di bawah garis ruas dan penanda, juga setelah dimatikan-nyalakan
@@ -177,20 +241,23 @@ export async function pasangLapisan(L: typeof import("leaflet"), peta: import("l
         const isi = L.DomUtil.create("div", "peta-zona");
         L.DomUtil.create("strong", "", isi).textContent = `Kawasan Rawan Bencana (KRB) ${ROMAWI[zona]}`;
         L.DomUtil.create("p", "", isi).textContent = keterangan;
-        L.DomUtil.create("small", "", isi).textContent = `Sumber: Badan Informasi Geospasial (Satu Peta)${terbit ? `, peta terbit ${terbit}` : ""}. Di luar zona bukan berarti aman.`;
+        L.DomUtil.create("small", "", isi).textContent = `Sumber: ${krb.sumber}${terbit ? `, peta terbit ${terbit}` : ""}. Di luar zona bukan berarti aman.`;
         l.bindPopup(isi, { maxWidth: 260 });
       },
     } as import("leaflet").GeoJSONOptions);
     const terbit = krb.zona[0].properties.terbit;
-    kontrol.addOverlay(lapis, `Kawasan rawan bencana (BIG${terbit ? `, ${terbit}` : ""})`);
+    tambahLapis(`Kawasan rawan bencana${terbit ? ` (${terbit})` : ""}`, lapis, ([3, 2, 1] as const).map((z) => ({ gaya: `background:${ISI[z].fillColor}`, teks: `KRB ${ROMAWI[z]}` })));
     lapis.addTo(peta).addTo(semua);
-    peta.attributionControl.addAttribution("KRB: BIG");
+    peta.attributionControl.addAttribution(`KRB: ${krb.sumber.split(",")[0]}`);
     adaZona();
   };
   const pasangCap = async () => {
     const cap = await ambil<DataCap>("/api/area-cap");
     if (dibuang || !cap) return;
-    if (cap.level) pasangGunung(L, peta, cap, gunung, penandaGunung);
+    if (cap.level) {
+      const penanda = pasangGunung(L, peta, cap, gunung, penandaGunung);
+      if (penanda) tambahLapis("Gunung Semeru", penanda, [{ gaya: "background:#241c17;border-radius:50%", teks: cap.level.teks }]);
+    }
     const area = cap.area;
     if (!area) return;
     // Garis putih di bawah garis gelap supaya terbaca di peta jalan maupun citra satelit.
@@ -200,7 +267,7 @@ export async function pasangLapisan(L: typeof import("leaflet"), peta: import("l
       for (const p of area.polygon) L.polygon(p, o).addTo(lapis);
       for (const c of area.lingkaran) L.circle([c.lat, c.lng], { ...o, radius: c.km * 1000 }).addTo(lapis);
     }
-    kontrol.addOverlay(lapis, `Area pesan CAP PVMBG (${tanggalJamWib(area.terbit)})`);
+    tambahLapis("Area pesan CAP PVMBG", lapis, [{ gaya: "background:none;border:0;border-top:3px dashed #241c17;height:0", teks: tanggalJamWib(area.terbit) }]);
     lapis.addTo(peta).addTo(semua);
     peta.attributionControl.addAttribution("CAP: MAGMA Indonesia, PVMBG");
     adaZona();

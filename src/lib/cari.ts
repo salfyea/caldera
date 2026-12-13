@@ -1,7 +1,7 @@
 /** Sambungan web ke aplikasi Android CALDERA Cari. Peramban tidak bisa memancarkan Bluetooth sendiri. */
 
 /** Alamat berkas pemasang (mis. "/unduh/caldera-cari.apk"). null selama APK belum diuji dan dibagikan. */
-export const BERKAS_APK: string | null = null;
+export const BERKAS_APK: string | null = "/unduh/caldera-cari.apk";
 
 /** DSN01..DSN12 menjadi 1..12, urutan yang sama dengan daftar dusun di aplikasi; selain itu 0. */
 export function nomorDusun(kode?: string | null) {

@@ -16,7 +16,7 @@ type Rapor = { id: string; kode: string; dibuatPada: string; baris: BarisRapor[]
 type Res = { aktif: string | null; rapor: Rapor[] };
 
 const lama = (d: number | null) => (d === null ? "belum" : lamanya(d * 1000));
-const banding = (s: number | null) => (s === null ? "—" : s === 0 ? "sama" : `${lamanya(Math.abs(s) * 1000)} ${s < 0 ? "lebih cepat" : "lebih lambat"}`);
+const banding = (s: number | null) => (s === null ? "-" : s === 0 ? "sama" : `${lamanya(Math.abs(s) * 1000)} ${s < 0 ? "lebih cepat" : "lebih lambat"}`);
 
 export default function Page() {
   const d = useData<Res>("/api/latihan", 5);
@@ -26,7 +26,7 @@ export default function Page() {
   async function aksi(a: "mulai" | "selesai") {
     try {
       const h = await kirim<{ terkirim: number }>("/api/latihan", { aksi: a });
-      if (a === "mulai") beritahu.sukses("Latihan dimulai", `${h.terkirim} kepala dusun dikirimi kabar berlabel UJI (SMS simulasi dan notifikasi aplikasi).`);
+      if (a === "mulai") beritahu.sukses("Latihan dimulai", `${h.terkirim} kepala dusun dikirimi kabar berlabel UJI (SMS contoh dan notifikasi aplikasi).`);
       else beritahu.sukses("Latihan diakhiri");
       setPilih(0);
       d.muat();
@@ -58,7 +58,7 @@ export default function Page() {
           <section className="kartu ringkasan" aria-label="Ringkasan latihan">
             <div className="gelap"><span style={{ fontSize: 13, fontWeight: 600 }}>Latihan {r.kode}</span><span style={{ fontSize: 30, fontWeight: 800 }}>{d.data?.aktif === r.id ? "Berjalan" : "Selesai"}</span><span style={{ fontSize: 13 }}>Mulai {jamWib(r.dibuatPada)}</span></div>
             <div><span className="kecil">Dusun menjawab</span><span className="angka-tampil">{r.menjawab}<span className="bantu" style={{ fontSize: 20 }}> / {r.baris.length}</span></span></div>
-            <div><span className="kecil">Waktu jawab tengah</span><span style={{ fontSize: 22, fontWeight: 800 }}>{r.tengah === null ? "—" : lamanya(r.tengah * 1000)}</span></div>
+            <div><span className="kecil">Waktu jawab tengah</span><span style={{ fontSize: 22, fontWeight: 800 }}>{r.tengah === null ? "-" : lamanya(r.tengah * 1000)}</span></div>
           </section>
           <section className="kartu" aria-label="Rapor per dusun" style={{ overflowX: "auto" }}>
             <table className="rapor">

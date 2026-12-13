@@ -25,7 +25,7 @@ export function RincianDusun({ d, lini, kini, kejadian, simulasi, onPetugas, onT
 
   return (
     <Jendela
-      atas={<><PenandaStatusTandaTerima status={d.status} />{simulasi && <span className="chip">SIMULASI</span>}</>}
+      atas={<><PenandaStatusTandaTerima status={d.status} />{simulasi && <span className="chip">Latihan</span>}</>}
       judul={d.nama}
       sub={kejadian ? `Kejadian ${kejadian} · urutan kirim ke-${d.urutanKirim}` : `Urutan kirim ke-${d.urutanKirim}`}
       onTutup={onTutup}

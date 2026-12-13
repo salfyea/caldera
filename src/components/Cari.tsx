@@ -85,7 +85,8 @@ export function Cari() {
             <li>Buka CALDERA Cari, izinkan Lokasi dan Bluetooth.</li>
             <li>Coba sekali bersama keluarga, lalu matikan sinyalnya.</li>
           </ol>
-          {BERKAS_APK && <a className="tombol utama" href={BERKAS_APK} download>Unduh CALDERA Cari</a>}
+          {BERKAS_APK && <a className="tombol utama" href={BERKAS_APK} download>Unduh CALDERA Cari (APK, 0,8 MB)</a>}
+          {BERKAS_APK && <p className="kecil" style={{ margin: 0 }}>Versi prototipe. HP akan minta izin memasang aplikasi dari peramban; itu wajar karena belum ada di Play Store.</p>}
         </section>
 
         <section id="tim" className="siaga-seksi">

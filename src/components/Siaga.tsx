@@ -91,7 +91,7 @@ function Cerita() {
   return (
     <section id="cerita" className="siaga-seksi">
       <h2>Cerita Semeru</h2>
-      <p style={{ margin: 0 }}>Ketuk titik di peta atau kartu kejadian. Arsiran coklat adalah kawasan rawan bencana (peta resmi dari BIG); garis putus-putus adalah area pesan peringatan PVMBG terbaru, bukan keadaan saat kejadian lama di bawah. Ikuti petugas.</p>
+      <p style={{ margin: 0 }}>Ketuk titik di peta atau kartu kejadian. Arsiran coklat adalah kawasan rawan bencana (peta KRB pemerintah, terbit 1996); garis putus-putus adalah area pesan peringatan PVMBG terbaru, bukan keadaan saat kejadian lama di bawah. Ikuti petugas.</p>
       <div><div ref={el} className="peta" style={{ height: 320 }} role="application" aria-label="Peta lokasi Gunung Semeru dan desa pilot" /></div>
       <div className="siaga-kejadian">
         {KEJADIAN.map((x) => (

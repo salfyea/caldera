@@ -24,7 +24,7 @@ export default function Page() {
 
   return (
     <Dasbor judul="Titik bantuan" pose="bantuan" sapa="Ini perbandingan untuk ditimbang. Yang memutuskan tetap BPBD.">
-      <p className="catatan">SIMULASI: jarak lewat jalan, 12 permukiman sintetis, total paket sama untuk semua opsi. Pilihan akhir ada pada BPBD.</p>
+      <p className="catatan">Angka contoh: jarak lewat jalan, 12 permukiman contoh, total paket sama untuk semua opsi. Pilihan akhir ada pada BPBD.</p>
       {!d1 || !d2 ? <p className="kartu">{galat?.pesan ?? "Memuat…"}</p> : (
         <>
           <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))" }}>
@@ -69,6 +69,7 @@ export default function Page() {
         <RincianTitik
           nama={rinci.titik.nama ?? rinci.titik.id}
           paket={rinci.titik.paket}
+          semua={(d2?.opsi.find((o) => o.id === rinci.opsi)?.titik ?? []).map((t) => ({ nama: t.nama ?? t.id, paket: t.paket }))}
           onTutup={() => setRinci(null)}
           baris={[
             ["Dipakai di", `Opsi ${d2?.opsi.filter((o) => o.titik.some((t) => t.id === rinci.titik.id)).map((o) => o.id).join(", ") || rinci.opsi}`],
