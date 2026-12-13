@@ -1,9 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 
+import logo from "../../public/logo.svg";
+
 export function Merek({ ukuran = 20 }: { ukuran?: number }) {
   return (
     <span className="merek" style={{ color: "inherit" }}>
-      <img src="/logo.svg" alt="" width={ukuran + 6} height={ukuran + 6} style={{ flex: "none" }} />
+      <img src={logo.src} alt="" width={ukuran + 6} height={ukuran + 6} style={{ flex: "none" }} />
       CALDERA
     </span>
   );

@@ -12,6 +12,8 @@ Codex menata logo Kementerian ESDM dan Universitas Indonesia di footer beranda s
 
 Codex menyunting pembuka beranda, menambahkan nama tim, dan mengekspor ikon CALDERA dari SVG asli ke PNG resolusi tinggi.
 
+Codex memeriksa penggunaan logo Kenti di web, PWA, dan APK serta memperbarui cara peramban menyimpan logo.
+
 Claude Code dipakai 12 Des 2026 untuk menerapkan desain "Kertas Kawung" ke antarmuka (CSS, komponen, ikon). Kanvas desain acuannya juga dibuat dengan bantuan Claude. 13 Des 2026: diganti desain "Tanda Sampai" (`docs/DESAIN.md`), halaman perkenalan, dan halaman `/desain`.
 
 Paket analisis 05F (peta usulan titik bantuan) dari anggota tim diintegrasikan ke aplikasi dengan Claude Code pada 13 Des 2026.

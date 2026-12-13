@@ -6,10 +6,19 @@
 // - halaman meminta SIMPAN begitu dibuka, jadi satu kali buka sudah cukup untuk luring.
 // POST tidak pernah di-cache.
 const VERSI = "caldera-v12";
-const ASET = /^\/(_next\/static|fonts|kenti|rute)\/|^\/(manifest\.webmanifest|logo\.svg)$/;
+const ASET = /^\/(_next\/static|fonts|kenti|rute)\/|^\/(manifest\.webmanifest|logo\.svg|icon-(192|512)\.png)$/;
 const HALAMAN = /^\/(k|w)\/|^\/(siaga|cari)$/;
 
-self.addEventListener("install", () => self.skipWaiting());
+// Halaman luring versi lama masih memakai URL tanpa versi. Perbarui hanya aset merek.
+self.addEventListener("install", (e) => {
+  e.waitUntil(Promise.allSettled([
+    self.skipWaiting(),
+    ...["/logo.svg", "/manifest.webmanifest"].map(async (url) => {
+      const cache = await caches.open(VERSI);
+      if (await cache.match(url)) await cache.add(new Request(url, { cache: "reload" }));
+    }),
+  ]));
+});
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSI).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
@@ -71,7 +80,7 @@ self.addEventListener("push", (e) => {
   const body = String(payload.body || "Ada kabar baru. Buka aplikasi untuk membaca.");
   const url = String(payload.url || "/");
   e.waitUntil(Promise.all([
-    self.registration.showNotification(title, { body, icon: "/icon-192.png", badge: "/icon-192.png", tag: "caldera-kabar", renotify: true, requireInteraction: true, vibrate: [500, 200, 500, 200, 800], data: { url } }),
+    self.registration.showNotification(title, { body, icon: "/icon-192.png?v=kenti", badge: "/icon-192.png?v=kenti", tag: "caldera-kabar", renotify: true, requireInteraction: true, vibrate: [500, 200, 500, 200, 800], data: { url } }),
     // Halaman yang sedang terbuka langsung memuat kabarnya, tanpa menunggu ketukan.
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((ws) => ws.forEach((w) => w.postMessage({ jenis: "KABAR_BARU" }))),
   ]));
