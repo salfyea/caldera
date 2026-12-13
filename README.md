@@ -7,6 +7,8 @@ Confirmed Alerts, Learning, Dusun-level Evacuation, Relay, and Access</p>
 
 <p align="center"><a href="https://caldera-tau.vercel.app">Coba demo</a> · <a href="https://caldera-tau.vercel.app/mulai">Mulai sebagai warga</a> · <a href="https://caldera-tau.vercel.app/siaga">Fitur edukasi</a> · <a href="https://caldera-tau.vercel.app/cari">Unduh aplikasi Android</a></p>
 
+<p align="center"><a href="https://drive.google.com/file/d/1lDOfrZpln1QCVwC46CkNIgGl4MLSp6l_/view">▶ Tonton video pengenalan</a> · <a href="https://drive.google.com/file/d/19ZWKt_zCH_mNoSGSoThhGsrLcbW9-nNK/view">📄 Baca proposal</a></p>
+
 CALDERA adalah aplikasi mitigasi gunung api yang menghubungkan rekomendasi resmi PVMBG dengan setiap dusun. Petugas mengetahui dusun mana yang sudah menerima kabar dan mana yang belum merespons. Warga tetap dapat **mencari jalan evakuasi tanpa sinyal**, dan aplikasi Android-nya membantu **tim pencari menemukan warga lewat Bluetooth**.
 
 Dibuat oleh tim **Boboiboy Magma Mahu Tampil** untuk MAGMA API Hack 2026. Rancangan pilot: Desa Sumberwuluh, Kabupaten Lumajang, dengan simulasi berdasarkan peristiwa Semeru 19 November 2025.
