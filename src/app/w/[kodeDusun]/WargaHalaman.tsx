@@ -20,6 +20,7 @@ import { LayarMemuat } from "@/components/PemuatKenti";
 import StatusMark from "@/components/rb/StatusMark";
 import { beritahu } from "@/lib/beritahu";
 import { TitikAmbil } from "@/components/TitikAmbil";
+import { PetaPosko, type Fokus } from "@/components/PetaPosko";
 import { TombolBesar } from "@/components/TombolBesar";
 import { aplikasi } from "@/lib/aplikasi";
 import { MenuPratinjau, usePratinjau } from "@/components/MenuPratinjau";
@@ -33,6 +34,8 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
   const { data, status, disimpan, sudah, catat } = useWarga(kodeDusun);
   const [privasi, setPrivasi] = useState<boolean | null>(null);
   const [galat, setGalat] = useState<string | null>(null);
+  const [fokus, setFokus] = useState<Fokus>(null);
+  const lihat = (t: { lat: number; lng: number }) => setFokus({ lat: t.lat, lng: t.lng, ke: Date.now() });
   const { akun, demo, setAkun } = useAkunWarga();
   const bantuan = useBantuan(!!akun);
   // Identitas tetap supaya rute tidak dihitung ulang tiap kali halaman memuat data.
@@ -147,7 +150,10 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
           )}
 
           <section className="urut" data-b="evakuasi" style={{ order: 4 }} aria-labelledby="judul-kumpul">
-            <h2 id="judul-kumpul" className="judul-kolom">Titik kumpul</h2>
+            <h2 id="judul-kumpul" className="judul-kolom">Titik kumpul dan posko</h2>
+            {data.titikKumpul.length + data.titikAmbil.length > 0 && (
+              <PetaPosko fokus={fokus} titik={[...data.titikKumpul.map((t) => ({ nama: t.nama, lat: t.lat, lng: t.lng, jenis: "kumpul" as const })), ...data.titikAmbil.map((t) => ({ nama: t.nama, lat: t.lat, lng: t.lng, jenis: "ambil" as const }))]} />
+            )}
             {data.titikKumpul.length === 0 ? (
               <Sapa pose="menunggu">Belum ada titik kumpul yang ditetapkan BPBD.</Sapa>
             ) : (
@@ -156,14 +162,14 @@ export function WargaHalaman({ kodeDusun }: { kodeDusun: string }) {
                   <span className="ubin"><Ikon nama="pin" ukuran={24} /></span>
                   <div>
                     <strong>{t.nama}</strong>
-                    <a className="tautan-kecil" href={`https://www.openstreetmap.org/?mlat=${t.lat}&mlon=${t.lng}#map=17/${t.lat}/${t.lng}`} target="_blank" rel="noopener noreferrer">Buka di peta</a>
+                    <button type="button" className="tautan tautan-kecil" onClick={() => lihat(t)}>Lihat di peta</button>
                   </div>
                 </article>
               ))
             )}
           </section>
 
-          <div className="urut" data-b="evakuasi" style={{ order: 5 }}><TitikAmbil titik={data.titikAmbil} /></div>
+          <div className="urut" data-b="evakuasi" style={{ order: 5 }}><TitikAmbil titik={data.titikAmbil} onLihat={lihat} /></div>
         </div>
 
         <aside className="kolom-samping" aria-label="Status dan tindakan">

@@ -613,3 +613,10 @@ html[data-pratinjau] .halaman-peran[data-warga] .urut-bilah { bottom: 74px; }
 .var-saring label { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
 .var-saring input { min-height: 48px; padding: 0 12px; border: 1px solid var(--garis); border-radius: 12px; font: inherit; font-size: 16px; color: var(--arang); background: #fff; }
 .var-saring .tombol { width: auto; }
+
+.peta-posko { height: 320px; border-radius: 16px; }
+.legenda-posko { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.legenda-posko li { display: flex; align-items: center; gap: 6px; }
+.legenda-posko i { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+.legenda-posko i.bulat { border-radius: 50%; border: 4px solid #241c17; background: #fff; }
+.legenda-posko i.bulat.penuh { background: #241c17; }
